@@ -14,6 +14,7 @@ import time
 import textwrap
 import tomllib
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -68,7 +69,9 @@ class Room:
         self.tasks = queue.Queue()
         self.cancel = threading.Event()
         self.closing = threading.Event()
-        self.process = None
+        self.processes = {}
+        self.rounds = 2
+        self.round_label = ""
         self.busy = False
         self.echo = echo
         threading.Thread(target=self.load_models, daemon=True).start()
@@ -80,6 +83,8 @@ class Room:
                  "kind": kind, "text": clean(text)}
         if who in self.settings:
             event.update(self.active_settings.get(who, self.settings[who]))
+            if self.round_label:
+                event["round"] = self.round_label
         with self.lock:
             self.events.append(event)
             with self.log.open("a") as output:
@@ -93,7 +98,7 @@ class Room:
             self.emit("Phòng", "LƯU Ý", "Đang đọc cấu hình model. Hãy gửi lại sau khi danh sách đã sẵn sàng.")
             return
         self.emit("Bạn", "CHAT", text)
-        self.tasks.put((text, target, {agent: value.copy() for agent, value in self.settings.items()}))
+        self.tasks.put((text, target, {agent: value.copy() for agent, value in self.settings.items()}, self.rounds))
 
     def load_models(self):
         def cli(command):
@@ -220,44 +225,73 @@ class Room:
                 self.tasks.task_done()
             except queue.Empty:
                 break
-        process = self.process
-        if process is not None and process.poll() is None:
-            try:
-                os.killpg(process.pid, signal.SIGTERM)
-            except ProcessLookupError:
-                pass
+        with self.lock:
+            processes = list(self.processes.values())
+        for process in processes:
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
         self.emit("Phòng", "DỪNG", "Đã yêu cầu dừng tác vụ và bỏ các tin đang đợi.")
 
     def work(self):
         while not self.closing.is_set():
             try:
-                text, target, settings = self.tasks.get(timeout=0.2)
+                text, target, settings, rounds = self.tasks.get(timeout=0.2)
             except queue.Empty:
                 continue
             self.cancel.clear()
             self.busy = True
             self.history.append(("Bạn", text))
             agents = ("Codex", "Gemini") if target == "Cả hai" else (target,)
-            for agent in agents:
-                if self.cancel.is_set() or self.closing.is_set():
-                    break
+            def answer(agent, history, directive):
                 try:
-                    reply = self.run_agent(agent, settings[agent])
-                    if reply:
-                        self.history.append((agent, reply))
+                    return self.run_agent(agent, settings[agent], history, directive)
                 except Exception as error:
                     self.status[agent] = "Lỗi"
                     self.emit(agent, "LỖI", str(error))
-                    break
+                    return None
                 finally:
                     self.active_settings.pop(agent, None)
                     self.running_since.pop(agent, None)
+
+            try:
+                count = rounds if len(agents) == 2 else 1
+                with ThreadPoolExecutor(max_workers=len(agents)) as pool:
+                    for index in range(count):
+                        if self.cancel.is_set() or self.closing.is_set():
+                            break
+                        history = tuple(self.history)
+                        if len(agents) == 1:
+                            directive = "Trả lời trực tiếp yêu cầu mới nhất của người dùng."
+                        elif index == 0:
+                            directive = "Vòng 1: trả lời độc lập yêu cầu của người dùng. AI còn lại đang trả lời song song và bạn chưa nhận câu trả lời mới của họ. Không chờ hoặc giả lập ý kiến của AI khác."
+                        else:
+                            directive = "Phản hồi trực tiếp ý kiến của AI còn lại ở vòng trước: điểm đồng ý, điểm cần sửa hoặc bổ sung, và kết luận riêng. Có thể giữ bất đồng có căn cứ, không bắt buộc đồng thuận. Không nhận vai cấp trên hoặc cấp dưới."
+                        self.round_label = f"Vòng {index + 1}/{count} · " + ("độc lập" if index == 0 else "phản hồi nhau")
+                        self.emit("Phòng", "VÒNG", self.round_label)
+                        futures = {agent: pool.submit(answer, agent, history, directive) for agent in agents}
+                        replies = {agent: future.result() for agent, future in futures.items()}
+                        for agent in agents:
+                            if replies[agent]:
+                                self.history.append((agent, replies[agent]))
+                        if self.cancel.is_set() or self.closing.is_set():
+                            break
+                        if any(not replies[agent] for agent in agents):
+                            self.emit("Phòng", "LƯU Ý", "Dừng trao đổi vì một AI chưa trả lời thành công; không chuyển tiếp câu trả lời bị thiếu.")
+                            break
+            except Exception as error:
+                self.emit("Phòng", "LỖI", str(error))
+            self.round_label = ""
             self.busy = False
             self.tasks.task_done()
 
-    def run_agent(self, agent, settings):
-        transcript = "\n\n".join(f"{who}: {text[:2200]}" for who, text in self.history)
-        prompt = RULES + f"\nBạn là {agent}.\n\nHỘI THOẠI GẦN NHẤT:\n" + transcript[-11000:]
+    def run_agent(self, agent, settings, history, directive):
+        if self.cancel.is_set() or self.closing.is_set():
+            return None
+        transcript = "\n\n".join(f"{who}: {text[:2200]}" for who, text in history)
+        prompt = RULES + f"\nBạn là {agent}. {directive}\n\nHỘI THOẠI GẦN NHẤT:\n" + transcript[-11000:]
         if agent == "Codex":
             command = ["codex", "exec", "--ephemeral", "--sandbox", "read-only",
                        "--no-subagents", "--reasoning-summary", "none", "--verbosity", "low",
@@ -276,7 +310,8 @@ class Room:
         process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                    text=True, start_new_session=True)
-        self.process = process
+        with self.lock:
+            self.processes[agent] = process
         deadline = time.monotonic() + 180
 
         def watchdog():
@@ -317,15 +352,19 @@ class Room:
                 except ProcessLookupError:
                     pass
             process.stdout.close()
-            self.process = None
+            with self.lock:
+                self.processes.pop(agent, None)
         if self.cancel.is_set():
             self.status[agent] = "Đã dừng"
+            return None
         elif time.monotonic() > deadline:
             self.status[agent] = "Hết thời gian"
             self.emit(agent, "LỖI", "Đã dừng sau giới hạn 180 giây.")
+            return None
         elif code != 0:
             self.status[agent] = "Lỗi"
             self.emit(agent, "LỖI", f"CLI thoát mã {code}; kiểm tra đăng nhập/quyền của CLI.")
+            return None
         elif not reply:
             self.status[agent] = "Chưa có trả lời"
             self.emit(agent, "LƯU Ý", "CLI kết thúc nhưng chưa nhận được phản hồi công khai.")
@@ -419,7 +458,12 @@ def screen(window, room):
         height, width = window.getmaxyx()
         available = max(1, height - 7)
         window.erase()
-        put(0, 1, "VANITAS · Nhóm công việc", curses.A_BOLD)
+        title = "VANITAS · Nhóm công việc"
+        if room.round_label:
+            title += " · " + room.round_label
+        if room.tasks.qsize():
+            title += f" · {room.tasks.qsize()} tin đợi"
+        put(0, 1, title, curses.A_BOLD)
         if height < 12 or width < 40:
             put(2, 1, "Mở rộng terminal: ít nhất 40 cột, 12 dòng.")
         else:
@@ -434,7 +478,7 @@ def screen(window, room):
                     color = 1 if event["who"] == "Codex" else 2 if event["who"] == "Gemini" else 3
                     sender = sender_label(event["who"], event if event["who"] in TARGETS[1:] else None)
                     if not show_tools:
-                        if kind in {"BẮT ĐẦU", "XONG", "THÀNH VIÊN", "KẾT QUẢ"}:
+                        if kind in {"BẮT ĐẦU", "XONG", "THÀNH VIÊN", "KẾT QUẢ", "VÒNG"}:
                             continue
                         if kind == "TOOL":
                             summary = event["text"].splitlines()[0] if event["text"] else "Gọi tool"
@@ -463,9 +507,10 @@ def screen(window, room):
                     activity.append(f"{sender} · {duration} · {room.status[agent].lower()}")
             if not room.models_ready.is_set():
                 activity.append("Đang đọc cấu hình model…")
-            if room.tasks.qsize():
+            if room.tasks.qsize() and len(activity) < 2:
                 activity.append(f"{room.tasks.qsize()} tin đang đợi")
-            put(height - 4, 1, "  |  ".join(activity) or "Sẵn sàng", curses.A_DIM)
+            for row, line in enumerate(activity[:2] or ["Sẵn sàng"], height - 4):
+                put(row, 1, line, curses.A_DIM)
             shown = text[-max(1, width - len(TARGETS[target]) - 8):]
             prefix = TARGETS[target] + " > "
             put(height - 2, 1, prefix, curses.color_pair(3))
@@ -494,10 +539,18 @@ def screen(window, room):
                 room.stop()
             elif message == "/tools":
                 show_tools = not show_tools
+            elif message.split(" ", 1)[0] == "/rounds":
+                value = message.split()
+                if len(value) == 2 and value[1] in {"1", "2", "3"}:
+                    room.rounds = int(value[1])
+                elif len(value) != 1:
+                    room.emit("Phòng", "LƯU Ý", "Cách dùng: /rounds 1, 2 hoặc 3.")
+                    continue
+                room.emit("Phòng", "CẤU HÌNH", f"Cả hai: {room.rounds} vòng, tối đa {room.rounds * 2} lượt AI mỗi tin. Vòng đầu độc lập; các vòng sau tự phản hồi nhau. Áp dụng cho tin gửi sau.")
             elif message.split(" ", 1)[0] in {"/models", "/model", "/effort"}:
                 room.configure(message)
             elif message == "/help":
-                room.emit("Phòng", "HƯỚNG DẪN", "Gõ tin rồi Enter; Tab chọn Cả hai/Codex/Gemini. Cuộn chuột, mũi tên hoặc PgUp/PgDn để đọc lịch sử; End về tin mới. F2 hoặc /tools xem chi tiết tool. /model xem model/mức; /models xem danh sách; /model codex MODEL low hoặc /effort gemini high để đổi. /stop hoặc Ctrl+C dừng; /quit thoát. Nhật ký: " + str(room.log))
+                room.emit("Phòng", "HƯỚNG DẪN", "Gõ tin rồi Enter; Tab chọn Cả hai/Codex/Gemini. Cả hai trả lời độc lập song song rồi tự phản hồi nhau; /rounds 1–3 đặt số vòng. Cuộn chuột, mũi tên hoặc PgUp/PgDn đọc lịch sử; End về tin mới. F2 hoặc /tools xem tool. /model, /models, /effort đổi cấu hình. Ctrl+C hoặc /stop dừng cả hai; /quit thoát. Nhật ký: " + str(room.log))
             elif message:
                 room.submit(message, TARGETS[target])
         elif key in (curses.KEY_BACKSPACE, "\x7f", "\b"):
@@ -551,7 +604,7 @@ def main():
         pass
     finally:
         room.closing.set()
-        if room.process is not None:
+        if room.processes or room.busy:
             room.stop()
         room.worker.join(timeout=4)
         print("Nhật ký công khai:", room.log)

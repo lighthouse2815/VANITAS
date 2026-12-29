@@ -113,23 +113,33 @@ python3 tools/agent_terminal.py
 ```
 
 Gõ tin nhắn rồi Enter để gửi. Tab chọn **Cả hai**, **Codex** hoặc **Gemini**.
-Khi chọn Cả hai, Codex trả lời trước; Gemini nhận câu trả lời đó cùng ngữ cảnh
-gần nhất để phản biện. Gửi tin tiếp để tiếp tục thảo luận. Hàng đợi xử lý
-lần lượt, không cho hai agent cùng sửa một file.
+Khi chọn **Cả hai**, Codex và Gemini chạy song song, nhận cùng một bản ngữ
+cảnh và trả lời độc lập ở vòng đầu. Sau khi cả hai xong, mỗi AI tự đọc và
+phản hồi ý kiến của bên còn lại ở vòng tiếp theo, không cần bạn chuyển tin.
+Hai bên có thể giữ kết luận khác nhau; không ép đồng thuận hoặc giả lập ý kiến.
+Mỗi tin mặc định **2 vòng, tối đa 4 lượt AI**. Gõ **`/rounds 1`** để chỉ lấy
+hai câu trả lời độc lập, hoặc **`/rounds 2`**, **`/rounds 3`** để tự trao đổi
+thêm; `/rounds` xem mức hiện tại. Lựa chọn số vòng áp dụng cho tin gửi sau
+trong phiên này. Chọn riêng Codex/Gemini vẫn chỉ gọi AI đó một lượt.
+
+Các tin người dùng gửi trong lúc AI đang chạy được xếp hàng cho cuộc trao
+đổi kế tiếp. Snapshot model/mức và số vòng giữ theo lúc gửi. Nếu một AI lỗi,
+hết thời gian hoặc chưa trả lời, dừng các vòng tiếp theo và báo rõ. Ctrl+C
+hoặc `/stop` dừng cả hai AI cùng hàng đợi.
 
 Giao diện là một luồng chat nhóm: tên người gửi, thời gian và nội dung tin.
 Tin của AI hiện model và mức ngay cạnh tên, ví dụ `Codex · GPT-6.1-sol high`.
 Mỗi tin giữ model/mức tại thời điểm phát ra, nên đổi cấu hình sau đó không
 làm thay nhãn của lịch sử. Dòng tool và trạng thái đang chạy cũng có nhãn này.
-Dòng nhỏ bên dưới báo AI nào đang làm việc, tool đang chạy và thời gian đã
+Dòng nhỏ bên dưới báo riêng từng AI đang làm việc, tool đang chạy và thời gian đã
 chạy theo phút:giây. Tool call mặc định chỉ hiện một dòng gọn; **F2** hoặc
 **`/tools`** bật/tắt chi tiết lệnh, tham số và kết quả rút gọn.
 Sự kiện lấy từ `codex exec --json` và
 `agy --output-format stream-json`, không phải thông báo tool giả lập.
 Chỉ lưu các loại sự kiện công khai đã cho phép, bỏ qua reasoning/thinking;
 không ghi stream thô. Mỗi tin chỉ chuyển tối đa tám thông điệp gần nhất,
-giới hạn ngữ cảnh 11.000 ký tự, mỗi lượt tối đa 180 giây. Vẫn dùng quota của
-cả hai CLI, không bảo đảm ít token hơn cuộc chat đơn.
+giới hạn ngữ cảnh 11.000 ký tự, mỗi lượt tối đa 180 giây. Thêm vòng sẽ tăng
+số lần gọi và dùng quota của cả hai CLI; không có vòng lặp vô hạn.
 
 Gõ **`/model`** để xem model/mức của từng AI; thông tin cấu hình không chiếm
 vùng chat khi không cần. Ban đầu Codex đọc model/mức từ `~/.codex/config.toml` (hoặc `CODEX_HOME`),
