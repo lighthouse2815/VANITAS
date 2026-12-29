@@ -83,7 +83,7 @@ func _run() -> void:
 	_relocate(player, Vector3(6.5, 0.05, 7.5))
 	Input.action_press("move_forward")
 	await _frames(30)
-	_check(player.position.z > 6.4 and player.position.z < 6.55, "Brazier blocks movement")
+	_check(absf(player.position.z - 6.7) < 0.06, "Brazier blocks movement at the edge of its bowl")
 	_release_movement()
 
 	_relocate(player, Vector3(-6.5, 0.05, 3))

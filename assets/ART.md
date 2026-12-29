@@ -1,6 +1,6 @@
 # Tài nguyên hình ảnh VANITAS
 
-Hai ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
+Ba ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
 không dùng hình ảnh trích từ reel tham khảo làm asset trong game.
 Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
 
@@ -8,11 +8,18 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   xuống, trái, phải, lên; mỗi hàng có bốn pha đi bộ.
 - `characters/knight_frames.tres`: AtlasTexture chia theo kích thước thực tế,
   với animation đi bộ và đứng yên cho cả bốn hướng. Ảnh gốc được giữ nguyên.
-- `materials/temple_stone.png`: texture đá dùng cho sàn, tường và cột.
-- `materials/stone.tres`: StandardMaterial3D dùng texture triplanar và
-  normal map từ NoiseTexture2D/FastNoiseLite có sẵn trong Godot.
-- Lửa dùng CPUParticles3D và AnimationPlayer; bóng chân dùng shader nhỏ
+- `materials/temple_stone.png`: texture gạch đá dùng cho tường và cửa vòm.
+- `materials/flagstone.png`: texture phiến đá lớn dùng cho sàn đại sảnh.
+- `materials/stone.tres`, `floor.tres`, `limestone.tres`: ba nhóm vật liệu
+  cho tường, sàn và đá chạm; dùng chung normal map `stone_normal.tres`.
+  Đá chạm dùng NoiseTexture2D/FastNoiseLite có sẵn trong Godot.
+- Lửa dùng QuadMesh, NoiseTexture2D, shader `shaders/flame.gdshader` và
+  AnimationPlayer; bóng chân dùng shader nhỏ
   `shaders/ground_shadow.gdshader`.
+
+## Prompt phiến đá sàn
+
+Use case: stylized-concept. Asset type: seamless albedo texture for an original 3D dark fantasy temple floor in VANITAS. One square 1024x1024 material texture viewed exactly straight down, orthographic, filling the whole image. Very large worn slate flagstones, irregular polygonal slabs and subtle angular cracks, varied stone sizes, a few chipped corners, very thin dark mortar seams, cold desaturated blue charcoal gray. Ancient ceremonial stone paving, believable mineral grain and restrained natural color variation. Texture should read as large heavy paving slabs, clearly distinct from small rectangular wall bricks. Flat neutral diffuse lighting, no baked directional light, no strong highlights, no cast shadows. Matte dry rough stone. Seamless repeat across all four edges. No circular emblem, no runes, no text, no objects, no perspective, no border, no watermark.
 
 ## Prompt sprite nhân vật
 

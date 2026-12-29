@@ -44,7 +44,7 @@ khu vực đền trong VANITAS.
 | Độ mềm hình ảnh | Một số khung hình có mép cảnh mềm hơn vùng giao chiến, đặc biệt ở clip ngoài trời | Ưu tiên đọc silhouette và điểm va chạm; chỉ thêm làm mờ hoặc tối viền sau khi bố cục ổn |
 | HUD | Reel gốc có thông tin đội ở góc trái, thanh boss ở trên, ô kỹ năng phía dưới và bản đồ nhỏ ở góc phải | Giữ vùng giao chiến thoáng; chỉ thêm thành phần HUD khi cơ chế tương ứng đã có |
 
-## Những điểm bản mẫu hiện tại cần chỉnh
+## Đánh giá bản mẫu trước khi chỉnh (bd3f7c0)
 
 1. **Bố cục:** sàn vuông lộ cạnh và nền đen tạo cảm giác mô hình nổi. Cảnh
    tham khảo cho cảm giác đứng bên trong một địa điểm lớn hơn khung hình.
@@ -93,6 +93,19 @@ tham khảo dùng projection, FOV hay góc chính xác nào từ các clip này.
 Một vòng dựng cảnh đạt yêu cầu khi nhân vật đọc rõ ở giữa phòng và gần
 tường, chân không trượt hoặc nổi khỏi sàn, vật cản không che mất hành
 động, và cảnh vẫn có chiều sâu khi đi từ lối vào tới điểm nhấn hậu cảnh.
+
+## Tiến độ áp dụng vào bản mẫu
+
+- Đã dựng lối vào nối đại sảnh, trụ cổng mở và hậu điện; giữ vùng đi lại
+  giữa phòng thoáng, mở rộng kiến trúc ra ngoài khung hình.
+- Camera đang dùng phối cảnh FOV 42°, pitch -38°, yaw 0°, bám mượt và có
+  giới hạn ở các biên. Đây là cấu hình thử của VANITAS.
+- Đã tách sàn phiến đá lớn, tường gạch nhỏ và cột đá chạm; dùng chung
+  normal map và tiếp tục giữ renderer Compatibility.
+- Lửa dùng một mặt phẳng với shader tạo hình có đầu ngọn, lõi sáng và
+  chuyển động theo noise; chậu lửa được tăng tỷ lệ theo kiến trúc mới.
+- Kiểm tra tự động bao gồm va chạm hành lang, nối lối vào với sảnh, giới
+  hạn camera và đường nhìn tới nhân vật ở các vị trí đại diện.
 
 ## Phạm vi và điều còn chưa xác minh
 

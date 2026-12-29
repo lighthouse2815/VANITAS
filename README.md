@@ -20,7 +20,8 @@ Lối vào nối liền với đại sảnh, có sàn đá, trụ cổng, cửa 
 có va chạm. Camera phối cảnh bám mượt theo nhân vật, giữ góc nhìn theo trục
 phòng và giới hạn vị trí ở gần các biên. Nhân vật có animation đi bộ và đứng yên bốn
 hướng; sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
-Ánh lửa vàng cam dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
+Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khác nhau. Ngọn lửa
+có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển và không gian, chưa có chiến đấu hoặc lưu tiến trình.
 
 ## Làm việc qua CLI

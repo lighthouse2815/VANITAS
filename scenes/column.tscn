@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/stone.tres" id="1_stone"]
+[ext_resource type="Material" path="res://assets/materials/limestone.tres" id="1_stone"]
 
 [sub_resource type="StandardMaterial3D" id="Material_band"]
 albedo_color = Color(0.32, 0.28, 0.21, 1)
