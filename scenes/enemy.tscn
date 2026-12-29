@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/ash_wraith_frames.tres" id="2_sprite"]
 [ext_resource type="Shader" path="res://assets/shaders/ground_shadow.gdshader" id="3_shadow"]
+[ext_resource type="Script" path="res://scripts/sprite_shadow_caster.gd" id="4_shadow_caster"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
 radius = 0.42
@@ -47,6 +48,14 @@ billboard = 1
 shaded = true
 texture_filter = 0
 cast_shadow = 0
+
+[node name="ShadowCaster" type="AnimatedSprite3D" parent="Model"]
+cast_shadow = 3
+alpha_cut = 1
+alpha_scissor_threshold = 0.4
+texture_filter = 0
+script = ExtResource("4_shadow_caster")
+source_sprite_path = NodePath("../Sprite")
 
 [node name="Shadow" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.025, 0)

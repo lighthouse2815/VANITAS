@@ -1,10 +1,11 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/ronin/face_motion/ronin.tres" id="2_frames"]
 [ext_resource type="Shader" path="res://assets/shaders/ground_shadow.gdshader" id="3_shadow"]
 [ext_resource type="Shader" path="res://assets/shaders/slash.gdshader" id="4_slash"]
 [ext_resource type="PackedScene" path="res://scenes/player_health_hud.tscn" id="5_health_hud"]
+[ext_resource type="Script" path="res://scripts/sprite_shadow_caster.gd" id="6_shadow_caster"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_body"]
 radius = 0.32
@@ -130,6 +131,14 @@ sprite_frames = ExtResource("2_frames")
 animation = &"idle_s"
 autoplay = "idle_s"
 offset = Vector2(6.419753, 70.4)
+
+[node name="ShadowCaster" type="AnimatedSprite3D" parent="Model"]
+cast_shadow = 3
+alpha_cut = 1
+alpha_scissor_threshold = 0.4
+texture_filter = 0
+script = ExtResource("6_shadow_caster")
+source_sprite_path = NodePath("../Sprite")
 
 [node name="ReadabilityLight" type="OmniLight3D" parent="Model"]
 position = Vector3(0, 1.8, 1.5)
