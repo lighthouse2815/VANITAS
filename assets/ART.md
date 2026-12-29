@@ -36,14 +36,20 @@
 
 ## Ảnh raster
 
-Bốn ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
+Các ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
 không dùng hình ảnh trích từ reel tham khảo làm asset trong game.
 Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
 
 - `characters/knight.png`: sprite sheet RGBA 1254 × 1254, bốn hàng hướng
   xuống, trái, phải, lên; mỗi hàng có bốn pha đi bộ.
+- `characters/knight_run.png`: sprite sheet RGBA 1254 × 1254, cùng thứ tự
+  bốn hướng, mỗi hướng bốn pha chạy. Tạo bằng imagegen tích hợp với bộ đi bộ
+  làm ảnh tham chiếu để giữ thiết kế giáp, mũ, khăn đỏ và áo choàng. Tư thế chạy
+  có sải chân rộng, pha co chân và thân nghiêng; không trích sprite từ video.
 - `characters/knight_frames.tres`: AtlasTexture chia theo kích thước thực tế,
-  với animation đi bộ và đứng yên cho cả bốn hướng. Ảnh gốc được giữ nguyên.
+  với animation đi bộ/đứng yên và chạy cho cả bốn hướng. Đi bộ 8 fps, chạy
+  12 fps ở tốc độ đầy đủ; tốc độ phát được điều chỉnh theo chuyển động thực.
+  Giữ pha bước khi đổi hướng hoặc chuyển đi/chạy. Ảnh đi bộ gốc được giữ nguyên.
 - `characters/ash_wraith.png`: sprite RGBA quỷ tro; idle dùng AnimationPlayer,
   phản hồi trúng đòn và tan biến dùng Tween. Không dùng sprite đi bộ làm animation chém:
   động tác chém sử dụng kiếm 3D và AnimationPlayer trên nhân vật hiện tại.
@@ -56,6 +62,10 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   AnimationPlayer; bóng chân dùng shader nhỏ
   `shaders/ground_shadow.gdshader`.
 - Kiếm dùng BoxMesh; cung chém dùng PlaneMesh và shader `shaders/slash.gdshader`.
+
+## Prompt animation chạy
+
+Use case: precise-object-edit. Asset type: transparent RGBA running animation spritesheet for the existing original VANITAS game knight. Edit target: the supplied 4-by-4 walking spritesheet. Create a NEW companion 4-by-4 RUN spritesheet, preserving the canvas aspect ratio, the exact four rows and four columns, same character identity, same helmet shape and slit, silver armor, charcoal navy ragged cloak, burgundy scarf, leather boots, belt and sheathed sword, same pixel cluster size, dark outline and restrained palette. Row order MUST remain: row 1 facing SOUTH toward viewer; row 2 facing WEST/left; row 3 facing EAST/right; row 4 facing NORTH away from viewer. All four frames in each row face the SAME direction. The four columns are one smooth looping RUN cycle: 1 right-foot contact with other knee folded behind, 2 flight/passing with lifted knee and folded rear leg, 3 opposite left-foot contact with opposite arm forward, 4 opposite flight/passing. Make poses visibly distinct from walking: longer energetic stride, bent knees, elbows pumping, torso leaning about 10-15 degrees in travel direction in side views, cloak and scarf trailing behind and fluttering differently between contact and flight frames. Same slight elevated three-quarter pixel-art camera as reference. Keep helmet and torso size consistent with reference, no new equipment. Match the existing center and ground registration in every equal cell; for a conceptual 256-square cell, grounded feet baseline y=224, character roughly x=40..216 y=32..224, flight frames feet only 3-5 pixels higher; each sprite complete with padding and no bleed into adjacent cells. No arbitrary rotation of a standing pose: actually redraw bent arms and legs as a running cycle. Genuinely TRANSPARENT background throughout, no checkerboard painted in, no ground shadow, no scene, no labels, no grid or dividing lines, no text, no motion trails. Crisp pixel art, no blur, no painterly shading. This is the SAME original knight from the supplied reference, not the white-haired character from a different game.
 
 ## Prompt quỷ tro
 
