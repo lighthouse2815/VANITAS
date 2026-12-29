@@ -87,6 +87,7 @@ def bridge(name, x, z):
 
 external("Script", "scripts/city.gd", "city")
 external("Script", "scripts/city_lighting.gd", "lighting")
+external("Script", "scripts/game_camera.gd", "game_camera")
 external("PackedScene", "scenes/player.tscn", "player")
 external("PackedScene", "scenes/brazier.tscn", "brazier")
 external("Material", "assets/materials/city_paving.tres", "paving_material")
@@ -150,7 +151,7 @@ node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResou
 node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.73, 0.46, 1)\nlight_energy = 1.2\nshadow_enabled = true\nshadow_opacity = 0.95\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
 node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-35, -35, 0)\n')
-node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 24)\ncurrent = true\nfov = 44.0\nfar = 160.0\n')
+node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 24)\ncurrent = true\nfov = 30.0\nfar = 160.0\nscript = ExtResource("game_camera")\n')
 
 box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", collision=True)
 box("SouthGround", "0, -0.3, 27.25", "76, 0.6, 21.5", collision=True)
@@ -252,7 +253,7 @@ node("Subtitle", "Label", "Interface/HUD/TitlePanel/Labels", 'layout_mode = 2\nt
 for name, top, text, size in [("Clock", 30, "16:00 · Ngày / đêm", 22), ("RollStatus", 64, "Space · Lăn né sẵn sàng", 15)]:
     node(name, "Label", "Interface/HUD", f'anchor_left = 1.0\nanchor_right = 1.0\noffset_left = -330.0\noffset_right = -28.0\noffset_top = {top}.0\noffset_bottom = {top + 30}.0\nmouse_filter = 2\ntheme_override_colors/font_color = Color(0.95, 0.85, 0.64, 1)\ntheme_override_colors/font_shadow_color = Color(0, 0, 0, 1)\ntheme_override_constants/shadow_offset_y = 2\ntheme_override_font_sizes/font_size = {size}\ntext = "{text}"\nhorizontal_alignment = 2\n')
 node("Controls", "PanelContainer", "Interface/HUD", 'anchor_left = 0.5\nanchor_top = 1.0\nanchor_right = 0.5\nanchor_bottom = 1.0\noffset_left = -365.0\noffset_top = -92.0\noffset_right = 365.0\noffset_bottom = -24.0\nmouse_filter = 2\ntheme_override_styles/panel = SubResource("panel")\n')
-node("Hint", "Label", "Interface/HUD/Controls", 'layout_mode = 2\ntext = "WASD: đi · Shift: chạy · J: nhảy · Space: lăn · Chuột trái: chém\\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"\nhorizontal_alignment = 1\n')
+node("Hint", "Label", "Interface/HUD/Controls", 'layout_mode = 2\ntext = "WASD: đi · Shift: chạy · F: rút/tra kiếm · J: nhảy · Space: lăn · Chuột trái: chém\\nLăn chuột: zoom · E: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"\nhorizontal_alignment = 1\n')
 node("GateHint", "Label", "Interface/HUD", 'visible = false\nanchor_left = 0.5\nanchor_right = 0.5\nanchor_top = 1.0\nanchor_bottom = 1.0\noffset_left = -300.0\noffset_right = 300.0\noffset_top = -138.0\noffset_bottom = -102.0\ntheme_override_font_sizes/font_size = 20\ntheme_override_colors/font_color = Color(1, 0.83, 0.48, 1)\ntext = "E · Vào Đền Tro"\nhorizontal_alignment = 1\nmouse_filter = 2\n')
 
 body = "\n".join(resources) + "\n" + "\n".join(nodes)

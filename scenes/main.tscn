@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -9,6 +9,7 @@
 [ext_resource type="Material" path="res://assets/materials/floor.tres" id="7_floor"]
 [ext_resource type="Material" path="res://assets/materials/limestone.tres" id="8_limestone"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="9_enemy"]
+[ext_resource type="Script" path="res://scripts/game_camera.gd" id="10_camera"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -117,9 +118,10 @@ rotation_degrees = Vector3(-38, 0, 0)
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
 position = Vector3(0, 0, 21)
 current = true
-fov = 42.0
+fov = 30.0
 near = 0.1
 far = 100.0
+script = ExtResource("10_camera")
 
 [node name="Room" type="Node3D" parent="."]
 
@@ -517,7 +519,7 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.83, 1)
 theme_override_font_sizes/font_size = 15
-text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · J: nhảy · Space: lăn\nChuột trái: chém · E: tương tác · R: về đầu · Esc: thoát"
+text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · J: nhảy · Space: lăn\nLăn chuột: zoom · Chuột trái: chém · E: tương tác · R: về đầu · Esc: thoát"
 horizontal_alignment = 1
 
 [node name="InteractionHint" type="Label" parent="Interface/HUD"]

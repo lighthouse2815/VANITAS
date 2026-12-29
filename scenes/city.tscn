@@ -1,8 +1,10 @@
-[gd_scene load_steps=180 format=3]
+[gd_scene load_steps=181 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
 [ext_resource type="Script" path="res://scripts/city_lighting.gd" id="lighting"]
+
+[ext_resource type="Script" path="res://scripts/game_camera.gd" id="game_camera"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 
@@ -760,8 +762,9 @@ rotation_degrees = Vector3(-35, -35, 0)
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
 position = Vector3(0, 0, 24)
 current = true
-fov = 44.0
+fov = 30.0
 far = 160.0
+script = ExtResource("game_camera")
 
 
 [node name="NorthGround" type="CSGBox3D" parent="."]
@@ -3558,7 +3561,7 @@ theme_override_styles/panel = SubResource("panel")
 
 [node name="Hint" type="Label" parent="Interface/HUD/Controls"]
 layout_mode = 2
-text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · J: nhảy · Space: lăn · Chuột trái: chém\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"
+text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · J: nhảy · Space: lăn · Chuột trái: chém\nLăn chuột: zoom · E: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"
 horizontal_alignment = 1
 
 

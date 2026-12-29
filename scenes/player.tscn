@@ -118,6 +118,7 @@ shape = SubResource("CapsuleShape_body")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="Model"]
 position = Vector3(0, 0, 0)
+layers = 3
 cast_shadow = 0
 pixel_size = 0.02008
 billboard = 1
@@ -129,6 +130,14 @@ sprite_frames = ExtResource("2_frames")
 animation = &"idle_s"
 autoplay = "idle_s"
 offset = Vector2(4, 44)
+
+[node name="ReadabilityLight" type="OmniLight3D" parent="Model"]
+position = Vector3(0, 1.8, 1.5)
+light_color = Color(0.75, 0.83, 1, 1)
+light_energy = 0.6
+light_cull_mask = 2
+omni_range = 3.5
+omni_attenuation = 1.0
 
 [node name="Shadow" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.025, 0)

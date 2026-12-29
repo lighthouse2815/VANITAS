@@ -19,6 +19,8 @@ godot --path .
 ```
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
+- **Cuộn chuột:** phóng/thu góc nhìn. Camera mặc định gần hơn để nhìn rõ
+  nhân vật; cả thành phố và đền dùng cùng cách điều chỉnh.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
   nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;
   đi/chạy dùng hai chu kỳ riêng với kiếm trong vỏ, tiến frame theo quãng
@@ -53,6 +55,8 @@ phòng và giới hạn vị trí ở gần các biên. Nhấn hai phím hướn
 thả phím giữ hướng cuối cùng. Di chuyển, ngắm chém và lăn vẫn dùng hướng
 thực trong không gian 3D; phần hình ronin chọn một trong tám góc theo hướng
 trên màn hình. Sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
+Nhân vật có ánh sáng bù nhẹ riêng để giữ nét mặt và màu tóc trong vùng
+tối; vẫn nhận ánh sáng theo môi trường và không làm sáng sàn xung quanh.
 Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khác nhau. Ngọn lửa
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
