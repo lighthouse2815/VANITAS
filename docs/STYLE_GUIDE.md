@@ -6,6 +6,11 @@ phải thông số nội bộ đã xác minh của game tham khảo.
 
 ## Nguồn đã xem
 
+Bổ sung: đã xem đủ 18 ảnh trong ZIP người dùng gửi ngày 30/12/2026, gồm
+thành phố chiều/tối, sân nhà thờ nhiều góc và rừng/thác. Xem
+[danh mục ảnh, phân tích vật liệu và thứ tự áp dụng](REFERENCE_STUDY_2026-12-30.md).
+Các thông số camera hiện tại vẫn là cấu hình thử của VANITAS.
+
 | Nguồn | Thời lượng | Phạm vi xem |
 | --- | --- | --- |
 | [Reel boss do người dùng gửi](https://www.facebook.com/reel/29641499205513095/) | 02:50.57 | 11 mẫu xuyên suốt clip; xem dày hơn đoạn 00:00–00:06 và 01:50–01:56, mỗi giây một khung hình |
