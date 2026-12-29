@@ -600,27 +600,27 @@ size = Vector3(1.2, 2, 1.2)
 
 
 [sub_resource type="BoxShape3D" id="Broadleaf0_shape"]
-size = Vector3(0.8, 2, 0.8)
+size = Vector3(1.55, 2, 1.55)
 
 
 [sub_resource type="BoxShape3D" id="Broadleaf1_shape"]
-size = Vector3(0.8, 2, 0.8)
+size = Vector3(1.55, 2, 1.55)
 
 
 [sub_resource type="BoxShape3D" id="Broadleaf2_shape"]
-size = Vector3(0.8, 2, 0.8)
+size = Vector3(1.55, 2, 1.55)
 
 
 [sub_resource type="BoxShape3D" id="Broadleaf3_shape"]
-size = Vector3(0.8, 2, 0.8)
+size = Vector3(1.55, 2, 1.55)
 
 
 [sub_resource type="BoxShape3D" id="Broadleaf4_shape"]
-size = Vector3(0.8, 2, 0.8)
+size = Vector3(1.55, 2, 1.55)
 
 
 [sub_resource type="BoxShape3D" id="Broadleaf5_shape"]
-size = Vector3(0.8, 2, 0.8)
+size = Vector3(1.55, 2, 1.55)
 
 
 [sub_resource type="BoxShape3D" id="Palm0_shape"]
@@ -2721,7 +2721,7 @@ shape = SubResource("Broadleaf0_shape")
 
 [node name="Broadleaf1" type="Node3D" parent="."]
 position = Vector3(11, 0, -5)
-rotation_degrees = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 73, 0)
 
 
 [node name="Model" parent="Broadleaf1" instance=ExtResource("broadleaf_tree")]
@@ -2737,7 +2737,7 @@ shape = SubResource("Broadleaf1_shape")
 
 [node name="Broadleaf2" type="Node3D" parent="."]
 position = Vector3(-17, 0, 8)
-rotation_degrees = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 146, 0)
 
 
 [node name="Model" parent="Broadleaf2" instance=ExtResource("broadleaf_tree")]
@@ -2753,7 +2753,7 @@ shape = SubResource("Broadleaf2_shape")
 
 [node name="Broadleaf3" type="Node3D" parent="."]
 position = Vector3(17, 0, 8)
-rotation_degrees = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 219, 0)
 
 
 [node name="Model" parent="Broadleaf3" instance=ExtResource("broadleaf_tree")]
@@ -2769,7 +2769,7 @@ shape = SubResource("Broadleaf3_shape")
 
 [node name="Broadleaf4" type="Node3D" parent="."]
 position = Vector3(-23, 0, -23)
-rotation_degrees = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 292, 0)
 
 
 [node name="Model" parent="Broadleaf4" instance=ExtResource("broadleaf_tree")]
@@ -2785,7 +2785,7 @@ shape = SubResource("Broadleaf4_shape")
 
 [node name="Broadleaf5" type="Node3D" parent="."]
 position = Vector3(23, 0, -23)
-rotation_degrees = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 365, 0)
 
 
 [node name="Model" parent="Broadleaf5" instance=ExtResource("broadleaf_tree")]

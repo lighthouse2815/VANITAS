@@ -230,7 +230,7 @@ for index, (x, z) in enumerate([(-6.5, 1.4), (6.5, 1.4), (-8, -6.5), (8, -6.5)])
 for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-14, 21), (14, 21), (-23, 8), (23, 8), (-23, 20), (23, 20),(-23,-20),(23,-20)]):
     model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2))
 for index, (x, z) in enumerate([(-11, -5), (11, -5), (-17, 8), (17, 8), (-23, -23), (23, -23)]):
-    model("Broadleaf" + str(index), "broadleaf_tree", x, z, collision=(0.8, 2, 0.8))
+    model("Broadleaf" + str(index), "broadleaf_tree", x, z, rotation=index * 73, collision=(1.55, 2, 1.55))
 for index, (x, z) in enumerate([(-27, -27), (27, -27), (-27, 27), (27, 27)]):
     model("Palm" + str(index), "coconut_palm", x, z, rotation=index * 71, collision=(1.2, 5.2, 1.2))
 for index, (x, z) in enumerate([(-4, -1), (4, -1), (-5.5, -8), (5.5, -8), (-5.5, 9.2), (5.5, 9.2)]):

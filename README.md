@@ -371,6 +371,13 @@ import như trên; lệnh không ghi đè model của bộ cũ.
 blender --background --factory-startup --python-exit-code 1 --python tools/build_city.py -- --terraced-kit
 ```
 
+Cây tán rộng quảng trường (`broadleaf_tree`) có thể xuất riêng bằng cờ `--broadleaf`
+với bồn đá bát giác, thân vỏ cây pixel và tán lá thẻ alpha-cutout 3 tầng:
+
+```bash
+blender --background --factory-startup --python-exit-code 1 --python tools/build_city.py -- --broadleaf
+```
+
 Vật liệu đá dùng lại texture hiện có, gỗ dùng albedo tạo bằng imagegen;
 nguồn thiết kế và prompt nằm trong `art_source/city_style/terraced/`.
 Cầu có collider chia theo độ cong, cầu thang dùng ramp. Camera nhìn chéo

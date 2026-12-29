@@ -5,6 +5,7 @@ blender --background --factory-startup --python-exit-code 1 --python tools/build
 
 from math import acos, atan2, cos, hypot, pi, sin
 from pathlib import Path
+import random
 import sys
 
 import bpy
@@ -408,6 +409,12 @@ def _wants_terraced_kit():
     if "--" not in sys.argv:
         return False
     return "--terraced-kit" in sys.argv[sys.argv.index("--") + 1:]
+
+
+def _wants_broadleaf():
+    if "--" not in sys.argv:
+        return False
+    return "--broadleaf" in sys.argv[sys.argv.index("--") + 1:]
 
 
 def _hash01(seed):
@@ -1755,8 +1762,324 @@ def build_terraced_kit():
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "art_source" / "city_terraced.blend"))
 
 
+def _make_broadleaf_textured_mat(name, image_path, tint=(1.0, 1.0, 1.0), alpha_clip=False, roughness=0.78):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = roughness
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.12
+
+    img = bpy.data.images.load(str(image_path), check_existing=True)
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.interpolation = "Closest"
+
+    if tint != (1.0, 1.0, 1.0):
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        mix.inputs[7].default_value = (*tint, 1.0)
+        nt.links.new(tex.outputs["Color"], mix.inputs[6])
+        nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+    else:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+
+    if alpha_clip:
+        if hasattr(mat, "blend_method"):
+            mat.blend_method = "CLIP"
+        if hasattr(mat, "alpha_threshold"):
+            mat.alpha_threshold = 0.5
+        gt = nt.nodes.new("ShaderNodeMath")
+        gt.operation = "GREATER_THAN"
+        gt.inputs[1].default_value = 0.5
+        nt.links.new(tex.outputs["Alpha"], gt.inputs[0])
+        nt.links.new(gt.outputs["Value"], bsdf.inputs["Alpha"])
+
+    return mat
+
+
+def _link_uv_mesh(name, verts, faces, mat, uvs=None, smooth=False, custom_normals=None):
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    if uvs is not None:
+        uv_layer = mesh.uv_layers.new(name="UVMap")
+        for poly in mesh.polygons:
+            for loop_idx in poly.loop_indices:
+                v_idx = mesh.loops[loop_idx].vertex_index
+                uv_layer.data[loop_idx].uv = uvs[v_idx]
+    if smooth:
+        for poly in mesh.polygons:
+            poly.use_smooth = True
+    mesh.update()
+    if custom_normals is not None:
+        mesh.normals_split_custom_set_from_vertices(custom_normals)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    return obj
+
+
+def _build_uv_tube(name, points, radii, mat, segments=10, v_start=0.0, v_end=1.0):
+    verts, uvs, rings = [], [], []
+    n_pts = len(points)
+    for i, (pt, rad) in enumerate(zip(points, radii)):
+        p = Vector(pt)
+        if i == 0:
+            tangent = (Vector(points[1]) - p).normalized()
+        elif i == n_pts - 1:
+            tangent = (p - Vector(points[-2])).normalized()
+        else:
+            tangent = (Vector(points[i + 1]) - Vector(points[i - 1])).normalized()
+
+        ref = Vector((0, 0, 1)) if abs(tangent.z) < 0.9 else Vector((1, 0, 0))
+        side = tangent.cross(ref).normalized()
+        up = side.cross(tangent).normalized()
+        v_coord = v_start + (v_end - v_start) * (i / max(1, n_pts - 1))
+        ring = []
+        for s in range(segments + 1):
+            ang = 2.0 * pi * s / segments
+            offset = (side * cos(ang) + up * sin(ang)) * rad
+            ring.append(len(verts))
+            verts.append(tuple(p + offset))
+            uvs.append((s / segments * 1.5, v_coord))
+        rings.append(ring)
+
+    faces = []
+    for k in range(len(rings) - 1):
+        r0, r1 = rings[k], rings[k + 1]
+        for s in range(segments):
+            faces.append((r0[s], r0[s + 1], r1[s + 1], r1[s]))
+    return _link_uv_mesh(name, verts, faces, mat, uvs=uvs, smooth=True)
+
+
+def _add_arched_leaf_card(verts, faces, uvs, normals, center, rot_euler, width, height, uv_rect, canopy_center, arch=0.22):
+    u0, v0, u1, v1 = uv_rect
+    rot_m = Euler(rot_euler, "XYZ").to_matrix()
+    c_vec = Vector(center)
+    base_idx = len(verts)
+    cols, rows = 3, 2
+    for ry in range(rows + 1):
+        ty = ry / rows
+        for rx in range(cols + 1):
+            tx = rx / cols
+            lx = (tx - 0.5) * width
+            lz = (ty - 0.5) * height
+            dx = (tx - 0.5) * 2.0
+            dy = (ty - 0.5) * 2.0
+            ly = -arch * (dx * dx + dy * dy) * 0.5 * min(width, height)
+            world_p = c_vec + rot_m @ Vector((lx, ly, lz))
+            verts.append(tuple(world_p))
+            uvs.append((u0 + tx * (u1 - u0), v0 + ty * (v1 - v0)))
+            normals.append(tuple((world_p - canopy_center).normalized()))
+
+    stride = cols + 1
+    for ry in range(rows):
+        for rx in range(cols):
+            a = base_idx + ry * stride + rx
+            b = a + 1
+            c = a + stride
+            d = c + 1
+            faces.append((a, b, d, c))
+
+
+def build_broadleaf_tree():
+    """Build approved HD-2D broadleaf plaza tree with octagonal curb and alpha-cutout leaf cards."""
+    new_scene("broadleaf_tree")
+    mat_dir = ROOT / "assets" / "materials"
+    curb_mat = surface("TerraceTrim", (0.74, 0.68, 0.57), roughness=0.68)
+    moss_mat = surface("BroadleafMoss", (0.16, 0.27, 0.14), roughness=0.88)
+    core_mat = surface("BroadleafCore", (0.065, 0.125, 0.095), roughness=0.88)
+    bark_mat = _make_broadleaf_textured_mat("BroadleafBark", mat_dir / "broadleaf_bark.png", roughness=0.85)
+    leaf_shadow_mat = _make_broadleaf_textured_mat(
+        "BroadleafLeavesShadow", mat_dir / "broadleaf_atlas.png", tint=(0.56, 0.72, 0.62), alpha_clip=True, roughness=0.84
+    )
+    leaf_mid_mat = _make_broadleaf_textured_mat(
+        "BroadleafLeavesMid", mat_dir / "broadleaf_atlas.png", tint=(0.82, 0.90, 0.64), alpha_clip=True, roughness=0.78
+    )
+    leaf_sun_mat = _make_broadleaf_textured_mat(
+        "BroadleafLeavesSun", mat_dir / "broadleaf_atlas.png", tint=(0.96, 0.98, 0.72), alpha_clip=True, roughness=0.74
+    )
+
+    # Low octagonal cream-limestone curb
+    segs, r_outer, r_inner, h_base, h_rim = 8, 0.86, 0.68, 0.16, 0.23
+    verts, faces, rings = [], [], []
+    for rad, z in [(r_outer, 0.0), (r_outer, h_base), (r_outer + 0.03, h_base), (r_outer + 0.03, h_rim), (r_inner, h_rim), (r_inner, 0.12)]:
+        ring = []
+        for s in range(segs):
+            ang = (2.0 * pi * s / segs) + pi / 8.0
+            ring.append(len(verts))
+            verts.append((rad * cos(ang), rad * sin(ang), z))
+        rings.append(ring)
+    for k in range(len(rings) - 1):
+        r0, r1 = rings[k], rings[k + 1]
+        for s in range(segs):
+            ns = (s + 1) % segs
+            faces.append((r0[s], r0[ns], r1[ns], r1[s]))
+    _link_uv_mesh("StoneCurb", verts, faces, curb_mat)
+
+    s_verts = [(0.0, 0.0, 0.20)]
+    s_rings = []
+    for rad, z in [(0.38, 0.18), (r_inner + 0.01, 0.14)]:
+        ring = []
+        for s in range(segs):
+            ang = (2.0 * pi * s / segs) + pi / 8.0
+            ring.append(len(s_verts))
+            s_verts.append((rad * cos(ang), rad * sin(ang), z))
+        s_rings.append(ring)
+    s_faces = []
+    for s in range(segs):
+        ns = (s + 1) % segs
+        s_faces.append((0, s_rings[0][s], s_rings[0][ns]))
+        s_faces.append((s_rings[0][s], s_rings[1][s], s_rings[1][ns], s_rings[0][ns]))
+    _link_uv_mesh("CurbSoil", s_verts, s_faces, soil, smooth=True)
+
+    rng_stone = random.Random(12)
+    for i in range(6):
+        ang = i * 1.08 + 0.4
+        rad = rng_stone.uniform(0.42, 0.56)
+        bpy.ops.mesh.primitive_ico_sphere_add(
+            subdivisions=1, radius=rng_stone.uniform(0.06, 0.10), location=(cos(ang) * rad, sin(ang) * rad, 0.16)
+        )
+        pebble = bpy.context.object
+        pebble.name = f"CurbStone_{i}"
+        pebble.scale = (1.2, 0.9, 0.55)
+        pebble.rotation_euler = (0, 0, rng_stone.uniform(0, 3.14))
+        pebble.data.materials.append(stone if i % 2 == 0 else moss_mat)
+
+    # Trunk, root flares, primary boughs & secondary twigs
+    trunk_pts = [(0.0, 0.0, 0.14), (0.03, -0.02, 0.65), (-0.04, 0.03, 1.35), (0.02, 0.02, 2.05), (0.04, -0.02, 2.55)]
+    _build_uv_tube("Trunk", trunk_pts, [0.35, 0.25, 0.21, 0.18, 0.14], bark_mat, segments=12, v_start=0.0, v_end=1.0)
+
+    for k in range(5):
+        ang = k * (2.0 * pi / 5.0) + 0.25
+        ca, sa = cos(ang), sin(ang)
+        pts = [(ca * 0.18, sa * 0.18, 0.62), (ca * 0.34, sa * 0.34, 0.32), (ca * 0.54, sa * 0.54, 0.16), (ca * 0.64, sa * 0.64, 0.10)]
+        _build_uv_tube(f"Root_{k}", pts, [0.13, 0.105, 0.07, 0.03], bark_mat, segments=8, v_start=0.25, v_end=0.0)
+
+    boughs = [
+        ([(0.02, 0.0, 2.08), (0.55, 0.25, 2.75), (1.18, 0.42, 3.38)], [0.13, 0.095, 0.055]),
+        ([(0.0, 0.02, 2.15), (-0.52, 0.34, 2.82), (-1.15, 0.58, 3.45)], [0.13, 0.095, 0.055]),
+        ([(0.02, -0.02, 2.22), (-0.28, -0.58, 2.84), (-0.65, -1.16, 3.36)], [0.12, 0.09, 0.05]),
+        ([(0.03, -0.02, 2.28), (0.48, -0.52, 2.92), (0.95, -0.96, 3.52)], [0.12, 0.09, 0.05]),
+        ([(0.03, 0.0, 2.45), (-0.06, 0.42, 3.25), (0.04, 0.18, 4.15)], [0.13, 0.09, 0.05]),
+    ]
+    for idx, (pts, rads) in enumerate(boughs):
+        _build_uv_tube(f"Bough_{idx}", pts, rads, bark_mat, segments=8, v_start=0.35, v_end=0.95)
+        p_mid, p_tip = Vector(pts[1]), Vector(pts[2])
+        side_dir = Vector((-(p_tip.y - p_mid.y), p_tip.x - p_mid.x, 0.5)).normalized()
+        sub_pts = [
+            tuple(p_mid),
+            tuple(p_mid + (p_tip - p_mid) * 0.45 + side_dir * 0.32 + Vector((0, 0, 0.35))),
+            tuple(p_mid + (p_tip - p_mid) * 0.75 + side_dir * 0.58 + Vector((0, 0, 0.65))),
+        ]
+        _build_uv_tube(f"Twig_{idx}", sub_pts, [0.068, 0.045, 0.025], bark_mat, segments=6, v_start=0.5, v_end=0.95)
+
+    # Compact inner shadow core + 3-tier arched leaf cluster cards with spherical normals
+    canopy_center = Vector((0.0, 0.0, 3.95))
+    for i, (loc, sc) in enumerate([
+        ((0.0, 0.0, 4.05), (0.52, 0.52, 0.42)),
+        ((0.45, 0.15, 3.85), (0.34, 0.34, 0.28)),
+        ((-0.45, 0.18, 3.88), (0.34, 0.34, 0.28)),
+        ((0.0, -0.45, 3.85), (0.34, 0.34, 0.28)),
+        ((0.0, 0.0, 4.55), (0.38, 0.38, 0.30)),
+    ]):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0, location=loc)
+        cobj = bpy.context.object
+        cobj.name = f"ShadowCore_{i}"
+        cobj.scale = sc
+        for poly in cobj.data.polygons:
+            poly.use_smooth = True
+        cobj.data.materials.append(core_mat)
+
+    UV_DENSE = (0.01, 0.51, 0.49, 0.99)
+    UV_AIRY = (0.51, 0.51, 0.99, 0.99)
+    UV_BLOSSOM = (0.01, 0.01, 0.49, 0.49)
+    UV_HANG = (0.51, 0.01, 0.99, 0.49)
+    clusters = [
+        ((1.22, 0.34, 3.24), 0.92, "shadow", [UV_DENSE, UV_HANG]),
+        ((-1.20, 0.42, 3.30), 0.94, "shadow", [UV_DENSE, UV_HANG]),
+        ((-0.54, -1.18, 3.20), 0.92, "shadow", [UV_DENSE, UV_HANG]),
+        ((0.84, -1.04, 3.26), 0.90, "shadow", [UV_DENSE, UV_HANG]),
+        ((0.10, 1.18, 3.32), 0.92, "shadow", [UV_DENSE, UV_HANG]),
+        ((0.02, -0.08, 3.42), 0.96, "shadow", [UV_DENSE]),
+        ((0.68, 0.78, 3.46), 0.85, "shadow", [UV_DENSE, UV_HANG]),
+        ((-0.68, -0.78, 3.44), 0.85, "shadow", [UV_DENSE, UV_HANG]),
+        ((1.24, -0.26, 3.88), 0.94, "mid", [UV_DENSE, UV_AIRY]),
+        ((-1.20, -0.16, 3.94), 0.94, "mid", [UV_DENSE, UV_AIRY]),
+        ((0.76, 0.94, 4.00), 0.92, "mid", [UV_DENSE, UV_AIRY]),
+        ((-0.74, 0.96, 4.04), 0.92, "mid", [UV_DENSE, UV_AIRY]),
+        ((0.08, -1.08, 3.94), 0.92, "mid", [UV_DENSE, UV_AIRY, UV_BLOSSOM]),
+        ((1.44, 0.22, 3.68), 0.80, "mid", [UV_AIRY, UV_HANG]),
+        ((-1.42, 0.28, 3.74), 0.80, "mid", [UV_AIRY, UV_HANG]),
+        ((0.92, 0.56, 4.18), 0.86, "mid", [UV_DENSE, UV_BLOSSOM]),
+        ((-0.90, -0.58, 4.12), 0.86, "mid", [UV_DENSE, UV_BLOSSOM]),
+        ((0.0, 0.04, 4.24), 0.98, "mid", [UV_DENSE]),
+        ((0.72, 0.26, 4.68), 0.84, "sun", [UV_BLOSSOM, UV_AIRY]),
+        ((-0.74, 0.18, 4.74), 0.84, "sun", [UV_BLOSSOM, UV_AIRY]),
+        ((-0.18, -0.72, 4.62), 0.84, "sun", [UV_BLOSSOM, UV_DENSE]),
+        ((0.22, 0.68, 4.76), 0.82, "sun", [UV_AIRY, UV_DENSE]),
+        ((0.88, -0.46, 4.42), 0.76, "sun", [UV_BLOSSOM, UV_AIRY]),
+        ((-0.84, -0.44, 4.46), 0.76, "sun", [UV_BLOSSOM, UV_AIRY]),
+        ((0.36, -0.28, 5.02), 0.76, "sun", [UV_BLOSSOM, UV_DENSE]),
+        ((-0.36, 0.28, 5.06), 0.76, "sun", [UV_BLOSSOM, UV_DENSE]),
+        ((0.0, 0.0, 5.22), 0.82, "sun", [UV_BLOSSOM, UV_DENSE]),
+    ]
+
+    rng_leaf = random.Random(42)
+    buckets = {"shadow": ([], [], [], []), "mid": ([], [], [], []), "sun": ([], [], [], [])}
+    for loc, rad, tier, uv_pool in clusters:
+        cx, cy, cz = loc
+        b_verts, b_faces, b_uvs, b_norms = buckets[tier]
+        base_yaw = rng_leaf.uniform(0, pi)
+        for k in range(3):
+            yaw = base_yaw + k * (2.0 * pi / 3.0) + rng_leaf.uniform(-0.18, 0.18)
+            tilt = rng_leaf.uniform(0.55, 0.88)
+            roll = rng_leaf.uniform(-0.16, 0.16)
+            w = rad * rng_leaf.uniform(1.28, 1.44)
+            h = rad * rng_leaf.uniform(1.08, 1.24)
+            _add_arched_leaf_card(
+                b_verts, b_faces, b_uvs, b_norms,
+                (cx + rng_leaf.uniform(-0.08, 0.08), cy + rng_leaf.uniform(-0.08, 0.08), cz + rng_leaf.uniform(-0.05, 0.05)),
+                (tilt, roll, yaw),
+                w, h, rng_leaf.choice(uv_pool), canopy_center, arch=0.22,
+            )
+        _add_arched_leaf_card(
+            b_verts, b_faces, b_uvs, b_norms,
+            (cx, cy, cz + rad * 0.22),
+            (rng_leaf.uniform(-0.28, 0.28), rng_leaf.uniform(-0.28, 0.28), rng_leaf.uniform(0, 2 * pi)),
+            rad * 1.28, rad * 1.20, rng_leaf.choice(uv_pool), canopy_center, arch=0.24,
+        )
+
+    for tier, mat in [("shadow", leaf_shadow_mat), ("mid", leaf_mid_mat), ("sun", leaf_sun_mat)]:
+        t_verts, t_faces, t_uvs, t_norms = buckets[tier]
+        _link_uv_mesh(f"Leaves_{tier}", t_verts, t_faces, mat, uvs=t_uvs, smooth=True, custom_normals=t_norms)
+
+    # Export without joining leaf cards to preserve custom spherical split normals
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.export_scene.gltf(
+        filepath=str(OUTPUT / "broadleaf_tree.glb"),
+        export_format="GLB",
+        use_selection=True,
+        use_active_scene=True,
+        export_yup=True,
+        export_cameras=False,
+        export_lights=False,
+        export_normals=True,
+        export_texcoords=True,
+        export_apply=True,
+    )
+    print("CITY_ASSET: broadleaf_tree (HD-2D v1)")
+
+
 if _wants_terraced_kit():
     build_terraced_kit()
+    raise SystemExit(0)
+
+if _wants_broadleaf():
+    build_broadleaf_tree()
     raise SystemExit(0)
 
 
@@ -2209,77 +2532,7 @@ for k in range(4):
     cube("Rose spoke", (0, -1.17, rose_z), (2.22, 0.1, 0.065), limestone_trim, 0, rotation=(0, ang, 0))
 save_asset("cathedral")
 
-new_scene("broadleaf_tree")
-# Grounded organic flared trunk (~6m total crown height, ~4m crown width)
-lathe(
-    "Tree trunk",
-    [
-        (0.0, 0.0), (0.44, 0.0), (0.33, 0.36), (0.25, 0.85),
-        (0.22, 1.55), (0.19, 2.25), (0.15, 2.85), (0.0, 2.85),
-    ],
-    wood,
-    segments=12,
-    smooth=True,
-)
-for k in range(4):
-    ang = k * (pi / 2.0) + 0.35
-    branch_between(
-        f"Root flare {k}",
-        (0.2 * cos(ang), 0.2 * sin(ang), 0.42),
-        (0.46 * cos(ang), 0.46 * sin(ang), 0.0),
-        0.13,
-        0.09,
-        wood,
-        segments=7,
-    )
-# 4 primary spreading boughs visible beneath the foliage cloud
-boughs = [
-    ((0.0, 0.0, 2.05), (1.05, 0.35, 3.35), 0.14, 0.075),
-    ((0.0, 0.0, 2.15), (-0.98, 0.52, 3.45), 0.14, 0.075),
-    ((0.0, 0.0, 2.2), (-0.42, -1.02, 3.35), 0.13, 0.07),
-    ((0.0, 0.0, 2.25), (0.58, -0.88, 3.5), 0.13, 0.07),
-]
-for idx, (p0, p1, r1, r2) in enumerate(boughs):
-    branch_between(f"Bough {idx}", p0, p1, r1, r2, wood, segments=8)
-# Painterly 3-tier organic foliage cloud (~4.0m wide, ~6.0m tall)
-broadleaf_clusters = [
-    # Lower shaded moss underside
-    ((1.12, 0.22, 3.32), (0.86, 0.82, 0.68), leaves_dark, 0.4),
-    ((-1.08, 0.48, 3.38), (0.88, 0.84, 0.70), leaves_dark, 1.5),
-    ((-0.44, -1.06, 3.28), (0.84, 0.82, 0.66), leaves_dark, 2.6),
-    ((0.68, -0.94, 3.36), (0.82, 0.78, 0.66), leaves_dark, 3.8),
-    ((0.08, 1.02, 3.42), (0.86, 0.80, 0.68), leaves_dark, 4.9),
-    ((0.0, -0.04, 3.52), (0.94, 0.90, 0.72), leaves_dark, 5.7),
-    # Mid lush moss-olive body
-    ((1.06, -0.32, 4.02), (0.86, 0.82, 0.74), leaves, 0.8),
-    ((-1.02, -0.24, 4.10), (0.86, 0.84, 0.76), leaves, 1.9),
-    ((0.72, 0.86, 4.14), (0.82, 0.80, 0.72), leaves, 3.0),
-    ((-0.68, 0.88, 4.18), (0.84, 0.80, 0.74), leaves, 4.2),
-    ((0.05, -0.92, 4.08), (0.82, 0.78, 0.72), leaves, 5.3),
-    ((0.0, 0.08, 4.35), (0.98, 0.92, 0.82), leaves, 2.2),
-    # Sunlit olive crown dome (~6.0m peak)
-    ((0.58, 0.24, 4.92), (0.76, 0.72, 0.68), leaves_light, 0.6),
-    ((-0.62, 0.14, 4.96), (0.74, 0.72, 0.68), leaves_light, 1.8),
-    ((-0.14, -0.58, 4.86), (0.72, 0.68, 0.64), leaves_light, 3.1),
-    ((0.18, 0.54, 5.02), (0.72, 0.68, 0.64), leaves_light, 4.4),
-    ((0.0, -0.02, 5.32), (0.74, 0.70, 0.62), leaves_light, 5.2),
-]
-for idx, (loc, scale, mat, phase) in enumerate(broadleaf_clusters):
-    foliage_puff(f"Crown puff {idx}", loc, scale, mat, phase=phase, subdivisions=2, jitter=0.16, taper=0.05)
-for cluster, (cx, cy, cz, radius, mat) in enumerate([
-    (-0.95, -0.72, 3.55, 0.38, leaves_dark),
-    (0.78, -0.92, 3.72, 0.40, leaves),
-    (-0.62, -0.88, 4.2, 0.36, leaves),
-    (0.62, -0.78, 4.45, 0.36, leaves_light),
-    (0.0, -0.76, 4.82, 0.30, leaves_light),
-]):
-    for leaf_index in range(11):
-        angle = leaf_index * 2.399 + cluster * 0.63
-        radial = radius * (0.42 + 0.5 * ((leaf_index % 4) / 3.0))
-        start = (cx + cos(angle) * radial, cy + sin(angle) * radial * 0.42, cz + (leaf_index % 3 - 1) * 0.1)
-        direction = (cos(angle) * 0.75, sin(angle) * 0.45, (leaf_index % 3 - 0.35) * 0.42)
-        leaf_blade(f"Broadleaf leaf {cluster}-{leaf_index}", start, direction, 0.34 + (leaf_index % 3) * 0.06, 0.095, mat, droop=0.08)
-save_asset("broadleaf_tree")
+build_broadleaf_tree()
 
 new_scene("coconut_palm")
 cylinder("Palm root base", (0, 0, 0.08), 0.34, 0.16, soil, 12)

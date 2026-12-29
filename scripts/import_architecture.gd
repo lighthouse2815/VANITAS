@@ -15,6 +15,10 @@ const TERRACE_TRIM := preload("res://assets/materials/terraced/trim.tres")
 const TERRACE_PLASTER := preload("res://assets/materials/terraced/plaster.tres")
 const TERRACE_ROOF := preload("res://assets/materials/terraced/roof.tres")
 const TERRACE_TIMBER := preload("res://assets/materials/terraced/timber.tres")
+const BROADLEAF_BARK := preload("res://assets/materials/broadleaf_bark.tres")
+const BROADLEAF_LEAVES_SHADOW := preload("res://assets/materials/broadleaf_leaves_shadow.tres")
+const BROADLEAF_LEAVES_MID := preload("res://assets/materials/broadleaf_leaves_mid.tres")
+const BROADLEAF_LEAVES_SUN := preload("res://assets/materials/broadleaf_leaves_sun.tres")
 
 
 func _post_import(scene: Node) -> Object:
@@ -51,4 +55,12 @@ func _post_import(scene: Node) -> Object:
 					instance.set_surface_override_material(index, CITY_FOLIAGE)
 				"DarkTimber":
 					instance.set_surface_override_material(index, CITY_WOOD)
+				"BroadleafBark":
+					instance.set_surface_override_material(index, BROADLEAF_BARK)
+				"BroadleafLeavesShadow":
+					instance.set_surface_override_material(index, BROADLEAF_LEAVES_SHADOW)
+				"BroadleafLeavesMid":
+					instance.set_surface_override_material(index, BROADLEAF_LEAVES_MID)
+				"BroadleafLeavesSun":
+					instance.set_surface_override_material(index, BROADLEAF_LEAVES_SUN)
 	return scene
