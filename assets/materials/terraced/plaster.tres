@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/stone_normal.tres" id="normal"]
+
+[resource]
+albedo_color = Color(0.76, 0.68, 0.53, 1)
+roughness = 0.91
+metallic_specular = 0.04
+normal_enabled = true
+normal_scale = 0.18
+normal_texture = ExtResource("normal")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(1.0, 1.0, 1.0)
+texture_filter = 2

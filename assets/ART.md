@@ -34,6 +34,19 @@
   CPUParticles3D. Va chạm thành phố dùng CSGBox3D và BoxShape3D trong scene,
   không dùng collider phức tạp từ toàn bộ mesh.
 
+## Bộ kiến trúc HD-2D ven kênh
+
+- `models/city/terraced/`: nhà hai tầng `canal_townhouse`, cầu vòm
+  `canal_bridge`, cầu thang `terrace_stairs`, đèn `ornate_lamp` và đoạn
+  lan can `terrace_rail`. Nguồn biên tập `art_source/city_terraced.blend`.
+- Dựng bằng `tools/build_city.py -- --terraced-kit` qua Blender; chế độ này
+  chỉ xuất bộ mới, giữ nguyên các model thành phố cũ. Thiết kế dựa trên
+  concept đã duyệt trong `art_source/city_style/terraced/`.
+- `materials/terraced/` dùng StandardMaterial3D, texture đá sẵn có và normal
+  map NoiseTexture2D; shader/material nguồn được gán qua import như bộ cũ.
+  Mái giữ màu từng viên ngói qua vertex color. Không dùng ảnh concept làm
+  texture hoặc mặt phẳng thay thế kiến trúc 3D.
+
 ## Ảnh raster
 
 Các ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,

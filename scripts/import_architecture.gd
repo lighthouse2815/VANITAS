@@ -10,6 +10,11 @@ const CITY_ROOF: Material = preload("res://assets/materials/city_roof.tres")
 const CITY_PLASTER: Material = preload("res://assets/materials/city_plaster.tres")
 const CITY_FOLIAGE: Material = preload("res://assets/materials/city_foliage.tres")
 const CITY_WOOD: Material = preload("res://assets/materials/city_wood.tres")
+const TERRACE_STONE := preload("res://assets/materials/terraced/stone.tres")
+const TERRACE_TRIM := preload("res://assets/materials/terraced/trim.tres")
+const TERRACE_PLASTER := preload("res://assets/materials/terraced/plaster.tres")
+const TERRACE_ROOF := preload("res://assets/materials/terraced/roof.tres")
+const TERRACE_TIMBER := preload("res://assets/materials/terraced/timber.tres")
 
 
 func _post_import(scene: Node) -> Object:
@@ -27,7 +32,17 @@ func _post_import(scene: Node) -> Object:
 				"CityStone":
 					instance.set_surface_override_material(index, CITY_STONE)
 				"WindowGlow":
-					instance.set_surface_override_material(index, LANTERN if scene.name == &"street_lamp" else WINDOWS)
+					instance.set_surface_override_material(index, LANTERN if scene.name in [&"street_lamp", &"ornate_lamp"] else WINDOWS)
+				"TerraceStone":
+					instance.set_surface_override_material(index, TERRACE_STONE)
+				"TerraceTrim":
+					instance.set_surface_override_material(index, TERRACE_TRIM)
+				"TerracePlaster":
+					instance.set_surface_override_material(index, TERRACE_PLASTER)
+				"TerraceRoof":
+					instance.set_surface_override_material(index, TERRACE_ROOF)
+				"TerraceTimber":
+					instance.set_surface_override_material(index, TERRACE_TIMBER)
 				"BlueSlate":
 					instance.set_surface_override_material(index, CITY_ROOF)
 				"WarmPlaster":

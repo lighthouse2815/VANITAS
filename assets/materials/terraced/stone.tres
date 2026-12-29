@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/stone_normal.tres" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/city_limestone.png" id="albedo"]
+
+[resource]
+albedo_color = Color(1, 0.97, 0.88, 1)
+roughness = 0.83
+metallic_specular = 0.08
+normal_enabled = true
+normal_scale = 0.35
+normal_texture = ExtResource("normal")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.43, 0.43, 0.43)
+texture_filter = 2
+albedo_texture = ExtResource("albedo")
