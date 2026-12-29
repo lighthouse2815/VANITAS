@@ -59,7 +59,8 @@ void light() {
 	float diffuse = max(dot(NORMAL, LIGHT), 0.0);
 	float stepped_diffuse = floor(diffuse * 4.0 + 0.5) / 4.0;
 	// Keep spatial falloff and shadows smooth across the stylized surface.
-	DIFFUSE_LIGHT += ALBEDO * LIGHT_COLOR * stepped_diffuse * ATTENUATION;
-	float highlight = pow(max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0), mix(18.0, 72.0, roughness));
-	SPECULAR_LIGHT += LIGHT_COLOR * highlight * specular_strength * ATTENUATION;
+	// Godot applies ALBEDO when combining diffuse light with the material.
+	DIFFUSE_LIGHT += LIGHT_COLOR * stepped_diffuse * ATTENUATION / PI;
+	float highlight = pow(max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0), mix(72.0, 8.0, roughness));
+	SPECULAR_LIGHT += LIGHT_COLOR * highlight * specular_strength * SPECULAR_AMOUNT * ATTENUATION / PI;
 }
