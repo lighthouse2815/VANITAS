@@ -346,15 +346,20 @@ def save_asset(name):
 def window(x, z, width=0.9, y=-2.03, height=1.14, shutters=False, flowerbox=False, sill_mat=None):
     frame_mat = wood
     ledge_mat = sill_mat if sill_mat is not None else limestone_trim
-    cube("Window recess", (x, y, z), (width + 0.18, 0.1, height + 0.2), frame_mat, 0.015)
-    cube("WindowGlow", (x, y - 0.065, z), (width, 0.04, height), glass, 0)
-    cube("Mullion", (x, y - 0.095, z), (0.065, 0.055, height + 0.06), frame_mat, 0)
-    cube("Transom", (x, y - 0.095, z + height * 0.08), (width, 0.055, 0.055), frame_mat, 0)
-    cube("Window head", (x, y - 0.11, z + height * 0.5 + 0.11), (width + 0.3, 0.18, 0.1), frame_mat, 0.015)
+    # Dark reveal is set into the wall; pane and timber muntins project toward the street.
+    cube("Window reveal", (x, y + 0.035, z), (width + 0.16, 0.045, height + 0.18), wood, 0.01)
+    cube("WindowGlow", (x, y - 0.035, z), (width, 0.035, height), glass, 0)
+    cube("Mullion", (x, y - 0.085, z), (0.075, 0.1, height + 0.06), wood, 0)
+    cube("Transom", (x, y - 0.085, z + height * 0.08), (width, 0.1, 0.07), wood, 0)
+    jamb_w = 0.14
+    for side in (-1, 1):
+        cube("Limestone window jamb", (x + side * (width * 0.5 + 0.085), y - 0.075, z), (jamb_w, 0.22, height + 0.28), ledge_mat, 0.018)
+        cube("Window capital", (x + side * (width * 0.5 + 0.085), y - 0.09, z + height * 0.5 + 0.16), (jamb_w + 0.06, 0.28, 0.11), ledge_mat, 0.016)
+    cube("Window head", (x, y - 0.09, z + height * 0.5 + 0.17), (width + 0.38, 0.28, 0.14), ledge_mat, 0.018)
     sill_z = z - height * 0.5 - 0.12
-    cube("Sill", (x, y - 0.11, sill_z), (width + 0.3, 0.3, 0.11), ledge_mat, 0.018)
+    cube("Sill", (x, y - 0.13, sill_z), (width + 0.4, 0.38, 0.16), ledge_mat, 0.022)
     for sx in (-1, 1):
-        cube("Sill corbel", (x + sx * (width * 0.36), y - 0.1, sill_z - 0.09), (0.11, 0.18, 0.09), ledge_mat, 0.01)
+        cube("Sill corbel", (x + sx * (width * 0.36), y - 0.12, sill_z - 0.12), (0.16, 0.25, 0.16), ledge_mat, 0.012)
     if shutters:
         sh_w = width * 0.36
         for side in (-1, 1):
@@ -428,6 +433,11 @@ for variant, height in [("townhouse", 4.6), ("cottage", 3.4), ("inn", 5.6)]:
     # Recessed paneled ground-level door with pitched timber hood
     cube("Door frame", (0, -2.08, 1.08), (1.36, 0.16, 2.16), wood, 0.015)
     cube("Door", (0, -2.11, 1.05), (1.13, 0.14, 2.1), wood, 0.01)
+    for sx in (-1, 1):
+        cube("Door stone pier", (sx * 0.78, -2.13, 1.13), (0.24, 0.32, 2.26), limestone_trim, 0.025)
+        cube("Door pier foot", (sx * 0.78, -2.17, 0.18), (0.38, 0.4, 0.28), stone, 0.02)
+        cube("Door pier capital", (sx * 0.78, -2.17, 2.3), (0.4, 0.42, 0.24), limestone_trim, 0.02)
+    cube("Door stone arch lintel", (0, -2.16, 2.35), (1.95, 0.4, 0.25), limestone_trim, 0.025)
     for pz in (0.62, 1.48):
         cube("Door panel", (-0.25, -2.18, pz), (0.36, 0.035, 0.62), wood, 0.008)
         cube("Door panel", (0.25, -2.18, pz), (0.36, 0.035, 0.62), wood, 0.008)
@@ -462,17 +472,15 @@ for variant, height in [("townhouse", 4.6), ("cottage", 3.4), ("inn", 5.6)]:
         brace_xz("Gable strut", (1.18, eave + 0.08), (0.12, tie_z + 0.56), gy, 0.1, 0.12, wood)
     slope = atan2(gable_h, 2.8)
     for side in (-1, 1):
-        panel = cube("Slate roof", (side * 1.4, 0, eave + gable_h * 0.5), (3.34, 4.78, 0.13), roof, 0.015)
+        panel = cube("Slate roof substrate", (side * 1.4, 0, eave + gable_h * 0.5), (3.34, 4.78, 0.2), roof, 0.015)
         panel.rotation_euler.y = side * slope
         for row in range(8):
-            x = side * (0.2 + row * 0.345)
-            z = ridge - abs(x) * gable_h / 2.8 + 0.115
-            strip = cube("Tile course", (x, 0, z), (0.045, 4.8, 0.045), roof, 0)
-            strip.rotation_euler.y = side * slope
-        for row in range(7):
-            y = -1.8 + row * 0.6
-            strip = cube("Slate cross course", (side * 1.4, y, eave + gable_h * 0.5), (3.34, 0.055, 0.055), roof, 0)
-            strip.rotation_euler.y = side * slope
+            x = side * (0.22 + row * 0.36)
+            z = ridge - abs(x) * gable_h / 2.8 + 0.13
+            for col in range(7):
+                y = -2.0 + col * 0.64 + (0.32 if row % 2 else 0.0)
+                tile = cube("Raised slate shingle", (x, y, z), (0.34, 0.7, 0.075), roof, 0.025)
+                tile.rotation_euler.y = side * slope
         # Bargeboards framing front and back gables
         for by in (-2.38, 2.38):
             barge = cube("Bargeboard", (side * 1.42, by, eave + gable_h * 0.5 - 0.03), (3.38, 0.11, 0.24), wood, 0.012)
@@ -490,6 +498,11 @@ for variant, height in [("townhouse", 4.6), ("cottage", 3.4), ("inn", 5.6)]:
     cube("Chimney", (1.55, 0.9, ridge - 0.18), (0.58, 0.62, 1.65), stone, 0.02)
     cube("Chimney cap", (1.55, 0.9, ridge + 0.68), (0.76, 0.8, 0.16), limestone_trim, 0.02)
     cylinder("Chimney pot", (1.55, 0.9, ridge + 0.9), 0.13, 0.3, iron, 10)
+    for course in range(5):
+        z = ridge - 0.72 + course * 0.27
+        for face in (-1, 1):
+            cube("Chimney masonry course", (1.55 + face * 0.296, 0.9, z), (0.025, 0.54, 0.045), limestone_trim, 0.004)
+            cube("Chimney masonry course", (1.55, 0.9 + face * 0.316, z), (0.54, 0.025, 0.045), limestone_trim, 0.004)
     save_asset(variant)
 
 new_scene("market_stall")
@@ -684,10 +697,13 @@ nave_slope = atan2(1.85, 4.4)
 for side in (-1, 1):
     roof_panel = cube("Nave roof", (side * 2.22, 2.5, 10.55), (4.85, 7.12, 0.16), roof, 0.015)
     roof_panel.rotation_euler.y = side * nave_slope
-    for row in range(10):
-        y = -0.72 + row * 0.72
-        strip = cube("Nave slate course", (side * 2.22, y, 10.55), (4.85, 0.06, 0.06), roof, 0)
-        strip.rotation_euler.y = side * nave_slope
+    for row in range(9):
+        y = -0.65 + row * 0.78
+        for column in range(7):
+            x = side * (0.34 + column * 0.62 + (0.31 if row % 2 else 0.0))
+            z = 11.48 - abs(x) * 1.85 / 4.4 + 0.12
+            tile = cube("Raised cathedral slate", (x, y, z), (0.58, 0.72, 0.07), roof, 0.022)
+            tile.rotation_euler.y = side * nave_slope
     rake = cube("Gable coping", (side * 2.22, -1.06, 10.58), (4.92, 0.24, 0.24), limestone_trim, 0.02)
     rake.rotation_euler.y = side * nave_slope
 cube("Nave ridge", (0, 2.5, 11.48), (0.28, 7.2, 0.24), roof, 0.02)
