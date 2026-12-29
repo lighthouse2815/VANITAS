@@ -1,6 +1,6 @@
 # Định hướng hình ảnh VANITAS theo Ash of Light
 
-Tài liệu này ghi lại quan sát từ hai clip của Ash of Light và hướng đề xuất
+Tài liệu này ghi lại quan sát từ ba clip của Ash of Light và hướng đề xuất
 cho VANITAS. Các thông số thử nghiệm bên dưới là lựa chọn cho dự án, không
 phải thông số nội bộ đã xác minh của game tham khảo.
 
@@ -10,9 +10,10 @@ phải thông số nội bộ đã xác minh của game tham khảo.
 | --- | --- | --- |
 | [Reel boss do người dùng gửi](https://www.facebook.com/reel/29641499205513095/) | 02:50.57 | 11 mẫu xuyên suốt clip; xem dày hơn đoạn 00:00–00:06 và 01:50–01:56, mỗi giây một khung hình |
 | [Clip giao chiến ngoài trời của Ash of Light](https://www.facebook.com/reel/28951492924522230/) | 00:31.47 | 10 mẫu từ đầu đến cuối, cách nhau khoảng 3.33 giây; có đồng cỏ và vùng đất cát |
+| [Video thành phố người dùng gửi](https://www.facebook.com/share/v/1AbxNKKWB4/) | 01:42.47 | 9 mẫu 00:00–01:40, cách nhau 12,5 giây; phố, chợ, nhà thờ, cầu/kênh và thay đổi ánh sáng |
 
 Clip thứ hai được tìm qua [bài giới thiệu gameplay của Thisisgame](https://thisisgamesea.com/game/mobile-game/ai-assisted-pixel-art-rpg-ash-of-light-reveals-new-gameplay/).
-Đây là đối chiếu hai video của cùng game, không phải khảo sát nhiều game khác.
+Đây là đối chiếu ba video của cùng game, không phải khảo sát nhiều game khác.
 Đã xem các khung hình từ video thực tế bằng Video Understanding; phần âm thanh
 không nằm trong đánh giá này. Việc lấy mẫu không đủ để đo chính xác timing
 đòn đánh, tốc độ animation hoặc độ trễ camera.
@@ -43,6 +44,30 @@ khu vực đền trong VANITAS.
 | Quy mô boss | 01:23 và 01:56 của reel gốc có nhiều kiếm và bóng đổ rất lớn so với nhân vật | Dành khoảng trống trong khung hình cho mối nguy lớn; dùng tỷ lệ và bóng đổ để tạo cảm giác uy lực |
 | Độ mềm hình ảnh | Một số khung hình có mép cảnh mềm hơn vùng giao chiến, đặc biệt ở clip ngoài trời | Ưu tiên đọc silhouette và điểm va chạm; chỉ thêm làm mờ hoặc tối viền sau khi bố cục ổn |
 | HUD | Reel gốc có thông tin đội ở góc trái, thanh boss ở trên, ô kỹ năng phía dưới và bản đồ nhỏ ở góc phải | Giữ vùng giao chiến thoáng; chỉ thêm thành phần HUD khi cơ chế tương ứng đã có |
+
+## Thành phố và ánh sáng ngày đêm
+
+Video thành phố mở rộng bảng màu ngoài khu đền: tường vữa sáng, khung gỗ tối,
+mái xanh và đường đá. Các mẫu 00:00 và 00:12.5 cho thấy dãy nhà, quầy chợ,
+đài nước và cầu qua kênh; 00:25–00:50 có nhà thờ lớn và quảng trường.
+Ở 01:02.5 màu sáng ấm hơn; 01:15 và 01:40 có nền xanh đêm, cửa sổ và đèn vàng.
+Đây là các cảnh được lấy mẫu, chưa đủ để xác nhận clip mô phỏng một chu kỳ
+ngày đêm liên tục hay cách game gốc tính ánh sáng.
+
+Bản thành phố của VANITAS áp dụng những điểm đó bằng model Blender riêng:
+quảng trường giữa, chợ hai bên, hai cầu nối bờ kênh và nhà thờ làm điểm đến
+ở phía bắc. Cửa nhà thờ nối tới khu đền đang có. Các dãy nhà dùng lại ba
+biến thể model, cây và đèn dùng chung tài nguyên.
+
+Chu kỳ của VANITAS dài 480 giây, bắt đầu lúc 16:00; nắng và ánh trăng dùng
+DirectionalLight3D, cửa sổ dùng vật liệu phát sáng và cột đèn dùng OmniLight3D.
+Ánh sáng nền giữ nhân vật đọc được trong bóng râm; mái xanh và đường đá có
+vật liệu nhám để hạn chế chói trưa. Bầu trời và sương đổi màu theo giờ.
+N chuyển nhanh giữa các buổi, P dừng đồng hồ để xem bố cục. Khu đền vẫn giữ
+ánh lửa và bóng lạnh riêng, đồng hồ thế giới tiếp tục chạy khi ở trong đó.
+
+Thành phố hiện là khu đi lại có va chạm, chưa có người dân, mua bán hoặc
+nội thất nhà ở. Độ chi tiết kiến trúc và trang trí còn thấp hơn clip tham khảo.
 
 ## Đánh giá bản mẫu trước khi chỉnh (bd3f7c0)
 
@@ -118,7 +143,5 @@ tường, chân không trượt hoặc nổi khỏi sàn, vật cản không che
   của sprite hoặc bộ hậu kỳ của game tham khảo.
 - Chưa đo timing đòn đánh hay xác nhận cơ chế zoom động. Hai clip có mức
   phóng khác nhau không tự chứng minh rằng một camera đang zoom trong game.
-- Chưa có thêm clip thứ ba được xem; các nhận xét ngoài hai nguồn trên
-  cần được kiểm chứng trước khi đưa thành yêu cầu.
 - Tài liệu dùng quan sát hình ảnh làm tham khảo. Không đưa frame video,
   model hoặc texture trích từ game tham khảo vào asset của VANITAS.

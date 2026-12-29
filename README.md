@@ -1,6 +1,6 @@
 # VANITAS
 
-Bản chơi thử game 2.5D dark fantasy, nhân vật pixel trong phòng đền 3D.
+Bản chơi thử game 2.5D fantasy, nhân vật pixel trong thành phố và khu đền 3D.
 Dùng Godot Standard
 4.7.2 và GDScript, không cần .NET SDK hay thư viện bên ngoài.
 
@@ -15,11 +15,22 @@ godot --path .
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
 - **Space:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
-- **E:** khơi lại đài lửa khi đứng gần; đốm lửa nâng lên và vùng sáng mở rộng.
+- **E:** vào đền khi đứng trước nhà thờ, trở về thành phố từ lối vào đền;
+  khơi lại đài lửa khi đứng gần đài.
+- **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
+- **P:** dừng/tiếp tục đồng hồ ngày đêm.
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 
-Lối vào nối liền với đại sảnh, có sàn đá, trụ cổng, cửa vòm, mộ đá và chậu lửa
+Game bắt đầu tại **thành phố Bình Minh**: quảng trường có đài phun nước,
+nhà khung gỗ mái xanh, quầy chợ, hàng cây, kênh nước và hai cây cầu đi qua được.
+Đi về phía trên bản đồ để tới nhà thờ và bấm E vào Đền Tro.
+Chu kỳ ngày đêm dài 8 phút thực: hướng và màu nắng, bóng đổ, ánh trăng,
+bầu trời và sương đổi theo giờ; đèn phố và cửa sổ sáng dần khi trời tối.
+Đồng hồ tiếp tục chạy khi vào đền và giữ giờ khi quay lại thành phố.
+Các căn nhà/quầy chợ hiện là cảnh quan có va chạm, chưa có nội thất hay mua bán.
+
+Lối vào đền nối liền với đại sảnh, có sàn đá, trụ cổng, cửa vòm, mộ đá và chậu lửa
 có va chạm. Camera phối cảnh bám mượt theo nhân vật, giữ góc nhìn theo trục
 phòng và giới hạn vị trí ở gần các biên. Nhân vật có animation đi bộ và đứng yên bốn
 hướng; sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
@@ -34,8 +45,9 @@ và hiện cung chém. Đòn đánh không gây sát thương qua tường hoặ
 Quái hiện lượng máu, lóe sáng và hiện số sát thương khi trúng; hết máu sẽ tan
 biến và ngừng cản đường. Quái chưa di chuyển hay đánh lại trong mốc này.
 
-Trạng thái quái và đài lửa được giữ trong phiên chơi. Phím R chỉ đưa nhân vật
-về điểm đầu, hủy chém/lăn và đặt lại hồi chiêu; chạy lại game để có quái mới.
+Trạng thái quái và đài lửa được giữ khi còn ở trong đền. R chỉ đưa nhân vật
+về điểm đầu của khu vực, hủy chém/lăn và đặt lại hồi chiêu. Rời đền rồi vào lại
+sẽ tạo lại quái và đài lửa; chưa có lưu tiến trình giữa các khu vực.
 
 Lăn kéo dài 0,36 giây, đi khoảng 3,5 mét trong vùng trống và hồi chiêu 0,9
 giây tính từ lúc bắt đầu. Hướng được giữ trong suốt cú lăn; lăn chéo có cùng
@@ -52,7 +64,7 @@ Import tài nguyên và kiểm tra script mà không mở editor:
 godot --headless --editor --path . --import
 ```
 
-Chạy kiểm tra tự động:
+Các lệnh kiểm tra đã có cho khu đền (chỉ chạy khi cần):
 
 ```bash
 godot --headless --path . --fixed-fps 60 --script res://tests/smoke_test.gd
@@ -92,9 +104,24 @@ Thư mục `art_source/` có `.gdignore` để Godot không tự nhập file `.b
 Các khối CSG trong scene cột/cửa vòm được ẩn và giữ làm va chạm; phần hiển thị
 dùng model `.glb`.
 
+Thành phố có nguồn `art_source/city.blend` với tám scene model riêng. Dựng lại
+model và bố cục thành phố bằng công cụ đã có:
+
+```bash
+blender --background --factory-startup --python-exit-code 1 --python tools/build_city.py
+python3 tools/build_city_scene.py
+godot --headless --editor --path . --import
+```
+
+`scenes/city.tscn` chỉnh được trực tiếp trong Godot. Lệnh dựng scene sẽ ghi đè
+bố cục đó từ script; khi cần giữ thay đổi lâu dài, cập nhật script tương ứng.
+Giữ tên vật liệu `CityStone`, `WarmPlaster`, `BlueSlate`, `WindowGlow` để bộ
+import gán đúng vật liệu đá, tường, mái và cửa sổ điều khiển theo giờ.
+
 ## Cấu trúc
 
-- `scenes/main.tscn`: căn phòng, camera, ánh sáng và giao diện.
+- `scenes/city.tscn`: thành phố, cầu/kênh, camera, ánh sáng và giao diện mở đầu.
+- `scenes/main.tscn`: khu đền, camera, ánh sáng và giao diện.
 - `scenes/player.tscn`: hình dáng và va chạm của nhân vật.
 - `scenes/enemy.tscn`: sprite, va chạm và phản hồi trúng đòn của quỷ tro.
 - `scenes/column.tscn`, `scenes/brazier.tscn`: cột và chậu lửa dùng lại trong phòng.
@@ -104,12 +131,17 @@ dùng model `.glb`.
 - `assets/models/`: cột và cửa vòm `.glb` xuất từ Blender.
 - `art_source/temple_architecture.blend`: nguồn kiến trúc chỉnh sửa được.
 - `tools/build_architecture.py`: dựng và xuất model qua Blender CLI.
+- `art_source/city.blend`, `assets/models/city/`: nguồn và tám model thành phố.
+- `tools/build_city.py`, `tools/build_city_scene.py`: dựng model và bố cục thành phố.
 - `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.
 - `docs/STYLE_GUIDE.md`: quan sát từ video Ash of Light và hướng chỉnh hình ảnh.
 - `scripts/player.gd`: di chuyển, lăn né, animation và vùng sát thương của đòn chém.
 - `scripts/enemy.gd`: máu, phản hồi trúng đòn và loại bỏ quái khi chết.
 - `scripts/import_architecture.gd`: gán vật liệu Godot cho model sau khi import.
 - `scripts/main.gd`: camera, tương tác đài lửa, đặt lại nhân vật và thoát game.
+- `scripts/city.gd`: camera thành phố, đồng hồ HUD và chuyển vào đền.
+- `scripts/world_clock.gd`: đồng hồ dùng chung, phím N/P và chu kỳ 8 phút.
+- `scripts/city_lighting.gd`: nắng, trăng, bầu trời, sương, đèn phố và cửa sổ.
 - `tests/smoke_test.gd`: kiểm tra di chuyển, animation, camera, va chạm và thao tác đặt lại.
 - `tests/combat_test.gd`: kiểm tra chuột trái, tầm đánh, hướng chém, vật cản, hồi đòn và quái chết.
 - `tests/architecture_test.gd`: kiểm tra tỷ lệ model, vật liệu và va chạm kiến trúc.

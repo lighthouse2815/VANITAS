@@ -13,8 +13,11 @@ extends Node3D
 @onready var subtitle: Label = $Interface/HUD/TitlePanel/Labels/Subtitle
 @onready var roll_status: Label = $Interface/HUD/RollStatus
 @onready var roll_cooldown: Timer = $Player/RollCooldown
+@onready var city_exit: Area3D = $CityExit
+@onready var city_hint: Label = $Interface/HUD/CityHint
 
 var altar_awakened: bool = false
+var _changing_scene: bool = false
 
 
 func _process(delta: float) -> void:
@@ -24,6 +27,7 @@ func _process(delta: float) -> void:
 		clampf(player.position.z, camera_bounds.position.y, camera_bounds.end.y)
 	)
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-camera_follow_speed * delta))
+	city_hint.visible = city_exit.overlaps_body(player)
 	if player.get("is_rolling"):
 		roll_status.text = "Space · Đang lăn"
 	elif not roll_cooldown.is_stopped():
@@ -40,6 +44,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.velocity = Vector3.ZERO
 		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact") and city_exit.overlaps_body(player) and not _changing_scene:
+		_changing_scene = true
+		get_viewport().set_input_as_handled()
+		_return_to_city.call_deferred()
 	elif event.is_action_pressed("interact") and altar_area.overlaps_body(player) and not altar_awakened:
 		altar_awakened = true
 		interaction_hint.text = "Ngọn lửa đã được khơi lại"
@@ -64,3 +72,10 @@ func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
 func _on_enemy_died() -> void:
 	if not altar_awakened:
 		subtitle.text = "Đền tro · Quỷ tro đã bị hạ"
+
+
+func _return_to_city() -> void:
+	var error := get_tree().change_scene_to_file("res://scenes/city.tscn")
+	if error != OK:
+		_changing_scene = false
+		push_error("Không thể về thành phố: %s" % error_string(error))

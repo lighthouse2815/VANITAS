@@ -1,0 +1,45 @@
+extends Node3D
+
+@onready var player: CharacterBody3D = $Player
+@onready var camera_rig: Node3D = $CameraRig
+@onready var gate: Area3D = $TempleGate
+@onready var gate_hint: Label = $Interface/HUD/GateHint
+@onready var clock_label: Label = $Interface/HUD/Clock
+@onready var roll_status: Label = $Interface/HUD/RollStatus
+@onready var roll_cooldown: Timer = $Player/RollCooldown
+
+var _changing_scene: bool = false
+
+
+func _process(delta: float) -> void:
+	var destination := Vector3(clampf(player.position.x, -25.0, 25.0), 0.8, clampf(player.position.z, -20.0, 27.0))
+	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-8.0 * delta))
+	gate_hint.visible = gate.overlaps_body(player)
+	var minute := int(WorldClock.hour * 60.0)
+	clock_label.text = "%02d:%02d · %s" % [minute / 60, minute % 60, "Dừng giờ" if WorldClock.paused else "Ngày / đêm"]
+	roll_status.text = "Space · Đang lăn" if player.get("is_rolling") else (
+		"Space · Hồi %.1f s" % roll_cooldown.time_left if not roll_cooldown.is_stopped() else "Space · Lăn né sẵn sàng"
+	)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and gate.overlaps_body(player) and not _changing_scene:
+		_changing_scene = true
+		get_viewport().set_input_as_handled()
+		_enter_temple.call_deferred()
+	elif event.is_action_pressed("reset_player"):
+		player.call("cancel_attack")
+		player.call("cancel_roll")
+		player.position = Vector3(0, 0.05, 7)
+		player.velocity = Vector3.ZERO
+		camera_rig.position = Vector3(0, 0.8, 7)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("quit_game"):
+		get_tree().quit()
+
+
+func _enter_temple() -> void:
+	var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
+	if error != OK:
+		_changing_scene = false
+		push_error("Không thể vào đền: %s" % error_string(error))

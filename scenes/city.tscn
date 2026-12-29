@@ -1,0 +1,1867 @@
+[gd_scene load_steps=84 format=3]
+
+[ext_resource type="Script" path="res://scripts/city.gd" id="city"]
+
+[ext_resource type="Script" path="res://scripts/city_lighting.gd" id="lighting"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/temple_stone.png" id="stone_texture"]
+
+[ext_resource type="Shader" path="res://assets/shaders/canal_water.gdshader" id="water_shader"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/townhouse.glb" id="townhouse"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/cottage.glb" id="cottage"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/inn.glb" id="inn"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/market_stall.glb" id="market_stall"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/cypress.glb" id="cypress"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/street_lamp.glb" id="street_lamp"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/city_fountain.glb" id="city_fountain"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/cathedral.glb" id="cathedral"]
+
+[sub_resource type="StandardMaterial3D" id="paving"]
+albedo_color = Color(1.35, 1.25, 1.05, 1)
+albedo_texture = ExtResource("stone_texture")
+roughness = 0.9
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="stone"]
+albedo_color = Color(0.61, 0.57, 0.46, 1)
+roughness = 0.88
+
+[sub_resource type="FastNoiseLite" id="grass_noise"]
+seed = 2815
+frequency = 0.08
+
+
+[sub_resource type="Gradient" id="grass_colors"]
+colors = PackedColorArray(0.13, 0.2, 0.075, 1, 0.3, 0.38, 0.14, 1)
+
+
+[sub_resource type="NoiseTexture2D" id="grass_texture"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("grass_noise")
+color_ramp = SubResource("grass_colors")
+
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_texture = SubResource("grass_texture")
+roughness = 1.0
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("water_shader")
+
+
+[sub_resource type="PlaneMesh" id="canal_mesh"]
+size = Vector2(100, 5)
+material = SubResource("water")
+
+
+[sub_resource type="CylinderMesh" id="fountain_water"]
+top_radius = 1.8
+bottom_radius = 1.8
+height = 0.025
+radial_segments = 48
+material = SubResource("water")
+
+
+[sub_resource type="StandardMaterial3D" id="droplet"]
+shading_mode = 0
+albedo_color = Color(0.46, 0.7, 0.72, 1)
+
+
+[sub_resource type="SphereMesh" id="drop"]
+radius = 0.035
+height = 0.1
+radial_segments = 6
+rings = 3
+material = SubResource("droplet")
+
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.25, 0.47, 0.7, 1)
+sky_horizon_color = Color(0.68, 0.79, 0.87, 1)
+ground_bottom_color = Color(0.15, 0.18, 0.15, 1)
+ground_horizon_color = Color(0.68, 0.79, 0.87, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_energy = 0.65
+tonemap_mode = 2
+reflected_light_source = 1
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 45.0
+fog_depth_end = 100.0
+fog_light_color = Color(0.68, 0.79, 0.87, 1)
+
+[sub_resource type="SphereShape3D" id="gate_range"]
+radius = 2.3
+
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.025, 0.04, 0.05, 0.87)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+border_width_left = 2
+border_color = Color(0.76, 0.61, 0.35, 1)
+
+[sub_resource type="BoxShape3D" id="Fountain_shape"]
+size = Vector3(4.3, 0.9, 4.3)
+
+
+[sub_resource type="BoxShape3D" id="Cathedral_shape"]
+size = Vector3(15.5, 13.2, 8.8)
+
+
+[sub_resource type="BoxShape3D" id="CourtTree_9_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="CourtTree_5_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="CourtTree5_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="CourtTree9_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="WestHouse0_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestHouse1_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestHouse2_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestHouse3_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestHouse4_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestOuterHouse0_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestOuterHouse1_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestOuterHouse2_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="WestOuterHouse3_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastHouse0_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastHouse1_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastHouse2_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastHouse3_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastHouse4_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastOuterHouse0_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastOuterHouse1_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastOuterHouse2_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="EastOuterHouse3_shape"]
+size = Vector3(5.2, 4, 4.4)
+
+
+[sub_resource type="BoxShape3D" id="Market0_shape"]
+size = Vector3(2.6, 1.8, 1.6)
+
+
+[sub_resource type="BoxShape3D" id="Market1_shape"]
+size = Vector3(2.6, 1.8, 1.6)
+
+
+[sub_resource type="BoxShape3D" id="Market2_shape"]
+size = Vector3(2.6, 1.8, 1.6)
+
+
+[sub_resource type="BoxShape3D" id="Market3_shape"]
+size = Vector3(2.6, 1.8, 1.6)
+
+
+[sub_resource type="BoxShape3D" id="Tree0_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree1_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree2_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree3_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree4_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree5_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree6_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree7_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree8_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree9_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree10_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Tree11_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Lamp0_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp1_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp2_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp3_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp4_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp5_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp6_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp7_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp8_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp9_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp10_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp11_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp12_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[sub_resource type="BoxShape3D" id="Lamp13_shape"]
+size = Vector3(0.35, 2.8, 0.35)
+
+
+[node name="City" type="Node3D"]
+script = ExtResource("city")
+
+
+[node name="Lighting" type="Node3D" parent="."]
+script = ExtResource("lighting")
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
+environment = SubResource("environment")
+
+
+[node name="Sun" type="DirectionalLight3D" parent="Lighting"]
+shadow_enabled = true
+directional_shadow_max_distance = 75.0
+directional_shadow_blend_splits = true
+
+
+[node name="Moon" type="DirectionalLight3D" parent="Lighting"]
+light_color = Color(0.48, 0.59, 0.87, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+
+[node name="CameraRig" type="Node3D" parent="."]
+position = Vector3(0, 0.8, 7)
+rotation_degrees = Vector3(-40, 0, 0)
+
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+position = Vector3(0, 0, 24)
+current = true
+fov = 44.0
+far = 160.0
+
+
+[node name="NorthGround" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.3, -11.25)
+size = Vector3(76, 0.6, 45.5)
+use_collision = true
+material = SubResource("grass")
+
+
+[node name="SouthGround" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.3, 27.25)
+size = Vector3(76, 0.6, 21.5)
+use_collision = true
+material = SubResource("grass")
+
+
+[node name="DistantGround" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.7, 0)
+size = Vector3(180, 0.3, 150)
+use_collision = false
+material = SubResource("grass")
+
+
+[node name="NorthAvenue" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.02, -8.75)
+size = Vector3(6.5, 0.04, 40.5)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="SouthAvenue" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.02, 27)
+size = Vector3(6.5, 0.04, 21)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="MarketStreet" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.025, 5)
+size = Vector3(63, 0.05, 5.5)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CanalPromenadeNorth" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.025, 9.9)
+size = Vector3(63, 0.05, 3.1)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CanalPromenadeSouth" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.025, 18.1)
+size = Vector3(63, 0.05, 3.1)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="Plaza" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.04, -1)
+radius = 10.5
+height = 0.08
+sides = 64
+material = SubResource("paving")
+
+
+[node name="Canal" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.32, 14)
+mesh = SubResource("canal_mesh")
+cast_shadow = 0
+
+
+[node name="MainBridge" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.12, 14)
+size = Vector3(7, 0.32, 7)
+use_collision = true
+material = SubResource("paving")
+
+
+[node name="MainBridgeRail-1" type="CSGBox3D" parent="."]
+position = Vector3(-3.45, 0.55, 14)
+size = Vector3(0.22, 1.1, 7)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="MainBridgePier-110.8" type="CSGBox3D" parent="."]
+position = Vector3(-3.45, 0.72, 10.8)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="MainBridgePier-114" type="CSGBox3D" parent="."]
+position = Vector3(-3.45, 0.72, 14)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="MainBridgePier-117.2" type="CSGBox3D" parent="."]
+position = Vector3(-3.45, 0.72, 17.2)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="MainBridgeRail1" type="CSGBox3D" parent="."]
+position = Vector3(3.45, 0.55, 14)
+size = Vector3(0.22, 1.1, 7)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="MainBridgePier110.8" type="CSGBox3D" parent="."]
+position = Vector3(3.45, 0.72, 10.8)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="MainBridgePier114" type="CSGBox3D" parent="."]
+position = Vector3(3.45, 0.72, 14)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="MainBridgePier117.2" type="CSGBox3D" parent="."]
+position = Vector3(3.45, 0.72, 17.2)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridge" type="CSGBox3D" parent="."]
+position = Vector3(-23, -0.12, 14)
+size = Vector3(7, 0.32, 7)
+use_collision = true
+material = SubResource("paving")
+
+
+[node name="WestBridgeRail-1" type="CSGBox3D" parent="."]
+position = Vector3(-26.45, 0.55, 14)
+size = Vector3(0.22, 1.1, 7)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridgePier-110.8" type="CSGBox3D" parent="."]
+position = Vector3(-26.45, 0.72, 10.8)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridgePier-114" type="CSGBox3D" parent="."]
+position = Vector3(-26.45, 0.72, 14)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridgePier-117.2" type="CSGBox3D" parent="."]
+position = Vector3(-26.45, 0.72, 17.2)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridgeRail1" type="CSGBox3D" parent="."]
+position = Vector3(-19.55, 0.55, 14)
+size = Vector3(0.22, 1.1, 7)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridgePier110.8" type="CSGBox3D" parent="."]
+position = Vector3(-19.55, 0.72, 10.8)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridgePier114" type="CSGBox3D" parent="."]
+position = Vector3(-19.55, 0.72, 14)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="WestBridgePier117.2" type="CSGBox3D" parent="."]
+position = Vector3(-19.55, 0.72, 17.2)
+size = Vector3(0.45, 1.44, 0.45)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="CanalBank11.4_0" type="CSGBox3D" parent="."]
+position = Vector3(-30, 0.25, 11.4)
+size = Vector3(7, 0.5, 0.35)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="CanalQuay11.4_0" type="CSGBox3D" parent="."]
+position = Vector3(-30, -0.6, 11.4)
+size = Vector3(7, 1.2, 0.45)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CanalBank11.4_1" type="CSGBox3D" parent="."]
+position = Vector3(-11.5, 0.25, 11.4)
+size = Vector3(16, 0.5, 0.35)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="CanalQuay11.4_1" type="CSGBox3D" parent="."]
+position = Vector3(-11.5, -0.6, 11.4)
+size = Vector3(16, 1.2, 0.45)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CanalBank11.4_2" type="CSGBox3D" parent="."]
+position = Vector3(18, 0.25, 11.4)
+size = Vector3(29, 0.5, 0.35)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="CanalQuay11.4_2" type="CSGBox3D" parent="."]
+position = Vector3(18, -0.6, 11.4)
+size = Vector3(29, 1.2, 0.45)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CanalBank16.6_0" type="CSGBox3D" parent="."]
+position = Vector3(-30, 0.25, 16.6)
+size = Vector3(7, 0.5, 0.35)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="CanalQuay16.6_0" type="CSGBox3D" parent="."]
+position = Vector3(-30, -0.6, 16.6)
+size = Vector3(7, 1.2, 0.45)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CanalBank16.6_1" type="CSGBox3D" parent="."]
+position = Vector3(-11.5, 0.25, 16.6)
+size = Vector3(16, 0.5, 0.35)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="CanalQuay16.6_1" type="CSGBox3D" parent="."]
+position = Vector3(-11.5, -0.6, 16.6)
+size = Vector3(16, 1.2, 0.45)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CanalBank16.6_2" type="CSGBox3D" parent="."]
+position = Vector3(18, 0.25, 16.6)
+size = Vector3(29, 0.5, 0.35)
+use_collision = true
+material = SubResource("stone")
+
+
+[node name="CanalQuay16.6_2" type="CSGBox3D" parent="."]
+position = Vector3(18, -0.6, 16.6)
+size = Vector3(29, 1.2, 0.45)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CityWall-33" type="CSGBox3D" parent="."]
+position = Vector3(-33, 1.1, 0)
+size = Vector3(0.8, 2.2, 75)
+use_collision = true
+material = SubResource("paving")
+
+
+[node name="CityWall33" type="CSGBox3D" parent="."]
+position = Vector3(33, 1.1, 0)
+size = Vector3(0.8, 2.2, 75)
+use_collision = true
+material = SubResource("paving")
+
+
+[node name="CityEnd-34" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.1, -34)
+size = Vector3(67, 2.2, 0.8)
+use_collision = true
+material = SubResource("paving")
+
+
+[node name="CityEnd37" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.1, 37)
+size = Vector3(67, 2.2, 0.8)
+use_collision = true
+material = SubResource("paving")
+
+
+[node name="Fountain" type="Node3D" parent="."]
+position = Vector3(0, 0, -1)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Fountain" instance=ExtResource("city_fountain")]
+
+
+[node name="Body" type="StaticBody3D" parent="Fountain"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Fountain/Body"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("Fountain_shape")
+
+
+[node name="Water" type="MeshInstance3D" parent="Fountain"]
+position = Vector3(0, 0.47, 0)
+mesh = SubResource("fountain_water")
+
+
+[node name="Spray" type="CPUParticles3D" parent="Fountain"]
+position = Vector3(0, 2.05, 0)
+amount = 32
+lifetime = 1.2
+preprocess = 1.2
+mesh = SubResource("drop")
+direction = Vector3(0, 1, 0)
+spread = 45.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.5
+cast_shadow = 0
+
+[node name="Cathedral" type="Node3D" parent="."]
+position = Vector3(0, 0, -24)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Cathedral" instance=ExtResource("cathedral")]
+
+
+[node name="Body" type="StaticBody3D" parent="Cathedral"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Cathedral/Body"]
+position = Vector3(0, 6.6, -2.7)
+shape = SubResource("Cathedral_shape")
+
+
+[node name="CathedralCourt" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.02, -17)
+size = Vector3(22, 0.04, 9)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="CourtTree-9" type="Node3D" parent="."]
+position = Vector3(-9, 0, -17.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="CourtTree-9" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="CourtTree-9"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="CourtTree-9/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("CourtTree_9_shape")
+
+
+[node name="CourtTree-5" type="Node3D" parent="."]
+position = Vector3(-5, 0, -17.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="CourtTree-5" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="CourtTree-5"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="CourtTree-5/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("CourtTree_5_shape")
+
+
+[node name="CourtTree5" type="Node3D" parent="."]
+position = Vector3(5, 0, -17.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="CourtTree5" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="CourtTree5"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="CourtTree5/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("CourtTree5_shape")
+
+
+[node name="CourtTree9" type="Node3D" parent="."]
+position = Vector3(9, 0, -17.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="CourtTree9" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="CourtTree9"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="CourtTree9/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("CourtTree9_shape")
+
+
+[node name="TempleGate" type="Area3D" parent="."]
+position = Vector3(0, 1, -21)
+collision_layer = 0
+collision_mask = 2
+
+
+[node name="Range" type="CollisionShape3D" parent="TempleGate"]
+shape = SubResource("gate_range")
+
+
+[node name="WestHouse0" type="Node3D" parent="."]
+position = Vector3(-15, 0, -10)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestHouse0" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestHouse0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestHouse0/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestHouse0_shape")
+
+
+[node name="WestPath0" type="CSGBox3D" parent="."]
+position = Vector3(-7.5, 0.025, -10)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="WestHouse1" type="Node3D" parent="."]
+position = Vector3(-15, 0, -2)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestHouse1" instance=ExtResource("inn")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestHouse1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestHouse1/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestHouse1_shape")
+
+
+[node name="WestPath1" type="CSGBox3D" parent="."]
+position = Vector3(-7.5, 0.025, -2)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="WestHouse2" type="Node3D" parent="."]
+position = Vector3(-15, 0, 6)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestHouse2" instance=ExtResource("cottage")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestHouse2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestHouse2/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestHouse2_shape")
+
+
+[node name="WestPath2" type="CSGBox3D" parent="."]
+position = Vector3(-7.5, 0.025, 6)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="WestHouse3" type="Node3D" parent="."]
+position = Vector3(-15, 0, 25)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestHouse3" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestHouse3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestHouse3/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestHouse3_shape")
+
+
+[node name="WestPath3" type="CSGBox3D" parent="."]
+position = Vector3(-7.5, 0.025, 25)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="WestHouse4" type="Node3D" parent="."]
+position = Vector3(-15, 0, 33)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestHouse4" instance=ExtResource("inn")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestHouse4"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestHouse4/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestHouse4_shape")
+
+
+[node name="WestPath4" type="CSGBox3D" parent="."]
+position = Vector3(-7.5, 0.025, 33)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="WestOuterHouse0" type="Node3D" parent="."]
+position = Vector3(-26.25, 0, -12)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestOuterHouse0" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestOuterHouse0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse0/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestOuterHouse0_shape")
+
+
+[node name="WestOuterHouse1" type="Node3D" parent="."]
+position = Vector3(-26.25, 0, 1)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestOuterHouse1" instance=ExtResource("cottage")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestOuterHouse1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse1/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestOuterHouse1_shape")
+
+
+[node name="WestOuterHouse2" type="Node3D" parent="."]
+position = Vector3(-26.25, 0, 24)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestOuterHouse2" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestOuterHouse2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse2/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestOuterHouse2_shape")
+
+
+[node name="WestOuterHouse3" type="Node3D" parent="."]
+position = Vector3(-26.25, 0, 33)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="WestOuterHouse3" instance=ExtResource("cottage")]
+
+
+[node name="Body" type="StaticBody3D" parent="WestOuterHouse3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse3/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("WestOuterHouse3_shape")
+
+
+[node name="EastHouse0" type="Node3D" parent="."]
+position = Vector3(15, 0, -10)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastHouse0" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastHouse0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastHouse0/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastHouse0_shape")
+
+
+[node name="EastPath0" type="CSGBox3D" parent="."]
+position = Vector3(7.5, 0.025, -10)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="EastHouse1" type="Node3D" parent="."]
+position = Vector3(15, 0, -2)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastHouse1" instance=ExtResource("inn")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastHouse1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastHouse1/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastHouse1_shape")
+
+
+[node name="EastPath1" type="CSGBox3D" parent="."]
+position = Vector3(7.5, 0.025, -2)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="EastHouse2" type="Node3D" parent="."]
+position = Vector3(15, 0, 6)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastHouse2" instance=ExtResource("cottage")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastHouse2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastHouse2/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastHouse2_shape")
+
+
+[node name="EastPath2" type="CSGBox3D" parent="."]
+position = Vector3(7.5, 0.025, 6)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="EastHouse3" type="Node3D" parent="."]
+position = Vector3(15, 0, 25)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastHouse3" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastHouse3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastHouse3/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastHouse3_shape")
+
+
+[node name="EastPath3" type="CSGBox3D" parent="."]
+position = Vector3(7.5, 0.025, 25)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="EastHouse4" type="Node3D" parent="."]
+position = Vector3(15, 0, 33)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastHouse4" instance=ExtResource("inn")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastHouse4"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastHouse4/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastHouse4_shape")
+
+
+[node name="EastPath4" type="CSGBox3D" parent="."]
+position = Vector3(7.5, 0.025, 33)
+size = Vector3(12, 0.05, 2)
+use_collision = false
+material = SubResource("paving")
+
+
+[node name="EastOuterHouse0" type="Node3D" parent="."]
+position = Vector3(26.25, 0, -12)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastOuterHouse0" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastOuterHouse0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse0/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastOuterHouse0_shape")
+
+
+[node name="EastOuterHouse1" type="Node3D" parent="."]
+position = Vector3(26.25, 0, 1)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastOuterHouse1" instance=ExtResource("cottage")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastOuterHouse1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse1/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastOuterHouse1_shape")
+
+
+[node name="EastOuterHouse2" type="Node3D" parent="."]
+position = Vector3(26.25, 0, 24)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastOuterHouse2" instance=ExtResource("townhouse")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastOuterHouse2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse2/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastOuterHouse2_shape")
+
+
+[node name="EastOuterHouse3" type="Node3D" parent="."]
+position = Vector3(26.25, 0, 33)
+rotation_degrees = Vector3(0, -90, 0)
+
+
+[node name="Model" parent="EastOuterHouse3" instance=ExtResource("cottage")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastOuterHouse3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse3/Body"]
+position = Vector3(0, 2.0, 0)
+shape = SubResource("EastOuterHouse3_shape")
+
+
+[node name="Market0" type="Node3D" parent="."]
+position = Vector3(-6.5, 0, 4.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Market0" instance=ExtResource("market_stall")]
+
+
+[node name="Body" type="StaticBody3D" parent="Market0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Market0/Body"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Market0_shape")
+
+
+[node name="Market1" type="Node3D" parent="."]
+position = Vector3(6.5, 0, 4.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Market1" instance=ExtResource("market_stall")]
+
+
+[node name="Body" type="StaticBody3D" parent="Market1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Market1/Body"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Market1_shape")
+
+
+[node name="Market2" type="Node3D" parent="."]
+position = Vector3(-8, 0, -6.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Market2" instance=ExtResource("market_stall")]
+
+
+[node name="Body" type="StaticBody3D" parent="Market2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Market2/Body"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Market2_shape")
+
+
+[node name="Market3" type="Node3D" parent="."]
+position = Vector3(8, 0, -6.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Market3" instance=ExtResource("market_stall")]
+
+
+[node name="Body" type="StaticBody3D" parent="Market3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Market3/Body"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Market3_shape")
+
+
+[node name="Tree0" type="Node3D" parent="."]
+position = Vector3(-8, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree0" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree0/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree0_shape")
+
+
+[node name="Tree1" type="Node3D" parent="."]
+position = Vector3(8, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree1" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree1/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree1_shape")
+
+
+[node name="Tree2" type="Node3D" parent="."]
+position = Vector3(-7, 0, -12)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree2" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree2/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree2_shape")
+
+
+[node name="Tree3" type="Node3D" parent="."]
+position = Vector3(7, 0, -12)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree3" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree3/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree3_shape")
+
+
+[node name="Tree4" type="Node3D" parent="."]
+position = Vector3(-8, 0, 22)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree4" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree4"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree4/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree4_shape")
+
+
+[node name="Tree5" type="Node3D" parent="."]
+position = Vector3(8, 0, 22)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree5" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree5"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree5/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree5_shape")
+
+
+[node name="Tree6" type="Node3D" parent="."]
+position = Vector3(-23, 0, 8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree6" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree6"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree6/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree6_shape")
+
+
+[node name="Tree7" type="Node3D" parent="."]
+position = Vector3(23, 0, 8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree7" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree7"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree7/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree7_shape")
+
+
+[node name="Tree8" type="Node3D" parent="."]
+position = Vector3(-23, 0, 20)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree8" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree8"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree8/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree8_shape")
+
+
+[node name="Tree9" type="Node3D" parent="."]
+position = Vector3(23, 0, 20)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree9" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree9"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree9/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree9_shape")
+
+
+[node name="Tree10" type="Node3D" parent="."]
+position = Vector3(-23, 0, -20)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree10" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree10"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree10/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree10_shape")
+
+
+[node name="Tree11" type="Node3D" parent="."]
+position = Vector3(23, 0, -20)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Tree11" instance=ExtResource("cypress")]
+
+
+[node name="Body" type="StaticBody3D" parent="Tree11"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Tree11/Body"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Tree11_shape")
+
+
+[node name="Lamp0" type="Node3D" parent="."]
+position = Vector3(-4.5, 0, 8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp0" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp0/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp0_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp0"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp1" type="Node3D" parent="."]
+position = Vector3(4.5, 0, 8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp1" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp1/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp1_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp1"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp2" type="Node3D" parent="."]
+position = Vector3(-5, 0, -9)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp2" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp2/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp2_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp2"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp3" type="Node3D" parent="."]
+position = Vector3(5, 0, -9)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp3" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp3/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp3_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp3"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp4" type="Node3D" parent="."]
+position = Vector3(-8, 0, -16)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp4" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp4"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp4/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp4_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp4"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp5" type="Node3D" parent="."]
+position = Vector3(8, 0, -16)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp5" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp5"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp5/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp5_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp5"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp6" type="Node3D" parent="."]
+position = Vector3(-4.5, 0, 19)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp6" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp6"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp6/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp6_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp6"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp7" type="Node3D" parent="."]
+position = Vector3(4.5, 0, 19)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp7" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp7"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp7/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp7_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp7"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp8" type="Node3D" parent="."]
+position = Vector3(-4.5, 0, 29)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp8" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp8"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp8/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp8_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp8"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp9" type="Node3D" parent="."]
+position = Vector3(4.5, 0, 29)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp9" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp9"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp9/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp9_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp9"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp10" type="Node3D" parent="."]
+position = Vector3(-22, 0, 8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp10" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp10"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp10/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp10_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp10"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp11" type="Node3D" parent="."]
+position = Vector3(22, 0, 8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp11" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp11"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp11/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp11_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp11"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp12" type="Node3D" parent="."]
+position = Vector3(-22, 0, 20)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp12" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp12"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp12/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp12_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp12"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Lamp13" type="Node3D" parent="."]
+position = Vector3(22, 0, 20)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp13" instance=ExtResource("street_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp13"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp13/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp13_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp13"]
+position = Vector3(0.48, 2.9, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+
+[node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("player")]
+position = Vector3(0, 0.05, 7)
+camera = NodePath("../CameraRig/Camera3D")
+
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+
+[node name="HUD" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+
+[node name="TitlePanel" type="PanelContainer" parent="Interface/HUD"]
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 340.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+
+[node name="Labels" type="VBoxContainer" parent="Interface/HUD/TitlePanel"]
+layout_mode = 2
+mouse_filter = 2
+
+
+[node name="Title" type="Label" parent="Interface/HUD/TitlePanel/Labels"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "V A N I T A S"
+
+
+[node name="Subtitle" type="Label" parent="Interface/HUD/TitlePanel/Labels"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.77, 0.56, 1)
+text = "Thành phố Bình Minh · Quảng trường"
+
+
+[node name="Clock" type="Label" parent="Interface/HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_right = -28.0
+offset_top = 30.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.64, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "16:00 · Ngày / đêm"
+horizontal_alignment = 2
+
+
+[node name="RollStatus" type="Label" parent="Interface/HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_right = -28.0
+offset_top = 64.0
+offset_bottom = 94.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.64, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = "Space · Lăn né sẵn sàng"
+horizontal_alignment = 2
+
+
+[node name="Controls" type="PanelContainer" parent="Interface/HUD"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -365.0
+offset_top = -92.0
+offset_right = 365.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+
+[node name="Hint" type="Label" parent="Interface/HUD/Controls"]
+layout_mode = 2
+text = "WASD: đi · Space: lăn · Chuột trái: chém · E: vào đền\nN: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"
+horizontal_alignment = 1
+
+
+[node name="GateHint" type="Label" parent="Interface/HUD"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_right = 300.0
+offset_top = -138.0
+offset_bottom = -102.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.83, 0.48, 1)
+text = "E · Vào Đền Tro"
+horizontal_alignment = 1
+mouse_filter = 2
