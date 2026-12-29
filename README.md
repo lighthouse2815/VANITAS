@@ -13,6 +13,8 @@ godot --path .
 ```
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
+- **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
+  nhả Shift trở lại đi bộ. Nhịp animation bước tăng theo tốc độ chạy.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
 - **Space:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **E:** vào đền khi đứng trước nhà thờ, trở về thành phố từ lối vào đền;

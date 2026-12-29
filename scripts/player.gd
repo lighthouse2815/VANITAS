@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @export var camera: Camera3D
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 4.5
+@export_range(0.1, 20.0, 0.1) var run_speed: float = 7.5
 @export_range(0.1, 100.0, 0.1) var acceleration: float = 24.0
 @export_range(1, 1000, 1) var attack_damage: int = 20
 @export_range(1.0, 20.0, 0.5) var roll_speed: float = 10.0
@@ -44,6 +45,7 @@ func _physics_process(delta: float) -> void:
 	if attack_animation.is_playing() or is_rolling:
 		input = Vector2.ZERO
 	var direction := _camera_direction(input)
+	var speed := run_speed if Input.is_action_pressed("sprint") else move_speed
 	if is_rolling:
 		velocity.x = roll_direction.x * roll_speed
 		velocity.z = roll_direction.z * roll_speed
@@ -52,8 +54,8 @@ func _physics_process(delta: float) -> void:
 		sprite.rotation.z = _roll_spin * progress * TAU
 		model.position.y = _sprite_rest.origin.y + sin(progress * PI) * 0.12
 	else:
-		velocity.x = move_toward(velocity.x, direction.x * move_speed, acceleration * delta)
-		velocity.z = move_toward(velocity.z, direction.z * move_speed, acceleration * delta)
+		velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
+		velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
 		if not direction.is_zero_approx():
 			_last_direction = direction.normalized()
 	if not is_on_floor():
@@ -64,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	if not attack_animation.is_playing() and not is_rolling:
 		if not input.is_zero_approx():
 			_set_facing(input)
-			sprite.play("walk_" + facing)
+			sprite.play("walk_" + facing, speed / move_speed)
 		else:
 			sprite.play("idle_" + facing)
 

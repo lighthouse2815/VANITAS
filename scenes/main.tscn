@@ -497,7 +497,7 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.83, 1)
 theme_override_font_sizes/font_size = 15
-text = "WASD: đi · Chuột trái: chém · Space: lăn\nE: tương tác · R: về đầu · Esc: thoát"
+text = "WASD: đi · Shift: chạy · Chuột trái: chém · Space: lăn\nE: tương tác · R: về đầu · Esc: thoát"
 horizontal_alignment = 1
 
 [node name="InteractionHint" type="Label" parent="Interface/HUD"]
