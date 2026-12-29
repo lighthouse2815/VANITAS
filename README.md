@@ -106,6 +106,47 @@ Chỉ cần export template khi đóng gói game.
 
 ## Phòng trao đổi Codex và Gemini
 
+### Terminal có ô chat và tool calls trực tiếp
+
+```bash
+python3 tools/agent_terminal.py
+```
+
+Gõ tin nhắn rồi Enter để gửi. Tab chọn **Cả hai**, **Codex** hoặc **Gemini**.
+Khi chọn Cả hai, Codex trả lời trước; Gemini nhận câu trả lời đó cùng ngữ cảnh
+gần nhất để phản biện. Gửi tin tiếp để tiếp tục thảo luận. Hàng đợi xử lý
+lần lượt, không cho hai agent cùng sửa một file.
+
+Phần trên hiển thị trạng thái từng AI; phần giữa hiển thị tool đang gọi,
+tham số/lệnh và kết quả rút gọn. Sự kiện lấy từ `codex exec --json` và
+`agy --output-format stream-json`, không phải thông báo tool giả lập.
+Chỉ lưu các loại sự kiện công khai đã cho phép, bỏ qua reasoning/thinking;
+không ghi stream thô. Mỗi tin chỉ chuyển tối đa tám thông điệp gần nhất,
+giới hạn ngữ cảnh 11.000 ký tự, mỗi lượt tối đa 180 giây. Vẫn dùng quota của
+cả hai CLI, không bảo đảm ít token hơn cuộc chat đơn.
+
+- **Page Up / Page Down:** cuộn lịch sử, về cuối để theo dõi trực tiếp.
+- **Ctrl+C** hoặc **`/stop`:** dừng tác vụ và bỏ hàng đợi, giữ bảng mở.
+- **`/help`:** hướng dẫn và đường dẫn nhật ký của phiên.
+- **`/quit`:** thoát, dừng các tiến trình agent thuộc phiên này.
+
+Bản terminal hiện chỉ dành cho thảo luận/đọc source; Codex dùng sandbox
+read-only, agy dùng chế độ plan và chỉ dẫn chỉ đọc. Terminal không theo dõi
+các phiên AI được mở bên ngoài công cụ này. Asset vẫn cần người dùng duyệt
+trong cuộc chat chính trước khi tích hợp.
+
+Mở cuộc trao đổi minh họa thật về code quỷ hiện tại:
+
+```bash
+python3 tools/agent_terminal.py --demo
+```
+
+Thêm `--headless` để xuất sự kiện trực tiếp ra terminal thông thường. Nhật
+ký công khai mỗi phiên lưu riêng trong `.godot/agent-room/terminal-*.jsonl`.
+Công cụ dùng Python/curses có sẵn, không cần dependency mới.
+
+### Trang web chỉ xem
+
 Mở trang theo dõi trên máy bằng Python có sẵn, không cần cài thư viện:
 
 ```bash

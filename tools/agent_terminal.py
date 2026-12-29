@@ -1,0 +1,338 @@
+"""Chat with Codex and Gemini, displaying their public CLI tool events."""
+
+import argparse
+import curses
+import json
+import os
+import queue
+import re
+import signal
+import subprocess
+import threading
+import time
+import textwrap
+from collections import deque
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LOGS = ROOT / ".godot" / "agent-room"
+TARGETS = ("Cả hai", "Codex", "Gemini")
+RULES = """Bạn tham gia phòng chat VANITAS cùng người dùng và AI khác.
+Chỉ thảo luận/đọc source trong dự án. Không sửa file, không chạy test, không
+commit/push, không cài gói, không truy cập credential, không gọi agent phụ.
+Asset chỉ được ghép sau khi người dùng duyệt trong cuộc chat chính với Codex.
+Khi được hỏi về source, dùng tool đọc đúng đoạn liên quan; không giả vờ gọi tool.
+Trả lời tiếng Việt gọn, tối đa 180 từ, chỉ nêu kết quả/đề xuất công khai.
+Không tiết lộ suy luận nội bộ. Người điều phối quyết định việc áp dụng thay đổi.
+"""
+
+
+def clean(value):
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+    text = "".join(c for c in text if c.isprintable() or c in "\n\t")
+    text = re.sub(r"(?i)(bearer\s+)[\w.\-/+=]+", r"\1[ẩn]", text)
+    text = re.sub(r'(?i)((?:api[_-]?key|password|access[_-]?token|secret)["\s]*[:=]\s*)[^\s,}]+', r'\1[ẩn]', text)
+    return text[:5000] + ("\n… kết quả được rút gọn" if len(text) > 5000 else "")
+
+
+class Room:
+    def __init__(self, echo=False):
+        LOGS.mkdir(parents=True, exist_ok=True)
+        self.log = LOGS / ("terminal-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".jsonl")
+        self.events = deque(maxlen=300)
+        self.history = deque(maxlen=8)
+        self.status = {"Codex": "Chờ", "Gemini": "Chờ"}
+        self.lock = threading.Lock()
+        self.tasks = queue.Queue()
+        self.cancel = threading.Event()
+        self.closing = threading.Event()
+        self.process = None
+        self.busy = False
+        self.echo = echo
+        self.worker = threading.Thread(target=self.work, daemon=True)
+        self.worker.start()
+
+    def emit(self, who, kind, text):
+        event = {"time": datetime.now().strftime("%H:%M:%S"), "who": who,
+                 "kind": kind, "text": clean(text)}
+        with self.lock:
+            self.events.append(event)
+            with self.log.open("a") as output:
+                output.write(json.dumps(event, ensure_ascii=False) + "\n")
+            if self.echo:
+                print(f"{event['time']} {who} [{kind}]\n{event['text']}\n", flush=True)
+
+    def submit(self, text, target):
+        self.emit("Bạn", "CHAT", text)
+        self.tasks.put((text, target))
+
+    def stop(self):
+        self.cancel.set()
+        while True:
+            try:
+                self.tasks.get_nowait()
+                self.tasks.task_done()
+            except queue.Empty:
+                break
+        process = self.process
+        if process is not None and process.poll() is None:
+            try:
+                os.killpg(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        self.emit("Phòng", "DỪNG", "Đã yêu cầu dừng tác vụ và bỏ các tin đang đợi.")
+
+    def work(self):
+        while not self.closing.is_set():
+            try:
+                text, target = self.tasks.get(timeout=0.2)
+            except queue.Empty:
+                continue
+            self.cancel.clear()
+            self.busy = True
+            self.history.append(("Bạn", text))
+            agents = ("Codex", "Gemini") if target == "Cả hai" else (target,)
+            for agent in agents:
+                if self.cancel.is_set() or self.closing.is_set():
+                    break
+                try:
+                    reply = self.run_agent(agent)
+                    if reply:
+                        self.history.append((agent, reply))
+                except Exception as error:
+                    self.status[agent] = "Lỗi"
+                    self.emit(agent, "LỖI", str(error))
+                    break
+            self.busy = False
+            self.tasks.task_done()
+
+    def run_agent(self, agent):
+        transcript = "\n\n".join(f"{who}: {text[:2200]}" for who, text in self.history)
+        prompt = RULES + f"\nBạn là {agent}.\n\nHỘI THOẠI GẦN NHẤT:\n" + transcript[-11000:]
+        if agent == "Codex":
+            command = ["codex", "exec", "--ephemeral", "--sandbox", "read-only",
+                       "--no-subagents", "--reasoning-summary", "none", "--verbosity", "low",
+                       "--web-search", "disabled", "--json", "-"]
+        else:
+            command = ["agy", "--mode", "plan", "--effort", "low", "--print-timeout",
+                       "180s", "--output-format", "stream-json", "-p", prompt]
+        self.status[agent] = "Đang làm việc"
+        self.emit(agent, "BẮT ĐẦU", "Nhận lượt trao đổi · chỉ đọc/thảo luận.")
+        process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                   text=True, start_new_session=True)
+        self.process = process
+        deadline = time.monotonic() + 180
+
+        def watchdog():
+            while process.poll() is None:
+                if self.cancel.is_set() or self.closing.is_set() or time.monotonic() > deadline:
+                    try:
+                        os.killpg(process.pid, signal.SIGTERM)
+                        process.wait(timeout=3)
+                    except subprocess.TimeoutExpired:
+                        try:
+                            os.killpg(process.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                    except ProcessLookupError:
+                        pass
+                    return
+                time.sleep(0.15)
+
+        threading.Thread(target=watchdog, daemon=True).start()
+        reply = ""
+        try:
+            if agent == "Codex":
+                process.stdin.write(prompt)
+            process.stdin.close()
+            for line in process.stdout:
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                message = self.public_event(agent, event)
+                if message:
+                    reply = message
+            code = process.wait()
+        finally:
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+            process.stdout.close()
+            self.process = None
+        if self.cancel.is_set():
+            self.status[agent] = "Đã dừng"
+        elif time.monotonic() > deadline:
+            self.status[agent] = "Hết thời gian"
+            self.emit(agent, "LỖI", "Đã dừng sau giới hạn 180 giây.")
+        elif code != 0:
+            self.status[agent] = "Lỗi"
+            self.emit(agent, "LỖI", f"CLI thoát mã {code}; kiểm tra đăng nhập/quyền của CLI.")
+        elif not reply:
+            self.status[agent] = "Chưa có trả lời"
+            self.emit(agent, "LƯU Ý", "CLI kết thúc nhưng chưa nhận được phản hồi công khai.")
+        else:
+            self.status[agent] = "Xong"
+            self.emit(agent, "XONG", "Đã hoàn tất lượt trao đổi.")
+        return reply
+
+    def public_event(self, agent, event):
+        # Allowlist public event types. Reasoning/thinking and unknown fields are discarded.
+        if agent == "Gemini":
+            if event.get("event") == "step_update":
+                step = event.get("step_update", {})
+                tool = step.get("tool_info", {})
+                if step.get("tool_name") and isinstance(tool, dict):
+                    name = step["tool_name"]
+                    if "duration_seconds" in step or "output" in tool:
+                        self.emit(agent, "KẾT QUẢ", name + "\n" + clean(tool.get("output", "Đã xong")))
+                        self.status[agent] = "Đang làm việc"
+                    else:
+                        self.emit(agent, "TOOL", name + "\n" + clean(tool.get("parameters", {})))
+                        self.status[agent] = "Tool: " + name
+            elif event.get("event") == "result":
+                result = event.get("result", {})
+                if result.get("status") == "SUCCESS" and isinstance(result.get("response"), str):
+                    self.emit(agent, "TRẢ LỜI", result["response"])
+                    return clean(result["response"])
+            return None
+        kind = event.get("type")
+        item = event.get("item", {})
+        item_type = item.get("type")
+        if kind == "item.started" and item_type == "command_execution":
+            self.emit(agent, "TOOL", item.get("command", "Chạy lệnh"))
+            self.status[agent] = "Đang chạy lệnh"
+        elif kind == "item.completed" and item_type == "command_execution":
+            self.emit(agent, "KẾT QUẢ", f"Exit {item.get('exit_code')}\n" + clean(item.get("aggregated_output", "")))
+            self.status[agent] = "Đang làm việc"
+        elif kind == "item.started" and item_type in {"tool_call", "mcp_tool_call"}:
+            name = str(item.get("tool", item.get("name", "Gọi tool")))
+            arguments = "\n" + clean(item["arguments"]) if "arguments" in item else ""
+            self.emit(agent, "TOOL", name + arguments)
+        elif kind == "item.completed" and item_type == "mcp_tool_call":
+            self.emit(agent, "KẾT QUẢ", clean(item.get("result", {})))
+        elif kind == "item.completed" and item_type == "agent_message":
+            text = item.get("text", "")
+            if item.get("phase") == "analysis":
+                return None
+            commentary = item.get("phase") == "commentary"
+            self.emit(agent, "CẬP NHẬT" if commentary else "TRẢ LỜI", text)
+            return None if commentary else clean(text)
+        elif kind in {"error", "turn.failed"}:
+            self.emit(agent, "LỖI", event.get("message", event.get("error", "Lượt gọi thất bại")))
+        return None
+
+
+def screen(window, room):
+    curses.raw()
+    curses.curs_set(1)
+    curses.use_default_colors()
+    for index, color in enumerate((curses.COLOR_CYAN, curses.COLOR_MAGENTA,
+                                   curses.COLOR_GREEN, curses.COLOR_YELLOW), 1):
+        curses.init_pair(index, color, -1)
+    window.timeout(100)
+    target = 0
+    text = ""
+    scroll = 0
+
+    def put(y, x, value, style=0):
+        height, width = window.getmaxyx()
+        if y < height and x < width:
+            try:
+                window.addnstr(y, x, value, max(0, width - x - 1), style)
+            except curses.error:
+                pass
+
+    while not room.closing.is_set():
+        height, width = window.getmaxyx()
+        window.erase()
+        put(0, 1, "VANITAS | CODEX + GEMINI | TOOL CALLS TRỰC TIẾP", curses.A_BOLD)
+        put(1, 1, f"Codex: {room.status['Codex']}    Gemini: {room.status['Gemini']}    Hàng đợi: {room.tasks.qsize()}")
+        put(2, 1, "Tab: chọn AI | Enter: gửi | PgUp/PgDn: cuộn | Ctrl+C: dừng | /quit: thoát", curses.color_pair(4))
+        if height < 12 or width < 50:
+            put(4, 1, "Hãy mở rộng terminal (ít nhất 50 cột, 12 dòng).")
+        else:
+            lines = []
+            with room.lock:
+                events = list(room.events)
+            for event in events:
+                color = 1 if event["who"] == "Codex" else 2 if event["who"] == "Gemini" else 3
+                lines.append((f"{event['time']}  {event['who']}  [{event['kind']}]", color, True))
+                for line in event["text"].splitlines():
+                    for part in textwrap.wrap(line.expandtabs(2), max(10, width - 5)) or [""]:
+                        lines.append(("  " + part, 0, False))
+                lines.append(("", 0, False))
+            available = height - 8
+            scroll = min(scroll, max(0, len(lines) - available))
+            bottom = len(lines) - scroll
+            for row, (line, color, bold) in enumerate(lines[max(0, bottom - available):bottom], 4):
+                put(row, 1, line, (curses.color_pair(color) if color else 0) | (curses.A_BOLD if bold else 0))
+            put(height - 4, 1, "─" * (width - 3))
+            put(height - 3, 1, f"Gửi tới: {TARGETS[target]} | chỉ đọc/thảo luận | /help để xem lệnh", curses.color_pair(4))
+            prefix = "> "
+            shown = text[-max(1, width - 6):]
+            put(height - 2, 1, prefix + shown)
+            put(height - 1, 1, "Đang xem lịch sử" if scroll else "Theo dõi trực tiếp · kết quả dài được rút gọn")
+            window.move(height - 2, min(width - 2, 3 + len(shown)))
+        window.refresh()
+        try:
+            key = window.get_wch()
+        except curses.error:
+            continue
+        if key == "\t":
+            target = (target + 1) % len(TARGETS)
+        elif key in ("\n", "\r"):
+            message, text = text.strip(), ""
+            scroll = 0
+            if message in {"/quit", "/q"}:
+                room.closing.set()
+                room.stop()
+            elif message == "/stop":
+                room.stop()
+            elif message == "/help":
+                room.emit("Phòng", "HƯỚNG DẪN", "Tab chọn Cả hai/Codex/Gemini. Khi gửi Cả hai, Codex trả lời trước, Gemini đọc câu trả lời đó rồi phản biện. Gửi tin tiếp để trao đổi tiếp. /stop hoặc Ctrl+C dừng và xóa hàng đợi; /quit thoát. Chỉ tool events công khai được ghi, không ghi suy luận. Nhật ký: " + str(room.log))
+            elif message:
+                room.submit(message, TARGETS[target])
+        elif key in (curses.KEY_BACKSPACE, "\x7f", "\b"):
+            text = text[:-1]
+        elif key == curses.KEY_PPAGE:
+            scroll += max(1, height - 10)
+        elif key == curses.KEY_NPAGE:
+            scroll = max(0, scroll - max(1, height - 10))
+        elif key == "\x03":
+            room.stop()
+        elif isinstance(key, str) and key.isprintable() and len(text) < 4000:
+            text += key
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--demo", action="store_true", help="Start a real, read-only source discussion")
+    parser.add_argument("--headless", action="store_true", help="Print public events without the interactive UI")
+    args = parser.parse_args()
+    room = Room(echo=args.headless)
+    room.emit("Phòng", "SẴN SÀNG", "Chat trực tiếp với Codex/Gemini. Asset đang chờ duyệt; phiên này không sửa game.")
+    if args.demo:
+        room.submit("Dùng tool đọc 18 dòng đầu scripts/enemy.gd. Cho biết quỷ hiện là node gì và đang có cơ chế đuổi/đánh chưa. Nếu AI khác đã trả lời, đối chiếu với file rồi phản biện ngắn. Không sửa file.", "Cả hai")
+    try:
+        if args.headless:
+            room.tasks.join()
+        else:
+            curses.wrapper(screen, room)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        room.closing.set()
+        if room.process is not None:
+            room.stop()
+        room.worker.join(timeout=4)
+        print("Nhật ký công khai:", room.log)
+
+
+if __name__ == "__main__":
+    main()
