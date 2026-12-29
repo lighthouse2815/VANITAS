@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=337 format=3]
+[gd_resource type="SpriteFrames" load_steps=385 format=3]
 
 [ext_resource type="Texture2D" path="frames/frame-000.png" id="1_frame0"]
 [ext_resource type="Texture2D" path="frames/frame-001.png" id="2_frame1"]
@@ -337,67 +337,236 @@
 [ext_resource type="Texture2D" path="frames/frame-374.png" id="335_frame374"]
 [ext_resource type="Texture2D" path="frames/frame-375.png" id="336_frame375"]
 
+[ext_resource type="Texture2D" path="../idle/frames/frame-008.png" id="idle_1_frame8"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-009.png" id="idle_2_frame9"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-010.png" id="idle_3_frame10"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-011.png" id="idle_4_frame11"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-012.png" id="idle_5_frame12"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-013.png" id="idle_6_frame13"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-014.png" id="idle_7_frame14"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-015.png" id="idle_8_frame15"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-016.png" id="idle_9_frame16"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-017.png" id="idle_10_frame17"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-018.png" id="idle_11_frame18"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-019.png" id="idle_12_frame19"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-020.png" id="idle_13_frame20"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-021.png" id="idle_14_frame21"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-022.png" id="idle_15_frame22"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-023.png" id="idle_16_frame23"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-024.png" id="idle_17_frame24"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-025.png" id="idle_18_frame25"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-026.png" id="idle_19_frame26"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-027.png" id="idle_20_frame27"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-028.png" id="idle_21_frame28"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-029.png" id="idle_22_frame29"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-030.png" id="idle_23_frame30"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-031.png" id="idle_24_frame31"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-032.png" id="idle_25_frame32"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-033.png" id="idle_26_frame33"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-034.png" id="idle_27_frame34"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-035.png" id="idle_28_frame35"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-036.png" id="idle_29_frame36"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-037.png" id="idle_30_frame37"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-038.png" id="idle_31_frame38"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-039.png" id="idle_32_frame39"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-040.png" id="idle_33_frame40"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-041.png" id="idle_34_frame41"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-042.png" id="idle_35_frame42"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-043.png" id="idle_36_frame43"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-044.png" id="idle_37_frame44"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-045.png" id="idle_38_frame45"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-046.png" id="idle_39_frame46"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-047.png" id="idle_40_frame47"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-048.png" id="idle_41_frame48"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-049.png" id="idle_42_frame49"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-050.png" id="idle_43_frame50"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-051.png" id="idle_44_frame51"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-052.png" id="idle_45_frame52"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-053.png" id="idle_46_frame53"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-054.png" id="idle_47_frame54"]
+[ext_resource type="Texture2D" path="../idle/frames/frame-055.png" id="idle_48_frame55"]
+
 [resource]
 animations = [{
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("1_frame0")
+"duration": 16.0,
+"texture": ExtResource("idle_1_frame8")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_2_frame9")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_3_frame10")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_4_frame11")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_5_frame12")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_6_frame13")
 }],
 "loop": true,
 "name": &"idle_s",
 "speed": 60.0
 }, {
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("2_frame1")
+"duration": 16.0,
+"texture": ExtResource("idle_7_frame14")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_8_frame15")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_9_frame16")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_10_frame17")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_11_frame18")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_12_frame19")
 }],
 "loop": true,
 "name": &"idle_se",
 "speed": 60.0
 }, {
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("3_frame2")
+"duration": 16.0,
+"texture": ExtResource("idle_13_frame20")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_14_frame21")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_15_frame22")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_16_frame23")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_17_frame24")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_18_frame25")
 }],
 "loop": true,
 "name": &"idle_e",
 "speed": 60.0
 }, {
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("4_frame3")
+"duration": 16.0,
+"texture": ExtResource("idle_19_frame26")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_20_frame27")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_21_frame28")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_22_frame29")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_23_frame30")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_24_frame31")
 }],
 "loop": true,
 "name": &"idle_ne",
 "speed": 60.0
 }, {
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("5_frame4")
+"duration": 16.0,
+"texture": ExtResource("idle_25_frame32")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_26_frame33")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_27_frame34")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_28_frame35")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_29_frame36")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_30_frame37")
 }],
 "loop": true,
 "name": &"idle_n",
 "speed": 60.0
 }, {
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("6_frame5")
+"duration": 16.0,
+"texture": ExtResource("idle_31_frame38")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_32_frame39")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_33_frame40")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_34_frame41")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_35_frame42")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_36_frame43")
 }],
 "loop": true,
 "name": &"idle_nw",
 "speed": 60.0
 }, {
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("7_frame6")
+"duration": 16.0,
+"texture": ExtResource("idle_37_frame44")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_38_frame45")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_39_frame46")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_40_frame47")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_41_frame48")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_42_frame49")
 }],
 "loop": true,
 "name": &"idle_w",
 "speed": 60.0
 }, {
 "frames": [{
-"duration": 60.0,
-"texture": ExtResource("8_frame7")
+"duration": 16.0,
+"texture": ExtResource("idle_43_frame50")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_44_frame51")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_45_frame52")
+}, {
+"duration": 16.0,
+"texture": ExtResource("idle_46_frame53")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_47_frame54")
+}, {
+"duration": 14.0,
+"texture": ExtResource("idle_48_frame55")
 }],
 "loop": true,
 "name": &"idle_sw",

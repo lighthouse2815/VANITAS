@@ -1,0 +1,50 @@
+{
+  "schema": "generate2dsprite.godot_sprite3d_bundle.v1",
+  "default_action": "idle_s",
+  "world_height": 1.6064,
+  "world_height_max_drift": 0.0,
+  "pixel_size": 0.02008,
+  "pixel_size_max_drift": 0.0,
+  "actions": {
+    "idle_s": {
+      "contract": "action-idle_s.json",
+      "loop": true,
+      "clip": "idle_s"
+    },
+    "idle_se": {
+      "contract": "action-idle_se.json",
+      "loop": true,
+      "clip": "idle_se"
+    },
+    "idle_e": {
+      "contract": "action-idle_e.json",
+      "loop": true,
+      "clip": "idle_e"
+    },
+    "idle_ne": {
+      "contract": "action-idle_ne.json",
+      "loop": true,
+      "clip": "idle_ne"
+    },
+    "idle_n": {
+      "contract": "action-idle_n.json",
+      "loop": true,
+      "clip": "idle_n"
+    },
+    "idle_nw": {
+      "contract": "action-idle_nw.json",
+      "loop": true,
+      "clip": "idle_nw"
+    },
+    "idle_w": {
+      "contract": "action-idle_w.json",
+      "loop": true,
+      "clip": "idle_w"
+    },
+    "idle_sw": {
+      "contract": "action-idle_sw.json",
+      "loop": true,
+      "clip": "idle_sw"
+    }
+  }
+}

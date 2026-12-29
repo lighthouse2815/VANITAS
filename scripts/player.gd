@@ -4,6 +4,9 @@ signal health_changed(current: int, maximum: int)
 signal died
 
 const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
+const SPRITE_DIRECTIONS := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
+const SPRITE_OFFSET := Vector2(4.0, 44.0)
+const JUMP_FRAME_LIFT := [0.0, 4.0, 16.0, 10.0, 0.0, 0.0]
 
 @export var camera: Camera3D
 @export_range(1, 1000, 1) var max_health: int = 100
@@ -39,7 +42,15 @@ var is_jumping: bool = false
 var roll_direction := Vector3.BACK
 var _last_direction := Vector3.BACK
 var _roll_elapsed: float = 0.0
-var _roll_spin: float = 1.0
+var _gait_phase: float = 0.0
+var _jump_elapsed: float = 0.0
+var _landing_remaining: float = 0.0
+var _hurt_remaining: float = 0.0
+var _death_elapsed: float = 0.0
+var _weapon_drawn: bool = false
+var _weapon_transition: StringName = &""
+var _weapon_elapsed: float = 0.0
+var _sheathe_remaining: float = -1.0
 var _hit_ids: Array[int] = []
 var _invulnerable_timer: float = 0.0
 var _knockback_velocity := Vector3.ZERO
@@ -69,11 +80,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mouse_position := mouse_event.position if mouse_event != null else get_viewport().get_mouse_position()
 		_start_attack(mouse_position)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_weapon"):
+		_toggle_weapon()
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
 	_invulnerable_timer = maxf(_invulnerable_timer - delta, 0.0)
+	_hurt_remaining = maxf(_hurt_remaining - delta, 0.0)
+	_landing_remaining = maxf(_landing_remaining - delta, 0.0)
 	if is_dead:
+		_death_elapsed += delta
+		_update_sprite()
 		if not is_on_floor():
 			velocity += get_gravity() * delta
 		move_and_slide()
@@ -87,9 +105,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = roll_direction.x * roll_speed
 		velocity.z = roll_direction.z * roll_speed
 		_roll_elapsed += delta
-		var progress := clampf(_roll_elapsed / roll_duration.wait_time, 0.0, 1.0)
-		sprite.rotation.z = _roll_spin * progress * TAU
-		model.position.y = _sprite_rest.origin.y + sin(progress * PI) * 0.12
 	else:
 		var rate := acceleration * 2.0 if direction.is_zero_approx() or velocity.dot(direction) < 0.0 else acceleration
 		velocity.x = move_toward(velocity.x, direction.x * speed, rate * delta)
@@ -105,10 +120,15 @@ func _physics_process(delta: float) -> void:
 	velocity.x += _knockback_velocity.x
 	velocity.z += _knockback_velocity.z
 
+	var before_move := global_position
 	move_and_slide()
+	var distance := (global_position - before_move).slide(Vector3.UP).length()
+	_gait_phase = fmod(_gait_phase + distance / (3.0 if Input.is_action_pressed("sprint") else 3.6), 1.0)
+	if is_jumping:
+		_jump_elapsed += delta
 	if is_jumping and is_on_floor():
 		is_jumping = false
-		jump_animation.play("land")
+		_landing_remaining = 0.16
 	ground_probe.force_raycast_update()
 	shadow.visible = ground_probe.is_colliding()
 	if shadow.visible:
@@ -118,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	if not attack_animation.is_playing() and not is_rolling:
 		if not input.is_zero_approx():
 			_set_facing(input)
-	_update_sprite()
+	_update_sprite(delta, distance)
 
 	if attack_active:
 		_apply_attack_hits()
@@ -161,6 +181,9 @@ func _start_attack(mouse_position: Vector2) -> void:
 	attack_cooldown.start()
 	attack_animation.play("slash")
 	attack_animation.advance(0.0)
+	_weapon_drawn = true
+	_weapon_transition = &""
+	_sheathe_remaining = 1.0
 	_update_sprite()
 
 
@@ -183,11 +206,8 @@ func _start_roll() -> void:
 	cancel_attack(false)
 	is_rolling = true
 	_roll_elapsed = 0.0
-	_roll_spin = -1.0 if roll_direction.dot(camera.global_basis.x) > 0.0 else 1.0
-	model.position = _sprite_rest.origin
-	model.global_basis = camera.global_basis.orthonormalized()
-	sprite.position = Vector3.ZERO
-	sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	_weapon_drawn = false
+	_weapon_transition = &""
 	_update_sprite()
 	roll_duration.start()
 	roll_cooldown.start()
@@ -209,12 +229,17 @@ func _start_jump() -> void:
 	if is_jumping or is_rolling or attack_animation.is_playing() or not is_on_floor():
 		return
 	is_jumping = true
+	_jump_elapsed = 0.0
+	_landing_remaining = 0.0
+	_weapon_drawn = false
+	_weapon_transition = &""
 	velocity.y = jump_speed
-	jump_animation.play("takeoff")
 
 
 func cancel_jump() -> void:
 	is_jumping = false
+	_jump_elapsed = 0.0
+	_landing_remaining = 0.0
 	velocity.y = 0.0
 	jump_animation.stop()
 	model.scale = Vector3.ONE
@@ -226,6 +251,12 @@ func reset_movement() -> void:
 	cancel_jump()
 	velocity = Vector3.ZERO
 	_knockback_velocity = Vector3.ZERO
+	_hurt_remaining = 0.0
+	_weapon_drawn = false
+	_weapon_transition = &""
+	_sheathe_remaining = -1.0
+	_gait_phase = 0.0
+	_update_sprite()
 
 
 func _camera_direction(input: Vector2) -> Vector3:
@@ -263,18 +294,97 @@ func _set_facing(input: Vector2) -> void:
 	if not input.is_zero_approx():
 		var sector := posmod(roundi(input.angle() / (PI / 4.0)), FACING_DIRECTIONS.size())
 		facing = FACING_DIRECTIONS[sector]
-		if not is_zero_approx(input.x):
-			sprite.flip_h = input.x < 0.0
 
 
-func _update_sprite() -> void:
-	var pose: StringName = &"drawn" if attack_animation.is_playing() else &"sheathed"
-	if sprite.animation != pose:
-		sprite.play(pose)
-	var pose_offset: Vector2 = sprite.sprite_frames.get_meta(String(pose) + "_offset", Vector2.ZERO)
-	if sprite.flip_h:
-		pose_offset.x = -pose_offset.x
-	sprite.offset = pose_offset
+func _toggle_weapon() -> void:
+	if is_rolling or is_jumping or not is_on_floor() or attack_animation.is_playing() or not _weapon_transition.is_empty():
+		return
+	if not Input.get_vector("move_left", "move_right", "move_forward", "move_backward").is_zero_approx():
+		return
+	_weapon_transition = &"sheath" if _weapon_drawn else &"draw"
+	_weapon_elapsed = 0.0
+	_sheathe_remaining = -1.0
+	_update_sprite()
+
+
+func _update_sprite(delta: float = 0.0, distance: float = 0.0) -> void:
+	sprite.flip_h = false
+	sprite.offset = SPRITE_OFFSET
+	if is_dead:
+		_show_sprite_time("death", _death_elapsed)
+	elif attack_animation.is_playing():
+		var elapsed := attack_animation.current_animation_position
+		# Khớp frame gây sát thương với cửa sổ hitbox 0,09–0,23 giây hiện có.
+		var clip_time: float
+		if elapsed < 0.09:
+			clip_time = remap(elapsed, 0.0, 0.09, 0.0, 10.0 / 60.0)
+		elif elapsed < 0.23:
+			clip_time = remap(elapsed, 0.09, 0.23, 10.0 / 60.0, 12.0 / 60.0)
+		else:
+			clip_time = remap(elapsed, 0.23, 0.42, 12.0 / 60.0, 25.0 / 60.0)
+		_show_sprite_time("attack", clip_time)
+	elif _hurt_remaining > 0.0:
+		_show_sprite_time("hurt", 0.25 - _hurt_remaining)
+	elif is_rolling:
+		_show_sprite_time("dodge", _roll_elapsed / roll_duration.wait_time * (20.0 / 60.0))
+	elif is_jumping:
+		var frame_index := 2 if velocity.y > 0.0 else 3
+		if _jump_elapsed < 0.1:
+			frame_index = 0 if _jump_elapsed < 0.05 else 1
+		_show_sprite_frame("jump", frame_index)
+		# Chỉ dùng độ cao vật lý, bù phần bay đã vẽ sẵn trong frame.
+		sprite.offset.y -= JUMP_FRAME_LIFT[frame_index]
+	elif _landing_remaining > 0.0:
+		_show_sprite_frame("jump", 4)
+	elif distance > 0.001 and Vector2(velocity.x, velocity.z).length() > 0.1:
+		_weapon_drawn = false
+		_weapon_transition = &""
+		var running := Input.is_action_pressed("sprint")
+		_show_sprite_time("run" if running else "walk", _gait_phase * (0.4 if running else 0.8))
+	elif not _weapon_transition.is_empty():
+		_weapon_elapsed += delta
+		_show_sprite_time(String(_weapon_transition), _weapon_elapsed)
+		if _weapon_elapsed >= 0.45:
+			_weapon_drawn = _weapon_transition == &"draw"
+			_weapon_transition = &""
+	elif _weapon_drawn:
+		_play_sprite_loop("armed_idle")
+		if _sheathe_remaining >= 0.0:
+			_sheathe_remaining -= delta
+			if _sheathe_remaining <= 0.0:
+				_weapon_transition = &"sheath"
+				_weapon_elapsed = 0.0
+	else:
+		_play_sprite_loop("idle")
+
+
+func _sprite_clip(action: String) -> StringName:
+	return StringName(action + "_" + SPRITE_DIRECTIONS[FACING_DIRECTIONS.find(facing)])
+
+
+func _play_sprite_loop(action: String) -> void:
+	var clip := _sprite_clip(action)
+	if sprite.animation != clip or not sprite.is_playing():
+		sprite.play(clip)
+
+
+func _show_sprite_frame(action: String, frame_index: int, progress: float = 0.0) -> void:
+	sprite.animation = _sprite_clip(action)
+	sprite.pause()
+	sprite.set_frame_and_progress(frame_index, progress)
+
+
+func _show_sprite_time(action: String, elapsed: float) -> void:
+	var clip := _sprite_clip(action)
+	var frames := sprite.sprite_frames
+	var count := frames.get_frame_count(clip)
+	var speed := frames.get_animation_speed(clip)
+	for index in range(count):
+		var duration := frames.get_frame_duration(clip, index) / speed
+		if elapsed < duration or index == count - 1:
+			_show_sprite_frame(action, index, clampf(elapsed / duration, 0.0, 1.0))
+			return
+		elapsed -= duration
 
 
 func take_damage(amount: int, direction: Vector3) -> void:
@@ -286,6 +396,8 @@ func take_damage(amount: int, direction: Vector3) -> void:
 	health_changed.emit(health, max_health)
 	cancel_attack(false)
 	cancel_roll(false)
+	_weapon_drawn = false
+	_weapon_transition = &""
 	var kb_dir := direction.slide(Vector3.UP)
 	if not kb_dir.is_zero_approx():
 		_knockback_velocity = kb_dir.normalized() * 4.5
@@ -298,11 +410,14 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		is_dead = true
 		_invulnerable_timer = 0.0
 		reset_movement()
-		sprite.pause()
+		_death_elapsed = 0.0
+		_update_sprite()
 		died.emit()
 		get_tree().create_timer(1.5).timeout.connect(_revive_at_spawn)
 		return
 	_invulnerable_timer = 0.7
+	_hurt_remaining = 0.25
+	_update_sprite()
 
 
 func respawn() -> void:

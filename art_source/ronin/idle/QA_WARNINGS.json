@@ -1,0 +1,50 @@
+[
+  {
+    "file": "idle-e/drawings.json",
+    "value": "idle_e_2: left leg foot is missing in the painting",
+    "threshold": null,
+    "stage": "raw painting; feet restored in registered frames"
+  },
+  {
+    "file": "idle-e/drawings.json",
+    "value": "idle_e_3: left leg foot is missing in the painting",
+    "threshold": null,
+    "stage": "raw painting; feet restored in registered frames"
+  },
+  {
+    "file": "idle-w/drawings.json",
+    "value": "idle_w_1: right leg foot is missing in the painting",
+    "threshold": null,
+    "stage": "raw painting; feet restored in registered frames"
+  },
+  {
+    "file": "idle-w/drawings.json",
+    "value": "idle_w_2: right leg foot is missing in the painting",
+    "threshold": null,
+    "stage": "raw painting; feet restored in registered frames"
+  },
+  {
+    "file": "idle-w/drawings.json",
+    "value": "idle_w_3: right leg foot is missing in the painting",
+    "threshold": null,
+    "stage": "raw painting; feet restored in registered frames"
+  },
+  {
+    "file": "idle-w/drawings.json",
+    "value": "idle_w_4: right leg foot is missing in the painting",
+    "threshold": null,
+    "stage": "raw painting; feet restored in registered frames"
+  },
+  {
+    "id": "near_duplicate_holds",
+    "status": "warn",
+    "value": 2,
+    "threshold": 0
+  },
+  {
+    "id": "loop_seam",
+    "status": "needs-visual-review",
+    "value": 0.894267,
+    "threshold": null
+  }
+]

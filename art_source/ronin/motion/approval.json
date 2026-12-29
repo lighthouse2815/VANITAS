@@ -2,7 +2,7 @@
   "status": "approved",
   "date": "2026-12-30",
   "user_reply": "on day",
-  "scope": "88 clips in ronin-motion-v1, including single-frame idle and armed_idle; animated breathing idle is a later request and remains blocked by imagegen authentication.",
+  "scope": "88 clips in ronin-motion-v1. Animated breathing idle was subsequently approved on the same day; see art_source/ronin/idle/approval.json.",
   "proposal": "art_source/proposals/ronin-motion-v1",
   "source_frames": 376,
   "clips": 88,

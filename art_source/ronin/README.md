@@ -40,7 +40,13 @@ dọn nhiễu alpha và chuẩn hóa kích thước bản xem đã được duy�
 
 ## Phạm vi hiện tại
 
-Bộ này chốt **thiết kế và hai trạng thái trang bị tĩnh**, đã thay hiệp sĩ
+**Cập nhật 30/12/2026:** bộ 88 clip tám hướng đã được duyệt với phản hồi
+“on day”, lưu tại [motion/](motion/README.md) và dùng trong runtime.
+Hai tư thế tĩnh dưới đây được giữ làm nguồn thiết kế và lịch sử triển khai.
+Idle thở động được duyệt tiếp cùng ngày với phản hồi “Duyệt, ghép idle này
+vào game”, lưu tại [idle/](idle/README.md) và đã thay tám idle tĩnh.
+
+Bản ban đầu chốt **thiết kế và hai trạng thái trang bị tĩnh**, đã thay hiệp sĩ
 trong `scenes/player.tscn` theo yêu cầu tiếp theo của người dùng. Khi di
 chuyển/đứng yên dùng `sheathed`; trong đòn đánh dùng `drawn`, kết thúc hoặc
 hủy đòn trở về `sheathed`. Hình lật trái/phải theo input hoặc hướng ngắm.

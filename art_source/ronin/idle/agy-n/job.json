@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "provider": "google",
+  "kind": "image",
+  "route": "antigravity-cli",
+  "requestedModel": "agy-image_gen",
+  "options": {
+    "tool": "image_gen",
+    "agentModel": "gemini-helium-xhigh"
+  },
+  "promptSha256": "44704bd162f5ec1ff6cd939ffd9cf150bce1136f64a7a5512292a47e25ab3bcc",
+  "references": [
+    {
+      "sha256": "9beea6749cde0d0a3f4ab90022082fc0df18c5643b294f05b978c4ed8a08c589",
+      "bytes": 16088
+    },
+    {
+      "sha256": "c16ce334d0e6533ba4839feef2868546f50caab2ef587679247a5bdb5cf9119c",
+      "bytes": 11464
+    }
+  ],
+  "fingerprint": "f9d91f7b5ae30759492deb9b18ec999d373e2774d8f3dcc1645e1e45c5ccc40c",
+  "estimate": {
+    "usd": 0.0,
+    "currency": "USD",
+    "pricesVersion": "2026-12-27",
+    "items": [],
+    "basis": "subscription quota call: no per-call USD price; counted by call caps"
+  },
+  "consent": {
+    "provider": "google",
+    "model": "agy-image_gen",
+    "calls": 1,
+    "estimateUsd": 0.0,
+    "route": "antigravity-cli",
+    "quota": true,
+    "account": "the user's own Antigravity sign-in",
+    "note": "uses the subscription quota of that sign-in, never API credit"
+  },
+  "artSource": "host_image",
+  "execution": "execute",
+  "status": "done",
+  "receipt": {
+    "startedAt": "2026-12-29T18:52:03.773Z",
+    "submittedAt": "2026-12-29T18:52:03.785Z",
+    "completedAt": "2026-12-29T18:52:56.037Z",
+    "wallMs": 52263,
+    "providerMs": 51854,
+    "attempt": 1,
+    "purpose": "Idle ronin, chỉ vẽ ảnh trong proposal",
+    "toolVersion": "cli_media/1.1.3",
+    "outcomeCode": "ok"
+  },
+  "ledger": {
+    "projectDir": "../../../..",
+    "reservationId": "edeb40445cf2413885db344b1265fcb3",
+    "status": "done"
+  },
+  "cliRun": {
+    "tool": "agy",
+    "runId": "7d1da8df919e4179add8cc1a155b85c7",
+    "cwd": "art_source/proposals/ronin-idle-v1/.agy-n.forge-cli-7d1da8df919e-62ca1d5c",
+    "startedAt": "2026-12-29T18:52:03.773Z",
+    "version": "1.6.5",
+    "versionText": "1.6.5",
+    "recipe": "agy-stream-image/1",
+    "home": "AGY_HOME",
+    "verifiedBefore": true,
+    "conversationId": "9526c287-18eb-449c-b079-8663cdeaf83f",
+    "agentModel": "gemini-helium-xhigh",
+    "conversations": [
+      "78aa7666-bfae-4fb1-bb11-b01df0302a29"
+    ],
+    "sourceRel": "brain/9526c287-18eb-449c-b079-8663cdeaf83f/ronin_idle_sheet_1798570365964.jpg"
+  },
+  "adoption": {
+    "method": "native-run-folder",
+    "source": "AGY_HOME/brain/9526c287-18eb-449c-b079-8663cdeaf83f/ronin_idle_sheet_1798570365964.jpg",
+    "sourceSha256": "ae6c64383a73bd386051c49b8b2afc5716c961b1062d9b80ce7d9a5ab5b59fbb",
+    "sourceMtime": "2026-12-29T18:52:45Z",
+    "freshAfter": "2026-12-29T18:52:03.788Z",
+    "checks": [
+      "inside AGY_HOME/brain/<conversation>/ or the run folder",
+      "no symlink or junction",
+      "regular file of a sane size",
+      "newer than the run",
+      "magic bytes",
+      "decodes",
+      "named in the agent's answer, else the newest image of the run",
+      "not a reference image",
+      "PNG (converted when agy saved another format)",
+      "exclusive copy with matching sha256"
+    ],
+    "finalAnswerNamesFile": true,
+    "locatedBy": "answer",
+    "converted": {
+      "from": "JPEG",
+      "to": "PNG",
+      "sourceBytes": 517854,
+      "sourceSize": [
+        1248,
+        832
+      ]
+    }
+  },
+  "artifact": {
+    "path": "generated.png",
+    "sha256": "21c7ee5e5b78bd4144a2a87ceb381b4b1ef8fc11bf436e5a3c6bffb001de65c1",
+    "bytes": 936661,
+    "format": "PNG",
+    "size": [
+      1248,
+      832
+    ]
+  }
+}

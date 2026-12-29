@@ -4,10 +4,11 @@ Bản chơi thử game 2.5D fantasy, nhân vật pixel trong thành phố và kh
 Dùng Godot Standard
 4.7.2 và GDScript, không cần .NET SDK hay thư viện bên ngoài.
 
-Nhân vật điều khiển là nữ kiếm sĩ ronin tóc cam đã được duyệt. Bộ hình
-hiện có hai tư thế tĩnh: kiếm trong vỏ khi di chuyển/đứng yên và kiếm đã
-rút khi đánh; hình lật trái/phải theo hướng di chuyển hoặc ngắm. Chưa có
-frame đi/chạy riêng, góc nhìn sau hay animation rút/tra kiếm.
+Nhân vật điều khiển là nữ kiếm sĩ ronin tóc cam đã được duyệt, dùng 88 clip
+cho tám hướng: đứng, đi/chạy, rút/tra kiếm, cầm kiếm, chém, nhảy, lăn,
+trúng đòn và gục. Mỗi hướng có hình riêng để giữ đúng tay kiếm và bên giáp.
+Idle có sáu frame thở nhẹ cho mỗi hướng, chân giữ cố định; tư thế cầm kiếm
+đã rút hiện giữ một frame.
 
 ## Chạy game
 
@@ -20,8 +21,11 @@ godot --path .
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
   nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;
-  đi/chạy hiện cùng dùng tư thế kiếm trong vỏ của ronin.
+  đi/chạy dùng hai chu kỳ riêng với kiếm trong vỏ, tiến frame theo quãng
+  đường thực sự di chuyển; khi bị chặn không tiếp tục bước tại chỗ.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
+- **F khi đứng yên:** rút hoặc tra kiếm; sau khi rút có thể giữ thế cầm kiếm.
+  Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
 - **Space:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **J:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
 - **E:** vào đền khi đứng trước nhà thờ, trở về thành phố từ lối vào đền;
@@ -47,8 +51,8 @@ Lối vào đền nối liền với đại sảnh, có sàn đá, trụ cổng,
 có va chạm. Camera phối cảnh bám mượt theo nhân vật, giữ góc nhìn theo trục
 phòng và giới hạn vị trí ở gần các biên. Nhấn hai phím hướng để đi chéo;
 thả phím giữ hướng cuối cùng. Di chuyển, ngắm chém và lăn vẫn dùng hướng
-thực trong không gian 3D; phần hình ronin hiện lật trái/phải từ một góc
-ba phần tư. Sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
+thực trong không gian 3D; phần hình ronin chọn một trong tám góc theo hướng
+trên màn hình. Sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
 Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khác nhau. Ngọn lửa
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
@@ -69,8 +73,9 @@ ngừng va chạm ngay khi hết máu và chỉ xóa quỷ sau khi phát hết a
 Mỗi nhát kiếm của người chơi gây 20 sát thương. Đòn chém có nhịp lấy đà,
 vùng gây sát thương, hồi đòn và hồi chiêu
 0,5 giây; mỗi cú bấm chỉ đánh một lần. Khi chém, nhân vật dừng lại, chuyển
-sang tư thế rút katana và hiện cung chém; kết thúc đòn trở về tư thế trong
-vỏ. Kiếm 3D cũ được ẩn để không hiện trùng với katana trong sprite.
+sang chuỗi chém katana và hiện cung chém. Frame chém bám cửa sổ hitbox
+0,09–0,23 giây; không đổi sát thương/hồi chiêu để khớp hình. Đứng yên một
+giây sau đòn sẽ tự tra kiếm. Kiếm 3D cũ được ẩn để không hiện trùng katana.
 Đòn đánh không gây sát thương qua tường hoặc vật cản.
 Quái hiện lượng máu, lóe sáng và hiện số sát thương khi trúng; hết máu sẽ tan
 biến và ngừng cản đường. Hạ quỷ và khơi đài lửa theo bất kỳ thứ tự nào đều
@@ -90,15 +95,17 @@ có thể trúng đòn và bị ngắt lăn, nhưng vẫn giữ hồi chiêu lă
 
 Người chơi có 100 sinh lực, hiển thị dưới bảng tên khu vực. API nhận sát thương
 phát tín hiệu cập nhật HUD, lóe đỏ và đẩy lùi; trong 0,7 giây sau đòn trúng
-không nhận thêm sát thương. Hết máu sẽ khóa thao tác rồi hồi đủ sinh lực tại
+không nhận thêm sát thương. Sprite phát phản ứng trúng đòn 0,25 giây.
+Hết máu phát animation gục, giữ frame nằm cuối, khóa thao tác rồi hồi đủ sinh lực tại
 điểm xuất phát sau 1,5 giây, có 1 giây bảo vệ lúc hồi sinh. R không hồi máu.
 Animation quỷ được điều khiển theo trạng thái AI bằng AnimatedSprite3D;
 nguồn chỉnh sửa nằm trong `art_source/ash_wraith/`.
 
 Nhảy dùng vận tốc bật lên 5,5 m/s và trọng lực 3D của Godot, cao khoảng 1,5 m
-trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; ronin giữ tư thế kiếm
-trong vỏ khi ở trên không, cùng AnimationPlayer tạo độ giãn lúc bật và độ
-nhún khi tiếp đất. Chỉ nhảy lại sau khi chạm đất; giữ J không tự lặp
+trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; ronin dùng các tư thế
+bật, lên, xuống và tiếp đất của bộ nhảy. Độ cao do vật lý quyết định;
+offset bay có sẵn trong tranh được bù để không nâng hình hai lần.
+Chỉ nhảy lại sau khi chạm đất; giữ J không tự lặp
 nhảy. Không bắt đầu nhảy trong lúc chém/lăn và không chém/lăn khi ở trên không.
 Nếu nhảy hụt xuống kênh, nhân vật tự về quảng trường khi rơi xuống dưới bản đồ;
 cũng có thể bấm R để trở về ngay.

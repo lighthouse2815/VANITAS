@@ -1,0 +1,399 @@
+{
+  "schema": "generate2dsprite.animation_clips.v2",
+  "frames": [
+    {
+      "name": "stand_s_0",
+      "file": "frames/stand_s_0.png"
+    },
+    {
+      "name": "stand_se_0",
+      "file": "frames/stand_se_0.png"
+    },
+    {
+      "name": "stand_e_0",
+      "file": "frames/stand_e_0.png"
+    },
+    {
+      "name": "stand_ne_0",
+      "file": "frames/stand_ne_0.png"
+    },
+    {
+      "name": "stand_n_0",
+      "file": "frames/stand_n_0.png"
+    },
+    {
+      "name": "stand_nw_0",
+      "file": "frames/stand_nw_0.png"
+    },
+    {
+      "name": "stand_w_0",
+      "file": "frames/stand_w_0.png"
+    },
+    {
+      "name": "stand_sw_0",
+      "file": "frames/stand_sw_0.png"
+    },
+    {
+      "name": "idle_s_0",
+      "file": "frames/idle_s_0.png"
+    },
+    {
+      "name": "idle_s_1",
+      "file": "frames/idle_s_1.png"
+    },
+    {
+      "name": "idle_s_2",
+      "file": "frames/idle_s_2.png"
+    },
+    {
+      "name": "idle_s_3",
+      "file": "frames/idle_s_3.png"
+    },
+    {
+      "name": "idle_s_4",
+      "file": "frames/idle_s_4.png"
+    },
+    {
+      "name": "idle_s_5",
+      "file": "frames/idle_s_5.png"
+    },
+    {
+      "name": "idle_se_0",
+      "file": "frames/idle_se_0.png"
+    },
+    {
+      "name": "idle_se_1",
+      "file": "frames/idle_se_1.png"
+    },
+    {
+      "name": "idle_se_2",
+      "file": "frames/idle_se_2.png"
+    },
+    {
+      "name": "idle_se_3",
+      "file": "frames/idle_se_3.png"
+    },
+    {
+      "name": "idle_se_4",
+      "file": "frames/idle_se_4.png"
+    },
+    {
+      "name": "idle_se_5",
+      "file": "frames/idle_se_5.png"
+    },
+    {
+      "name": "idle_e_0",
+      "file": "frames/idle_e_0.png"
+    },
+    {
+      "name": "idle_e_1",
+      "file": "frames/idle_e_1.png"
+    },
+    {
+      "name": "idle_e_2",
+      "file": "frames/idle_e_2.png"
+    },
+    {
+      "name": "idle_e_3",
+      "file": "frames/idle_e_3.png"
+    },
+    {
+      "name": "idle_e_4",
+      "file": "frames/idle_e_4.png"
+    },
+    {
+      "name": "idle_e_5",
+      "file": "frames/idle_e_5.png"
+    },
+    {
+      "name": "idle_ne_0",
+      "file": "frames/idle_ne_0.png"
+    },
+    {
+      "name": "idle_ne_1",
+      "file": "frames/idle_ne_1.png"
+    },
+    {
+      "name": "idle_ne_2",
+      "file": "frames/idle_ne_2.png"
+    },
+    {
+      "name": "idle_ne_3",
+      "file": "frames/idle_ne_3.png"
+    },
+    {
+      "name": "idle_ne_4",
+      "file": "frames/idle_ne_4.png"
+    },
+    {
+      "name": "idle_ne_5",
+      "file": "frames/idle_ne_5.png"
+    },
+    {
+      "name": "idle_n_0",
+      "file": "frames/idle_n_0.png"
+    },
+    {
+      "name": "idle_n_1",
+      "file": "frames/idle_n_1.png"
+    },
+    {
+      "name": "idle_n_2",
+      "file": "frames/idle_n_2.png"
+    },
+    {
+      "name": "idle_n_3",
+      "file": "frames/idle_n_3.png"
+    },
+    {
+      "name": "idle_n_4",
+      "file": "frames/idle_n_4.png"
+    },
+    {
+      "name": "idle_n_5",
+      "file": "frames/idle_n_5.png"
+    },
+    {
+      "name": "idle_nw_0",
+      "file": "frames/idle_nw_0.png"
+    },
+    {
+      "name": "idle_nw_1",
+      "file": "frames/idle_nw_1.png"
+    },
+    {
+      "name": "idle_nw_2",
+      "file": "frames/idle_nw_2.png"
+    },
+    {
+      "name": "idle_nw_3",
+      "file": "frames/idle_nw_3.png"
+    },
+    {
+      "name": "idle_nw_4",
+      "file": "frames/idle_nw_4.png"
+    },
+    {
+      "name": "idle_nw_5",
+      "file": "frames/idle_nw_5.png"
+    },
+    {
+      "name": "idle_w_0",
+      "file": "frames/idle_w_0.png"
+    },
+    {
+      "name": "idle_w_1",
+      "file": "frames/idle_w_1.png"
+    },
+    {
+      "name": "idle_w_2",
+      "file": "frames/idle_w_2.png"
+    },
+    {
+      "name": "idle_w_3",
+      "file": "frames/idle_w_3.png"
+    },
+    {
+      "name": "idle_w_4",
+      "file": "frames/idle_w_4.png"
+    },
+    {
+      "name": "idle_w_5",
+      "file": "frames/idle_w_5.png"
+    },
+    {
+      "name": "idle_sw_0",
+      "file": "frames/idle_sw_0.png"
+    },
+    {
+      "name": "idle_sw_1",
+      "file": "frames/idle_sw_1.png"
+    },
+    {
+      "name": "idle_sw_2",
+      "file": "frames/idle_sw_2.png"
+    },
+    {
+      "name": "idle_sw_3",
+      "file": "frames/idle_sw_3.png"
+    },
+    {
+      "name": "idle_sw_4",
+      "file": "frames/idle_sw_4.png"
+    },
+    {
+      "name": "idle_sw_5",
+      "file": "frames/idle_sw_5.png"
+    }
+  ],
+  "clips": {
+    "idle_s": {
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    },
+    "idle_se": {
+      "frames": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    },
+    "idle_e": {
+      "frames": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    },
+    "idle_ne": {
+      "frames": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    },
+    "idle_n": {
+      "frames": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    },
+    "idle_nw": {
+      "frames": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    },
+    "idle_w": {
+      "frames": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    },
+    "idle_sw": {
+      "frames": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "ticks": [
+        16,
+        14,
+        14,
+        16,
+        14,
+        14
+      ],
+      "loop_policy": "cycle",
+      "events": []
+    }
+  },
+  "anchor_px": [
+    77,
+    104
+  ],
+  "sampling": "nearest",
+  "pixel_art": true,
+  "art_source": "mixed",
+  "body_height_px": 80
+}

@@ -1,0 +1,23 @@
+{
+  "status": "approved",
+  "date": "2026-12-30",
+  "user_reply": "Duyệt, ghép idle này vào game",
+  "clips": 8,
+  "frames_per_clip": 6,
+  "source": "art_source/proposals/ronin-idle-v1",
+  "route": "local:antigravity-cli",
+  "model": "agy-image_gen",
+  "agent_model": "gemini-helium-xhigh",
+  "effort": "xhigh",
+  "registration": {
+    "canvas": [
+      162,
+      120
+    ],
+    "anchor": [
+      77,
+      104
+    ],
+    "locked_lower_body_from_y": 77
+  }
+}

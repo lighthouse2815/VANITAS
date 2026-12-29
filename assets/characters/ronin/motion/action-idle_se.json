@@ -18,18 +18,33 @@
   "recommended_pixel_size": 0.02008,
   "rendered_subject_height_world": 1.6064,
   "scale_source": "--world-height",
-  "billboard": "fixed-y",
+  "billboard": "enabled",
   "texture_filter": "nearest",
-  "duration_ms": 1000,
-  "fps": 1.0,
+  "duration_ms": 245,
+  "fps": 4.08997955010225,
   "frames": [
-    "frames/frame-001.png"
+    "../idle/frames/frame-014.png",
+    "../idle/frames/frame-015.png",
+    "../idle/frames/frame-016.png",
+    "../idle/frames/frame-017.png",
+    "../idle/frames/frame-018.png",
+    "../idle/frames/frame-019.png"
   ],
   "frame_sha256": [
-    "de5cac0dd7f705c84d2cfd9fd6081e4a7389b0aaff8a32afb84d33fb4a129979"
+    "e236c8bd78b002724363b6f9af400f93855bcd7e3b5bfd0e6cc5c8e4b0f4094a",
+    "422f169901be164cf7af1179c7038a262644a626f5078137604aff891c64a147",
+    "0bccb7ee1d8d31ddf0cab1120e094393a44ce660c1c63117ff44c85fabcd14d0",
+    "6b30d185ace5b6ae09cca44ce9cf2bf993bf733ab42f7bb327084d5bed834397",
+    "6a1e7291f8463906b17dbdf9d704214082ebc8ec5653a5f044c384c9755423a5",
+    "cf3a6b95d6187d37ed71e8f90235aa4d85bd97aebf514d1b9357d1b529f3df7c"
   ],
   "durations_ms": [
-    1000
+    267,
+    233,
+    233,
+    267,
+    233,
+    234
   ],
   "loop": true,
   "loop_policy": "cycle",

@@ -1,7 +1,7 @@
 [gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/ronin/states.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ronin/motion/ronin.tres" id="2_frames"]
 [ext_resource type="Shader" path="res://assets/shaders/ground_shadow.gdshader" id="3_shadow"]
 [ext_resource type="Shader" path="res://assets/shaders/slash.gdshader" id="4_slash"]
 [ext_resource type="PackedScene" path="res://scenes/player_health_hud.tscn" id="5_health_hud"]
@@ -117,18 +117,18 @@ shape = SubResource("CapsuleShape_body")
 [node name="Model" type="Node3D" parent="."]
 
 [node name="Sprite" type="AnimatedSprite3D" parent="Model"]
-position = Vector3(0, 0.8064, 0)
+position = Vector3(0, 0, 0)
 cast_shadow = 0
-pixel_size = 0.0064
+pixel_size = 0.02008
 billboard = 1
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.4
 texture_filter = 0
 sprite_frames = ExtResource("2_frames")
-animation = &"sheathed"
-autoplay = "sheathed"
-offset = Vector2(-17.881536, 0)
+animation = &"idle_s"
+autoplay = "idle_s"
+offset = Vector2(4, 44)
 
 [node name="Shadow" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.025, 0)
