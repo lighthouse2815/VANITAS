@@ -6,7 +6,7 @@
 [resource]
 albedo_color = Color(0.94, 0.95, 0.98, 1)
 albedo_texture = ExtResource("1_stone")
-roughness = 0.88
+roughness = 0.76
 normal_enabled = true
 normal_scale = 0.08
 normal_texture = ExtResource("2_normal")

@@ -118,14 +118,23 @@ sky_material = SubResource("sky_material")
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 2
-ambient_light_energy = 0.65
+ambient_light_energy = 0.55
 tonemap_mode = 2
 reflected_light_source = 1
 fog_enabled = true
 fog_mode = 1
-fog_depth_begin = 45.0
-fog_depth_end = 100.0
-fog_light_color = Color(0.68, 0.79, 0.87, 1)
+fog_depth_begin = 28.0
+fog_depth_end = 78.0
+fog_light_color = Color(0.32, 0.42, 0.62, 1)
+glow_enabled = true
+glow_intensity = 0.42
+glow_strength = 0.58
+glow_bloom = 0.08
+glow_blend_mode = 0
+glow_hdr_threshold = 0.82
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 0.92
 
 [sub_resource type="SphereShape3D" id="gate_range"]
 radius = 2.3
