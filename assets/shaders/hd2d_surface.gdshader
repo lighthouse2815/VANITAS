@@ -56,9 +56,10 @@ void fragment() {
 }
 
 void light() {
-	float diffuse = max(dot(NORMAL, LIGHT), 0.0) * ATTENUATION;
+	float diffuse = max(dot(NORMAL, LIGHT), 0.0);
 	float stepped_diffuse = floor(diffuse * 4.0 + 0.5) / 4.0;
-	DIFFUSE_LIGHT += ALBEDO * LIGHT_COLOR * stepped_diffuse;
+	// Keep spatial falloff and shadows smooth across the stylized surface.
+	DIFFUSE_LIGHT += ALBEDO * LIGHT_COLOR * stepped_diffuse * ATTENUATION;
 	float highlight = pow(max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0), mix(18.0, 72.0, roughness));
 	SPECULAR_LIGHT += LIGHT_COLOR * highlight * specular_strength * ATTENUATION;
 }
