@@ -1,5 +1,22 @@
 # Tài nguyên hình ảnh VANITAS
 
+## Kiến trúc Blender
+
+- `models/temple_column.glb`: cột có rãnh dọc, chân/đầu cột nhiều lớp và đai
+  đồng; khoảng 5.308 tam giác trước khi Godot tạo LOD.
+- `models/sanctum_arch.glb`: cửa vòm gồm các khối đá ghép và viên khóa vòm;
+  khoảng 3.132 tam giác trước khi Godot tạo LOD.
+- Nguồn: `art_source/temple_architecture.blend`, gồm hai scene riêng. Model
+  được dựng mới trong Blender 5.3.1 bằng `tools/build_architecture.py`, không
+  lấy model từ game tham khảo hoặc thêm thư viện ngoài.
+- `scripts/import_architecture.gd` dùng EditorScenePostImport để gán vật liệu
+  `CarvedStone` sang `limestone.tres`, `Masonry` sang `stone.tres`. Đồng giữ
+  vật liệu PBR xuất từ Blender.
+- Model chỉ thay hình ảnh; các khối CSG cũ được ẩn và tiếp tục làm va chạm.
+  `tests/architecture_test.gd` so sánh các điểm tiếp xúc đã ghi từ bản cũ.
+
+## Ảnh raster
+
 Bốn ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
 không dùng hình ảnh trích từ reel tham khảo làm asset trong game.
 Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.

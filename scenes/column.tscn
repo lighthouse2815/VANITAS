@@ -1,44 +1,50 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/limestone.tres" id="1_stone"]
+[ext_resource type="PackedScene" path="res://assets/models/temple_column.glb" id="2_model"]
 
 [sub_resource type="StandardMaterial3D" id="Material_band"]
 albedo_color = Color(0.32, 0.28, 0.21, 1)
 metallic = 0.5
 roughness = 0.7
 
-[node name="Column" type="CSGBox3D"]
+[node name="Column" type="Node3D"]
+
+[node name="Collision" type="CSGBox3D" parent="."]
+visible = false
 size = Vector3(1.1, 0.25, 1.1)
 use_collision = true
 material = ExtResource("1_stone")
 
-[node name="Plinth" type="CSGBox3D" parent="."]
+[node name="Plinth" type="CSGBox3D" parent="Collision"]
 position = Vector3(0, 0.22, 0)
 size = Vector3(0.9, 0.25, 0.9)
 material = ExtResource("1_stone")
 
-[node name="Shaft" type="CSGCylinder3D" parent="."]
+[node name="Shaft" type="CSGCylinder3D" parent="Collision"]
 position = Vector3(0, 1.75, 0)
 radius = 0.38
 height = 2.85
 sides = 12
 material = ExtResource("1_stone")
 
-[node name="LowerBand" type="CSGCylinder3D" parent="."]
+[node name="LowerBand" type="CSGCylinder3D" parent="Collision"]
 position = Vector3(0, 0.5, 0)
 radius = 0.43
 height = 0.13
 sides = 12
 material = SubResource("Material_band")
 
-[node name="UpperBand" type="CSGCylinder3D" parent="."]
+[node name="UpperBand" type="CSGCylinder3D" parent="Collision"]
 position = Vector3(0, 3, 0)
 radius = 0.43
 height = 0.13
 sides = 12
 material = SubResource("Material_band")
 
-[node name="Capital" type="CSGBox3D" parent="."]
+[node name="Capital" type="CSGBox3D" parent="Collision"]
 position = Vector3(0, 3.3, 0)
 size = Vector3(1, 0.28, 1)
 material = ExtResource("1_stone")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

@@ -108,6 +108,9 @@ tường, chân không trượt hoặc nổi khỏi sàn, vật cản không che
   hạn camera và đường nhìn tới nhân vật ở các vị trí đại diện.
 - Đã thêm tương tác E ở đài lửa: có gợi ý trong phạm vi, phản hồi bằng
   thay đổi ánh sáng và chuyển động của đốm lửa; trạng thái giữ trong phiên chơi.
+- Cột và cửa vòm đã thay bằng model dựng trong Blender: rãnh dọc, lớp chân
+  và đầu cột, đai đồng, các khối đá ghép và khóa vòm. File `.blend` được giữ
+  cùng script dựng lại; Godot dùng `.glb` và vật liệu đá chung của dự án.
 
 ## Phạm vi và điều còn chưa xác minh
 

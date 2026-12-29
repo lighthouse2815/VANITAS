@@ -49,6 +49,7 @@ Chạy kiểm tra tự động:
 ```bash
 godot --headless --path . --fixed-fps 60 --script res://tests/smoke_test.gd
 godot --headless --path . --fixed-fps 60 --script res://tests/combat_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/architecture_test.gd
 ```
 
 Chạy màn chính không giao diện rồi tự thoát sau 120 frame:
@@ -60,6 +61,28 @@ godot --headless --path . --quit-after 120
 Để xem hình ảnh và chơi thử, chạy game bình thường bằng lệnh đầu tiên.
 Chỉ cần export template khi đóng gói game.
 
+## Chỉnh kiến trúc bằng Blender
+
+Mở `art_source/temple_architecture.blend` trong Blender: scene **Temple column**
+chứa cột đá có rãnh dọc; scene **Sanctum arch** chứa cửa vòm ghép đá.
+Game dùng hai file `.glb` trong `assets/models/`, không cần mở Blender khi chạy.
+
+Dựng lại model từ script bằng Blender 5.3.1 đã có trên máy:
+
+```bash
+blender --background --factory-startup --python-exit-code 1 --python tools/build_architecture.py
+godot --headless --editor --path . --import
+```
+
+Lệnh này dựng lại cả `.blend` và hai `.glb` từ script. Nếu sửa file `.blend`
+trực tiếp, xuất riêng từng scene sang `.glb` tương ứng với **Active Scene**
+và **Selected Objects**. Giữ tên vật liệu `CarvedStone`, `Masonry`, `AgedBronze`
+để Godot áp lại vật liệu dùng chung khi import.
+
+Thư mục `art_source/` có `.gdignore` để Godot không tự nhập file `.blend`.
+Các khối CSG trong scene cột/cửa vòm được ẩn và giữ làm va chạm; phần hiển thị
+dùng model `.glb`.
+
 ## Cấu trúc
 
 - `scenes/main.tscn`: căn phòng, camera, ánh sáng và giao diện.
@@ -69,12 +92,17 @@ Chỉ cần export template khi đóng gói game.
 - `scenes/archway.tscn`: khung cửa vòm của hậu điện.
 - `assets/characters/`: sprite sheet và animation nhân vật.
 - `assets/materials/`: texture đá và vật liệu dùng chung.
+- `assets/models/`: cột và cửa vòm `.glb` xuất từ Blender.
+- `art_source/temple_architecture.blend`: nguồn kiến trúc chỉnh sửa được.
+- `tools/build_architecture.py`: dựng và xuất model qua Blender CLI.
 - `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.
 - `docs/STYLE_GUIDE.md`: quan sát từ video Ash of Light và hướng chỉnh hình ảnh.
 - `scripts/player.gd`: di chuyển theo camera, animation và vùng sát thương của đòn chém.
 - `scripts/enemy.gd`: máu, phản hồi trúng đòn và loại bỏ quái khi chết.
+- `scripts/import_architecture.gd`: gán vật liệu Godot cho model sau khi import.
 - `scripts/main.gd`: camera, tương tác đài lửa, đặt lại nhân vật và thoát game.
 - `tests/smoke_test.gd`: kiểm tra di chuyển, animation, camera, va chạm và thao tác đặt lại.
 - `tests/combat_test.gd`: kiểm tra chuột trái, tầm đánh, hướng chém, vật cản, hồi đòn và quái chết.
+- `tests/architecture_test.gd`: kiểm tra tỷ lệ model, vật liệu và va chạm kiến trúc.
 
 Giữ các file `.uid` trong Git; thư mục cache `.godot/` được bỏ qua.
