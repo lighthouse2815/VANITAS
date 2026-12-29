@@ -17,7 +17,7 @@ color_ramp = SubResource("colors")
 
 [resource]
 albedo_texture = SubResource("texture")
-roughness = 0.95
+roughness = 0.82
 uv1_scale = Vector3(0.3, 0.3, 0.3)
 uv1_triplanar = true
 uv1_world_triplanar = true
