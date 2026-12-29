@@ -63,6 +63,12 @@ nổi trên nền xanh tối và từng chậu lửa nhấp nháy lệch pha. Xe
 [cấu hình ánh sáng](docs/LIGHTING.md) và ảnh runtime trong tài liệu.
 Các căn nhà/quầy chợ hiện là cảnh quan có va chạm, chưa có nội thất hay mua bán.
 
+Mặt tiền các căn nhà hướng về camera. Ngoài phố là địa hình liền khối với
+vách đá xám, dãy núi phía bắc, rừng và đường mòn vòng phía tây, suối/thác
+cùng cầu vườn phía đông, đường nam dẫn vào đồi cây. Nền và tường biên chữ
+nhật đã được thay bằng địa hình, bờ dốc và mặt nước xa; camera theo được
+nhân vật ra ngoại vi. Xem [bố cục map và ảnh runtime](docs/NATURAL_CITY_MAP.md).
+
 Lối vào đền nối liền với đại sảnh, có sàn đá, trụ cổng, cửa vòm, mộ đá và chậu lửa
 có va chạm. Camera phối cảnh bám mượt theo nhân vật, giữ góc nhìn theo trục
 phòng và giới hạn vị trí ở gần các biên. Nhấn hai phím hướng để đi chéo;

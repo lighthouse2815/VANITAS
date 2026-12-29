@@ -8,6 +8,18 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 resources = []
 nodes = []
+terrain_layout = json.loads((ROOT / "art_source/natural_city_geometry.json").read_text())
+
+
+def ground_height(x, z):
+    step = terrain_layout["sample_step"]
+    samples = terrain_layout["height_samples"]
+    ix = max(0, min(len(samples) - 1.001, (x + 150) / step))
+    iz = max(0, min(len(samples) - 1.001, (z + 150) / step))
+    i, j = int(ix), int(iz)
+    a = samples[j][i] * (1 - ix + i) + samples[j][i + 1] * (ix - i)
+    b = samples[j + 1][i] * (1 - ix + i) + samples[j + 1][i + 1] * (ix - i)
+    return round(a * (1 - iz + j) + b * (iz - j), 4)
 
 
 def external(kind, path, identity):
@@ -61,8 +73,8 @@ def balustrade(name, x, z, length, y=0, along_x=True):
     node("Shape", "CollisionShape3D", name + "Body", f'shape = SubResource("{shape}")\n')
 
 
-def bridge(name, x, z):
-    model(name, "canal_bridge", x, z)
+def bridge(name, x, z, rotation=0):
+    model(name, "canal_bridge", x, z, rotation)
     node("Body", "StaticBody3D", name)
     for index in range(14):
         z0 = -3.5 + index * 0.5
@@ -88,6 +100,7 @@ def bridge(name, x, z):
 
 external("Script", "scripts/city.gd", "city")
 external("Script", "scripts/city_lighting.gd", "lighting")
+external("Script", "scripts/city_forest.gd", "forest")
 external("Script", "scripts/game_camera.gd", "game_camera")
 external("PackedScene", "scenes/player.tscn", "player")
 external("PackedScene", "scenes/brazier.tscn", "brazier")
@@ -96,22 +109,16 @@ external("Material", "assets/materials/terraced/stone.tres", "stone_material")
 external("Material", "assets/materials/court/cobbles.tres", "road_material")
 external("Material", "assets/materials/court/flagstones.tres", "plaza_material")
 external("PackedScene", "assets/models/city/cathedral_court.glb", "cathedral_court")
-external("Shader", "assets/shaders/court_waterfall.gdshader", "court_waterfall_shader")
+external("PackedScene", "assets/models/city/natural_city_terrain.glb", "natural_terrain")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
-external("Shader", "assets/shaders/hd2d_surface.gdshader", "hd2d_shader")
 external("Shader", "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
-for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "coconut_palm", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
+for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
 for asset in ["canal_townhouse", "canal_bridge", "terrace_stairs", "ornate_lamp", "terrace_rail"]:
     external("PackedScene", f"assets/models/city/terraced/{asset}.glb", asset)
 
-resource("FastNoiseLite", "grass_noise", 'seed = 2815\nfrequency = 0.035\nfractal_octaves = 2\n')
-resource("Gradient", "grass_colors", 'colors = PackedColorArray(0.14, 0.2, 0.075, 1, 0.25, 0.31, 0.12, 1)\n')
-resource("NoiseTexture2D", "grass_texture", 'width = 256\nheight = 256\nseamless = true\nnoise = SubResource("grass_noise")\ncolor_ramp = SubResource("grass_colors")\n')
-resource("ShaderMaterial", "grass", 'shader = ExtResource("hd2d_shader")\nshader_parameter/albedo_texture = SubResource("grass_texture")\nshader_parameter/albedo_tint = Color(0.82, 0.92, 0.72, 1)\nshader_parameter/texture_scale = 0.52\nshader_parameter/pixels_per_tile = 36.0\nshader_parameter/color_levels = 8.0\nshader_parameter/roughness = 0.86\nshader_parameter/specular_strength = 0.06\nshader_parameter/pattern_mode = 3\n')
 resource("TorusMesh", "plaza_border", 'inner_radius = 3.15\nouter_radius = 3.28\nrings = 64\nring_segments = 8\nmaterial = ExtResource("stone_material")\n')
 resource("ShaderMaterial", "water", 'shader = ExtResource("water_shader")\n')
-resource("PlaneMesh", "canal_mesh", 'size = Vector2(100, 5)\nmaterial = SubResource("water")\n')
 resource("CylinderMesh", "fountain_water", 'top_radius = 1.8\nbottom_radius = 1.8\nheight = 0.025\nradial_segments = 48\nmaterial = SubResource("water")\n')
 resource("StandardMaterial3D", "droplet", 'shading_mode = 0\nalbedo_color = Color(0.46, 0.7, 0.72, 1)\n')
 resource("SphereMesh", "drop", 'radius = 0.035\nheight = 0.1\nradial_segments = 6\nrings = 3\nmaterial = SubResource("droplet")\n')
@@ -128,8 +135,8 @@ tonemap_mode = 2
 reflected_light_source = 1
 fog_enabled = true
 fog_mode = 1
-fog_depth_begin = 38.0
-fog_depth_end = 96.0
+fog_depth_begin = 85.0
+fog_depth_end = 200.0
 fog_light_color = Color(0.32, 0.42, 0.62, 1)
 glow_enabled = true
 glow_intensity = 0.55
@@ -158,12 +165,10 @@ node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResou
 node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.78, 0.52, 1)\nlight_energy = 0.86\nshadow_enabled = true\nshadow_opacity = 0.68\nshadow_blur = 1.8\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
 node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-25, 0, 0)\n')
-node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 32.5)\ncurrent = true\nfov = 18.0\nfar = 160.0\nscript = ExtResource("game_camera")\n')
+node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 32.5)\ncurrent = true\nfov = 18.0\nfar = 340.0\nscript = ExtResource("game_camera")\n')
 
-box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", collision=True)
-box("SouthGround", "0, -0.3, 27.25", "76, 0.6, 21.5", collision=True)
-box("DistantGround", "0, -2.3, 0", "180, 0.3, 150", "grass")
-box("CanalBed", "0, -2.1, 14", "100, 0.2, 5", "stone")
+model("NaturalLandscape", "natural_terrain", 0, 0)
+node("Forest", "Node3D", "NaturalLandscape", 'script = ExtResource("forest")\n')
 box("NorthAvenue", "0, 0.02, -8.75", "6.5, 0.04, 40.5", "road", collision=True)
 box("SouthAvenue", "0, 0.02, 27", "6.5, 0.04, 21", "road", collision=True)
 box("MarketStreet", "0, 0.025, 5", "63, 0.05, 5.5", "road", collision=True)
@@ -171,16 +176,14 @@ box("CanalPromenadeNorth", "0, 0.025, 9.9", "63, 0.05, 3.1", "road", collision=T
 box("CanalPromenadeSouth", "0, 0.025, 18.1", "63, 0.05, 3.1", "road", collision=True)
 node("Plaza", "CSGCylinder3D", ".", 'position = Vector3(0, 0.04, -1)\nradius = 10.5\nheight = 0.08\nsides = 64\nuse_collision = true\nmaterial = ExtResource("plaza_material")\n')
 node("PlazaBorder", "MeshInstance3D", ".", 'position = Vector3(0, 0.11, -1)\nmesh = SubResource("plaza_border")\n')
-node("Canal", "MeshInstance3D", ".", 'position = Vector3(0, -0.8, 14)\nmesh = SubResource("canal_mesh")\ncast_shadow = 0\n')
 for name, x in [("MainBridge", 0), ("WestBridge", -23)]:
     bridge(name, x, 14)
+bridge("EastGardenBridge", 39, 2, 90)
 for z in [11.4, 16.6]:
     for index, (x, width) in enumerate([(-30, 7), (-11.5, 16), (18, 29)]):
         box(f"CanalBank{z}_{index}", f"{x}, 0.08, {z}", f"{width}, 0.16, 0.35", "stone", collision=True)
         box(f"CanalQuay{z}_{index}", f"{x}, -0.6, {z}", f"{width}, 1.2, 0.45", "paving")
         balustrade(f"CanalRailing{z}_{index}", x, z, width)
-for x in [-33, 33]:box("CityWall" + str(x), f"{x}, 1.1, 0", "0.8, 2.2, 75", "paving", collision=True)
-for z in [-34, 37]:box("CityEnd" + str(z), f"0, 1.1, {z}", "67, 2.2, 0.8", "paving", collision=True)
 
 model("Fountain", "city_fountain", 0, -1, collision=(4.3, 0.9, 4.3))
 node("Water", "MeshInstance3D", "Fountain", 'position = Vector3(0, 0.47, 0)\nmesh = SubResource("fountain_water")\n')
@@ -237,11 +240,12 @@ for index, stair in enumerate(layout["stairs"]):
     approach = f"CourtApproach{index}"
     node(approach, "Node3D")
     node("Body", "StaticBody3D", approach)
-    run = 8 * 3.6 * 0.8
-    north_z, south_z = -15.04, 8.0
+    # Meet the landing's southern edge, rather than ending behind its riser.
+    north_z, south_z = court_z + bottom[2] + 0.55 + 1.7 / 2, 8.0
+    run = south_z - north_z
     for flight in range(8):
         node(f"Flight{flight}", None, approach,
-             f'position = Vector3({top[0]}, {flight * 1.5}, {south_z - (flight + 0.5) * run / 8})\nscale = Vector3(0.4, {1.5 / 1.08}, 0.8)\n', "terrace_stairs")
+             f'position = Vector3({top[0]}, {flight * 1.5}, {south_z - (flight + 0.5) * run / 8})\nscale = Vector3(0.4, {1.5 / 1.08}, {run / (8 * 3.6)})\n', "terrace_stairs")
     for side in (0, -1, 1):
         x = top[0] + side * 3.61 * 0.4
         half_width = 1.28 if side == 0 else 0.15
@@ -259,13 +263,8 @@ for x in [-8.8, -5.2, 5.2, 8.8]:
     model("CourtTree" + str(x), "cypress", x, -22.0, collision=(1.2, 2, 1.2), y=court_height)
 for x in [-3.9, 3.9]:
     node("CourtFire" + str(x), None, ".", f'position = Vector3({x}, {court_height}, -23.0)\n', "brazier")
-# Existing water shader supplies the headwater; the waterfall uses the approved shader.
-resource("PlaneMesh", "court_headwater_mesh", 'size = Vector2(3, 3.7)\nmaterial = SubResource("water")\n')
-node("CourtHeadwater", "MeshInstance3D", ".", f'position = Vector3(14.2, {court_height + 0.04}, -12.55)\nmesh = SubResource("court_headwater_mesh")\ncast_shadow = 0\n')
-resource("ShaderMaterial", "court_falling_water", 'shader = ExtResource("court_waterfall_shader")\n')
-resource("QuadMesh", "court_waterfall_mesh", 'size = Vector2(2.4, 15)\nmaterial = SubResource("court_falling_water")\n')
-node("CourtWaterfall", "MeshInstance3D", ".", f'position = Vector3(14.2, {court_height - 7.47}, -10.68)\nmesh = SubResource("court_waterfall_mesh")\ncast_shadow = 0\n')
-node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.4, -10.3)\namount = 36\nlifetime = 1.8\npreprocess = 1.8\nemission_shape = 1\nemission_box_extents = Vector3(1.4, 0.15, 0.55)\nmesh = SubResource("drop")\ndirection = Vector3(0, 1, 0)\nspread = 55.0\ngravity = Vector3(0, -0.5, 0)\ninitial_velocity_min = 0.35\ninitial_velocity_max = 0.85\ncast_shadow = 0\n')
+# The continuous landscape supplies the stream and waterfall geometry.
+node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.2, -9.6)\namount = 36\nlifetime = 1.8\npreprocess = 1.8\nemission_shape = 1\nemission_box_extents = Vector3(1.4, 0.15, 0.55)\nmesh = SubResource("drop")\ndirection = Vector3(0, 1, 0)\nspread = 55.0\ngravity = Vector3(0, -0.5, 0)\ninitial_velocity_min = 0.35\ninitial_velocity_max = 0.85\ncast_shadow = 0\n')
 node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
 
@@ -281,18 +280,22 @@ for side, x, rotation in [("West", -15, 0), ("East", 15, 0)]:
                  'position = Vector3(1.45, 3.3, 2.4)\nlight_color = Color(1, 0.48, 0.16, 1)\nlight_energy = 0.0\nomni_range = 4.0\nomni_attenuation = 1.5\n')
             nodes[-1] = nodes[-1].replace('type="OmniLight3D"', 'type="OmniLight3D" groups=["city_window_lights"]')
         else:
-            model(side + "House" + str(index), kind, x * (1.3 if index == 0 else 1.0), z, rotation, (5.2, 4, 4.4))
+            house_x, house_z = x * (1.3 if index == 0 else 1.0), z
+            if side == "East" and index == 0:
+                house_x, house_z = 25, -1
+            model(side + "House" + str(index), kind, house_x, house_z, rotation, (5.2, 4, 4.4))
         box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2", material="road", collision=True)
     for index, z in enumerate([-12, 1, 24, 33]):
-        model(side + "OuterHouse" + str(index), "cottage" if index % 2 else "townhouse", x * 1.75, z, rotation, (5.2, 4, 4.4))
+        house_x, house_z = x * 1.75, z
+        if side == "East" and index == 1:
+            house_x, house_z = 28, 7
+        model(side + "OuterHouse" + str(index), "cottage" if index % 2 else "townhouse", house_x, house_z, rotation, (5.2, 4, 4.4))
 for index, (x, z) in enumerate([(-6.5, 1.4), (6.5, 1.4), (-6.5, -6.5), (6.5, -6.5)]):
     model("Market" + str(index), "market_stall", x, z, collision=(2.6, 1.8, 1.6))
 for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-14, 21), (14, 21), (-23, 8), (23, 8), (-23, 20), (23, 20),(-23,-20),(23,-20)]):
-    model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2))
+    model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2), y=ground_height(x, z))
 for index, (x, z) in enumerate([(-19, -5), (19, -5), (-17, 8), (17, 8), (-23, -23), (23, -23)]):
-    model("Broadleaf" + str(index), "broadleaf_tree", x, z, rotation=index * 73, collision=(1.55, 2, 1.55))
-for index, (x, z) in enumerate([(-27, -27), (27, -27), (-27, 27), (27, 27)]):
-    model("Palm" + str(index), "coconut_palm", x, z, rotation=index * 71, collision=(1.2, 5.2, 1.2))
+    model("Broadleaf" + str(index), "broadleaf_tree", x, z, rotation=index * 73, collision=(1.55, 2, 1.55), y=ground_height(x, z))
 for index, (x, z) in enumerate([(-4, -1), (4, -1), (-5.5, -8), (5.5, -8), (-5.5, 9.2), (5.5, 9.2)]):
     model("Flowers" + str(index), "stone_planter", x, z, collision=(1.5, 0.5, 1.5))
 for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-5, -9), (5, -9), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (22, 8), (-22, 20), (22, 20), (-2.75, 14), (2.75, 14)]):

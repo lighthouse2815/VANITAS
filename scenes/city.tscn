@@ -1,8 +1,10 @@
-[gd_scene load_steps=423 format=3]
+[gd_scene load_steps=438 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
 [ext_resource type="Script" path="res://scripts/city_lighting.gd" id="lighting"]
+
+[ext_resource type="Script" path="res://scripts/city_forest.gd" id="forest"]
 
 [ext_resource type="Script" path="res://scripts/game_camera.gd" id="game_camera"]
 
@@ -20,11 +22,9 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/city/cathedral_court.glb" id="cathedral_court"]
 
-[ext_resource type="Shader" path="res://assets/shaders/court_waterfall.gdshader" id="court_waterfall_shader"]
+[ext_resource type="PackedScene" path="res://assets/models/city/natural_city_terrain.glb" id="natural_terrain"]
 
 [ext_resource type="Shader" path="res://assets/shaders/canal_water.gdshader" id="water_shader"]
-
-[ext_resource type="Shader" path="res://assets/shaders/hd2d_surface.gdshader" id="hd2d_shader"]
 
 [ext_resource type="Shader" path="res://assets/shaders/hd2d_post.gdshader" id="hd2d_post_shader"]
 
@@ -37,8 +37,6 @@
 [ext_resource type="PackedScene" path="res://assets/models/city/market_stall.glb" id="market_stall"]
 
 [ext_resource type="PackedScene" path="res://assets/models/city/cypress.glb" id="cypress"]
-
-[ext_resource type="PackedScene" path="res://assets/models/city/coconut_palm.glb" id="coconut_palm"]
 
 [ext_resource type="PackedScene" path="res://assets/models/city/city_fountain.glb" id="city_fountain"]
 
@@ -58,36 +56,6 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/city/terraced/terrace_rail.glb" id="terrace_rail"]
 
-[sub_resource type="FastNoiseLite" id="grass_noise"]
-seed = 2815
-frequency = 0.035
-fractal_octaves = 2
-
-
-[sub_resource type="Gradient" id="grass_colors"]
-colors = PackedColorArray(0.14, 0.2, 0.075, 1, 0.25, 0.31, 0.12, 1)
-
-
-[sub_resource type="NoiseTexture2D" id="grass_texture"]
-width = 256
-height = 256
-seamless = true
-noise = SubResource("grass_noise")
-color_ramp = SubResource("grass_colors")
-
-
-[sub_resource type="ShaderMaterial" id="grass"]
-shader = ExtResource("hd2d_shader")
-shader_parameter/albedo_texture = SubResource("grass_texture")
-shader_parameter/albedo_tint = Color(0.82, 0.92, 0.72, 1)
-shader_parameter/texture_scale = 0.52
-shader_parameter/pixels_per_tile = 36.0
-shader_parameter/color_levels = 8.0
-shader_parameter/roughness = 0.86
-shader_parameter/specular_strength = 0.06
-shader_parameter/pattern_mode = 3
-
-
 [sub_resource type="TorusMesh" id="plaza_border"]
 inner_radius = 3.15
 outer_radius = 3.28
@@ -98,11 +66,6 @@ material = ExtResource("stone_material")
 
 [sub_resource type="ShaderMaterial" id="water"]
 shader = ExtResource("water_shader")
-
-
-[sub_resource type="PlaneMesh" id="canal_mesh"]
-size = Vector2(100, 5)
-material = SubResource("water")
 
 
 [sub_resource type="CylinderMesh" id="fountain_water"]
@@ -145,8 +108,8 @@ tonemap_mode = 2
 reflected_light_source = 1
 fog_enabled = true
 fog_mode = 1
-fog_depth_begin = 38.0
-fog_depth_end = 96.0
+fog_depth_begin = 85.0
+fog_depth_end = 200.0
 fog_light_color = Color(0.32, 0.42, 0.62, 1)
 glow_enabled = true
 glow_intensity = 0.55
@@ -398,6 +361,118 @@ points = PackedVector3Array(-3.500000, 0.318571, 3.000000, -3.500000, 0.078571, 
 
 
 [sub_resource type="BoxShape3D" id="WestBridge_rail_13"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_0"]
+points = PackedVector3Array(-3.500000, 0.040000, -3.500000, -3.500000, -0.200000, -3.500000, -3.500000, 0.318571, -3.000000, -3.500000, 0.078571, -3.000000, 3.500000, 0.040000, -3.500000, 3.500000, -0.200000, -3.500000, 3.500000, 0.318571, -3.000000, 3.500000, 0.078571, -3.000000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_0"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_1"]
+points = PackedVector3Array(-3.500000, 0.318571, -3.000000, -3.500000, 0.078571, -3.000000, -3.500000, 0.554286, -2.500000, -3.500000, 0.314286, -2.500000, 3.500000, 0.318571, -3.000000, 3.500000, 0.078571, -3.000000, 3.500000, 0.554286, -2.500000, 3.500000, 0.314286, -2.500000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_1"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_2"]
+points = PackedVector3Array(-3.500000, 0.554286, -2.500000, -3.500000, 0.314286, -2.500000, -3.500000, 0.747143, -2.000000, -3.500000, 0.507143, -2.000000, 3.500000, 0.554286, -2.500000, 3.500000, 0.314286, -2.500000, 3.500000, 0.747143, -2.000000, 3.500000, 0.507143, -2.000000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_2"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_3"]
+points = PackedVector3Array(-3.500000, 0.747143, -2.000000, -3.500000, 0.507143, -2.000000, -3.500000, 0.897143, -1.500000, -3.500000, 0.657143, -1.500000, 3.500000, 0.747143, -2.000000, 3.500000, 0.507143, -2.000000, 3.500000, 0.897143, -1.500000, 3.500000, 0.657143, -1.500000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_3"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_4"]
+points = PackedVector3Array(-3.500000, 0.897143, -1.500000, -3.500000, 0.657143, -1.500000, -3.500000, 1.004286, -1.000000, -3.500000, 0.764286, -1.000000, 3.500000, 0.897143, -1.500000, 3.500000, 0.657143, -1.500000, 3.500000, 1.004286, -1.000000, 3.500000, 0.764286, -1.000000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_4"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_5"]
+points = PackedVector3Array(-3.500000, 1.004286, -1.000000, -3.500000, 0.764286, -1.000000, -3.500000, 1.068571, -0.500000, -3.500000, 0.828571, -0.500000, 3.500000, 1.004286, -1.000000, 3.500000, 0.764286, -1.000000, 3.500000, 1.068571, -0.500000, 3.500000, 0.828571, -0.500000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_5"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_6"]
+points = PackedVector3Array(-3.500000, 1.068571, -0.500000, -3.500000, 0.828571, -0.500000, -3.500000, 1.090000, 0.000000, -3.500000, 0.850000, 0.000000, 3.500000, 1.068571, -0.500000, 3.500000, 0.828571, -0.500000, 3.500000, 1.090000, 0.000000, 3.500000, 0.850000, 0.000000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_6"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_7"]
+points = PackedVector3Array(-3.500000, 1.090000, 0.000000, -3.500000, 0.850000, 0.000000, -3.500000, 1.068571, 0.500000, -3.500000, 0.828571, 0.500000, 3.500000, 1.090000, 0.000000, 3.500000, 0.850000, 0.000000, 3.500000, 1.068571, 0.500000, 3.500000, 0.828571, 0.500000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_7"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_8"]
+points = PackedVector3Array(-3.500000, 1.068571, 0.500000, -3.500000, 0.828571, 0.500000, -3.500000, 1.004286, 1.000000, -3.500000, 0.764286, 1.000000, 3.500000, 1.068571, 0.500000, 3.500000, 0.828571, 0.500000, 3.500000, 1.004286, 1.000000, 3.500000, 0.764286, 1.000000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_8"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_9"]
+points = PackedVector3Array(-3.500000, 1.004286, 1.000000, -3.500000, 0.764286, 1.000000, -3.500000, 0.897143, 1.500000, -3.500000, 0.657143, 1.500000, 3.500000, 1.004286, 1.000000, 3.500000, 0.764286, 1.000000, 3.500000, 0.897143, 1.500000, 3.500000, 0.657143, 1.500000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_9"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_10"]
+points = PackedVector3Array(-3.500000, 0.897143, 1.500000, -3.500000, 0.657143, 1.500000, -3.500000, 0.747143, 2.000000, -3.500000, 0.507143, 2.000000, 3.500000, 0.897143, 1.500000, 3.500000, 0.657143, 1.500000, 3.500000, 0.747143, 2.000000, 3.500000, 0.507143, 2.000000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_10"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_11"]
+points = PackedVector3Array(-3.500000, 0.747143, 2.000000, -3.500000, 0.507143, 2.000000, -3.500000, 0.554286, 2.500000, -3.500000, 0.314286, 2.500000, 3.500000, 0.747143, 2.000000, 3.500000, 0.507143, 2.000000, 3.500000, 0.554286, 2.500000, 3.500000, 0.314286, 2.500000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_11"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_12"]
+points = PackedVector3Array(-3.500000, 0.554286, 2.500000, -3.500000, 0.314286, 2.500000, -3.500000, 0.318571, 3.000000, -3.500000, 0.078571, 3.000000, 3.500000, 0.554286, 2.500000, 3.500000, 0.314286, 2.500000, 3.500000, 0.318571, 3.000000, 3.500000, 0.078571, 3.000000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_12"]
+size = Vector3(0.42, 1.3, 0.52)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="EastGardenBridge_deck_13"]
+points = PackedVector3Array(-3.500000, 0.318571, 3.000000, -3.500000, 0.078571, 3.000000, -3.500000, 0.040000, 3.500000, -3.500000, -0.200000, 3.500000, 3.500000, 0.318571, 3.000000, 3.500000, 0.078571, 3.000000, 3.500000, 0.040000, 3.500000, 3.500000, -0.200000, 3.500000)
+
+
+[sub_resource type="BoxShape3D" id="EastGardenBridge_rail_13"]
 size = Vector3(0.42, 1.3, 0.52)
 
 
@@ -1362,15 +1437,15 @@ size = Vector3(3.3, 0.24, 1.7)
 
 
 [sub_resource type="ConvexPolygonShape3D" id="court_approach_0_0"]
-points = PackedVector3Array(-11.380000, -0.350000, 8.000000, -11.380000, 0.000000, 8.000000, -11.380000, 11.650000, -15.040000, -11.380000, 12.000000, -15.040000, -8.820000, -0.350000, 8.000000, -8.820000, 0.000000, 8.000000, -8.820000, 11.650000, -15.040000, -8.820000, 12.000000, -15.040000)
+points = PackedVector3Array(-11.380000, -0.350000, 8.000000, -11.380000, 0.000000, 8.000000, -11.380000, 11.650000, -13.750000, -11.380000, 12.000000, -13.750000, -8.820000, -0.350000, 8.000000, -8.820000, 0.000000, 8.000000, -8.820000, 11.650000, -13.750000, -8.820000, 12.000000, -13.750000)
 
 
 [sub_resource type="ConvexPolygonShape3D" id="court_approach_0_m1"]
-points = PackedVector3Array(-11.694000, 0.000000, 8.000000, -11.694000, 1.850000, 8.000000, -11.694000, 12.000000, -15.040000, -11.694000, 13.850000, -15.040000, -11.394000, 0.000000, 8.000000, -11.394000, 1.850000, 8.000000, -11.394000, 12.000000, -15.040000, -11.394000, 13.850000, -15.040000)
+points = PackedVector3Array(-11.694000, 0.000000, 8.000000, -11.694000, 1.850000, 8.000000, -11.694000, 12.000000, -13.750000, -11.694000, 13.850000, -13.750000, -11.394000, 0.000000, 8.000000, -11.394000, 1.850000, 8.000000, -11.394000, 12.000000, -13.750000, -11.394000, 13.850000, -13.750000)
 
 
 [sub_resource type="ConvexPolygonShape3D" id="court_approach_0_1"]
-points = PackedVector3Array(-8.806000, 0.000000, 8.000000, -8.806000, 1.850000, 8.000000, -8.806000, 12.000000, -15.040000, -8.806000, 13.850000, -15.040000, -8.506000, 0.000000, 8.000000, -8.506000, 1.850000, 8.000000, -8.506000, 12.000000, -15.040000, -8.506000, 13.850000, -15.040000)
+points = PackedVector3Array(-8.806000, 0.000000, 8.000000, -8.806000, 1.850000, 8.000000, -8.806000, 12.000000, -13.750000, -8.806000, 13.850000, -13.750000, -8.506000, 0.000000, 8.000000, -8.506000, 1.850000, 8.000000, -8.506000, 12.000000, -13.750000, -8.506000, 13.850000, -13.750000)
 
 
 [sub_resource type="ConvexPolygonShape3D" id="court_side_ramp_1"]
@@ -1382,15 +1457,15 @@ size = Vector3(3.3, 0.24, 1.7)
 
 
 [sub_resource type="ConvexPolygonShape3D" id="court_approach_1_0"]
-points = PackedVector3Array(8.820000, -0.350000, 8.000000, 8.820000, 0.000000, 8.000000, 8.820000, 11.650000, -15.040000, 8.820000, 12.000000, -15.040000, 11.380000, -0.350000, 8.000000, 11.380000, 0.000000, 8.000000, 11.380000, 11.650000, -15.040000, 11.380000, 12.000000, -15.040000)
+points = PackedVector3Array(8.820000, -0.350000, 8.000000, 8.820000, 0.000000, 8.000000, 8.820000, 11.650000, -13.750000, 8.820000, 12.000000, -13.750000, 11.380000, -0.350000, 8.000000, 11.380000, 0.000000, 8.000000, 11.380000, 11.650000, -13.750000, 11.380000, 12.000000, -13.750000)
 
 
 [sub_resource type="ConvexPolygonShape3D" id="court_approach_1_m1"]
-points = PackedVector3Array(8.506000, 0.000000, 8.000000, 8.506000, 1.850000, 8.000000, 8.506000, 12.000000, -15.040000, 8.506000, 13.850000, -15.040000, 8.806000, 0.000000, 8.000000, 8.806000, 1.850000, 8.000000, 8.806000, 12.000000, -15.040000, 8.806000, 13.850000, -15.040000)
+points = PackedVector3Array(8.506000, 0.000000, 8.000000, 8.506000, 1.850000, 8.000000, 8.506000, 12.000000, -13.750000, 8.506000, 13.850000, -13.750000, 8.806000, 0.000000, 8.000000, 8.806000, 1.850000, 8.000000, 8.806000, 12.000000, -13.750000, 8.806000, 13.850000, -13.750000)
 
 
 [sub_resource type="ConvexPolygonShape3D" id="court_approach_1_1"]
-points = PackedVector3Array(11.394000, 0.000000, 8.000000, 11.394000, 1.850000, 8.000000, 11.394000, 12.000000, -15.040000, 11.394000, 13.850000, -15.040000, 11.694000, 0.000000, 8.000000, 11.694000, 1.850000, 8.000000, 11.694000, 12.000000, -15.040000, 11.694000, 13.850000, -15.040000)
+points = PackedVector3Array(11.394000, 0.000000, 8.000000, 11.394000, 1.850000, 8.000000, 11.394000, 12.000000, -13.750000, 11.394000, 13.850000, -13.750000, 11.694000, 0.000000, 8.000000, 11.694000, 1.850000, 8.000000, 11.694000, 12.000000, -13.750000, 11.694000, 13.850000, -13.750000)
 
 
 [sub_resource type="BoxShape3D" id="CourtTree_8_8_shape"]
@@ -1407,20 +1482,6 @@ size = Vector3(1.2, 2, 1.2)
 
 [sub_resource type="BoxShape3D" id="CourtTree8_8_shape"]
 size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="PlaneMesh" id="court_headwater_mesh"]
-size = Vector2(3, 3.7)
-material = SubResource("water")
-
-
-[sub_resource type="ShaderMaterial" id="court_falling_water"]
-shader = ExtResource("court_waterfall_shader")
-
-
-[sub_resource type="QuadMesh" id="court_waterfall_mesh"]
-size = Vector2(2.4, 15)
-material = SubResource("court_falling_water")
 
 
 [sub_resource type="BoxShape3D" id="WestHouse0_shape"]
@@ -1583,22 +1644,6 @@ size = Vector3(1.55, 2, 1.55)
 size = Vector3(1.55, 2, 1.55)
 
 
-[sub_resource type="BoxShape3D" id="Palm0_shape"]
-size = Vector3(1.2, 5.2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Palm1_shape"]
-size = Vector3(1.2, 5.2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Palm2_shape"]
-size = Vector3(1.2, 5.2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Palm3_shape"]
-size = Vector3(1.2, 5.2, 1.2)
-
-
 [sub_resource type="BoxShape3D" id="Flowers0_shape"]
 size = Vector3(1.5, 0.5, 1.5)
 
@@ -1724,36 +1769,20 @@ rotation_degrees = Vector3(-25, 0, 0)
 position = Vector3(0, 0, 32.5)
 current = true
 fov = 18.0
-far = 160.0
+far = 340.0
 script = ExtResource("game_camera")
 
 
-[node name="NorthGround" type="CSGBox3D" parent="."]
-position = Vector3(0, -0.3, -11.25)
-size = Vector3(76, 0.6, 45.5)
-use_collision = true
-material = ExtResource("paving_material")
+[node name="NaturalLandscape" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="SouthGround" type="CSGBox3D" parent="."]
-position = Vector3(0, -0.3, 27.25)
-size = Vector3(76, 0.6, 21.5)
-use_collision = true
-material = ExtResource("paving_material")
+[node name="Model" parent="NaturalLandscape" instance=ExtResource("natural_terrain")]
 
 
-[node name="DistantGround" type="CSGBox3D" parent="."]
-position = Vector3(0, -2.3, 0)
-size = Vector3(180, 0.3, 150)
-use_collision = false
-material = SubResource("grass")
-
-
-[node name="CanalBed" type="CSGBox3D" parent="."]
-position = Vector3(0, -2.1, 14)
-size = Vector3(100, 0.2, 5)
-use_collision = false
-material = ExtResource("stone_material")
+[node name="Forest" type="Node3D" parent="NaturalLandscape"]
+script = ExtResource("forest")
 
 
 [node name="NorthAvenue" type="CSGBox3D" parent="."]
@@ -1803,12 +1832,6 @@ material = ExtResource("plaza_material")
 [node name="PlazaBorder" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.11, -1)
 mesh = SubResource("plaza_border")
-
-
-[node name="Canal" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.8, 14)
-mesh = SubResource("canal_mesh")
-cast_shadow = 0
 
 
 [node name="MainBridge" type="Node3D" parent="."]
@@ -2223,6 +2246,213 @@ shape = SubResource("WestBridge_rail_13")
 [node name="Rail1_13" type="CollisionShape3D" parent="WestBridge/Body"]
 position = Vector3(3.22, 0.7992857142857143, 3.25)
 shape = SubResource("WestBridge_rail_13")
+
+
+[node name="EastGardenBridge" type="Node3D" parent="."]
+position = Vector3(39, 0, 2)
+rotation_degrees = Vector3(0, 90, 0)
+
+
+[node name="Model" parent="EastGardenBridge" instance=ExtResource("canal_bridge")]
+
+
+[node name="Body" type="StaticBody3D" parent="EastGardenBridge"]
+
+
+[node name="Deck0" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_0")
+
+
+[node name="Rail-1_0" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 0.7992857142857143, -3.25)
+shape = SubResource("EastGardenBridge_rail_0")
+
+
+[node name="Rail1_0" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 0.7992857142857143, -3.25)
+shape = SubResource("EastGardenBridge_rail_0")
+
+
+[node name="Deck1" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_1")
+
+
+[node name="Rail-1_1" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.0564285714285715, -2.75)
+shape = SubResource("EastGardenBridge_rail_1")
+
+
+[node name="Rail1_1" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.0564285714285715, -2.75)
+shape = SubResource("EastGardenBridge_rail_1")
+
+
+[node name="Deck2" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_2")
+
+
+[node name="Rail-1_2" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.270714285714286, -2.25)
+shape = SubResource("EastGardenBridge_rail_2")
+
+
+[node name="Rail1_2" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.270714285714286, -2.25)
+shape = SubResource("EastGardenBridge_rail_2")
+
+
+[node name="Deck3" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_3")
+
+
+[node name="Rail-1_3" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.4421428571428572, -1.75)
+shape = SubResource("EastGardenBridge_rail_3")
+
+
+[node name="Rail1_3" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.4421428571428572, -1.75)
+shape = SubResource("EastGardenBridge_rail_3")
+
+
+[node name="Deck4" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_4")
+
+
+[node name="Rail-1_4" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.5707142857142857, -1.25)
+shape = SubResource("EastGardenBridge_rail_4")
+
+
+[node name="Rail1_4" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.5707142857142857, -1.25)
+shape = SubResource("EastGardenBridge_rail_4")
+
+
+[node name="Deck5" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_5")
+
+
+[node name="Rail-1_5" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.6564285714285716, -0.75)
+shape = SubResource("EastGardenBridge_rail_5")
+
+
+[node name="Rail1_5" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.6564285714285716, -0.75)
+shape = SubResource("EastGardenBridge_rail_5")
+
+
+[node name="Deck6" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_6")
+
+
+[node name="Rail-1_6" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.6992857142857143, -0.25)
+shape = SubResource("EastGardenBridge_rail_6")
+
+
+[node name="Rail1_6" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.6992857142857143, -0.25)
+shape = SubResource("EastGardenBridge_rail_6")
+
+
+[node name="Deck7" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_7")
+
+
+[node name="Rail-1_7" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.6992857142857143, 0.25)
+shape = SubResource("EastGardenBridge_rail_7")
+
+
+[node name="Rail1_7" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.6992857142857143, 0.25)
+shape = SubResource("EastGardenBridge_rail_7")
+
+
+[node name="Deck8" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_8")
+
+
+[node name="Rail-1_8" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.6564285714285716, 0.75)
+shape = SubResource("EastGardenBridge_rail_8")
+
+
+[node name="Rail1_8" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.6564285714285716, 0.75)
+shape = SubResource("EastGardenBridge_rail_8")
+
+
+[node name="Deck9" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_9")
+
+
+[node name="Rail-1_9" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.5707142857142857, 1.25)
+shape = SubResource("EastGardenBridge_rail_9")
+
+
+[node name="Rail1_9" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.5707142857142857, 1.25)
+shape = SubResource("EastGardenBridge_rail_9")
+
+
+[node name="Deck10" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_10")
+
+
+[node name="Rail-1_10" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.4421428571428572, 1.75)
+shape = SubResource("EastGardenBridge_rail_10")
+
+
+[node name="Rail1_10" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.4421428571428572, 1.75)
+shape = SubResource("EastGardenBridge_rail_10")
+
+
+[node name="Deck11" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_11")
+
+
+[node name="Rail-1_11" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.270714285714286, 2.25)
+shape = SubResource("EastGardenBridge_rail_11")
+
+
+[node name="Rail1_11" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.270714285714286, 2.25)
+shape = SubResource("EastGardenBridge_rail_11")
+
+
+[node name="Deck12" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_12")
+
+
+[node name="Rail-1_12" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 1.0564285714285715, 2.75)
+shape = SubResource("EastGardenBridge_rail_12")
+
+
+[node name="Rail1_12" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 1.0564285714285715, 2.75)
+shape = SubResource("EastGardenBridge_rail_12")
+
+
+[node name="Deck13" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+shape = SubResource("EastGardenBridge_deck_13")
+
+
+[node name="Rail-1_13" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(-3.22, 0.7992857142857143, 3.25)
+shape = SubResource("EastGardenBridge_rail_13")
+
+
+[node name="Rail1_13" type="CollisionShape3D" parent="EastGardenBridge/Body"]
+position = Vector3(3.22, 0.7992857142857143, 3.25)
+shape = SubResource("EastGardenBridge_rail_13")
 
 
 [node name="CanalBank11.4_0" type="CSGBox3D" parent="."]
@@ -2679,34 +2909,6 @@ position = Vector3(18, 0.6, 16.6)
 
 [node name="Shape" type="CollisionShape3D" parent="CanalRailing16.6_2Body"]
 shape = SubResource("CanalRailing16_6_2_barrier")
-
-
-[node name="CityWall-33" type="CSGBox3D" parent="."]
-position = Vector3(-33, 1.1, 0)
-size = Vector3(0.8, 2.2, 75)
-use_collision = true
-material = ExtResource("paving_material")
-
-
-[node name="CityWall33" type="CSGBox3D" parent="."]
-position = Vector3(33, 1.1, 0)
-size = Vector3(0.8, 2.2, 75)
-use_collision = true
-material = ExtResource("paving_material")
-
-
-[node name="CityEnd-34" type="CSGBox3D" parent="."]
-position = Vector3(0, 1.1, -34)
-size = Vector3(67, 2.2, 0.8)
-use_collision = true
-material = ExtResource("paving_material")
-
-
-[node name="CityEnd37" type="CSGBox3D" parent="."]
-position = Vector3(0, 1.1, 37)
-size = Vector3(67, 2.2, 0.8)
-use_collision = true
-material = ExtResource("paving_material")
 
 
 [node name="Fountain" type="Node3D" parent="."]
@@ -4208,43 +4410,43 @@ shape = SubResource("court_landing_0")
 
 
 [node name="Flight0" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 0.0, 6.56)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 0.0, 6.640625)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight1" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 1.5, 3.6799999999999997)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 1.5, 3.921875)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight2" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 3.0, 0.7999999999999989)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 3.0, 1.203125)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight3" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 4.5, -2.080000000000002)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 4.5, -1.515625)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight4" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 6.0, -4.960000000000001)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 6.0, -4.234375)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight5" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 7.5, -7.840000000000002)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 7.5, -6.953125)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight6" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 9.0, -10.720000000000002)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 9.0, -9.671875)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight7" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
-position = Vector3(-10.1, 10.5, -13.600000000000001)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(-10.1, 10.5, -12.390625)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="court_approach_0_0" type="CollisionShape3D" parent="CourtApproach0/Body"]
@@ -4275,43 +4477,43 @@ shape = SubResource("court_landing_1")
 
 
 [node name="Flight0" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 0.0, 6.56)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 0.0, 6.640625)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight1" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 1.5, 3.6799999999999997)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 1.5, 3.921875)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight2" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 3.0, 0.7999999999999989)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 3.0, 1.203125)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight3" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 4.5, -2.080000000000002)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 4.5, -1.515625)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight4" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 6.0, -4.960000000000001)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 6.0, -4.234375)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight5" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 7.5, -7.840000000000002)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 7.5, -6.953125)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight6" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 9.0, -10.720000000000002)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 9.0, -9.671875)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="Flight7" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
-position = Vector3(10.1, 10.5, -13.600000000000001)
-scale = Vector3(0.4, 1.3888888888888888, 0.8)
+position = Vector3(10.1, 10.5, -12.390625)
+scale = Vector3(0.4, 1.3888888888888888, 0.7552083333333333)
 
 
 [node name="court_approach_1_0" type="CollisionShape3D" parent="CourtApproach1/Body"]
@@ -4398,20 +4600,8 @@ position = Vector3(-3.9, 13.08, -23.0)
 position = Vector3(3.9, 13.08, -23.0)
 
 
-[node name="CourtHeadwater" type="MeshInstance3D" parent="."]
-position = Vector3(14.2, 13.12, -12.55)
-mesh = SubResource("court_headwater_mesh")
-cast_shadow = 0
-
-
-[node name="CourtWaterfall" type="MeshInstance3D" parent="."]
-position = Vector3(14.2, 5.61, -10.68)
-mesh = SubResource("court_waterfall_mesh")
-cast_shadow = 0
-
-
 [node name="CourtSpray" type="CPUParticles3D" parent="."]
-position = Vector3(14.2, -0.4, -10.3)
+position = Vector3(14.2, -0.2, -9.6)
 amount = 36
 lifetime = 1.8
 preprocess = 1.8
@@ -4632,7 +4822,7 @@ shape = SubResource("WestOuterHouse3_shape")
 
 
 [node name="EastHouse0" type="Node3D" parent="."]
-position = Vector3(19.5, 0, -10)
+position = Vector3(25, 0, -1)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4779,7 +4969,7 @@ shape = SubResource("EastOuterHouse0_shape")
 
 
 [node name="EastOuterHouse1" type="Node3D" parent="."]
-position = Vector3(26.25, 0, 1)
+position = Vector3(28, 0, 7)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4891,7 +5081,7 @@ shape = SubResource("Market3_shape")
 
 
 [node name="Tree0" type="Node3D" parent="."]
-position = Vector3(-8, 0, 0)
+position = Vector3(-8, 0.0154, 0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4907,7 +5097,7 @@ shape = SubResource("Tree0_shape")
 
 
 [node name="Tree1" type="Node3D" parent="."]
-position = Vector3(8, 0, 0)
+position = Vector3(8, 0.016, 0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4923,7 +5113,7 @@ shape = SubResource("Tree1_shape")
 
 
 [node name="Tree2" type="Node3D" parent="."]
-position = Vector3(-7, 0, -12)
+position = Vector3(-7, 0.1284, -12)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4939,7 +5129,7 @@ shape = SubResource("Tree2_shape")
 
 
 [node name="Tree3" type="Node3D" parent="."]
-position = Vector3(7, 0, -12)
+position = Vector3(7, 0.1183, -12)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4955,7 +5145,7 @@ shape = SubResource("Tree3_shape")
 
 
 [node name="Tree4" type="Node3D" parent="."]
-position = Vector3(-14, 0, 21)
+position = Vector3(-14, 0.0001, 21)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4971,7 +5161,7 @@ shape = SubResource("Tree4_shape")
 
 
 [node name="Tree5" type="Node3D" parent="."]
-position = Vector3(14, 0, 21)
+position = Vector3(14, 0.0003, 21)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -4987,7 +5177,7 @@ shape = SubResource("Tree5_shape")
 
 
 [node name="Tree6" type="Node3D" parent="."]
-position = Vector3(-23, 0, 8)
+position = Vector3(-23, 0.0103, 8)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5003,7 +5193,7 @@ shape = SubResource("Tree6_shape")
 
 
 [node name="Tree7" type="Node3D" parent="."]
-position = Vector3(23, 0, 8)
+position = Vector3(23, 0.0112, 8)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5019,7 +5209,7 @@ shape = SubResource("Tree7_shape")
 
 
 [node name="Tree8" type="Node3D" parent="."]
-position = Vector3(-23, 0, 20)
+position = Vector3(-23, 0.0014, 20)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5035,7 +5225,7 @@ shape = SubResource("Tree8_shape")
 
 
 [node name="Tree9" type="Node3D" parent="."]
-position = Vector3(23, 0, 20)
+position = Vector3(23, 0.0028, 20)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5051,7 +5241,7 @@ shape = SubResource("Tree9_shape")
 
 
 [node name="Tree10" type="Node3D" parent="."]
-position = Vector3(-23, 0, -20)
+position = Vector3(-23, 12.6972, -20)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5067,7 +5257,7 @@ shape = SubResource("Tree10_shape")
 
 
 [node name="Tree11" type="Node3D" parent="."]
-position = Vector3(23, 0, -20)
+position = Vector3(23, 12.6972, -20)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5083,7 +5273,7 @@ shape = SubResource("Tree11_shape")
 
 
 [node name="Broadleaf0" type="Node3D" parent="."]
-position = Vector3(-19, 0, -5)
+position = Vector3(-19, 0.058, -5)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5099,7 +5289,7 @@ shape = SubResource("Broadleaf0_shape")
 
 
 [node name="Broadleaf1" type="Node3D" parent="."]
-position = Vector3(19, 0, -5)
+position = Vector3(19, 0.558, -5)
 rotation_degrees = Vector3(0, 73, 0)
 
 
@@ -5115,7 +5305,7 @@ shape = SubResource("Broadleaf1_shape")
 
 
 [node name="Broadleaf2" type="Node3D" parent="."]
-position = Vector3(-17, 0, 8)
+position = Vector3(-17, 0.0097, 8)
 rotation_degrees = Vector3(0, 146, 0)
 
 
@@ -5131,7 +5321,7 @@ shape = SubResource("Broadleaf2_shape")
 
 
 [node name="Broadleaf3" type="Node3D" parent="."]
-position = Vector3(17, 0, 8)
+position = Vector3(17, 0.0096, 8)
 rotation_degrees = Vector3(0, 219, 0)
 
 
@@ -5147,7 +5337,7 @@ shape = SubResource("Broadleaf3_shape")
 
 
 [node name="Broadleaf4" type="Node3D" parent="."]
-position = Vector3(-23, 0, -23)
+position = Vector3(-23, 13.0, -23)
 rotation_degrees = Vector3(0, 292, 0)
 
 
@@ -5163,7 +5353,7 @@ shape = SubResource("Broadleaf4_shape")
 
 
 [node name="Broadleaf5" type="Node3D" parent="."]
-position = Vector3(23, 0, -23)
+position = Vector3(23, 13.0, -23)
 rotation_degrees = Vector3(0, 365, 0)
 
 
@@ -5176,70 +5366,6 @@ rotation_degrees = Vector3(0, 365, 0)
 [node name="Shape" type="CollisionShape3D" parent="Broadleaf5/Body"]
 position = Vector3(0, 1.0, 0)
 shape = SubResource("Broadleaf5_shape")
-
-
-[node name="Palm0" type="Node3D" parent="."]
-position = Vector3(-27, 0, -27)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="Palm0" instance=ExtResource("coconut_palm")]
-
-
-[node name="Body" type="StaticBody3D" parent="Palm0"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Palm0/Body"]
-position = Vector3(0, 2.6, 0)
-shape = SubResource("Palm0_shape")
-
-
-[node name="Palm1" type="Node3D" parent="."]
-position = Vector3(27, 0, -27)
-rotation_degrees = Vector3(0, 71, 0)
-
-
-[node name="Model" parent="Palm1" instance=ExtResource("coconut_palm")]
-
-
-[node name="Body" type="StaticBody3D" parent="Palm1"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Palm1/Body"]
-position = Vector3(0, 2.6, 0)
-shape = SubResource("Palm1_shape")
-
-
-[node name="Palm2" type="Node3D" parent="."]
-position = Vector3(-27, 0, 27)
-rotation_degrees = Vector3(0, 142, 0)
-
-
-[node name="Model" parent="Palm2" instance=ExtResource("coconut_palm")]
-
-
-[node name="Body" type="StaticBody3D" parent="Palm2"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Palm2/Body"]
-position = Vector3(0, 2.6, 0)
-shape = SubResource("Palm2_shape")
-
-
-[node name="Palm3" type="Node3D" parent="."]
-position = Vector3(27, 0, 27)
-rotation_degrees = Vector3(0, 213, 0)
-
-
-[node name="Model" parent="Palm3" instance=ExtResource("coconut_palm")]
-
-
-[node name="Body" type="StaticBody3D" parent="Palm3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Palm3/Body"]
-position = Vector3(0, 2.6, 0)
-shape = SubResource("Palm3_shape")
 
 
 [node name="Flowers0" type="Node3D" parent="."]

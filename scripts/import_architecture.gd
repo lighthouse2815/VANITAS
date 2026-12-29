@@ -105,6 +105,7 @@ func _post_import(scene: Node) -> Object:
 					instance.set_surface_override_material(index, PALM_FROND_MID)
 				"PalmFrondSun":
 					instance.set_surface_override_material(index, PALM_FROND_SUN)
-		if scene.name == &"cathedral_court" and instance.name == &"CourtRock":
-			instance.create_trimesh_collision()
+		# The natural landscape replaces the old separate rock pedestals.
+		if scene.name == &"cathedral_court" and instance.name in [&"CourtRock", &"CourtMoss"]:
+			instance.hide()
 	return scene

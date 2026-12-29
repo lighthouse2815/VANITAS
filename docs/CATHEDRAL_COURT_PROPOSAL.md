@@ -12,7 +12,8 @@ Nguồn và prompt được lưu tại `art_source/city_style/cathedral_court/`.
   nhiều lớp; dưới sân có trụ cao và bốn nhịp vòm rỗng.
 - Sân và nhà thờ ở cao độ 13,08 m để hệ trụ hiện trên nền thành phố. Hai lối
   bậc bên hông xuống chiếu nghỉ ở 12 m; mỗi bên nối tiếp tám module cầu thang
-  đã có để về quảng trường. Tuyến tiếp cận dài 23,04 m, rộng đi lại 2,56 m.
+  đã có để về quảng trường. Tuyến tiếp cận dài 21,75 m, rộng đi lại 2,56 m;
+  đầu dốc khớp mép trước chiếu nghỉ để không mắc vào mặt đứng của sàn.
 - Từ quảng trường, đi ra trái/phải đến chân thang, lên sân rồi tới cửa nhà
   thờ để bấm E vào Đền Tro. R vẫn về quảng trường; từ đền trở lại thành phố
   vẫn dùng cơ chế chuyển scene hiện có.
@@ -20,13 +21,15 @@ Nguồn và prompt được lưu tại `art_source/city_style/cathedral_court/`.
   cầu, quảng trường và điểm xuất phát vẫn thuộc scene thành phố.
 - Mặt sân dùng collider convex, cầu thang dùng mặt dốc liên tục thay cho
   từng mép bậc trang trí. Lan can, chiếu nghỉ và trụ có collider riêng;
-  vách đá dùng collider trimesh tĩnh của riêng mesh đá.
+  vách đá hiện dùng collider của địa hình tự nhiên tích hợp sau đó.
 
 ## Vật liệu và ánh sáng
 
 Ba nhóm lát riêng: đá chữ nhật trên sân, đá cuội cho đường và phiến đa giác
 cho quảng trường. Vách đá/cỏ dùng lại texture có sẵn. Thác dùng shader động,
-khe nước phía trên dùng shader nước kênh hiện có, chân thác có hạt nước.
+khe nước phía trên nay thuộc hệ suối của
+[map địa hình tự nhiên](NATURAL_CITY_MAP.md), chân thác có hạt nước.
+Hai mesh đá/cỏ rời cũ được ẩn khi import để thay bằng địa hình liên tục.
 
 Diorama HD là chế độ mặc định. V chuyển qua tắt hậu kỳ, Pixel 2× rồi trở lại
 Diorama HD. Hướng nắng chiều được chỉnh để chiếu lên mặt đứng nhà thờ; giữ

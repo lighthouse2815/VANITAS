@@ -76,8 +76,11 @@ def height(x,z):
         d,level=closest(x,z,path)
         bank=1-smooth(w+.7,w+4,d)
         h=h*(1-bank)+(level+.85)*bank
+    # Cut every bed after shaping banks, so a tributary cannot dam its neighbour.
+    for path,w in STREAMS:
+        d,level=closest(x,z,path)
         cut=1-smooth(w-.25,w+.4,d)
-        h=h*(1-cut)+(level-.65)*cut
+        h=min(h,h*(1-cut)+(level-.65)*cut)
     # Preserve the footings of the existing two canal bridges and approach avenues.
     for cx in (0,-23):
         d=abs(x-cx)

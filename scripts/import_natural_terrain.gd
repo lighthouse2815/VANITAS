@@ -5,7 +5,6 @@ const TERRAIN := preload("res://assets/materials/natural_map/terrain.tres")
 const ROCK := preload("res://assets/materials/natural_map/rock.tres")
 const WATER := preload("res://assets/materials/natural_map/stream.tres")
 const WATERFALL := preload("res://assets/materials/natural_map/waterfall.tres")
-const TREE := preload("res://assets/models/city/broadleaf_tree.glb")
 
 
 func _post_import(scene: Node) -> Object:
@@ -25,39 +24,12 @@ func _post_import(scene: Node) -> Object:
 			mesh.create_trimesh_collision()
 		else:
 			mesh.material_override = TERRAIN
-	_add_forest(scene)
+	_add_tree_colliders(scene)
 	return scene
 
 
-func _add_forest(scene: Node) -> void:
+func _add_tree_colliders(scene: Node) -> void:
 	var placements: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/city_forest.json"))
-	var source := TREE.instantiate() as Node3D
-	for child in source.find_children("*", "MeshInstance3D", true, false):
-		var mesh := child as MeshInstance3D
-		if "Curb" in str(mesh.name):
-			continue
-		var geometry: Mesh = mesh.mesh.duplicate()
-		for surface in range(geometry.get_surface_count()):
-			geometry.surface_set_material(surface, mesh.get_active_material(surface))
-		var local := mesh.transform
-		var ancestor := mesh.get_parent()
-		while ancestor != source and ancestor is Node3D:
-			local = ancestor.transform * local
-			ancestor = ancestor.get_parent()
-		var multimesh := MultiMesh.new()
-		multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		multimesh.mesh = geometry
-		multimesh.instance_count = placements.size()
-		for i in range(placements.size()):
-			var p: Array = placements[i]
-			var basis := Basis(Vector3.UP, float(p[4])).scaled(Vector3.ONE * float(p[3]))
-			multimesh.set_instance_transform(i, Transform3D(basis, Vector3(p[0],p[1],p[2])) * local)
-		var batch := MultiMeshInstance3D.new()
-		batch.name = "Forest" + str(mesh.name)
-		batch.multimesh = multimesh
-		scene.add_child(batch)
-		batch.owner = scene
-	source.free()
 	var trunks := StaticBody3D.new()
 	trunks.name = "ForestTrunks"
 	scene.add_child(trunks)

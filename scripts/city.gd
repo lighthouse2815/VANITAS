@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 		_reset_player()
 	if player.is_on_floor():
 		_camera_floor_height = player.position.y
-	var destination := Vector3(clampf(player.position.x, -25.0, 25.0), 0.8 + _camera_floor_height, clampf(player.position.z, -20.0, 27.0))
+	var destination := Vector3(clampf(player.position.x, -105.0, 105.0), 0.8 + _camera_floor_height, clampf(player.position.z, -110.0, 105.0))
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-8.0 * delta))
 	gate_hint.visible = gate.overlaps_body(player)
 	var minute := int(WorldClock.hour * 60.0)

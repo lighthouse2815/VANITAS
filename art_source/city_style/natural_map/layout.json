@@ -1,5 +1,5 @@
 {
-  "status": "ĐÃ CHO PHÉP TÍCH HỢP TRỰC TIẾP ngày 30/12/2026",
+  "status": "ĐÃ TÍCH HỢP ngày 30/12/2026, theo yêu cầu triển khai trực tiếp",
   "scene_mode": "authored 3D town and surrounding natural terrain",
   "coordinates": "Godot metres: X east, Y up, Z south",
   "viewport": [
@@ -217,7 +217,7 @@
   "design_rules": [
     "House facades face +Z toward camera",
     "Preserve existing town spawn, bridges, temple and stairs",
-    "Remove rectangular perimeter walls and visible slab edge only in proposal",
+    "Remove rectangular perimeter walls and visible slab edge",
     "Boundaries use slopes, cliffs, river or dense forest",
     "No new gameplay system or dependency",
     "No automatic tests without request"

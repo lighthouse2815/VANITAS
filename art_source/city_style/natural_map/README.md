@@ -9,7 +9,7 @@ nguyên làm lịch sử; runtime không phụ thuộc thư mục proposal.
 - Generator Blender: `tools/build_natural_city.py`.
 - Model: `assets/models/city/natural_city_terrain.glb`.
 - Cao độ/bố cục cây: `art_source/natural_city_geometry.json`.
-- Cây runtime: `assets/data/city_forest.json`, ghép thành MultiMesh khi import.
+- Cây runtime: `assets/data/city_forest.json`, ghép bằng `scripts/city_forest.gd`.
 - Vật liệu runtime: `assets/materials/natural_map/`.
 - Shader: `assets/shaders/natural_terrain.gdshader`, `natural_stream.gdshader`.
 
@@ -29,6 +29,9 @@ godot --headless --editor --path . --import
 ```
 
 `scripts/import_natural_terrain.gd` gán vật liệu, tạo trimesh mặt đất/đá,
-ẩn mesh collider và ghép rừng thành các MultiMesh cùng collider thân cây.
+ẩn mesh collider và tạo collider thân cây. Khi vào thành phố, SurfaceTool
+gộp các phần của cây theo vật liệu; MultiMesh chia rừng theo ô 24 m để Godot
+bỏ qua cụm nằm ngoài góc nhìn. Buffer cây tạo với renderer đang chạy để
+không bị mất sau import headless.
 Model vẫn có các mesh riêng để chỉnh trong Blender. Không sửa raster bằng
 script; ảnh minh họa là viewport Godot.
