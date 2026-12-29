@@ -39,6 +39,18 @@ def clean(value):
     return text[:5000] + ("\n… kết quả được rút gọn" if len(text) > 5000 else "")
 
 
+def sender_label(who, settings=None):
+    if settings is None:
+        return who
+    model = settings.get("model") or "CLI mặc định"
+    effort = settings.get("effort") or "mức mặc định"
+    if who == "Gemini" and model.endswith("-" + effort):
+        model = model[:-(len(effort) + 1)]
+    if model.startswith("gpt-"):
+        model = "GPT-" + model[4:]
+    return f"{who} · {model} {effort}"
+
+
 class Room:
     def __init__(self, echo=False):
         LOGS.mkdir(parents=True, exist_ok=True)
@@ -66,12 +78,15 @@ class Room:
     def emit(self, who, kind, text):
         event = {"time": datetime.now().strftime("%H:%M:%S"), "who": who,
                  "kind": kind, "text": clean(text)}
+        if who in self.settings:
+            event.update(self.active_settings.get(who, self.settings[who]))
         with self.lock:
             self.events.append(event)
             with self.log.open("a") as output:
                 output.write(json.dumps(event, ensure_ascii=False) + "\n")
             if self.echo:
-                print(f"{event['time']} {who} [{kind}]\n{event['text']}\n", flush=True)
+                label = sender_label(who, event if who in self.settings else None)
+                print(f"{event['time']} {label} [{kind}]\n{event['text']}\n", flush=True)
 
     def submit(self, text, target):
         if not self.models_ready.is_set():
@@ -417,14 +432,15 @@ def screen(window, room):
                 for event in events:
                     kind = event["kind"]
                     color = 1 if event["who"] == "Codex" else 2 if event["who"] == "Gemini" else 3
+                    sender = sender_label(event["who"], event if event["who"] in TARGETS[1:] else None)
                     if not show_tools:
                         if kind in {"BẮT ĐẦU", "XONG", "THÀNH VIÊN", "KẾT QUẢ"}:
                             continue
                         if kind == "TOOL":
                             summary = event["text"].splitlines()[0] if event["text"] else "Gọi tool"
-                            lines.append((f"  ↳ {event['who']} · {summary}", 0, curses.A_DIM))
+                            lines.append((f"  ↳ {sender} · {summary}", 0, curses.A_DIM))
                             continue
-                    label = f"{event['who']} · {event['time']}"
+                    label = f"{sender} · {event['time']}"
                     if kind in {"TOOL", "KẾT QUẢ", "LỖI", "LƯU Ý", "DỪNG"}:
                         label += " · " + kind.lower()
                     lines.append((label, color, curses.A_BOLD))
@@ -443,7 +459,8 @@ def screen(window, room):
                 if since is not None:
                     seconds = max(0, int(time.monotonic() - since))
                     duration = f"{seconds // 60}:{seconds % 60:02d}"
-                    activity.append(f"{agent} · {room.status[agent].lower()} · {duration}")
+                    sender = sender_label(agent, room.active_settings.get(agent, room.settings[agent]))
+                    activity.append(f"{sender} · {duration} · {room.status[agent].lower()}")
             if not room.models_ready.is_set():
                 activity.append("Đang đọc cấu hình model…")
             if room.tasks.qsize():

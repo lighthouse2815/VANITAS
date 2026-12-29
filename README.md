@@ -118,6 +118,9 @@ gần nhất để phản biện. Gửi tin tiếp để tiếp tục thảo lu�
 lần lượt, không cho hai agent cùng sửa một file.
 
 Giao diện là một luồng chat nhóm: tên người gửi, thời gian và nội dung tin.
+Tin của AI hiện model và mức ngay cạnh tên, ví dụ `Codex · GPT-6.1-sol high`.
+Mỗi tin giữ model/mức tại thời điểm phát ra, nên đổi cấu hình sau đó không
+làm thay nhãn của lịch sử. Dòng tool và trạng thái đang chạy cũng có nhãn này.
 Dòng nhỏ bên dưới báo AI nào đang làm việc, tool đang chạy và thời gian đã
 chạy theo phút:giây. Tool call mặc định chỉ hiện một dòng gọn; **F2** hoặc
 **`/tools`** bật/tắt chi tiết lệnh, tham số và kết quả rút gọn.
