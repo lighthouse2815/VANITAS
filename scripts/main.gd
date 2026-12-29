@@ -11,6 +11,8 @@ extends Node3D
 @onready var beacon_light: OmniLight3D = $Room/Altar/BeaconLight
 @onready var interaction_hint: Label = $Interface/HUD/InteractionHint
 @onready var subtitle: Label = $Interface/HUD/TitlePanel/Labels/Subtitle
+@onready var roll_status: Label = $Interface/HUD/RollStatus
+@onready var roll_cooldown: Timer = $Player/RollCooldown
 
 var altar_awakened: bool = false
 
@@ -22,11 +24,18 @@ func _process(delta: float) -> void:
 		clampf(player.position.z, camera_bounds.position.y, camera_bounds.end.y)
 	)
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-camera_follow_speed * delta))
+	if player.get("is_rolling"):
+		roll_status.text = "Space · Đang lăn"
+	elif not roll_cooldown.is_stopped():
+		roll_status.text = "Space · Hồi %.1f s" % roll_cooldown.time_left
+	else:
+		roll_status.text = "Space · Lăn né sẵn sàng"
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset_player"):
 		player.call("cancel_attack")
+		player.call("cancel_roll")
 		player.transform = spawn_transform
 		player.velocity = Vector3.ZERO
 		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)

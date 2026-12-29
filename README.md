@@ -14,6 +14,7 @@ godot --path .
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
+- **Space:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **E:** khơi lại đài lửa khi đứng gần; đốm lửa nâng lên và vùng sáng mở rộng.
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
@@ -34,7 +35,14 @@ Quái hiện lượng máu, lóe sáng và hiện số sát thương khi trúng;
 biến và ngừng cản đường. Quái chưa di chuyển hay đánh lại trong mốc này.
 
 Trạng thái quái và đài lửa được giữ trong phiên chơi. Phím R chỉ đưa nhân vật
-về điểm đầu và hủy đòn đang chém; chạy lại game để có quái mới.
+về điểm đầu, hủy chém/lăn và đặt lại hồi chiêu; chạy lại game để có quái mới.
+
+Lăn kéo dài 0,36 giây, đi khoảng 3,5 mét trong vùng trống và hồi chiêu 0,9
+giây tính từ lúc bắt đầu. Hướng được giữ trong suốt cú lăn; lăn chéo có cùng
+tốc độ. Space có thể ngắt đòn chém nhưng không xóa hồi chiêu kiếm. Trong lúc
+lăn không thể chém, không gây sát thương và vẫn bị tường, vật cản, quái chặn.
+Giữ Space không tự lặp lăn. Góc phải hiển thị trạng thái sẵn sàng/hồi chiêu.
+Quái hiện chưa đánh lại, nên mốc này chưa có kiểm tra né sát thương hoặc bất tử.
 
 ## Làm việc qua CLI
 
@@ -50,6 +58,7 @@ Chạy kiểm tra tự động:
 godot --headless --path . --fixed-fps 60 --script res://tests/smoke_test.gd
 godot --headless --path . --fixed-fps 60 --script res://tests/combat_test.gd
 godot --headless --path . --fixed-fps 60 --script res://tests/architecture_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/dodge_test.gd
 ```
 
 Chạy màn chính không giao diện rồi tự thoát sau 120 frame:
@@ -97,12 +106,13 @@ dùng model `.glb`.
 - `tools/build_architecture.py`: dựng và xuất model qua Blender CLI.
 - `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.
 - `docs/STYLE_GUIDE.md`: quan sát từ video Ash of Light và hướng chỉnh hình ảnh.
-- `scripts/player.gd`: di chuyển theo camera, animation và vùng sát thương của đòn chém.
+- `scripts/player.gd`: di chuyển, lăn né, animation và vùng sát thương của đòn chém.
 - `scripts/enemy.gd`: máu, phản hồi trúng đòn và loại bỏ quái khi chết.
 - `scripts/import_architecture.gd`: gán vật liệu Godot cho model sau khi import.
 - `scripts/main.gd`: camera, tương tác đài lửa, đặt lại nhân vật và thoát game.
 - `tests/smoke_test.gd`: kiểm tra di chuyển, animation, camera, va chạm và thao tác đặt lại.
 - `tests/combat_test.gd`: kiểm tra chuột trái, tầm đánh, hướng chém, vật cản, hồi đòn và quái chết.
 - `tests/architecture_test.gd`: kiểm tra tỷ lệ model, vật liệu và va chạm kiến trúc.
+- `tests/dodge_test.gd`: kiểm tra Space, hướng/tầm lăn, hồi chiêu, va chạm và ngắt chém.
 
 Giữ các file `.uid` trong Git; thư mục cache `.godot/` được bỏ qua.

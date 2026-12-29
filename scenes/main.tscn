@@ -452,6 +452,21 @@ theme_override_font_sizes/font_size = 14
 text = "ĐỀN TRO"
 horizontal_alignment = 2
 
+[node name="RollStatus" type="Label" parent="Interface/HUD"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 67.0
+offset_right = -28.0
+offset_bottom = 94.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.78, 0.61, 1)
+theme_override_font_sizes/font_size = 15
+text = "Space · Lăn né sẵn sàng"
+horizontal_alignment = 2
+
 [node name="Controls" type="PanelContainer" parent="Interface/HUD"]
 layout_mode = 0
 anchor_left = 0.5
@@ -459,7 +474,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -310.0
-offset_top = -72.0
+offset_top = -88.0
 offset_right = 310.0
 offset_bottom = -28.0
 grow_horizontal = 2
@@ -471,7 +486,7 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.83, 1)
 theme_override_font_sizes/font_size = 15
-text = "WASD: đi · Chuột trái: chém · E: tương tác · R: về đầu · Esc: thoát"
+text = "WASD: đi · Chuột trái: chém · Space: lăn\nE: tương tác · R: về đầu · Esc: thoát"
 horizontal_alignment = 1
 
 [node name="InteractionHint" type="Label" parent="Interface/HUD"]
@@ -482,9 +497,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -300.0
-offset_top = -120.0
+offset_top = -140.0
 offset_right = 300.0
-offset_bottom = -86.0
+offset_bottom = -104.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2

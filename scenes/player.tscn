@@ -157,3 +157,15 @@ libraries = {&"": SubResource("Library_attack")}
 process_callback = 0
 wait_time = 0.5
 one_shot = true
+
+[node name="RollDuration" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.36
+one_shot = true
+
+[node name="RollCooldown" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.9
+one_shot = true
+
+[connection signal="timeout" from="RollDuration" to="." method="_finish_roll"]

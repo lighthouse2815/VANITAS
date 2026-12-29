@@ -4,21 +4,35 @@ extends CharacterBody3D
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 4.5
 @export_range(0.1, 100.0, 0.1) var acceleration: float = 24.0
 @export_range(1, 1000, 1) var attack_damage: int = 20
+@export_range(1.0, 20.0, 0.5) var roll_speed: float = 10.0
 
+@onready var model: Node3D = $Model
 @onready var sprite: AnimatedSprite3D = $Model/Sprite
 @onready var attack_pivot: Node3D = $AttackPivot
 @onready var attack_animation: AnimationPlayer = $AttackAnimation
 @onready var attack_hitbox: ShapeCast3D = $AttackPivot/Hitbox
 @onready var attack_cooldown: Timer = $AttackCooldown
+@onready var roll_duration: Timer = $RollDuration
+@onready var roll_cooldown: Timer = $RollCooldown
+@onready var _model_rest: Transform3D = model.transform
+@onready var _sprite_rest: Transform3D = sprite.transform
 
 var facing: String = "down"
 var attack_active: bool = false
 var attack_direction := Vector3.FORWARD
+var is_rolling: bool = false
+var roll_direction := Vector3.BACK
+var _last_direction := Vector3.BACK
+var _roll_elapsed: float = 0.0
+var _roll_spin: float = 1.0
 var _hit_ids: Array[int] = []
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("attack"):
+	if event.is_action_pressed("dodge"):
+		_start_roll()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("attack"):
 		var mouse_event := event as InputEventMouseButton
 		var mouse_position := mouse_event.position if mouse_event != null else get_viewport().get_mouse_position()
 		_start_attack(mouse_position)
@@ -27,24 +41,27 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	if attack_animation.is_playing():
+	if attack_animation.is_playing() or is_rolling:
 		input = Vector2.ZERO
-	var direction := Vector3(input.x, 0.0, input.y)
-	if is_instance_valid(camera):
-		var right := camera.global_basis.x
-		var backward := camera.global_basis.z
-		right.y = 0.0
-		backward.y = 0.0
-		direction = right.normalized() * input.x + backward.normalized() * input.y
-
-	velocity.x = move_toward(velocity.x, direction.x * move_speed, acceleration * delta)
-	velocity.z = move_toward(velocity.z, direction.z * move_speed, acceleration * delta)
+	var direction := _camera_direction(input)
+	if is_rolling:
+		velocity.x = roll_direction.x * roll_speed
+		velocity.z = roll_direction.z * roll_speed
+		_roll_elapsed += delta
+		var progress := clampf(_roll_elapsed / roll_duration.wait_time, 0.0, 1.0)
+		sprite.rotation.z = _roll_spin * progress * TAU
+		model.position.y = _sprite_rest.origin.y + sin(progress * PI) * 0.12
+	else:
+		velocity.x = move_toward(velocity.x, direction.x * move_speed, acceleration * delta)
+		velocity.z = move_toward(velocity.z, direction.z * move_speed, acceleration * delta)
+		if not direction.is_zero_approx():
+			_last_direction = direction.normalized()
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	else:
 		velocity.y = 0.0
 
-	if not attack_animation.is_playing():
+	if not attack_animation.is_playing() and not is_rolling:
 		if not input.is_zero_approx():
 			_set_facing(input)
 			sprite.play("walk_" + facing)
@@ -56,9 +73,10 @@ func _physics_process(delta: float) -> void:
 		_apply_attack_hits()
 
 
-func cancel_attack() -> void:
+func cancel_attack(reset_cooldown: bool = true) -> void:
 	attack_animation.stop()
-	attack_cooldown.stop()
+	if reset_cooldown:
+		attack_cooldown.stop()
 	attack_active = false
 	attack_pivot.hide()
 	$AttackPivot/Trail.hide()
@@ -67,7 +85,7 @@ func cancel_attack() -> void:
 
 
 func _start_attack(mouse_position: Vector2) -> void:
-	if not is_instance_valid(camera) or not attack_cooldown.is_stopped() or attack_animation.is_playing():
+	if is_rolling or not is_instance_valid(camera) or not attack_cooldown.is_stopped() or attack_animation.is_playing():
 		return
 	var ground := Plane(Vector3.UP, global_position.y)
 	var intersection: Variant = ground.intersects_ray(
@@ -80,6 +98,7 @@ func _start_attack(mouse_position: Vector2) -> void:
 	if direction.is_zero_approx():
 		return
 	attack_direction = direction.normalized()
+	_last_direction = attack_direction
 	attack_pivot.rotation.y = atan2(-attack_direction.x, -attack_direction.z)
 	_set_facing(mouse_position - camera.unproject_position(global_position))
 	sprite.play("idle_" + facing)
@@ -90,6 +109,55 @@ func _start_attack(mouse_position: Vector2) -> void:
 	attack_cooldown.start()
 	attack_animation.play("slash")
 	attack_animation.advance(0.0)
+
+
+func cancel_roll() -> void:
+	roll_duration.stop()
+	roll_cooldown.stop()
+	_finish_roll()
+
+
+func _start_roll() -> void:
+	if is_rolling or not roll_cooldown.is_stopped() or not is_on_floor() or not is_instance_valid(camera):
+		return
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	roll_direction = _camera_direction(input).normalized() if not input.is_zero_approx() else _last_direction
+	if not input.is_zero_approx():
+		_set_facing(input)
+	_last_direction = roll_direction
+	cancel_attack(false)
+	is_rolling = true
+	_roll_elapsed = 0.0
+	_roll_spin = -1.0 if roll_direction.dot(camera.global_basis.x) > 0.0 else 1.0
+	model.position = _sprite_rest.origin
+	model.global_basis = camera.global_basis.orthonormalized()
+	sprite.position = Vector3.ZERO
+	sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	sprite.play("idle_" + facing)
+	roll_duration.start()
+	roll_cooldown.start()
+
+
+func _finish_roll() -> void:
+	if not is_rolling:
+		return
+	is_rolling = false
+	velocity.x = 0.0
+	velocity.z = 0.0
+	model.transform = _model_rest
+	sprite.transform = _sprite_rest
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.play("idle_" + facing)
+
+
+func _camera_direction(input: Vector2) -> Vector3:
+	if not is_instance_valid(camera):
+		return Vector3(input.x, 0.0, input.y)
+	var right := camera.global_basis.x
+	var backward := camera.global_basis.z
+	right.y = 0.0
+	backward.y = 0.0
+	return right.normalized() * input.x + backward.normalized() * input.y
 
 
 func _apply_attack_hits() -> void:
