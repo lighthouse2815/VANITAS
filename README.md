@@ -1,6 +1,7 @@
 # VANITAS
 
-Bản chơi thử game 2.5D góc nhìn chéo từ trên xuống. Dùng Godot Standard
+Bản chơi thử game 2.5D dark fantasy, nhân vật pixel trong phòng đền 3D.
+Dùng Godot Standard
 4.7.2 và GDScript, không cần .NET SDK hay thư viện bên ngoài.
 
 ## Chạy game
@@ -15,8 +16,10 @@ godot --path .
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 
-Phòng có sàn, tường, cột và các khối có va chạm. Camera trực giao giữ góc
-nhìn cố định; nhân vật xoay theo hướng di chuyển. Bản này tập trung vào
+Phòng có sàn đá, cửa vòm, cột và chậu lửa có va chạm. Camera trực giao theo
+nhân vật và giữ góc nhìn chéo. Nhân vật có animation đi bộ và đứng yên bốn
+hướng; sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
+Ánh lửa vàng cam dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển và không gian, chưa có chiến đấu hoặc lưu tiến trình.
 
 ## Làm việc qua CLI
@@ -46,8 +49,12 @@ Chỉ cần export template khi đóng gói game.
 
 - `scenes/main.tscn`: căn phòng, camera, ánh sáng và giao diện.
 - `scenes/player.tscn`: hình dáng và va chạm của nhân vật.
-- `scripts/player.gd`: di chuyển theo camera, trọng lực và quay nhân vật.
+- `scenes/column.tscn`, `scenes/brazier.tscn`: cột và chậu lửa dùng lại trong phòng.
+- `assets/characters/`: sprite sheet và animation nhân vật.
+- `assets/materials/`: texture đá và vật liệu dùng chung.
+- `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.
+- `scripts/player.gd`: di chuyển theo camera, trọng lực và chọn animation.
 - `scripts/main.gd`: đặt lại nhân vật và thoát game.
-- `tests/smoke_test.gd`: kiểm tra di chuyển, va chạm và thao tác đặt lại.
+- `tests/smoke_test.gd`: kiểm tra di chuyển, animation, camera, va chạm và thao tác đặt lại.
 
 Giữ các file `.uid` trong Git; thư mục cache `.godot/` được bỏ qua.

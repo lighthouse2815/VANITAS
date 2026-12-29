@@ -4,7 +4,9 @@ extends CharacterBody3D
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 4.5
 @export_range(0.1, 100.0, 0.1) var acceleration: float = 24.0
 
-@onready var model: Node3D = $Model
+@onready var sprite: AnimatedSprite3D = $Model/Sprite
+
+var facing: String = "down"
 
 
 func _physics_process(delta: float) -> void:
@@ -24,8 +26,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 
-	if not direction.is_zero_approx():
-		var heading := atan2(-direction.x, -direction.z)
-		model.rotation.y = lerp_angle(model.rotation.y, heading, minf(14.0 * delta, 1.0))
+	if not input.is_zero_approx():
+		if absf(input.x) > absf(input.y):
+			facing = "right" if input.x > 0.0 else "left"
+		else:
+			facing = "down" if input.y > 0.0 else "up"
+		sprite.play("walk_" + facing)
+	else:
+		sprite.play("idle_" + facing)
 
 	move_and_slide()
