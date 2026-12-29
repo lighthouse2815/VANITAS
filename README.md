@@ -336,6 +336,20 @@ bố cục đó từ script; khi cần giữ thay đổi lâu dài, cập nhật
 Giữ tên vật liệu `CityStone`, `WarmPlaster`, `BlueSlate`, `WindowGlow` để bộ
 import gán đúng vật liệu đá, tường, mái và cửa sổ điều khiển theo giờ.
 
+Bộ kiến trúc ven kênh theo concept mới đã duyệt có nguồn riêng
+`art_source/city_terraced.blend`: nhà hai tầng, cầu vòm cong, cầu thang, đèn
+và lan can đá–sắt. Xuất riêng bộ này bằng lệnh dưới, rồi dựng lại scene và
+import như trên; lệnh không ghi đè model của bộ cũ.
+
+```bash
+blender --background --factory-startup --python-exit-code 1 --python tools/build_city.py -- --terraced-kit
+```
+
+Vật liệu đá dùng lại texture hiện có, gỗ dùng albedo tạo bằng imagegen;
+nguồn thiết kế và prompt nằm trong `art_source/city_style/terraced/`.
+Cầu có collider chia theo độ cong, cầu thang dùng ramp. Camera nhìn chéo
+để đọc mặt bên kiến trúc; nút di chuyển vẫn tính theo hướng màn hình.
+
 ## Cấu trúc
 
 - `scenes/city.tscn`: thành phố, cầu/kênh, camera, ánh sáng và giao diện mở đầu.

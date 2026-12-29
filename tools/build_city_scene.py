@@ -1,6 +1,7 @@
 """Write the editable city scene using the models exported by build_city.py."""
 
 from pathlib import Path
+from math import ceil
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,36 +46,61 @@ def model(name, identity, x, z, rotation=0, collision=None, y=0, collision_z=0):
 
 
 def balustrade(name, x, z, length, y=0, along_x=True):
-    width, depth = (length, 0.28) if along_x else (0.28, length)
-    box(name + "Base", f"{x}, {y + 0.12}, {z}", f"{width}, 0.24, {depth}", "stone", collision=True)
-    box(name + "Cap", f"{x}, {y + 1.0}, {z}", f"{width}, 0.16, {depth}", "stone", collision=True)
-    count = max(2, round(length / 0.5))
-    for index in range(count + 1):
-        offset = (index / count - 0.5) * (length - 0.25)
+    count = max(1, ceil(length / 2))
+    segment = length / count
+    for index in range(count):
+        offset = (index + 0.5) * segment - length * 0.5
         px, pz = (x + offset, z) if along_x else (x, z + offset)
-        node(name + "Spindle" + str(index), "MeshInstance3D", ".",
-             f'position = Vector3({px}, {y + 0.58}, {pz})\nmesh = SubResource("baluster")\n')
-    for end in [-0.5, 0.5]:
-        px, pz = (x + end * length, z) if along_x else (x, z + end * length)
-        box(name + "Post" + str(end), f"{px}, {y + 0.58}, {pz}", "0.45, 1.16, 0.45", "stone", collision=True)
-        box(name + "PostCap" + str(end), f"{px}, {y + 1.2}, {pz}", "0.57, 0.14, 0.57", "stone")
+        node(name + "Segment" + str(index), None, ".",
+             f'position = Vector3({px}, {y}, {pz})\nrotation_degrees = Vector3(0, {0 if along_x else 90}, 0)\nscale = Vector3({segment / 2}, 1, 1)\n', "terrace_rail")
+    width, depth = (length + 0.35, 0.4) if along_x else (0.4, length + 0.35)
+    shape = re.sub(r"[^a-zA-Z0-9_]", "_", name) + "_barrier"
+    resource("BoxShape3D", shape, f'size = Vector3({width}, 1.2, {depth})\n')
+    node(name + "Body", "StaticBody3D", ".", f'position = Vector3({x}, {y + 0.6}, {z})\n')
+    node("Shape", "CollisionShape3D", name + "Body", f'shape = SubResource("{shape}")\n')
+
+
+def bridge(name, x, z):
+    model(name, "canal_bridge", x, z)
+    node("Body", "StaticBody3D", name)
+    for index in range(14):
+        z0 = -3.5 + index * 0.5
+        z1 = z0 + 0.5
+        h0 = 0.04 + 1.05 * (1 - (z0 / 3.5) ** 2)
+        h1 = 0.04 + 1.05 * (1 - (z1 / 3.5) ** 2)
+        points = [
+            (side * 3.5, height - inset, depth)
+            for side in (-1, 1)
+            for depth, height in ((z0, h0), (z1, h1))
+            for inset in (0.0, 0.24)
+        ]
+        coordinates = ", ".join(f"{value:.6f}" for point in points for value in point)
+        shape = name + "_deck_" + str(index)
+        resource("ConvexPolygonShape3D", shape, f'points = PackedVector3Array({coordinates})\n')
+        node("Deck" + str(index), "CollisionShape3D", name + "/Body", f'shape = SubResource("{shape}")\n')
+        rail_shape = name + "_rail_" + str(index)
+        resource("BoxShape3D", rail_shape, 'size = Vector3(0.42, 1.3, 0.52)\n')
+        for side in (-1, 1):
+            node(f"Rail{side}_{index}", "CollisionShape3D", name + "/Body",
+                 f'position = Vector3({side * 3.22}, {(h0 + h1) / 2 + 0.62}, {(z0 + z1) / 2})\nshape = SubResource("{rail_shape}")\n')
 
 
 external("Script", "scripts/city.gd", "city")
 external("Script", "scripts/city_lighting.gd", "lighting")
 external("PackedScene", "scenes/player.tscn", "player")
 external("Material", "assets/materials/city_paving.tres", "paving_material")
-external("Material", "assets/materials/city_stone.tres", "stone_material")
+external("Material", "assets/materials/terraced/stone.tres", "stone_material")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
 external("Shader", "assets/shaders/hd2d_surface.gdshader", "hd2d_shader")
-for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "coconut_palm", "street_lamp", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
+for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "coconut_palm", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
+for asset in ["canal_townhouse", "canal_bridge", "terrace_stairs", "ornate_lamp", "terrace_rail"]:
+    external("PackedScene", f"assets/models/city/terraced/{asset}.glb", asset)
 
 resource("FastNoiseLite", "grass_noise", 'seed = 2815\nfrequency = 0.035\nfractal_octaves = 2\n')
 resource("Gradient", "grass_colors", 'colors = PackedColorArray(0.14, 0.2, 0.075, 1, 0.25, 0.31, 0.12, 1)\n')
 resource("NoiseTexture2D", "grass_texture", 'width = 256\nheight = 256\nseamless = true\nnoise = SubResource("grass_noise")\ncolor_ramp = SubResource("grass_colors")\n')
 resource("ShaderMaterial", "grass", 'shader = ExtResource("hd2d_shader")\nshader_parameter/albedo_texture = SubResource("grass_texture")\nshader_parameter/albedo_tint = Color(0.82, 0.92, 0.72, 1)\nshader_parameter/texture_scale = 0.52\nshader_parameter/pixels_per_tile = 36.0\nshader_parameter/color_levels = 8.0\nshader_parameter/roughness = 0.86\nshader_parameter/specular_strength = 0.06\nshader_parameter/pattern_mode = 3\n')
-resource("CylinderMesh", "baluster", 'top_radius = 0.08\nbottom_radius = 0.12\nheight = 0.68\nradial_segments = 8\nmaterial = ExtResource("stone_material")\n')
 resource("TorusMesh", "plaza_border", 'inner_radius = 3.15\nouter_radius = 3.28\nrings = 64\nring_segments = 8\nmaterial = ExtResource("stone_material")\n')
 resource("ShaderMaterial", "water", 'shader = ExtResource("water_shader")\n')
 resource("PlaneMesh", "canal_mesh", 'size = Vector2(100, 5)\nmaterial = SubResource("water")\n')
@@ -94,8 +120,8 @@ tonemap_mode = 2
 reflected_light_source = 1
 fog_enabled = true
 fog_mode = 1
-fog_depth_begin = 28.0
-fog_depth_end = 78.0
+fog_depth_begin = 45.0
+fog_depth_end = 110.0
 fog_light_color = Color(0.32, 0.42, 0.62, 1)
 glow_enabled = true
 glow_intensity = 0.42
@@ -106,7 +132,8 @@ glow_hdr_threshold = 0.82
 glow_map_strength = 0.24
 adjustment_enabled = true
 adjustment_contrast = 1.08
-adjustment_saturation = 0.92''')
+adjustment_saturation = 0.92
+tonemap_exposure = 0.85''')
 resource("SphereShape3D", "gate_range", 'radius = 2.3\n')
 resource("StyleBoxFlat", "panel", '''bg_color = Color(0.025, 0.04, 0.05, 0.87)
 content_margin_left = 18.0
@@ -121,12 +148,13 @@ node("Lighting", "Node3D", ".", 'script = ExtResource("lighting")\n')
 node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResource("environment")\n')
 node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.73, 0.46, 1)\nlight_energy = 1.2\nshadow_enabled = true\nshadow_opacity = 0.86\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
-node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-40, 0, 0)\n')
+node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-35, -35, 0)\n')
 node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 24)\ncurrent = true\nfov = 44.0\nfar = 160.0\n')
 
-box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", "grass", collision=True)
-box("SouthGround", "0, -0.3, 27.25", "76, 0.6, 21.5", "grass", collision=True)
-box("DistantGround", "0, -0.7, 0", "180, 0.3, 150", "grass")
+box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", collision=True)
+box("SouthGround", "0, -0.3, 27.25", "76, 0.6, 21.5", collision=True)
+box("DistantGround", "0, -2.3, 0", "180, 0.3, 150", "grass")
+box("CanalBed", "0, -2.1, 14", "100, 0.2, 5", "stone")
 box("NorthAvenue", "0, 0.02, -8.75", "6.5, 0.04, 40.5", collision=True)
 box("SouthAvenue", "0, 0.02, 27", "6.5, 0.04, 21", collision=True)
 box("MarketStreet", "0, 0.025, 5", "63, 0.05, 5.5", collision=True)
@@ -136,19 +164,12 @@ node("Plaza", "CSGCylinder3D", ".", 'position = Vector3(0, 0.04, -1)\nradius = 1
 node("PlazaBorder", "MeshInstance3D", ".", 'position = Vector3(0, 0.11, -1)\nmesh = SubResource("plaza_border")\n')
 node("Canal", "MeshInstance3D", ".", 'position = Vector3(0, -0.8, 14)\nmesh = SubResource("canal_mesh")\ncast_shadow = 0\n')
 for name, x in [("MainBridge", 0), ("WestBridge", -23)]:
-    box(name, f"{x}, -0.12, 14", "7, 0.32, 7", collision=True)
-    for sign in [-1, 1]:
-        balustrade(name + "Rail" + str(sign), x + sign * 3.45, 14, 7, along_x=False)
-        node(name + "Arch" + str(sign), "CSGPolygon3D", ".", f'''position = Vector3({x + sign * 3.45 + 0.175}, 0, 14)
-rotation_degrees = Vector3(0, 90, 0)
-depth = 0.35
-polygon = PackedVector2Array(-3.5, -1.2, -3.5, 0.04, 3.5, 0.04, 3.5, -1.2, 3, -1.2, 3, -0.9, 2.4, -0.65, 1.8, -0.45, 1.2, -0.3, 0.6, -0.22, 0, -0.18, -0.6, -0.22, -1.2, -0.3, -1.8, -0.45, -2.4, -0.65, -3, -0.9, -3, -1.2)
-material = ExtResource("stone_material")
-''')
+    bridge(name, x, 14)
 for z in [11.4, 16.6]:
     for index, (x, width) in enumerate([(-30, 7), (-11.5, 16), (18, 29)]):
-        box(f"CanalBank{z}_{index}", f"{x}, 0.25, {z}", f"{width}, 0.5, 0.35", "stone", collision=True)
+        box(f"CanalBank{z}_{index}", f"{x}, 0.08, {z}", f"{width}, 0.16, 0.35", "stone", collision=True)
         box(f"CanalQuay{z}_{index}", f"{x}, -0.6, {z}", f"{width}, 1.2, 0.45", "paving")
+        balustrade(f"CanalRailing{z}_{index}", x, z, width)
 for x in [-33, 33]:box("CityWall" + str(x), f"{x}, 1.1, 0", "0.8, 2.2, 75", "paving", collision=True)
 for z in [-34, 37]:box("CityEnd" + str(z), f"0, 1.1, {z}", "67, 2.2, 0.8", "paving", collision=True)
 
@@ -169,9 +190,7 @@ court_height = 1.08
 model("Cathedral", "cathedral", 0, -24, collision=(15.5, 13.2, 8.8), y=court_height, collision_z=-2.7)
 box("CathedralFoundation", "0, 0.52, -23.3", "22, 1.04, 15.4", "stone", collision=True)
 box("CathedralCourt", "0, 1.06, -23.3", "22, 0.04, 15.4", collision=True)
-for index in range(8):
-    height = (index + 1) * court_height / 8
-    box("CourtStep" + str(index), f"0, {height / 2}, {-12.225 - index * 0.45}", f"6.4, {height}, 0.45")
+model("CourtStairs", "terrace_stairs", 0, -13.8)
 # A single convex ramp keeps the eight decorative treads walkable.
 resource("ConvexPolygonShape3D", "court_ramp", 'points = PackedVector3Array(-3.2, 0, -12, 3.2, 0, -12, -3.2, 0, -15.6, 3.2, 0, -15.6, -3.2, 1.08, -15.6, 3.2, 1.08, -15.6)\n')
 node("CourtRamp", "StaticBody3D")
@@ -189,23 +208,29 @@ node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range
 for side, x, rotation in [("West", -15, 90), ("East", 15, -90)]:
     for index, z in enumerate([-10, -2, 6, 25, 33]):
         kind = ["townhouse", "inn", "cottage"][index % 3]
-        model(side + "House" + str(index), kind, x, z, rotation, (5.2, 4, 4.4))
+        if index in (2, 3):
+            house_x = (-8.4 if x < 0 else 9.0) if index == 2 else (-11.5 if x < 0 else 11.5)
+            house_z = 6.0 if index == 2 else (24.5 if x < 0 else 25.5)
+            model(side + "House" + str(index), "canal_townhouse", house_x,
+                  house_z, 0, (5.2, 5.4, 4.4))
+        else:
+            model(side + "House" + str(index), kind, x, z, rotation, (5.2, 4, 4.4))
         box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2", collision=True)
     for index, z in enumerate([-12, 1, 24, 33]):
         model(side + "OuterHouse" + str(index), "cottage" if index % 2 else "townhouse", x * 1.75, z, rotation, (5.2, 4, 4.4))
-for index, (x, z) in enumerate([(-6.5, 4.5), (6.5, 4.5), (-8, -6.5), (8, -6.5)]):
+for index, (x, z) in enumerate([(-6.5, 1.4), (6.5, 1.4), (-8, -6.5), (8, -6.5)]):
     model("Market" + str(index), "market_stall", x, z, collision=(2.6, 1.8, 1.6))
-for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-8, 22), (8, 22), (-23, 8), (23, 8), (-23, 20), (23, 20),(-23,-20),(23,-20)]):
+for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-14, 21), (14, 21), (-23, 8), (23, 8), (-23, 20), (23, 20),(-23,-20),(23,-20)]):
     model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2))
-for index, (x, z) in enumerate([(-11, -5), (11, -5), (-10, 8), (10, 8), (-23, -23), (23, -23)]):
+for index, (x, z) in enumerate([(-11, -5), (11, -5), (-17, 8), (17, 8), (-23, -23), (23, -23)]):
     model("Broadleaf" + str(index), "broadleaf_tree", x, z, collision=(0.8, 2, 0.8))
 for index, (x, z) in enumerate([(-27, -27), (27, -27), (-27, 27), (27, 27)]):
     model("Palm" + str(index), "coconut_palm", x, z, rotation=index * 71, collision=(1.2, 5.2, 1.2))
-for index, (x, z) in enumerate([(-4, -1), (4, -1), (-5.5, -8), (5.5, -8), (-8, 7), (8, 7)]):
+for index, (x, z) in enumerate([(-4, -1), (4, -1), (-5.5, -8), (5.5, -8), (-5.5, 9.2), (5.5, 9.2)]):
     model("Flowers" + str(index), "stone_planter", x, z, collision=(1.5, 0.5, 1.5))
 for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-5, -9), (5, -9), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (22, 8), (-22, 20), (22, 20)]):
     lamp_y = court_height if z <= -15.6 and abs(x) < 11 else 0
-    model("Lamp" + str(index), "street_lamp", x, z, collision=(0.35, 2.8, 0.35), y=lamp_y)
+    model("Lamp" + str(index), "ornate_lamp", x, z, collision=(0.65, 2.8, 0.65), y=lamp_y)
     node("Light", "OmniLight3D", "Lamp" + str(index), 'position = Vector3(0.48, 2.9, 0)\nlight_color = Color(1, 0.62, 0.28, 1)\nlight_energy = 0.0\nomni_range = 6.5\n')
     nodes[-1] = nodes[-1].replace('type="OmniLight3D"', 'type="OmniLight3D" groups=["city_lamps"]')
 
