@@ -26,6 +26,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset_player"):
+		player.call("cancel_attack")
 		player.transform = spawn_transform
 		player.velocity = Vector3.ZERO
 		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)
@@ -49,3 +50,8 @@ func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
 		return
 	interaction_hint.visible = entered
 	interaction_hint.text = "Ngọn lửa đã được khơi lại" if altar_awakened else "E · Khơi lại đài lửa"
+
+
+func _on_enemy_died() -> void:
+	if not altar_awakened:
+		subtitle.text = "Đền tro · Quỷ tro đã bị hạ"

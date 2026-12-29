@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/archway.tscn" id="6_arch"]
 [ext_resource type="Material" path="res://assets/materials/floor.tres" id="7_floor"]
 [ext_resource type="Material" path="res://assets/materials/limestone.tres" id="8_limestone"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="9_enemy"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -366,7 +367,7 @@ omni_range = 5.5
 [node name="InteractArea" type="Area3D" parent="Room/Altar"]
 position = Vector3(0, 0.6, 0)
 collision_layer = 0
-collision_mask = 1
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Altar/InteractArea"]
 shape = SubResource("Shape_altar_range")
@@ -390,6 +391,11 @@ position = Vector3(-2.1, 0, 13.8)
 
 [node name="EntranceRight" parent="Room/Braziers" instance=ExtResource("5_brazier")]
 position = Vector3(2.1, 0, 13.8)
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="AshWraith" parent="Enemies" instance=ExtResource("9_enemy")]
+position = Vector3(0, 0, 3.8)
 
 [node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("2_player")]
 position = Vector3(0, 0.05, 10.8)
@@ -465,7 +471,7 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.83, 1)
 theme_override_font_sizes/font_size = 15
-text = "WASD / mũi tên: đi   ·   E: tương tác   ·   R: về đầu   ·   Esc: thoát"
+text = "WASD: đi · Chuột trái: chém · E: tương tác · R: về đầu · Esc: thoát"
 horizontal_alignment = 1
 
 [node name="InteractionHint" type="Label" parent="Interface/HUD"]
@@ -492,3 +498,5 @@ horizontal_alignment = 1
 
 [connection signal="body_entered" from="Room/Altar/InteractArea" to="." method="_on_altar_range_changed" binds=[true]]
 [connection signal="body_exited" from="Room/Altar/InteractArea" to="." method="_on_altar_range_changed" binds=[false]]
+
+[connection signal="died" from="Enemies/AshWraith" to="." method="_on_enemy_died"]

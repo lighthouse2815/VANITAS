@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://assets/characters/ash_wraith.png" id="2_sprite"]
+[ext_resource type="Shader" path="res://assets/shaders/ground_shadow.gdshader" id="3_shadow"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.42
+height = 1.4
+
+[sub_resource type="ShaderMaterial" id="Material_shadow"]
+shader = ExtResource("3_shadow")
+
+[sub_resource type="PlaneMesh" id="Mesh_shadow"]
+material = SubResource("Material_shadow")
+size = Vector2(1.1, 0.75)
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Model/Sprite:position:y")
+tracks/0/interp = 2
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.8, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [1.0, 1.06, 1.0]}
+
+[sub_resource type="AnimationLibrary" id="Library_idle"]
+_data = {&"idle": SubResource("Animation_idle")}
+
+[node name="AshWraith" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.7, 0)
+shape = SubResource("Shape_body")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Sprite" type="Sprite3D" parent="Model"]
+position = Vector3(0, 1, 0)
+texture = ExtResource("2_sprite")
+pixel_size = 0.002
+billboard = 1
+shaded = true
+texture_filter = 0
+cast_shadow = 0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.025, 0)
+mesh = SubResource("Mesh_shadow")
+cast_shadow = 0
+
+[node name="HealthLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.25, 0)
+pixel_size = 0.008
+billboard = 1
+font_size = 40
+outline_size = 8
+modulate = Color(0.95, 0.87, 0.74, 1)
+text = "Quỷ tro"
+
+[node name="DamageLabel" type="Label3D" parent="."]
+visible = false
+position = Vector3(0, 2.65, 0)
+pixel_size = 0.009
+billboard = 1
+font_size = 48
+outline_size = 8
+
+[node name="IdleAnimation" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Library_idle")}
+autoplay = "idle"

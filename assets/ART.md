@@ -1,6 +1,6 @@
 # Tài nguyên hình ảnh VANITAS
 
-Ba ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
+Bốn ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
 không dùng hình ảnh trích từ reel tham khảo làm asset trong game.
 Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
 
@@ -8,6 +8,9 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   xuống, trái, phải, lên; mỗi hàng có bốn pha đi bộ.
 - `characters/knight_frames.tres`: AtlasTexture chia theo kích thước thực tế,
   với animation đi bộ và đứng yên cho cả bốn hướng. Ảnh gốc được giữ nguyên.
+- `characters/ash_wraith.png`: sprite RGBA quỷ tro; idle dùng AnimationPlayer,
+  phản hồi trúng đòn và tan biến dùng Tween. Không dùng sprite đi bộ làm animation chém:
+  động tác chém sử dụng kiếm 3D và AnimationPlayer trên nhân vật hiện tại.
 - `materials/temple_stone.png`: texture gạch đá dùng cho tường và cửa vòm.
 - `materials/flagstone.png`: texture phiến đá lớn dùng cho sàn đại sảnh.
 - `materials/stone.tres`, `floor.tres`, `limestone.tres`: ba nhóm vật liệu
@@ -16,6 +19,11 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
 - Lửa dùng QuadMesh, NoiseTexture2D, shader `shaders/flame.gdshader` và
   AnimationPlayer; bóng chân dùng shader nhỏ
   `shaders/ground_shadow.gdshader`.
+- Kiếm dùng BoxMesh; cung chém dùng PlaneMesh và shader `shaders/slash.gdshader`.
+
+## Prompt quỷ tro
+
+Use case: stylized-concept. Asset type: transparent pixel-art enemy sprite for an original HD-2D dark fantasy game, VANITAS. One original lesser ash wraith, small chibi proportions, facing the viewer with a slightly elevated three-quarter game view, full body and silhouette visible. A squat floating charcoal-gray ragged robe, a pale cracked bone mask with two small warm amber eye lights, bronze scraps and a faint ember in its chest, short clawed arms, tattered smoky lower hem. This is a small regular enemy, not a giant boss, not a human knight. Crisp chunky low-resolution pixel-art style, clear light/dark clusters and dark outline, restrained palette, readable against a blue-gray stone floor. Keep dark cloth midtones readable, not a solid black silhouette. Center the single creature on a square 1024x1024 transparent canvas, occupying about 65 percent of the canvas height, with generous clear space on all sides. Front-facing idle stance, no attack effects, no environment, no ground plane, no cast ground shadow, no text, no health bar, no watermark. Genuinely transparent background and gaps between limbs. Original design, do not reproduce a character from an existing game.
 
 ## Prompt phiến đá sàn
 
