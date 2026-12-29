@@ -55,9 +55,17 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   với animation đi bộ/đứng yên và chạy cho cả tám hướng. Đi bộ 8 fps, chạy
   12 fps ở tốc độ đầy đủ; tốc độ phát được điều chỉnh theo chuyển động thực.
   Giữ pha bước khi đổi hướng hoặc chuyển đi/chạy. Ảnh đi bộ gốc được giữ nguyên.
-- `characters/ash_wraith.png`: sprite RGBA quỷ tro; idle dùng AnimationPlayer,
-  phản hồi trúng đòn và tan biến dùng Tween. Không dùng sprite đi bộ làm animation chém:
-  động tác chém sử dụng kiếm 3D và AnimationPlayer trên nhân vật hiện tại.
+- `characters/ash_wraith.png`: sprite RGBA quỷ tro gốc, giữ làm tham chiếu thiết kế.
+- `characters/ash_wraith_combat.png`: atlas RGBA 1256 × 1256 đã được người dùng
+  duyệt, xuất từ nguồn `art_source/ash_wraith/ash-wraith-combat.aseprite` bằng
+  Aseprite. Bộ hình được tạo bằng imagegen tích hợp, dùng quỷ tro gốc làm tham
+  chiếu; gồm 16 frame lướt, lấy đà, quét tay và tan thành tro, ô 314 × 314.
+- `characters/ash_wraith_frames.tres`: AnimatedSprite3D dùng idle một frame,
+  move lặp 0,64 giây, windup/attack không lặp và bám thời gian AI 0,65/0,18 giây.
+  Death không lặp dài 0,6 giây; xóa node khi phát hết animation. Giữ bob bằng
+  AnimationPlayer và phản hồi trúng đòn bằng Tween. Nguồn, prompt và metadata
+  được lưu trong `art_source/ash_wraith/`. Cung chém của người chơi vẫn dùng
+  kiếm 3D và AnimationPlayer.
 - `materials/temple_stone.png`: texture gạch đá dùng cho tường và cửa vòm.
 - `materials/flagstone.png`: texture phiến đá lớn dùng cho sàn đại sảnh.
 - `materials/stone.tres`, `floor.tres`, `limestone.tres`: ba nhóm vật liệu

@@ -25,7 +25,7 @@ func _run() -> void:
 	var camera := main.get_node("CameraRig/Camera3D") as Camera3D
 	var animation := player.get_node("AttackAnimation") as AnimationPlayer
 	var pivot := player.get_node("AttackPivot") as Node3D
-	var enemy_sprite := enemy.get_node("Model/Sprite") as Sprite3D
+	var enemy_sprite := enemy.get_node("Model/Sprite") as AnimatedSprite3D
 	var damage_label := enemy.get_node("DamageLabel") as Label3D
 	var health_label := enemy.get_node("HealthLabel") as Label3D
 	enemy.connect("died", func() -> void: death_count += 1)
@@ -100,7 +100,7 @@ func _run() -> void:
 	_check(death_count == 1, "Enemy emits one death event")
 	enemy.call("take_damage", 20, Vector3.FORWARD)
 	_check(death_count == 1, "A defeated enemy cannot die twice")
-	await _frames(30)
+	await _frames(45)
 	_check(not is_instance_valid(enemy), "Defeated enemy is removed after its death animation")
 	_check(main.get_node("Interface/HUD/TitlePanel/Labels/Subtitle").text.contains("bị hạ"), "HUD acknowledges the defeated enemy")
 	_click(camera, player.position + Vector3.FORWARD * 2.0)

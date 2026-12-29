@@ -55,7 +55,9 @@ chỉ đuổi lại khi cả quỷ và người chơi vào sâu trong biên ít 
 khóa hướng đánh, quét trong 0,18 giây rồi hồi đòn 0,85 giây. Mỗi cú quét gây
 20 sát thương tối đa một lần, trong tầm 1,9 mét và góc 65° mỗi bên; không
 đánh xuyên vật cản. Sau hồi đòn, quỷ kiểm tra lại tầm phát hiện và tầm nhìn.
-Quỷ dùng sprite hiện có; bộ animation mới vẫn chờ duyệt.
+Quỷ dùng bộ animation đã duyệt: lướt khi đuổi/quay về, lấy đà, quét tay và
+tan thành tro. Nhịp lấy đà/đánh bám thời gian AI; animation chết dài 0,6 giây,
+ngừng va chạm ngay khi hết máu và chỉ xóa quỷ sau khi phát hết animation.
 
 Mỗi nhát kiếm của người chơi gây 20 sát thương. Đòn chém có nhịp lấy đà,
 vùng gây sát thương, hồi đòn và hồi chiêu
@@ -81,7 +83,8 @@ Người chơi có 100 sinh lực, hiển thị dưới bảng tên khu vực. A
 phát tín hiệu cập nhật HUD, lóe đỏ và đẩy lùi; trong 0,7 giây sau đòn trúng
 không nhận thêm sát thương. Hết máu sẽ khóa thao tác rồi hồi đủ sinh lực tại
 điểm xuất phát sau 1,5 giây, có 1 giây bảo vệ lúc hồi sinh. R không hồi máu.
-Logic quỷ đánh lại dùng hình hiện có, độc lập với bản nháp animation chờ duyệt.
+Animation quỷ được điều khiển theo trạng thái AI bằng AnimatedSprite3D;
+nguồn chỉnh sửa nằm trong `art_source/ash_wraith/`.
 
 Nhảy dùng vận tốc bật lên 5,5 m/s và trọng lực 3D của Godot, cao khoảng 1,5 m
 trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; nhân vật dùng pha co chân
@@ -335,6 +338,8 @@ import gán đúng vật liệu đá, tường, mái và cửa sổ điều khi�
 - `scenes/column.tscn`, `scenes/brazier.tscn`: cột và chậu lửa dùng lại trong phòng.
 - `scenes/archway.tscn`: khung cửa vòm của hậu điện.
 - `assets/characters/`: sprite sheet và animation nhân vật.
+- `assets/characters/ash_wraith_frames.tres`: animation quỷ tro theo trạng thái AI.
+- `art_source/ash_wraith/`: nguồn Aseprite, prompt và metadata của bộ quỷ đã duyệt.
 - `assets/materials/`: texture đá và vật liệu dùng chung.
 - `assets/models/`: cột và cửa vòm `.glb` xuất từ Blender.
 - `art_source/temple_architecture.blend`: nguồn kiến trúc chỉnh sửa được.

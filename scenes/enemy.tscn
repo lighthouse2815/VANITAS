@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://assets/characters/ash_wraith.png" id="2_sprite"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ash_wraith_frames.tres" id="2_sprite"]
 [ext_resource type="Shader" path="res://assets/shaders/ground_shadow.gdshader" id="3_shadow"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
@@ -38,10 +38,11 @@ shape = SubResource("Shape_body")
 
 [node name="Model" type="Node3D" parent="."]
 
-[node name="Sprite" type="Sprite3D" parent="Model"]
+[node name="Sprite" type="AnimatedSprite3D" parent="Model"]
 position = Vector3(0, 1, 0)
-texture = ExtResource("2_sprite")
-pixel_size = 0.002
+sprite_frames = ExtResource("2_sprite")
+animation = &"idle"
+pixel_size = 0.0068
 billboard = 1
 shaded = true
 texture_filter = 0

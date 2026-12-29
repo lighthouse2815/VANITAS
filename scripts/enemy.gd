@@ -22,7 +22,7 @@ const MAX_RETURN_WAYPOINTS: int = 64
 @export var hit_recover_duration: float = 0.25
 
 @onready var model: Node3D = $Model
-@onready var sprite: Sprite3D = $Model/Sprite
+@onready var sprite: AnimatedSprite3D = $Model/Sprite
 @onready var health_label: Label3D = $HealthLabel
 @onready var damage_label: Label3D = $DamageLabel
 @onready var body_collision: CollisionShape3D = $CollisionShape3D
@@ -44,6 +44,8 @@ func _ready() -> void:
 	health = max_health
 	_spawn_position = global_position
 	_return_path.clear()
+	sprite.animation_finished.connect(_on_sprite_animation_finished)
+	sprite.play(&"idle")
 	_update_health_label()
 
 
@@ -125,25 +127,51 @@ func _set_state(next_state: State) -> void:
 	match state:
 		State.IDLE:
 			_recover_with_return_margin = false
+			sprite.play(&"idle")
 		State.CHASE:
 			_recover_with_return_margin = false
+			sprite.play(&"move")
 		State.WINDUP:
 			_recover_with_return_margin = false
 			_state_timer = windup_duration
+			_play_timed_animation(&"windup", windup_duration)
 		State.ATTACK:
 			_recover_with_return_margin = false
 			_state_timer = attack_duration
 			_did_hit_this_attack = false
+			_play_timed_animation(&"attack", attack_duration)
 		State.RECOVER:
 			_state_timer = recover_duration
+			sprite.play(&"idle")
 		State.RETURN:
 			_recover_with_return_margin = true
+			sprite.play(&"move", 0.75)
 		State.DEAD:
 			_recover_with_return_margin = false
 			_return_path.clear()
 			velocity = Vector3.ZERO
 			_recoil_velocity = Vector3.ZERO
+			$IdleAnimation.stop()
+			model.position = Vector3.ZERO
+			model.scale = Vector3.ONE
+			sprite.position = Vector3(0, 1, 0)
+			sprite.modulate = Color.WHITE
+			sprite.play(&"death")
 	_update_health_label()
+
+
+func _play_timed_animation(animation_name: StringName, duration: float) -> void:
+	var frames := sprite.sprite_frames
+	var clip_duration: float = 0.0
+	for frame in range(frames.get_frame_count(animation_name)):
+		clip_duration += frames.get_frame_duration(animation_name, frame) / frames.get_animation_speed(animation_name)
+	sprite.stop()
+	sprite.play(animation_name, clip_duration / maxf(duration, 0.001))
+
+
+func _on_sprite_animation_finished() -> void:
+	if state == State.DEAD and sprite.animation == &"death":
+		queue_free()
 
 
 func _update_health_label() -> void:
@@ -295,13 +323,8 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		_set_state(State.DEAD)
 		set_deferred("collision_layer", 0)
 		set_deferred("collision_mask", 0)
-		$IdleAnimation.stop()
 		health_label.hide()
 		$Shadow.hide()
-		var death := create_tween().set_parallel(true)
-		death.tween_property(sprite, "modulate:a", 0.0, 0.32)
-		death.tween_property(sprite, "position:y", 0.2, 0.32)
-		death.chain().tween_callback(queue_free)
 		died.emit()
 		return
 	_set_state(State.RECOVER)
