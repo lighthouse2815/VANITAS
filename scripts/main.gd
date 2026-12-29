@@ -6,6 +6,13 @@ extends Node3D
 @onready var player: CharacterBody3D = $Player
 @onready var spawn_transform: Transform3D = player.transform
 @onready var camera_rig: Node3D = $CameraRig
+@onready var altar_area: Area3D = $Room/Altar/InteractArea
+@onready var beacon: MeshInstance3D = $Room/Altar/Beacon
+@onready var beacon_light: OmniLight3D = $Room/Altar/BeaconLight
+@onready var interaction_hint: Label = $Interface/HUD/InteractionHint
+@onready var subtitle: Label = $Interface/HUD/TitlePanel/Labels/Subtitle
+
+var altar_awakened: bool = false
 
 
 func _process(delta: float) -> void:
@@ -23,5 +30,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.velocity = Vector3.ZERO
 		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact") and altar_area.overlaps_body(player) and not altar_awakened:
+		altar_awakened = true
+		interaction_hint.text = "Ngọn lửa đã được khơi lại"
+		subtitle.text = "Đền tro · Ngọn lửa đã thức"
+		var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(beacon, "scale", Vector3.ONE * 1.5, 0.6)
+		tween.tween_property(beacon, "position:y", 1.35, 0.6)
+		tween.tween_property(beacon_light, "light_energy", 4.0, 0.6)
+		tween.tween_property(beacon_light, "omni_range", 8.0, 0.6)
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("quit_game"):
 		get_tree().quit()
+
+
+func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
+	if body != player:
+		return
+	interaction_hint.visible = entered
+	interaction_hint.text = "Ngọn lửa đã được khơi lại" if altar_awakened else "E · Khơi lại đài lửa"

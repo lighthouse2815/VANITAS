@@ -106,6 +106,8 @@ tường, chân không trượt hoặc nổi khỏi sàn, vật cản không che
   chuyển động theo noise; chậu lửa được tăng tỷ lệ theo kiến trúc mới.
 - Kiểm tra tự động bao gồm va chạm hành lang, nối lối vào với sảnh, giới
   hạn camera và đường nhìn tới nhân vật ở các vị trí đại diện.
+- Đã thêm tương tác E ở đài lửa: có gợi ý trong phạm vi, phản hồi bằng
+  thay đổi ánh sáng và chuyển động của đốm lửa; trạng thái giữ trong phiên chơi.
 
 ## Phạm vi và điều còn chưa xác minh
 

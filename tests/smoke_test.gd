@@ -97,16 +97,36 @@ func _run() -> void:
 	_check(camera_rig.position.x <= 5.52 and player.position.x - camera_rig.position.x > 3.0, "Camera stays inside its bounds near a side wall")
 	_check(_camera_sees_player(camera, player), "Player remains visible near a side wall")
 
-	var reset := InputEventAction.new()
-	reset.action = "reset_player"
-	reset.pressed = true
-	Input.parse_input_event(reset)
+	_tap_key(KEY_R)
 	await _frames(12)
-	reset.pressed = false
-	Input.parse_input_event(reset)
 	_check(player.position.distance_to(spawn) < 0.06, "Reset returns the player to the spawn")
 	_check(player.velocity.length() < 0.01, "Reset clears movement velocity")
 	_check(camera_rig.position.distance_to(Vector3(spawn.x, 0.8, spawn.z)) < 0.02, "Reset immediately recenters the camera")
+
+	var hint := main.get_node("Interface/HUD/InteractionHint") as Label
+	var beacon := main.get_node("Room/Altar/Beacon") as MeshInstance3D
+	var beacon_light := main.get_node("Room/Altar/BeaconLight") as OmniLight3D
+	_tap_key(KEY_E)
+	await _frames(5)
+	_check(not main.get("altar_awakened"), "E cannot activate the altar from outside its range")
+	_check(not hint.visible, "Interaction prompt stays hidden outside the altar range")
+	_relocate(player, Vector3(0, 0.05, -2.4))
+	await _frames(12)
+	_check(hint.visible and hint.text.contains("E"), "Approaching the altar shows its interaction key")
+	_tap_key(KEY_E)
+	await _frames(45)
+	_check(main.get("altar_awakened"), "Physical E key awakens the altar")
+	_check(beacon_light.light_energy > 3.5 and beacon_light.omni_range > 7.5, "Altar interaction changes the actual scene lighting")
+	_check(beacon.scale.is_equal_approx(Vector3.ONE * 1.5) and beacon.position.y > 1.3, "Altar interaction animates the beacon")
+	_tap_key(KEY_E)
+	await _frames(12)
+	_check(beacon.scale.is_equal_approx(Vector3.ONE * 1.5), "Repeated E does not stack the altar effect")
+	_relocate(player, spawn)
+	await _frames(12)
+	_check(not hint.visible, "Leaving the altar hides its prompt")
+	_tap_key(KEY_R)
+	await _frames(12)
+	_check(main.get("altar_awakened") and beacon_light.light_energy > 3.5, "R preserves the world state while resetting the player")
 
 	print("Smoke tests: %d/%d passed." % [checks - failures, checks])
 	main.queue_free()
@@ -127,6 +147,17 @@ func _relocate(player: CharacterBody3D, position: Vector3) -> void:
 func _release_movement() -> void:
 	for action in MOVEMENT_ACTIONS:
 		Input.action_release(action)
+
+
+func _tap_key(key_code: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = key_code
+	event.physical_keycode = key_code
+	event.pressed = true
+	Input.parse_input_event(event)
+	var release := event.duplicate() as InputEventKey
+	release.pressed = false
+	Input.parse_input_event(release)
 
 
 func _camera_sees_player(camera: Camera3D, player: CharacterBody3D) -> bool:

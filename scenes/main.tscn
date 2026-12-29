@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -74,6 +74,9 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_left = 5
 corner_radius_bottom_right = 5
+
+[sub_resource type="SphereShape3D" id="Shape_altar_range"]
+radius = 1.8
 
 [node name="Vanitas" type="Node3D"]
 script = ExtResource("1_main")
@@ -360,6 +363,14 @@ light_color = Color(1, 0.6, 0.25, 1)
 light_energy = 1.5
 omni_range = 5.5
 
+[node name="InteractArea" type="Area3D" parent="Room/Altar"]
+position = Vector3(0, 0.6, 0)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Altar/InteractArea"]
+shape = SubResource("Shape_altar_range")
+
 [node name="Braziers" type="Node3D" parent="Room"]
 
 [node name="BackLeft" parent="Room/Braziers" instance=ExtResource("5_brazier")]
@@ -419,7 +430,7 @@ text = "V A N I T A S"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.78, 0.79, 1)
 theme_override_font_sizes/font_size = 14
-text = "Đền tro · Khám phá căn phòng"
+text = "Đền tro · Tìm đài lửa"
 
 [node name="RoomLabel" type="Label" parent="Interface/HUD"]
 layout_mode = 0
@@ -454,5 +465,30 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.83, 1)
 theme_override_font_sizes/font_size = 15
-text = "WASD / phím mũi tên: di chuyển   ·   R: về điểm đầu   ·   Esc: thoát"
+text = "WASD / mũi tên: đi   ·   E: tương tác   ·   R: về đầu   ·   Esc: thoát"
 horizontal_alignment = 1
+
+[node name="InteractionHint" type="Label" parent="Interface/HUD"]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -120.0
+offset_right = 300.0
+offset_bottom = -86.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 19
+text = "E · Khơi lại đài lửa"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Room/Altar/InteractArea" to="." method="_on_altar_range_changed" binds=[true]]
+[connection signal="body_exited" from="Room/Altar/InteractArea" to="." method="_on_altar_range_changed" binds=[false]]

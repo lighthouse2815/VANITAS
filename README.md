@@ -13,6 +13,7 @@ godot --path .
 ```
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
+- **E:** khơi lại đài lửa khi đứng gần; đốm lửa nâng lên và vùng sáng mở rộng.
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 
@@ -22,7 +23,8 @@ phòng và giới hạn vị trí ở gần các biên. Nhân vật có animatio
 hướng; sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
 Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khác nhau. Ngọn lửa
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
-di chuyển và không gian, chưa có chiến đấu hoặc lưu tiến trình.
+di chuyển, không gian và tương tác đài lửa, chưa có chiến đấu hoặc lưu tiến trình.
+Trạng thái đài lửa được giữ trong phiên chơi; phím R chỉ đưa nhân vật về điểm đầu.
 
 ## Làm việc qua CLI
 
@@ -58,7 +60,7 @@ Chỉ cần export template khi đóng gói game.
 - `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.
 - `docs/STYLE_GUIDE.md`: quan sát từ video Ash of Light và hướng chỉnh hình ảnh.
 - `scripts/player.gd`: di chuyển theo camera, trọng lực và chọn animation.
-- `scripts/main.gd`: đặt lại nhân vật và thoát game.
+- `scripts/main.gd`: camera, tương tác đài lửa, đặt lại nhân vật và thoát game.
 - `tests/smoke_test.gd`: kiểm tra di chuyển, animation, camera, va chạm và thao tác đặt lại.
 
 Giữ các file `.uid` trong Git; thư mục cache `.godot/` được bỏ qua.
