@@ -1,0 +1,122 @@
+{
+  "name": "Rừng Suối Bậc Đá",
+  "stage": "concept",
+  "approval": "Người dùng duyệt bằng “ok”, 30/12/2026",
+  "art_source": "host_image",
+  "route": "host:image_gen",
+  "model": null,
+  "estimateUsd": null,
+  "modelNote": "The built-in tool did not return a model identifier or cost.",
+  "image": {
+    "file": "concept.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "8f89fafad322364b8605bb8cb63dac0dfeae4ceaf97fccd3ffa4b55f6212c9fd"
+  },
+  "reference": {
+    "file": "art_source/proposals/forest-stream-map-v1/reference.jpeg",
+    "role": "User-supplied style reference; its terrain, plants, oblique camera and stream informed the prompt in words. No reference image was attached to the generation call.",
+    "sha256": "e37a6c3b78d0e36f5547c84a981279cbd66405213fe481239345bb88e9a44314"
+  },
+  "target": {
+    "engine": "Existing Godot 4.7.2 project",
+    "scene_mode": "authored 3D area with 2D pixel actor",
+    "plannedWorldSizeMeters": [
+      40,
+      32
+    ],
+    "plannedTerrainLevelsMeters": [
+      0,
+      2.4,
+      5.0
+    ],
+    "actorHeightMeters": 1.6064,
+    "camera": "Oblique, approximately 40 degrees down, framing to be checked in Godot"
+  },
+  "landmarks": [
+    {
+      "id": "entry",
+      "name": "Lối vào dưới tán cây",
+      "imageUV": [
+        0.15,
+        0.86
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Cầu gỗ qua suối",
+      "imageUV": [
+        0.44,
+        0.56
+      ]
+    },
+    {
+      "id": "clearing",
+      "name": "Bãi cỏ trung tâm",
+      "imageUV": [
+        0.43,
+        0.42
+      ]
+    },
+    {
+      "id": "forest_exit",
+      "name": "Lối lên rừng",
+      "imageUV": [
+        0.19,
+        0.19
+      ]
+    },
+    {
+      "id": "upper_fall",
+      "name": "Thác trên",
+      "imageUV": [
+        0.88,
+        0.23
+      ]
+    },
+    {
+      "id": "main_fall",
+      "name": "Thác chính",
+      "imageUV": [
+        0.84,
+        0.46
+      ]
+    },
+    {
+      "id": "pool",
+      "name": "Hồ cạn ven đá",
+      "imageUV": [
+        0.76,
+        0.68
+      ]
+    }
+  ],
+  "navigationIntent": {
+    "primaryRoute": [
+      "entry",
+      "bridge",
+      "clearing",
+      "forest_exit"
+    ],
+    "secondaryRoute": "A short bank-side viewpoint toward the main waterfall, to be blocked out after approval.",
+    "note": "Routes, UV points and metre dimensions are design intentions; no collision geometry or reachability has been implemented or proven."
+  },
+  "assetKit": [
+    "Cây tán rộng với thân/rễ lộ, nhiều kích thước",
+    "Cây lá kim nền xa",
+    "Mảng cỏ ngắn và cỏ ven đường",
+    "Dương xỉ và bụi thấp ven nước",
+    "Đất nện và mép sỏi",
+    "Vách đá phân tầng, đá cuội phủ rêu",
+    "Suối nông, hồ cạn, hai màn thác và bọt nước",
+    "Cầu ván gỗ thấp"
+  ],
+  "limits": [
+    "Static design painting, not a Godot runtime screenshot or an exported 3D scene.",
+    "No collision, navigation, interaction, water animation or performance checks yet.",
+    "Lighting and shadows are painted in the concept; runtime materials would need neutral albedo and actual scene lights.",
+    "Do not use the whole concept as a floor texture and claim a walkable 3D map."
+  ]
+}
