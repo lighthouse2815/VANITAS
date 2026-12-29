@@ -293,6 +293,13 @@ animation, rồi xuất PNG sang `assets/characters/` để Godot dùng. Aseprit
 công cụ biên tập; người chơi chỉ cần Godot/bản game đã đóng gói. File thực thi,
 mã nguồn và thư mục build Aseprite được giữ ngoài repository.
 
+## Tạo sprite bằng Agent Sprite Forge
+
+Máy phát triển đã cài năm skill của Agent Sprite Forge cho Codex, cùng môi
+trường Python riêng. Dùng để chuẩn bị tư thế, xử lý frame, bảng màu và xuất
+animation. Xem [hướng dẫn sử dụng và cài lại](docs/SPRITE_FORGE.md).
+Asset mới vẫn được chuẩn bị trong `art_source/proposals/` và chờ duyệt.
+
 ## Chỉnh kiến trúc bằng Blender
 
 Mở `art_source/temple_architecture.blend` trong Blender: scene **Temple column**

@@ -58,6 +58,9 @@
 - Ưu tiên Aseprite/Blender đã có cho nguồn và xuất asset. Ảnh mới/chỉnh sửa
   dùng công cụ imagegen; nhạc mới dùng Sound khi khả dụng. Thiếu công cụ cần
   thiết thì báo blocker, không tạo asset giả để báo hoàn thành.
+- Agent Sprite Forge đã cài cho Codex. Khi chạy script của bộ skill này,
+  dùng `~/.local/share/agent-sprite-forge/.venv/bin/python` để có đúng dependency;
+  xem `docs/SPRITE_FORGE.md` cho đường dẫn, cách gọi và giới hạn đã kiểm tra.
 
 ## Git và bàn giao
 
