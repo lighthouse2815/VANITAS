@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/city_paving.png" id="1_paving"]
+[ext_resource type="Texture2D" path="res://assets/materials/stone_normal.tres" id="2_normal"]
+
+[resource]
+albedo_color = Color(0.91, 0.93, 0.96, 1)
+albedo_texture = ExtResource("1_paving")
+roughness = 0.94
+normal_enabled = true
+normal_scale = 0.08
+normal_texture = ExtResource("2_normal")
+uv1_scale = Vector3(0.22, 0.22, 0.22)
+uv1_triplanar = true
+uv1_world_triplanar = true

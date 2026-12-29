@@ -9,12 +9,15 @@ extends Node3D
 @onready var roll_cooldown: Timer = $Player/RollCooldown
 
 var _changing_scene: bool = false
+var _camera_floor_height: float = 0.0
 
 
 func _process(delta: float) -> void:
 	if player.position.y < -5.0:
 		_reset_player()
-	var destination := Vector3(clampf(player.position.x, -25.0, 25.0), 0.8, clampf(player.position.z, -20.0, 27.0))
+	if player.is_on_floor():
+		_camera_floor_height = player.position.y
+	var destination := Vector3(clampf(player.position.x, -25.0, 25.0), 0.8 + _camera_floor_height, clampf(player.position.z, -20.0, 27.0))
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-8.0 * delta))
 	gate_hint.visible = gate.overlaps_body(player)
 	var minute := int(WorldClock.hour * 60.0)
@@ -41,6 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _reset_player() -> void:
 	player.call("reset_movement")
 	player.position = Vector3(0, 0.05, 7)
+	_camera_floor_height = 0.0
 	camera_rig.position = Vector3(0, 0.8, 7)
 
 
