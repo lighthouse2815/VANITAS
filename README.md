@@ -16,8 +16,9 @@ godot --path .
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 
-Phòng có sàn đá, cửa vòm, cột và chậu lửa có va chạm. Camera trực giao theo
-nhân vật và giữ góc nhìn chéo. Nhân vật có animation đi bộ và đứng yên bốn
+Lối vào nối liền với đại sảnh, có sàn đá, trụ cổng, cửa vòm, mộ đá và chậu lửa
+có va chạm. Camera phối cảnh bám mượt theo nhân vật, giữ góc nhìn theo trục
+phòng và giới hạn vị trí ở gần các biên. Nhân vật có animation đi bộ và đứng yên bốn
 hướng; sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
 Ánh lửa vàng cam dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển và không gian, chưa có chiến đấu hoặc lưu tiến trình.
@@ -50,6 +51,7 @@ Chỉ cần export template khi đóng gói game.
 - `scenes/main.tscn`: căn phòng, camera, ánh sáng và giao diện.
 - `scenes/player.tscn`: hình dáng và va chạm của nhân vật.
 - `scenes/column.tscn`, `scenes/brazier.tscn`: cột và chậu lửa dùng lại trong phòng.
+- `scenes/archway.tscn`: khung cửa vòm của hậu điện.
 - `assets/characters/`: sprite sheet và animation nhân vật.
 - `assets/materials/`: texture đá và vật liệu dùng chung.
 - `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.

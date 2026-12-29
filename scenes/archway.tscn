@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/stone.tres" id="1_stone"]
+
+[node name="Archway" type="Node3D"]
+
+[node name="Frame" type="CSGPolygon3D" parent="."]
+polygon = PackedVector2Array(-3.41, 0, -3.41, 2.97, -3.3, 3.63, -2.948, 4.249, -2.411, 4.778, -1.705, 5.184, -0.88, 5.445, 0, 5.528, 0.88, 5.445, 1.705, 5.184, 2.411, 4.778, 2.948, 4.249, 3.3, 3.63, 3.41, 2.97, 3.41, 0, 2.75, 0, 2.75, 2.97, 2.662, 3.498, 2.376, 3.993, 1.936, 4.422, 1.375, 4.752, 0.704, 4.966, 0, 5.032, -0.704, 4.966, -1.375, 4.752, -1.936, 4.422, -2.376, 3.993, -2.662, 3.498, -2.75, 2.97, -2.75, 0)
+depth = 0.65
+use_collision = true
+material = ExtResource("1_stone")
+
+[node name="LeftFoot" type="CSGBox3D" parent="."]
+position = Vector3(-3.08, 0.18, 0)
+size = Vector3(1.15, 0.36, 1.1)
+use_collision = true
+material = ExtResource("1_stone")
+
+[node name="RightFoot" type="CSGBox3D" parent="."]
+position = Vector3(3.08, 0.18, 0)
+size = Vector3(1.15, 0.36, 1.1)
+use_collision = true
+material = ExtResource("1_stone")

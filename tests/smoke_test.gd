@@ -26,11 +26,13 @@ func _run() -> void:
 	var spawn := player.position
 	await _frames(12)
 	_check(player.is_on_floor() and absf(player.position.y) < 0.02, "Player rests on the floor")
-	_check(camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "Camera uses orthographic projection")
+	_check(_camera_sees_player(camera, player), "Entrance architecture does not hide the player")
+	_check(camera.projection == Camera3D.PROJECTION_PERSPECTIVE, "Camera uses perspective projection")
 	_check(sprite.billboard == BaseMaterial3D.BILLBOARD_ENABLED, "Character sprite faces the camera")
 	for direction in ["down", "left", "right", "up"]:
 		_check(sprite.sprite_frames.get_frame_count("walk_" + direction) == 4, "Walking frames exist: " + direction)
 	var origin := player.position
+	var camera_origin := camera_rig.position
 	Input.action_press("move_right")
 	await _frames(30)
 	var displacement := player.position - origin
@@ -40,7 +42,7 @@ func _run() -> void:
 	_check(displacement.dot(screen_right) > 1.5, "Right input moves toward screen right")
 	_check(absf(displacement.cross(screen_right).y) < 0.03, "Movement follows the camera plane")
 	_check(sprite.animation == &"walk_right" and sprite.is_playing(), "Right input plays the right-facing walking animation")
-	_check(camera_rig.global_position.distance_to(player.global_position + Vector3.UP * 0.8) < 0.02, "Camera follows the player")
+	_check(camera_rig.position.x > camera_origin.x + 0.8 and absf(camera_rig.position.x - player.position.x) < 0.8, "Camera smoothly follows the player")
 	var straight_speed := Vector2(player.velocity.x, player.velocity.z).length()
 	_release_movement()
 	_relocate(player, spawn)
@@ -55,33 +57,45 @@ func _run() -> void:
 	_check(sprite.animation == &"idle_up", "Stopping keeps the last facing direction")
 
 	var wall_cases := [
-		{"spawn": Vector3(6, 0.05, 3.5), "actions": ["move_right", "move_backward"], "axis": 0, "sign": 1.0},
-		{"spawn": Vector3(-6, 0.05, 3.5), "actions": ["move_left", "move_forward"], "axis": 0, "sign": -1.0},
-		{"spawn": Vector3(0, 0.05, -6), "actions": ["move_right", "move_forward"], "axis": 2, "sign": -1.0},
-		{"spawn": Vector3(0, 0.05, 6), "actions": ["move_left", "move_backward"], "axis": 2, "sign": 1.0},
+		{"spawn": Vector3(8.5, 0.05, 2), "action": "move_right", "axis": 0, "sign": 1.0, "stop": 9.43},
+		{"spawn": Vector3(-8.5, 0.05, 2), "action": "move_left", "axis": 0, "sign": -1.0, "stop": 9.43},
+		{"spawn": Vector3(4, 0.05, -9.5), "action": "move_forward", "axis": 2, "sign": -1.0, "stop": 10.43},
+		{"spawn": Vector3(5, 0.05, 7.5), "action": "move_backward", "axis": 2, "sign": 1.0, "stop": 8.43},
+		{"spawn": Vector3(0, 0.05, 19), "action": "move_backward", "axis": 2, "sign": 1.0, "stop": 20.43},
+		{"spawn": Vector3(2, 0.05, 15), "action": "move_right", "axis": 0, "sign": 1.0, "stop": 2.68},
+		{"spawn": Vector3(-2, 0.05, 15), "action": "move_left", "axis": 0, "sign": -1.0, "stop": 2.68},
 	]
 	for wall in wall_cases:
 		_relocate(player, wall.spawn)
-		for action in wall.actions:
-			Input.action_press(action)
+		Input.action_press(wall.action)
 		await _frames(45)
 		var distance: float = player.position[wall.axis] * wall.sign
-		_check(distance > 6.3 and distance < 6.51, "Room wall blocks movement: " + str(wall.spawn))
+		_check(absf(distance - wall.stop) < 0.08, "Hall or corridor wall blocks movement: " + str(wall.spawn))
 		_release_movement()
 
-	_relocate(player, Vector3(4.6, 0.05, 5))
-	Input.action_press("move_right")
+	_relocate(player, spawn)
 	Input.action_press("move_forward")
-	await _frames(30)
-	_check(player.position.z > 3.8 and player.position.z < 3.95, "Brazier blocks movement")
+	await _frames(75)
+	_check(player.position.z < 7.0 and player.is_on_floor(), "Entrance connects to the hall without a collision seam")
+	_check(_camera_sees_player(camera, player), "Entrance piers do not hide the player when entering the hall")
 	_release_movement()
 
-	_relocate(player, Vector3(-3.2, 0.05, 2.5))
-	Input.action_press("move_right")
+	_relocate(player, Vector3(6.5, 0.05, 7.5))
+	Input.action_press("move_forward")
+	await _frames(30)
+	_check(player.position.z > 6.4 and player.position.z < 6.55, "Brazier blocks movement")
+	_release_movement()
+
+	_relocate(player, Vector3(-6.5, 0.05, 3))
 	Input.action_press("move_forward")
 	await _frames(45)
-	_check(player.position.z > 1.2 and player.position.z < 1.4, "Interior obstacle blocks movement")
+	_check(absf(player.position.z - 1.62) < 0.06, "Tomb and its overhanging lid block movement")
 	_release_movement()
+
+	_relocate(player, Vector3(8.8, 0.05, 1))
+	await _frames(90)
+	_check(camera_rig.position.x <= 5.52 and player.position.x - camera_rig.position.x > 3.0, "Camera stays inside its bounds near a side wall")
+	_check(_camera_sees_player(camera, player), "Player remains visible near a side wall")
 
 	var reset := InputEventAction.new()
 	reset.action = "reset_player"
@@ -92,7 +106,7 @@ func _run() -> void:
 	Input.parse_input_event(reset)
 	_check(player.position.distance_to(spawn) < 0.06, "Reset returns the player to the spawn")
 	_check(player.velocity.length() < 0.01, "Reset clears movement velocity")
-	_check(camera_rig.global_position.distance_to(player.global_position + Vector3.UP * 0.8) < 0.02, "Reset also repositions the camera")
+	_check(camera_rig.position.distance_to(Vector3(spawn.x, 0.8, spawn.z)) < 0.02, "Reset immediately recenters the camera")
 
 	print("Smoke tests: %d/%d passed." % [checks - failures, checks])
 	main.queue_free()
@@ -113,6 +127,14 @@ func _relocate(player: CharacterBody3D, position: Vector3) -> void:
 func _release_movement() -> void:
 	for action in MOVEMENT_ACTIONS:
 		Input.action_release(action)
+
+
+func _camera_sees_player(camera: Camera3D, player: CharacterBody3D) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(
+		camera.global_position, player.global_position + Vector3.UP * 0.8
+	)
+	ray.exclude = [player.get_rid()]
+	return player.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _check(condition: bool, description: String) -> void:
