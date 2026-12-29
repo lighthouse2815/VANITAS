@@ -1,0 +1,50 @@
+{
+ "schema": "generate2dsprite.pixel_look_request.v1",
+ "tool": "pixel_look",
+ "kind": "redraw",
+ "key": "green",
+ "cell": 7,
+ "canvas": [
+  1536,
+  1024
+ ],
+ "masterAt": [
+  2,
+  14
+ ],
+ "master": {
+  "file": "master.png",
+  "sha256": "a4d6285184b69c7366f740c86dcf539deb8e0ea21d95e818216a9d8c46c2e0cc",
+  "size": [
+   78,
+   128
+  ]
+ },
+ "references": [
+  "reference.png",
+  "design.png"
+ ],
+ "size": "1536x1024",
+ "next": "route_media.py image --prompt-file prompt.txt --reference reference.png --reference design.png --size 1536x1024 --out-dir <take>; then pixel_look.py redraw --image <take>/generated.png --request <this folder>",
+ "subject": "The approved adult orange-haired female ronin, with pale freckled face, gold half-lidded eyes, tired cold expression, segmented bangs, dark-brown braided headband, very long orange hair, black-indigo ronin kimono, right shoulder lamellar armor, oxblood obi and one sheathed katana at the left hip. Preserve the exact approved facial identity and adult proportions.",
+ "sameHeight": true,
+ "ruler": {
+  "finish": "pixel",
+  "colors": 32,
+  "size": [
+   78,
+   128
+  ],
+  "colours": 24,
+  "targetHeight": 128,
+  "heightAsked": 128,
+  "heightMade": 128,
+  "lowered": []
+ },
+ "line": "#0b0908",
+ "design": {
+  "path": "art_source/ronin/master",
+  "sha256": "0e5b347bf86f877b25024a2eb7e8e5a9f22d3e9a9a37ffc8de131173813e1755"
+ },
+ "outline": "rule"
+}

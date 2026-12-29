@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "provider": "google",
+  "kind": "image",
+  "route": "antigravity-cli",
+  "requestedModel": "agy-image_gen",
+  "options": {
+    "tool": "image_gen",
+    "agentModel": "gemini-helium-xhigh"
+  },
+  "promptSha256": "806ae7c74aa60d9ce26b9ffb32d52abb02ca89fd76854b6e3359d3178325b48b",
+  "references": [
+    {
+      "sha256": "fb731a87b990e01543ce4309ca9e7d6e36123168ea48bc0c2b993b85e227c5d8",
+      "bytes": 838785
+    },
+    {
+      "sha256": "e3535ef18d983dec847822007e8286f4b27a3aff712c3ad656d483c8edfa510a",
+      "bytes": 101930
+    },
+    {
+      "sha256": "0e5b347bf86f877b25024a2eb7e8e5a9f22d3e9a9a37ffc8de131173813e1755",
+      "bytes": 445332
+    }
+  ],
+  "estimate": {
+    "usd": 0.0,
+    "currency": "USD",
+    "pricesVersion": "2026-12-27",
+    "items": [],
+    "basis": "subscription quota call: no per-call USD price; counted by call caps"
+  },
+  "artSource": "host_image",
+  "status": "done",
+  "artifact": {
+    "path": "generated.png",
+    "sha256": "febe4d84b5297a623d22254805c47f711172ad035f8128d3dd45c1ff0b4f861e",
+    "bytes": 924899,
+    "format": "PNG",
+    "size": [
+      1248,
+      832
+    ]
+  },
+  "source_job": "art_source/proposals/ronin-face-v1/face-edit/job.json",
+  "approval": {
+    "user_reply": "ok",
+    "date": "2026-12-30",
+    "scope": "Mẫu pixel 128 px bên phải; tiếp tục cập nhật đồng bộ tám hướng và animation."
+  }
+}

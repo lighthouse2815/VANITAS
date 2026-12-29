@@ -1,0 +1,163 @@
+{
+ "schema": "generate2dsprite.pixel_look.v2",
+ "tool": "pixel_look",
+ "kind": "master",
+ "name": "ronin",
+ "size": [
+  78,
+  128
+ ],
+ "cells": 5793,
+ "colours": 48,
+ "palette": [
+  "#000000",
+  "#020100",
+  "#040302",
+  "#070604",
+  "#0a0806",
+  "#0b0908",
+  "#0f0b08",
+  "#1c110d",
+  "#221611",
+  "#281a13",
+  "#2d242a",
+  "#34190b",
+  "#3a2f38",
+  "#3e333b",
+  "#4a1c06",
+  "#4c3c42",
+  "#604e4e",
+  "#682804",
+  "#70552c",
+  "#753f16",
+  "#755e5c",
+  "#7e2e34",
+  "#826964",
+  "#8b3203",
+  "#8b4b28",
+  "#8b4f45",
+  "#963637",
+  "#9a7c72",
+  "#a0393a",
+  "#a5675e",
+  "#ac4400",
+  "#ac7960",
+  "#b04040",
+  "#b39688",
+  "#bea295",
+  "#c29663",
+  "#c45004",
+  "#c6a776",
+  "#d68e7e",
+  "#de5503",
+  "#ebd3c8",
+  "#ee6c0b",
+  "#f1c4ae",
+  "#fb6f03",
+  "#fcd2bc",
+  "#fd960f",
+  "#fedcc6",
+  "#fef8f4"
+ ],
+ "feet": {
+  "middle": 30.5,
+  "row": 127
+ },
+ "anchor": [
+  31.0,
+  128
+ ],
+ "key": "green",
+ "howZoom": 7,
+ "read": {
+  "method": "redrawn beside its ruler",
+  "cellPx": [
+   5.687,
+   5.687
+  ],
+  "lattice": {
+   "cell": 5.687,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "equal": 5444,
+   "cells": 5794,
+   "share": 0.9396
+  },
+  "ownLattice": {
+   "shift": [
+    -1.5,
+    0.0
+   ],
+   "flat": 18189,
+   "flatUnshifted": 17047,
+   "cells": 20002
+  },
+  "key": [
+   0,
+   254,
+   0
+  ],
+  "edge": {
+   "keyMixed": {
+    "removed": 0,
+    "darkened": 0
+   },
+   "keyTinted": 0,
+   "keyNear": 0,
+   "keyHoles": 0,
+   "keyInked": 0,
+   "keySpill": {
+    "removed": 0,
+    "recoloured": 6
+   },
+   "islandCells": 0
+  },
+  "outline": {
+   "line": [
+    11,
+    9,
+    8
+   ],
+   "specks": 1,
+   "bareCells": 0,
+   "lineCellsAdded": 0,
+   "closed": true,
+   "offset": [
+    0,
+    0
+   ],
+   "mode": "rule"
+  }
+ },
+ "rulerEqualShare": 0.9396,
+ "heightRows": 127,
+ "masterHeightRows": 127,
+ "solesBelowMasters": 0.0,
+ "warnings": [],
+ "source": {
+  "image": "art_source/proposals/ronin-face-v1/face-edit/generated.png",
+  "sha256": "febe4d84b5297a623d22254805c47f711172ad035f8128d3dd45c1ff0b4f861e"
+ },
+ "files": {
+  "sprite": "ronin.png",
+  "how": "ronin-how.png",
+  "review": "ronin-review.png",
+  "grounds": "ronin-grounds.png"
+ },
+ "note": "Redrawn beside its ruler, which was made from the approved design at the planned height: one pixel of this sprite is one pixel of the game. Look at the review picture and at the sprite's edge on every ground before anything is made from it.",
+ "ruler": {
+  "finish": "pixel",
+  "colors": 32,
+  "size": [
+   78,
+   128
+  ],
+  "colours": 24,
+  "targetHeight": 128,
+  "heightAsked": 128,
+  "heightMade": 128,
+  "lowered": []
+ }
+}
