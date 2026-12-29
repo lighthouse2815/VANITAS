@@ -54,8 +54,9 @@ func _physics_process(delta: float) -> void:
 		sprite.rotation.z = _roll_spin * progress * TAU
 		model.position.y = _sprite_rest.origin.y + sin(progress * PI) * 0.12
 	else:
-		velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
-		velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
+		var rate := acceleration * 2.0 if direction.is_zero_approx() or velocity.dot(direction) < 0.0 else acceleration
+		velocity.x = move_toward(velocity.x, direction.x * speed, rate * delta)
+		velocity.z = move_toward(velocity.z, direction.z * speed, rate * delta)
 		if not direction.is_zero_approx():
 			_last_direction = direction.normalized()
 	if not is_on_floor():
@@ -63,14 +64,24 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 
+	move_and_slide()
 	if not attack_animation.is_playing() and not is_rolling:
 		if not input.is_zero_approx():
 			_set_facing(input)
-			sprite.play("walk_" + facing, speed / move_speed)
+		var moving_speed := get_real_velocity().slide(Vector3.UP).length()
+		if moving_speed > 0.1:
+			var animation_name := ("run_" if Input.is_action_pressed("sprint") else "walk_") + facing
+			var frame := sprite.frame
+			var progress := sprite.frame_progress
+			var preserve_step := sprite.animation != animation_name and (
+				sprite.animation.begins_with("walk_") or sprite.animation.begins_with("run_")
+			)
+			sprite.play(animation_name, clampf(moving_speed / speed, 0.1, 1.0))
+			if preserve_step:
+				sprite.set_frame_and_progress(frame, progress)
 		else:
 			sprite.play("idle_" + facing)
 
-	move_and_slide()
 	if attack_active:
 		_apply_attack_hits()
 

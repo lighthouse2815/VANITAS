@@ -1,6 +1,6 @@
 # Định hướng hình ảnh VANITAS theo Ash of Light
 
-Tài liệu này ghi lại quan sát từ ba clip của Ash of Light và hướng đề xuất
+Tài liệu này ghi lại quan sát từ bốn clip của Ash of Light và hướng đề xuất
 cho VANITAS. Các thông số thử nghiệm bên dưới là lựa chọn cho dự án, không
 phải thông số nội bộ đã xác minh của game tham khảo.
 
@@ -11,9 +11,10 @@ phải thông số nội bộ đã xác minh của game tham khảo.
 | [Reel boss do người dùng gửi](https://www.facebook.com/reel/29641499205513095/) | 02:50.57 | 11 mẫu xuyên suốt clip; xem dày hơn đoạn 00:00–00:06 và 01:50–01:56, mỗi giây một khung hình |
 | [Clip giao chiến ngoài trời của Ash of Light](https://www.facebook.com/reel/28951492924522230/) | 00:31.47 | 10 mẫu từ đầu đến cuối, cách nhau khoảng 3.33 giây; có đồng cỏ và vùng đất cát |
 | [Video thành phố người dùng gửi](https://www.facebook.com/share/v/1AbxNKKWB4/) | 01:42.47 | 9 mẫu 00:00–01:40, cách nhau 12,5 giây; phố, chợ, nhà thờ, cầu/kênh và thay đổi ánh sáng |
+| [Video di chuyển người dùng gửi](https://www.facebook.com/share/v/1A2cgHPyck/) | 01:05.43 | 10 mẫu xuyên clip; xem dày 4 fps ở 00:00–00:04, 00:05–00:07, 00:12–00:14, 00:24.5–00:26.5, 00:32.5–00:34.5 và 00:39–00:41 |
 
 Clip thứ hai được tìm qua [bài giới thiệu gameplay của Thisisgame](https://thisisgamesea.com/game/mobile-game/ai-assisted-pixel-art-rpg-ash-of-light-reveals-new-gameplay/).
-Đây là đối chiếu ba video của cùng game, không phải khảo sát nhiều game khác.
+Đây là đối chiếu bốn video của cùng game, không phải khảo sát nhiều game khác.
 Đã xem các khung hình từ video thực tế bằng Video Understanding; phần âm thanh
 không nằm trong đánh giá này. Việc lấy mẫu không đủ để đo chính xác timing
 đòn đánh, tốc độ animation hoặc độ trễ camera.
@@ -44,6 +45,20 @@ khu vực đền trong VANITAS.
 | Quy mô boss | 01:23 và 01:56 của reel gốc có nhiều kiếm và bóng đổ rất lớn so với nhân vật | Dành khoảng trống trong khung hình cho mối nguy lớn; dùng tỷ lệ và bóng đổ để tạo cảm giác uy lực |
 | Độ mềm hình ảnh | Một số khung hình có mép cảnh mềm hơn vùng giao chiến, đặc biệt ở clip ngoài trời | Ưu tiên đọc silhouette và điểm va chạm; chỉ thêm làm mờ hoặc tối viền sau khi bố cục ổn |
 | HUD | Reel gốc có thông tin đội ở góc trái, thanh boss ở trên, ô kỹ năng phía dưới và bản đồ nhỏ ở góc phải | Giữ vùng giao chiến thoáng; chỉ thêm thành phần HUD khi cơ chế tương ứng đã có |
+
+## Dáng chạy và chuyển hướng
+
+Clip di chuyển cho thấy nhân vật đổi hướng gọn ở 00:00–00:03, tóc/trang phục
+chuyển động theo bước, camera giữ góc nhìn và bám theo. 00:32–00:34 thấy nhân
+vật di chuyển khỏi vùng cảnh báo của boss; chưa xác nhận động tác lăn hoặc
+bất tử từ các mẫu đó, cũng chưa xác định phím điều khiển hay thông số vật lý.
+
+VANITAS dùng bộ sprite chạy riêng bốn hướng cho cùng hiệp sĩ, với sải chân rộng,
+pha co chân, thân nghiêng và áo choàng bay. Bộ đi bộ được giữ nguyên. Giữ Shift
+chuyển sang chạy; đổi hướng hoặc chuyển đi/chạy giữ pha bước. Nhịp animation
+bám chuyển động thực sau va chạm và ngừng khi bị chặn; nhân vật hãm nhanh hơn
+khi thả phím hoặc quay đầu. Đây là lựa chọn của dự án, không phải thông số
+đo từ clip. Bộ chạy được tạo mới bằng imagegen với sprite VANITAS làm tham chiếu.
 
 ## Thành phố và ánh sáng ngày đêm
 
