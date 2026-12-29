@@ -43,13 +43,14 @@ class Room:
     def __init__(self, echo=False):
         LOGS.mkdir(parents=True, exist_ok=True)
         self.log = LOGS / ("terminal-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".jsonl")
-        self.events = deque(maxlen=300)
+        self.events = []
         self.history = deque(maxlen=8)
         self.status = {"Codex": "Chờ", "Gemini": "Chờ"}
         self.settings = {"Codex": {"model": None, "effort": None},
                          "Gemini": {"model": None, "effort": "low"}}
         self.catalog = {"Codex": {}, "Gemini": {}}
         self.active_settings = {}
+        self.running_since = {}
         self.models_ready = threading.Event()
         self.lock = threading.Lock()
         self.tasks = queue.Queue()
@@ -132,7 +133,7 @@ class Room:
             self.emit("Phòng", "LƯU Ý", "Bỏ qua lựa chọn model đã lưu vì không còn hợp lệ.")
         self.models_ready.set()
         for agent in TARGETS[1:]:
-            self.emit(agent, "CẤU HÌNH", self.model_label(agent))
+            self.emit(agent, "THÀNH VIÊN", self.model_label(agent))
 
     def model_label(self, agent, active=False):
         value = self.active_settings.get(agent, self.settings[agent]) if active else self.settings[agent]
@@ -235,6 +236,7 @@ class Room:
                     break
                 finally:
                     self.active_settings.pop(agent, None)
+                    self.running_since.pop(agent, None)
             self.busy = False
             self.tasks.task_done()
 
@@ -253,6 +255,7 @@ class Room:
                 index = 1 if agent == "Gemini" else len(command) - 1
                 command[index:index] = ["--" + option, settings[option]]
         self.active_settings[agent] = settings
+        self.running_since[agent] = time.monotonic()
         self.status[agent] = "Đang làm việc"
         self.emit(agent, "BẮT ĐẦU", self.model_label(agent, active=True) + "\nNhận lượt trao đổi · chỉ đọc/thảo luận.")
         process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE,
@@ -370,52 +373,93 @@ def screen(window, room):
     for index, color in enumerate((curses.COLOR_CYAN, curses.COLOR_MAGENTA,
                                    curses.COLOR_GREEN, curses.COLOR_YELLOW), 1):
         curses.init_pair(index, color, -1)
+    try:
+        curses.mousemask(curses.BUTTON4_PRESSED | getattr(curses, "BUTTON5_PRESSED", 0))
+        curses.mouseinterval(0)
+    except curses.error:
+        pass
     window.timeout(100)
     target = 0
     text = ""
-    scroll = 0
+    view_end = None
+    show_tools = False
+    render_key = None
+    lines = []
 
     def put(y, x, value, style=0):
         height, width = window.getmaxyx()
-        if y < height and x < width:
+        if 0 <= y < height and 0 <= x < width:
             try:
                 window.addnstr(y, x, value, max(0, width - x - 1), style)
             except curses.error:
                 pass
 
+    def scroll(amount, available):
+        nonlocal view_end
+        bottom = len(lines) if view_end is None else view_end
+        bottom = max(min(available, len(lines)), min(len(lines), bottom + amount))
+        view_end = None if bottom >= len(lines) else bottom
+
     while not room.closing.is_set():
         height, width = window.getmaxyx()
+        available = max(1, height - 7)
         window.erase()
-        put(0, 1, "VANITAS | CODEX + GEMINI | TOOL CALLS TRỰC TIẾP", curses.A_BOLD)
-        put(1, 1, f"Codex: {room.model_label('Codex', active=True)} | {room.status['Codex']}", curses.color_pair(1))
-        put(2, 1, f"Gemini: {room.model_label('Gemini', active=True)} | {room.status['Gemini']}", curses.color_pair(2))
-        put(3, 1, "Tab: chọn AI | /models | /model | /effort | Ctrl+C: dừng | /quit", curses.color_pair(4))
-        put(4, 1, f"Hàng đợi: {room.tasks.qsize()} | " + ("Cấu hình sẵn sàng" if room.models_ready.is_set() else "Đang đọc cấu hình model…"))
-        if height < 14 or width < 50:
-            put(6, 1, "Hãy mở rộng terminal (ít nhất 50 cột, 14 dòng).")
+        put(0, 1, "VANITAS · Nhóm công việc", curses.A_BOLD)
+        if height < 12 or width < 40:
+            put(2, 1, "Mở rộng terminal: ít nhất 40 cột, 12 dòng.")
         else:
-            lines = []
             with room.lock:
                 events = list(room.events)
-            for event in events:
-                color = 1 if event["who"] == "Codex" else 2 if event["who"] == "Gemini" else 3
-                lines.append((f"{event['time']}  {event['who']}  [{event['kind']}]", color, True))
-                for line in event["text"].splitlines():
-                    for part in textwrap.wrap(line.expandtabs(2), max(10, width - 5)) or [""]:
-                        lines.append(("  " + part, 0, False))
-                lines.append(("", 0, False))
-            available = height - 10
-            scroll = min(scroll, max(0, len(lines) - available))
-            bottom = len(lines) - scroll
-            for row, (line, color, bold) in enumerate(lines[max(0, bottom - available):bottom], 6):
-                put(row, 1, line, (curses.color_pair(color) if color else 0) | (curses.A_BOLD if bold else 0))
-            put(height - 4, 1, "─" * (width - 3))
-            put(height - 3, 1, f"Gửi tới: {TARGETS[target]} | chỉ đọc/thảo luận | /help để xem lệnh", curses.color_pair(4))
-            prefix = "> "
-            shown = text[-max(1, width - 6):]
-            put(height - 2, 1, prefix + shown)
-            put(height - 1, 1, "Đang xem lịch sử" if scroll else "Theo dõi trực tiếp · kết quả dài được rút gọn")
-            window.move(height - 2, min(width - 2, 3 + len(shown)))
+            key = (len(events), width, show_tools)
+            if key != render_key:
+                render_key = key
+                lines = []
+                for event in events:
+                    kind = event["kind"]
+                    color = 1 if event["who"] == "Codex" else 2 if event["who"] == "Gemini" else 3
+                    if not show_tools:
+                        if kind in {"BẮT ĐẦU", "XONG", "THÀNH VIÊN", "KẾT QUẢ"}:
+                            continue
+                        if kind == "TOOL":
+                            summary = event["text"].splitlines()[0] if event["text"] else "Gọi tool"
+                            lines.append((f"  ↳ {event['who']} · {summary}", 0, curses.A_DIM))
+                            continue
+                    label = f"{event['who']} · {event['time']}"
+                    if kind in {"TOOL", "KẾT QUẢ", "LỖI", "LƯU Ý", "DỪNG"}:
+                        label += " · " + kind.lower()
+                    lines.append((label, color, curses.A_BOLD))
+                    for line in event["text"].splitlines():
+                        for part in textwrap.wrap(line.expandtabs(2), max(10, width - 5)) or [""]:
+                            lines.append(("  " + part, 0, 0))
+                    lines.append(("", 0, 0))
+            if view_end is not None:
+                view_end = min(len(lines), max(available, view_end))
+            bottom = len(lines) if view_end is None else view_end
+            for row, (line, color, style) in enumerate(lines[max(0, bottom - available):bottom], 2):
+                put(row, 1, line, (curses.color_pair(color) if color else 0) | style)
+            activity = []
+            for agent in TARGETS[1:]:
+                since = room.running_since.get(agent)
+                if since is not None:
+                    seconds = max(0, int(time.monotonic() - since))
+                    duration = f"{seconds // 60}:{seconds % 60:02d}"
+                    activity.append(f"{agent} · {room.status[agent].lower()} · {duration}")
+            if not room.models_ready.is_set():
+                activity.append("Đang đọc cấu hình model…")
+            if room.tasks.qsize():
+                activity.append(f"{room.tasks.qsize()} tin đang đợi")
+            put(height - 4, 1, "  |  ".join(activity) or "Sẵn sàng", curses.A_DIM)
+            shown = text[-max(1, width - len(TARGETS[target]) - 8):]
+            prefix = TARGETS[target] + " > "
+            put(height - 2, 1, prefix, curses.color_pair(3))
+            put(height - 2, 1 + len(prefix), shown)
+            hint = "Tab: chọn AI · /help · F2: tool · cuộn chuột/PgUp/PgDn"
+            if view_end is not None:
+                hint = f"Lịch sử {max(1, bottom - available + 1)}–{bottom}/{len(lines)} · End: về tin mới"
+            elif show_tools:
+                hint = "Đang hiện chi tiết tool · F2: thu gọn · End: tin mới"
+            put(height - 1, 1, hint, curses.A_DIM)
+            window.move(height - 2, min(width - 2, 1 + len(prefix) + len(shown)))
         window.refresh()
         try:
             key = window.get_wch()
@@ -425,24 +469,46 @@ def screen(window, room):
             target = (target + 1) % len(TARGETS)
         elif key in ("\n", "\r"):
             message, text = text.strip(), ""
-            scroll = 0
+            view_end = None
             if message in {"/quit", "/q"}:
                 room.closing.set()
                 room.stop()
             elif message == "/stop":
                 room.stop()
+            elif message == "/tools":
+                show_tools = not show_tools
             elif message.split(" ", 1)[0] in {"/models", "/model", "/effort"}:
                 room.configure(message)
             elif message == "/help":
-                room.emit("Phòng", "HƯỚNG DẪN", "Tab chọn Cả hai/Codex/Gemini. /models [codex|gemini] xem model và mức hỗ trợ; /model xem cấu hình; /model codex MODEL low đổi model/mức; /effort gemini high đổi mức. Lựa chọn được lưu riêng, áp dụng cho tin nhắn gửi sau; không đổi tác vụ đang chạy hoặc đã xếp hàng. /stop hoặc Ctrl+C dừng; /quit thoát. Nhật ký: " + str(room.log))
+                room.emit("Phòng", "HƯỚNG DẪN", "Gõ tin rồi Enter; Tab chọn Cả hai/Codex/Gemini. Cuộn chuột, mũi tên hoặc PgUp/PgDn để đọc lịch sử; End về tin mới. F2 hoặc /tools xem chi tiết tool. /model xem model/mức; /models xem danh sách; /model codex MODEL low hoặc /effort gemini high để đổi. /stop hoặc Ctrl+C dừng; /quit thoát. Nhật ký: " + str(room.log))
             elif message:
                 room.submit(message, TARGETS[target])
         elif key in (curses.KEY_BACKSPACE, "\x7f", "\b"):
             text = text[:-1]
         elif key == curses.KEY_PPAGE:
-            scroll += max(1, height - 10)
+            scroll(-max(1, available - 1), available)
         elif key == curses.KEY_NPAGE:
-            scroll = max(0, scroll - max(1, height - 10))
+            scroll(max(1, available - 1), available)
+        elif key == curses.KEY_UP:
+            scroll(-3, available)
+        elif key == curses.KEY_DOWN:
+            scroll(3, available)
+        elif key == curses.KEY_HOME:
+            view_end = min(available, len(lines))
+        elif key == curses.KEY_END:
+            view_end = None
+        elif key == curses.KEY_MOUSE:
+            try:
+                state = curses.getmouse()[4]
+                if state & curses.BUTTON4_PRESSED:
+                    scroll(-3, available)
+                elif state & getattr(curses, "BUTTON5_PRESSED", 0):
+                    scroll(3, available)
+            except curses.error:
+                pass
+        elif key == curses.KEY_F2:
+            show_tools = not show_tools
+            view_end = None
         elif key == "\x03":
             room.stop()
         elif isinstance(key, str) and key.isprintable() and len(text) < 4000:
@@ -455,7 +521,7 @@ def main():
     parser.add_argument("--headless", action="store_true", help="Print public events without the interactive UI")
     args = parser.parse_args()
     room = Room(echo=args.headless)
-    room.emit("Phòng", "SẴN SÀNG", "Chat trực tiếp với Codex/Gemini. Asset đang chờ duyệt; phiên này không sửa game.")
+    room.emit("Phòng", "SẴN SÀNG", "Chat cùng Codex và Gemini · thảo luận, chỉ đọc source.")
     if args.demo:
         room.models_ready.wait()
         room.submit("Dùng tool đọc 18 dòng đầu scripts/enemy.gd. Cho biết quỷ hiện là node gì và đang có cơ chế đuổi/đánh chưa. Nếu AI khác đã trả lời, đối chiếu với file rồi phản biện ngắn. Không sửa file.", "Cả hai")

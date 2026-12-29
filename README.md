@@ -117,16 +117,19 @@ Khi chọn Cả hai, Codex trả lời trước; Gemini nhận câu trả lời 
 gần nhất để phản biện. Gửi tin tiếp để tiếp tục thảo luận. Hàng đợi xử lý
 lần lượt, không cho hai agent cùng sửa một file.
 
-Phần trên hiển thị trạng thái từng AI; phần giữa hiển thị tool đang gọi,
-tham số/lệnh và kết quả rút gọn. Sự kiện lấy từ `codex exec --json` và
+Giao diện là một luồng chat nhóm: tên người gửi, thời gian và nội dung tin.
+Dòng nhỏ bên dưới báo AI nào đang làm việc, tool đang chạy và thời gian đã
+chạy theo phút:giây. Tool call mặc định chỉ hiện một dòng gọn; **F2** hoặc
+**`/tools`** bật/tắt chi tiết lệnh, tham số và kết quả rút gọn.
+Sự kiện lấy từ `codex exec --json` và
 `agy --output-format stream-json`, không phải thông báo tool giả lập.
 Chỉ lưu các loại sự kiện công khai đã cho phép, bỏ qua reasoning/thinking;
 không ghi stream thô. Mỗi tin chỉ chuyển tối đa tám thông điệp gần nhất,
 giới hạn ngữ cảnh 11.000 ký tự, mỗi lượt tối đa 180 giây. Vẫn dùng quota của
 cả hai CLI, không bảo đảm ít token hơn cuộc chat đơn.
 
-Hai dòng đầu hiển thị **model, mức suy luận và trạng thái** của từng AI.
-Ban đầu Codex đọc model/mức từ `~/.codex/config.toml` (hoặc `CODEX_HOME`),
+Gõ **`/model`** để xem model/mức của từng AI; thông tin cấu hình không chiếm
+vùng chat khi không cần. Ban đầu Codex đọc model/mức từ `~/.codex/config.toml` (hoặc `CODEX_HOME`),
 Gemini đọc model qua `/model` của agy với mức `low`. Lựa chọn đã lưu riêng
 cho phòng chat sẽ được ưu tiên khi mở lại. Nếu không xác định được một mục,
 bảng ghi rõ `CLI mặc định`, không đoán tên model.
@@ -154,7 +157,10 @@ các tin đã xếp hàng giữ cấu hình lúc gửi. Cấu hình model/mức 
 tường minh cho CLI và ghi ở sự kiện bắt đầu lượt. Lựa chọn lưu tại
 `.godot/agent-room/terminal-settings.json`, không sửa cấu hình Codex/agy chung.
 
-- **Page Up / Page Down:** cuộn lịch sử, về cuối để theo dõi trực tiếp.
+- **Cuộn chuột, ↑/↓ hoặc Page Up / Page Down:** đọc lịch sử. Khi có tin mới,
+  giữ nguyên vị trí đang xem; **Home** về đầu, **End** về tin mới và tiếp tục
+  theo dõi trực tiếp. Nội dung của phiên vẫn cuộn xem được sau nhiều lượt.
+- **F2** hoặc **`/tools`:** bật/tắt chi tiết tool trong luồng chat.
 - **Ctrl+C** hoặc **`/stop`:** dừng tác vụ và bỏ hàng đợi, giữ bảng mở.
 - **`/help`:** hướng dẫn và đường dẫn nhật ký của phiên.
 - **`/quit`:** thoát, dừng các tiến trình agent thuộc phiên này.
