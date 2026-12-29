@@ -448,6 +448,10 @@ for variant, height in [("townhouse", 4.6), ("cottage", 3.4), ("inn", 5.6)]:
             z = ridge - abs(x) * gable_h / 2.8 + 0.115
             strip = cube("Tile course", (x, 0, z), (0.045, 4.8, 0.045), roof, 0)
             strip.rotation_euler.y = side * slope
+        for row in range(7):
+            y = -1.8 + row * 0.6
+            strip = cube("Slate cross course", (side * 1.4, y, eave + gable_h * 0.5), (3.34, 0.055, 0.055), roof, 0)
+            strip.rotation_euler.y = side * slope
         # Bargeboards framing front and back gables
         for by in (-2.38, 2.38):
             barge = cube("Bargeboard", (side * 1.42, by, eave + gable_h * 0.5 - 0.03), (3.38, 0.11, 0.24), wood, 0.012)
@@ -659,6 +663,10 @@ nave_slope = atan2(1.85, 4.4)
 for side in (-1, 1):
     roof_panel = cube("Nave roof", (side * 2.22, 2.5, 10.55), (4.85, 7.12, 0.16), roof, 0.015)
     roof_panel.rotation_euler.y = side * nave_slope
+    for row in range(10):
+        y = -0.72 + row * 0.72
+        strip = cube("Nave slate course", (side * 2.22, y, 10.55), (4.85, 0.06, 0.06), roof, 0)
+        strip.rotation_euler.y = side * nave_slope
     rake = cube("Gable coping", (side * 2.22, -1.06, 10.58), (4.92, 0.24, 0.24), limestone_trim, 0.02)
     rake.rotation_euler.y = side * nave_slope
 cube("Nave ridge", (0, 2.5, 11.48), (0.28, 7.2, 0.24), roof, 0.02)

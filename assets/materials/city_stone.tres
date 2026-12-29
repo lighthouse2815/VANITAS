@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" path="res://assets/materials/stone_normal.tres" id="2_normal"]
 
 [resource]
-albedo_color = Color(0.94, 0.95, 0.98, 1)
+albedo_color = Color(0.64, 0.72, 0.84, 1)
 albedo_texture = ExtResource("1_stone")
-roughness = 0.76
+roughness = 0.48
 normal_enabled = true
-normal_scale = 0.08
+normal_scale = 0.14
 normal_texture = ExtResource("2_normal")
 uv1_scale = Vector3(0.28, 0.28, 0.28)
 uv1_triplanar = true
