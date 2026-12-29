@@ -17,6 +17,7 @@ extends Node3D
 @onready var city_hint: Label = $Interface/HUD/CityHint
 
 var altar_awakened: bool = false
+var enemy_defeated: bool = false
 var _changing_scene: bool = false
 
 
@@ -40,11 +41,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if player.get("is_dead") and not event.is_action_pressed("quit_game"):
 		return
 	if event.is_action_pressed("reset_player"):
-		player.call("cancel_attack")
-		player.call("cancel_roll")
-		player.call("cancel_jump")
+		player.call("reset_movement")
 		player.transform = spawn_transform
-		player.velocity = Vector3.ZERO
 		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") and city_exit.overlaps_body(player) and not _changing_scene:
@@ -54,7 +52,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") and altar_area.overlaps_body(player) and not altar_awakened:
 		altar_awakened = true
 		interaction_hint.text = "Ngọn lửa đã được khơi lại"
-		subtitle.text = "Đền tro · Ngọn lửa đã thức"
+		_update_objective()
 		var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tween.tween_property(beacon, "scale", Vector3.ONE * 1.5, 0.6)
 		tween.tween_property(beacon, "position:y", 1.35, 0.6)
@@ -73,8 +71,17 @@ func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
 
 
 func _on_enemy_died() -> void:
-	if not altar_awakened:
+	enemy_defeated = true
+	_update_objective()
+
+
+func _update_objective() -> void:
+	if enemy_defeated and altar_awakened:
+		subtitle.text = "Đền tro · Hoàn thành"
+	elif enemy_defeated:
 		subtitle.text = "Đền tro · Quỷ tro đã bị hạ"
+	elif altar_awakened:
+		subtitle.text = "Đền tro · Ngọn lửa đã thức"
 
 
 func _return_to_city() -> void:

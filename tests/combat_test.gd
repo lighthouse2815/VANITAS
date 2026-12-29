@@ -19,7 +19,9 @@ func _run() -> void:
 	root.add_child(main)
 	current_scene = main
 	var player := main.get_node("Player") as CharacterBody3D
-	var enemy := main.get_node("Enemies/AshWraith") as StaticBody3D
+	var enemy := main.get_node("Enemies/AshWraith") as CharacterBody3D
+	# Keep the target stationary while checking player attacks.
+	enemy.set_physics_process(false)
 	var camera := main.get_node("CameraRig/Camera3D") as Camera3D
 	var animation := player.get_node("AttackAnimation") as AnimationPlayer
 	var pivot := player.get_node("AttackPivot") as Node3D

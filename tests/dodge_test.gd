@@ -23,7 +23,9 @@ func _run() -> void:
 	var duration := player.get_node("RollDuration") as Timer
 	var cooldown := player.get_node("RollCooldown") as Timer
 	var attack := player.get_node("AttackAnimation") as AnimationPlayer
-	var enemy := main.get_node("Enemies/AshWraith") as StaticBody3D
+	var enemy := main.get_node("Enemies/AshWraith") as CharacterBody3D
+	# Keep the collision target stationary while checking player rolling.
+	enemy.set_physics_process(false)
 	var camera := main.get_node("CameraRig/Camera3D") as Camera3D
 	var status := main.get_node("Interface/HUD/RollStatus") as Label
 	var spawn := player.position

@@ -39,11 +39,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _reset_player() -> void:
-	player.call("cancel_attack")
-	player.call("cancel_roll")
-	player.call("cancel_jump")
+	player.call("reset_movement")
 	player.position = Vector3(0, 0.05, 7)
-	player.velocity = Vector3.ZERO
 	camera_rig.position = Vector3(0, 0.8, 7)
 
 

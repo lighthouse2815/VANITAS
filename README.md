@@ -46,29 +46,42 @@ Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khá
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
 
-Một quỷ tro đứng trong sảnh để thử vùng đánh: 60 máu, mỗi đòn trúng gây 20
-sát thương. Đòn chém có nhịp lấy đà, vùng gây sát thương, hồi đòn và hồi chiêu
+Quỷ tro trong sảnh có 60 máu, phát hiện người chơi trong 8 mét khi không bị
+vật cản che, đuổi với tốc độ 2,6 m/s trong lãnh địa 12 mét quanh điểm xuất phát.
+Khi mất mục tiêu hoặc vượt lãnh địa, quỷ lần theo đường đã đi để quay về;
+chỉ đuổi lại khi cả quỷ và người chơi vào sâu trong biên ít nhất 1,65 mét.
+Đánh trúng quỷ sẽ ngắt đòn và gây khựng
+0,25 giây, kể cả khi quỷ đang quay về. Quỷ báo “Chuẩn bị quét!” trong 0,65 giây,
+khóa hướng đánh, quét trong 0,18 giây rồi hồi đòn 0,85 giây. Mỗi cú quét gây
+20 sát thương tối đa một lần, trong tầm 1,9 mét và góc 65° mỗi bên; không
+đánh xuyên vật cản. Sau hồi đòn, quỷ kiểm tra lại tầm phát hiện và tầm nhìn.
+Quỷ dùng sprite hiện có; bộ animation mới vẫn chờ duyệt.
+
+Mỗi nhát kiếm của người chơi gây 20 sát thương. Đòn chém có nhịp lấy đà,
+vùng gây sát thương, hồi đòn và hồi chiêu
 0,5 giây; mỗi cú bấm chỉ đánh một lần. Khi chém, nhân vật dừng lại, kiếm vung
 và hiện cung chém. Đòn đánh không gây sát thương qua tường hoặc vật cản.
 Quái hiện lượng máu, lóe sáng và hiện số sát thương khi trúng; hết máu sẽ tan
-biến và ngừng cản đường. Quái chưa di chuyển hay đánh lại trong mốc này.
+biến và ngừng cản đường. Hạ quỷ và khơi đài lửa theo bất kỳ thứ tự nào đều
+cập nhật thông báo hoàn thành Đền Tro.
 
 Trạng thái quái và đài lửa được giữ khi còn ở trong đền. R chỉ đưa nhân vật
-về điểm đầu của khu vực, hủy chém/lăn/nhảy và đặt lại hồi chiêu. Rời đền rồi vào lại
-sẽ tạo lại quái và đài lửa; chưa có lưu tiến trình giữa các khu vực.
+về điểm đầu của khu vực, hủy chém/lăn/nhảy, lực đẩy lùi và đặt lại hồi chiêu.
+Rời đền rồi vào lại sẽ tạo lại quái và đài lửa; chưa có lưu tiến trình giữa các khu vực.
 
 Lăn kéo dài 0,36 giây, đi khoảng 3,5 mét trong vùng trống và hồi chiêu 0,9
 giây tính từ lúc bắt đầu. Hướng được giữ trong suốt cú lăn; lăn chéo có cùng
 tốc độ. Space có thể ngắt đòn chém nhưng không xóa hồi chiêu kiếm. Trong lúc
 lăn không thể chém, không gây sát thương và vẫn bị tường, vật cản, quái chặn.
 Giữ Space không tự lặp lăn. Góc phải hiển thị trạng thái sẵn sàng/hồi chiêu.
-Quái hiện chưa đánh lại, nên mốc này chưa có kiểm tra né sát thương hoặc bất tử.
+Trong 0,24 giây đầu của cú lăn, người chơi miễn sát thương; phần còn lại vẫn
+có thể trúng đòn và bị ngắt lăn, nhưng vẫn giữ hồi chiêu lăn.
 
 Người chơi có 100 sinh lực, hiển thị dưới bảng tên khu vực. API nhận sát thương
 phát tín hiệu cập nhật HUD, lóe đỏ và đẩy lùi; trong 0,7 giây sau đòn trúng
 không nhận thêm sát thương. Hết máu sẽ khóa thao tác rồi hồi đủ sinh lực tại
 điểm xuất phát sau 1,5 giây, có 1 giây bảo vệ lúc hồi sinh. R không hồi máu.
-Phần AI quỷ đánh lại và animation mới đang ở bản nháp chờ duyệt asset.
+Logic quỷ đánh lại dùng hình hiện có, độc lập với bản nháp animation chờ duyệt.
 
 Nhảy dùng vận tốc bật lên 5,5 m/s và trọng lực 3D của Godot, cao khoảng 1,5 m
 trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; nhân vật dùng pha co chân
@@ -86,7 +99,7 @@ Import tài nguyên và kiểm tra script mà không mở editor:
 godot --headless --editor --path . --import
 ```
 
-Các lệnh kiểm tra đã có cho khu đền (chỉ chạy khi cần):
+Các lệnh test đã có cho khu đền (chỉ chạy khi người dùng yêu cầu):
 
 ```bash
 godot --headless --path . --fixed-fps 60 --script res://tests/smoke_test.gd
@@ -331,7 +344,7 @@ import gán đúng vật liệu đá, tường, mái và cửa sổ điều khi�
 - `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.
 - `docs/STYLE_GUIDE.md`: quan sát từ video Ash of Light và hướng chỉnh hình ảnh.
 - `scripts/player.gd`: di chuyển, lăn né, animation và vùng sát thương của đòn chém.
-- `scripts/enemy.gd`: máu, phản hồi trúng đòn và loại bỏ quái khi chết.
+- `scripts/enemy.gd`: phát hiện/đuổi/quay về, báo đòn, sát thương và phản hồi trúng đòn.
 - `scripts/import_architecture.gd`: gán vật liệu Godot cho model sau khi import.
 - `scripts/main.gd`: camera, tương tác đài lửa, đặt lại nhân vật và thoát game.
 - `scripts/city.gd`: camera thành phố, đồng hồ HUD và chuyển vào đền.

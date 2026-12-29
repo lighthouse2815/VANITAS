@@ -19,6 +19,8 @@ func _run() -> void:
 	var main := scene.instantiate()
 	root.add_child(main)
 	current_scene = main
+	# Keep movement and interaction fixtures independent of enemy pursuit.
+	main.get_node("Enemies/AshWraith").set_physics_process(false)
 	var player := main.get_node("Player") as CharacterBody3D
 	var camera := main.get_node("CameraRig/Camera3D") as Camera3D
 	var camera_rig := main.get_node("CameraRig") as Node3D
@@ -54,7 +56,7 @@ func _run() -> void:
 	_release_movement()
 	await _frames(20)
 	_check(Vector2(player.velocity.x, player.velocity.z).length() < 0.01, "Player stops after releasing input")
-	_check(sprite.animation == &"idle_up", "Stopping keeps the last facing direction")
+	_check(sprite.animation == &"idle_up_right", "Stopping keeps the last diagonal facing direction")
 
 	var wall_cases := [
 		{"spawn": Vector3(8.5, 0.05, 2), "action": "move_right", "axis": 0, "sign": 1.0, "stop": 9.43},

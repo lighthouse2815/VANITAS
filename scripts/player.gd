@@ -12,6 +12,7 @@ const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", 
 @export_range(0.1, 100.0, 0.1) var acceleration: float = 24.0
 @export_range(1, 1000, 1) var attack_damage: int = 20
 @export_range(1.0, 20.0, 0.5) var roll_speed: float = 10.0
+@export_range(0.0, 1.0, 0.01) var roll_invulnerability_duration: float = 0.24
 @export_range(1.0, 10.0, 0.1) var jump_speed: float = 5.5
 
 @onready var model: Node3D = $Model
@@ -72,6 +73,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_invulnerable_timer = maxf(_invulnerable_timer - delta, 0.0)
 	if is_dead:
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		move_and_slide()
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if attack_animation.is_playing() or is_rolling:
@@ -174,9 +178,10 @@ func _start_attack(mouse_position: Vector2) -> void:
 	attack_animation.advance(0.0)
 
 
-func cancel_roll() -> void:
+func cancel_roll(reset_cooldown: bool = true) -> void:
 	roll_duration.stop()
-	roll_cooldown.stop()
+	if reset_cooldown:
+		roll_cooldown.stop()
 	_finish_roll()
 
 
@@ -229,6 +234,14 @@ func cancel_jump() -> void:
 	model.scale = Vector3.ONE
 
 
+func reset_movement() -> void:
+	cancel_attack()
+	cancel_roll()
+	cancel_jump()
+	velocity = Vector3.ZERO
+	_knockback_velocity = Vector3.ZERO
+
+
 func _camera_direction(input: Vector2) -> Vector3:
 	if not is_instance_valid(camera):
 		return Vector3(input.x, 0.0, input.y)
@@ -269,10 +282,12 @@ func _set_facing(input: Vector2) -> void:
 func take_damage(amount: int, direction: Vector3) -> void:
 	if is_dead or amount <= 0 or _invulnerable_timer > 0.0:
 		return
+	if is_rolling and _roll_elapsed < roll_invulnerability_duration:
+		return
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	cancel_attack(false)
-	cancel_roll()
+	cancel_roll(false)
 	var kb_dir := direction.slide(Vector3.UP)
 	if not kb_dir.is_zero_approx():
 		_knockback_velocity = kb_dir.normalized() * 4.5
@@ -284,11 +299,7 @@ func take_damage(amount: int, direction: Vector3) -> void:
 	if health == 0:
 		is_dead = true
 		_invulnerable_timer = 0.0
-		_knockback_velocity = Vector3.ZERO
-		cancel_attack()
-		cancel_roll()
-		cancel_jump()
-		velocity = Vector3.ZERO
+		reset_movement()
 		sprite.pause()
 		died.emit()
 		get_tree().create_timer(1.5).timeout.connect(_revive_at_spawn)
@@ -300,11 +311,7 @@ func respawn() -> void:
 	is_dead = false
 	health = max_health
 	_invulnerable_timer = 0.0
-	_knockback_velocity = Vector3.ZERO
-	velocity = Vector3.ZERO
-	cancel_attack()
-	cancel_roll()
-	cancel_jump()
+	reset_movement()
 	if is_instance_valid(_flash_tween):
 		_flash_tween.kill()
 	sprite.modulate = Color.WHITE

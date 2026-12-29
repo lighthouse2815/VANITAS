@@ -1,22 +1,277 @@
-extends StaticBody3D
+extends CharacterBody3D
 
 signal died
 
+enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, RETURN, DEAD }
+
+const RETURN_WAYPOINT_SPACING: float = 0.75
+const RETURN_WAYPOINT_REACH: float = 0.05
+const RETURN_SPAWN_REACH: float = 0.25
+const MAX_RETURN_WAYPOINTS: int = 64
+
 @export_range(1, 1000, 1) var max_health: int = 60
+@export_range(1, 1000, 1) var attack_damage: int = 20
+@export var detect_range: float = 8.0
+@export var chase_speed: float = 2.6
+@export var leash_range: float = 12.0
+@export var attack_range: float = 1.65
+@export var hit_reach: float = 1.9
+@export var windup_duration: float = 0.65
+@export var attack_duration: float = 0.18
+@export var recover_duration: float = 0.85
+@export var hit_recover_duration: float = 0.25
 
 @onready var model: Node3D = $Model
 @onready var sprite: Sprite3D = $Model/Sprite
 @onready var health_label: Label3D = $HealthLabel
 @onready var damage_label: Label3D = $DamageLabel
+@onready var body_collision: CollisionShape3D = $CollisionShape3D
 
 var health: int
+var state: State = State.IDLE
+var _spawn_position: Vector3
+var _return_path: Array[Vector3] = []
+var _state_timer: float = 0.0
+var _locked_direction := Vector3.FORWARD
+var _did_hit_this_attack: bool = false
+var _recover_with_return_margin: bool = false
+var _recoil_velocity := Vector3.ZERO
 var _hit_tween: Tween
 var _popup_tween: Tween
 
 
 func _ready() -> void:
 	health = max_health
+	_spawn_position = global_position
+	_return_path.clear()
+	_update_health_label()
+
+
+func _physics_process(delta: float) -> void:
+	if state == State.DEAD:
+		return
+	velocity.x = 0.0
+	velocity.z = 0.0
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	else:
+		velocity.y = 0.0
+	var player := _get_living_player()
+	if state in [State.CHASE, State.WINDUP, State.ATTACK]:
+		if (
+			player == null
+			or not _is_within_leash(global_position)
+			or not _is_within_leash(player.global_position)
+		):
+			_set_state(State.RETURN)
+	if state == State.CHASE and not _can_detect(player):
+		_set_state(State.RETURN)
+	match state:
+		State.IDLE:
+			if _can_detect(player):
+				_set_state(State.CHASE)
+		State.CHASE:
+			var offset := (player.global_position - global_position).slide(Vector3.UP)
+			if offset.length() <= attack_range and _has_line_of_sight(player):
+				_locked_direction = offset.normalized() if not offset.is_zero_approx() else Vector3.FORWARD
+				_set_state(State.WINDUP)
+			else:
+				var direction := offset.normalized()
+				velocity.x = direction.x * chase_speed
+				velocity.z = direction.z * chase_speed
+		State.WINDUP:
+			_state_timer -= delta
+			if _state_timer <= 0.0:
+				_set_state(State.ATTACK)
+		State.ATTACK:
+			_state_timer -= delta
+			if _state_timer <= 0.0:
+				_set_state(State.RECOVER)
+		State.RECOVER:
+			_state_timer -= delta
+			if _state_timer <= 0.0:
+				var margin: float = attack_range if _recover_with_return_margin else 0.0
+				_set_state(State.CHASE if _can_detect(player, margin) else State.RETURN)
+		State.RETURN:
+			# Chỉ bắt lại mục tiêu đã vào sâu trong lãnh địa, tránh lặp đuổi ở biên.
+			if _can_detect(player, attack_range):
+				_set_state(State.CHASE)
+			elif _horizontal_distance(global_position, _spawn_position) <= RETURN_SPAWN_REACH:
+				_return_path.clear()
+				_set_state(State.IDLE)
+			else:
+				while (
+					not _return_path.is_empty()
+					and _horizontal_distance(global_position, _return_path.back()) <= RETURN_WAYPOINT_REACH
+				):
+					_return_path.pop_back()
+				var target: Vector3 = _spawn_position if _return_path.is_empty() else _return_path.back()
+				var offset := (target - global_position).slide(Vector3.UP)
+				var movement := offset.normalized() * minf(chase_speed * 0.75, offset.length() / delta)
+				velocity.x = movement.x
+				velocity.z = movement.z
+	_recoil_velocity = _recoil_velocity.move_toward(Vector3.ZERO, 18.0 * delta)
+	velocity.x += _recoil_velocity.x
+	velocity.z += _recoil_velocity.z
+	move_and_slide()
+	if state != State.RETURN:
+		_record_return_waypoint()
+	if state == State.ATTACK:
+		_try_apply_attack_hit()
+
+
+func _set_state(next_state: State) -> void:
+	state = next_state
+	match state:
+		State.IDLE:
+			_recover_with_return_margin = false
+		State.CHASE:
+			_recover_with_return_margin = false
+		State.WINDUP:
+			_recover_with_return_margin = false
+			_state_timer = windup_duration
+		State.ATTACK:
+			_recover_with_return_margin = false
+			_state_timer = attack_duration
+			_did_hit_this_attack = false
+		State.RECOVER:
+			_state_timer = recover_duration
+		State.RETURN:
+			_recover_with_return_margin = true
+		State.DEAD:
+			_recover_with_return_margin = false
+			_return_path.clear()
+			velocity = Vector3.ZERO
+			_recoil_velocity = Vector3.ZERO
+	_update_health_label()
+
+
+func _update_health_label() -> void:
 	health_label.text = "Quỷ tro · %d/%d" % [health, max_health]
+	health_label.modulate = Color(0.95, 0.87, 0.74, 1)
+	if state == State.WINDUP:
+		health_label.text += "\nChuẩn bị quét!"
+		health_label.modulate = Color(1, 0.7, 0.25, 1)
+	elif state == State.ATTACK:
+		health_label.text += "\nQuét tro!"
+		health_label.modulate = Color(1, 0.3, 0.2, 1)
+
+
+func _get_living_player() -> Node3D:
+	var player := get_tree().get_first_node_in_group("players") as Node3D
+	if not is_instance_valid(player) or bool(player.get("is_dead")):
+		return null
+	return player
+
+
+func _horizontal_distance(a: Vector3, b: Vector3) -> float:
+	return (a - b).slide(Vector3.UP).length()
+
+
+func _is_within_leash(pos: Vector3, boundary_margin: float = 0.0) -> bool:
+	return _horizontal_distance(pos, _spawn_position) <= maxf(leash_range - boundary_margin, 0.0)
+
+
+func _record_return_waypoint() -> void:
+	var last_point: Vector3 = _spawn_position if _return_path.is_empty() else _return_path.back()
+	if _horizontal_distance(global_position, last_point) < RETURN_WAYPOINT_SPACING:
+		return
+	if _can_shortcut_return_to(global_position, _spawn_position):
+		_return_path.clear()
+		return
+	for i in range(maxi(_return_path.size() - 1, 0)):
+		if _can_shortcut_return_to(global_position, _return_path[i]):
+			_return_path.resize(i + 1)
+			return
+	if _return_path.size() >= MAX_RETURN_WAYPOINTS:
+		_compact_return_path()
+	if _return_path.size() < MAX_RETURN_WAYPOINTS:
+		_return_path.append(global_position)
+	else:
+		_set_state(State.RETURN)
+
+
+func _can_shortcut_return_to(from: Vector3, to: Vector3) -> bool:
+	return (
+		_horizontal_distance(from, to) <= RETURN_WAYPOINT_SPACING
+		and _has_clear_world_path(from, to)
+	)
+
+
+func _compact_return_path() -> void:
+	var best_index: int = -1
+	var best_extra_distance: float = INF
+	for i in range(_return_path.size() - 1):
+		var prev: Vector3 = _spawn_position if i == 0 else _return_path[i - 1]
+		var curr: Vector3 = _return_path[i]
+		var next: Vector3 = _return_path[i + 1]
+		if not _has_clear_world_path(prev, next):
+			continue
+		var extra: float = (
+			_horizontal_distance(prev, curr)
+			+ _horizontal_distance(curr, next)
+			- _horizontal_distance(prev, next)
+		)
+		if extra < best_extra_distance:
+			best_extra_distance = extra
+			best_index = i
+	if best_index >= 0:
+		_return_path.remove_at(best_index)
+
+
+func _has_clear_world_path(from: Vector3, to: Vector3) -> bool:
+	if absf(from.y - to.y) > 0.35:
+		return false
+	if _horizontal_distance(from, to) <= 0.01:
+		return true
+	# Sweep the existing body capsule so route compression respects its full width.
+	# A small lift keeps the supporting floor out of the horizontal sweep.
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = body_collision.shape
+	query.transform = Transform3D(global_basis, from + Vector3.UP * 0.03) * body_collision.transform
+	query.motion = (to - from).slide(Vector3.UP)
+	query.collision_mask = 1
+	query.exclude = [get_rid()]
+	query.margin = 0.001
+	return get_world_3d().direct_space_state.cast_motion(query)[0] >= 1.0
+
+
+func _can_detect(player: Node3D, boundary_margin: float = 0.0) -> bool:
+	if player == null:
+		return false
+	return (
+		_is_within_leash(global_position, boundary_margin)
+		and _is_within_leash(player.global_position, boundary_margin)
+		and _horizontal_distance(global_position, player.global_position) <= detect_range
+		and _has_line_of_sight(player)
+	)
+
+
+func _has_line_of_sight(target: Node3D) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(
+		global_position + Vector3.UP * 0.9, target.global_position + Vector3.UP * 0.9, 1, [get_rid()]
+	)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _try_apply_attack_hit() -> void:
+	if _did_hit_this_attack:
+		return
+	var player := _get_living_player()
+	if player == null:
+		return
+	if not _is_within_leash(global_position) or not _is_within_leash(player.global_position):
+		return
+	var offset := (player.global_position - global_position).slide(Vector3.UP)
+	if offset.length() > hit_reach or absf(player.global_position.y - global_position.y) > 1.0:
+		return
+	if not offset.is_zero_approx() and offset.normalized().dot(_locked_direction) < cos(deg_to_rad(65.0)):
+		return
+	if not _has_line_of_sight(player):
+		return
+	var health_before := int(player.get("health"))
+	player.call("take_damage", attack_damage, _locked_direction)
+	_did_hit_this_attack = int(player.get("health")) < health_before
 
 
 func take_damage(amount: int, direction: Vector3) -> void:
@@ -24,7 +279,6 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		return
 	var damage := mini(amount, health)
 	health -= damage
-	health_label.text = "Quỷ tro · %d/%d" % [health, max_health]
 	if is_instance_valid(_popup_tween):
 		_popup_tween.kill()
 	damage_label.text = "−%d" % damage
@@ -38,7 +292,9 @@ func take_damage(amount: int, direction: Vector3) -> void:
 	if is_instance_valid(_hit_tween):
 		_hit_tween.kill()
 	if health == 0:
+		_set_state(State.DEAD)
 		set_deferred("collision_layer", 0)
+		set_deferred("collision_mask", 0)
 		$IdleAnimation.stop()
 		health_label.hide()
 		$Shadow.hide()
@@ -48,6 +304,11 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		death.chain().tween_callback(queue_free)
 		died.emit()
 		return
+	_set_state(State.RECOVER)
+	_state_timer = hit_recover_duration
+	var recoil_direction := direction.slide(Vector3.UP)
+	if not recoil_direction.is_zero_approx():
+		_recoil_velocity = recoil_direction.normalized() * 3.5
 	sprite.modulate = Color(3.0, 2.2, 1.2, 1)
 	model.scale = Vector3(0.9, 0.96, 0.9)
 	model.position = direction * 0.12
