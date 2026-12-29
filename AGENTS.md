@@ -52,6 +52,9 @@
 
 - Asset mới/chỉnh sửa được chuẩn bị trong `art_source/proposals/`, có bản xem
   trước và `REVIEW.md` ghi rõ **CHỜ NGƯỜI DÙNG DUYỆT**.
+- Không tạo hoặc commit trang HTML xem trước cho asset (đặc biệt HTML nhúng ảnh
+  base64) để tránh phình repo và lệch thống kê ngôn ngữ GitHub; dùng ảnh xem
+  trước nhẹ (PNG/contact sheet) kèm `REVIEW.md` khi cần.
 - Chỉ ghép proposal vào asset runtime và commit/push bộ hình sau khi người dùng
   duyệt rõ ràng trong cuộc chat chính. Việc cho phép gọi agy không thay thế
   việc duyệt asset. Không ghi đè hoặc xóa proposal đang có.
