@@ -15,6 +15,25 @@
 - Model chỉ thay hình ảnh; các khối CSG cũ được ẩn và tiếp tục làm va chạm.
   `tests/architecture_test.gd` so sánh các điểm tiếp xúc đã ghi từ bản cũ.
 
+## Thành phố Blender
+
+- `models/city/`: tám model `townhouse`, `cottage`, `inn`, `market_stall`,
+  `cypress`, `street_lamp`, `city_fountain` và `cathedral` ở định dạng `.glb`.
+- Nguồn `art_source/city.blend` giữ mỗi model trong một scene riêng;
+  `tools/build_city.py` dựng lại và xuất bằng Blender CLI. Toàn bộ hình học
+  được dựng mới, dùng chung model cho các dãy nhà và đèn.
+- Tham khảo bố cục/màu từ [video thành phố người dùng gửi](https://www.facebook.com/share/v/1AbxNKKWB4/):
+  mái xanh, khung gỗ, quảng trường, chợ, kênh, nhà thờ và đèn đêm. Không dùng
+  frame, model hay texture trích từ clip làm tài nguyên của game.
+- Bộ import gán `CityStone` sang `city_stone.tres`, `WarmPlaster` sang
+  `city_plaster.tres`, `BlueSlate` sang `city_roof.tres` và `WindowGlow` sang
+  `city_windows.tres`. Mái/tường dùng NoiseTexture2D và FastNoiseLite có sẵn;
+  đá tái sử dụng texture của dự án. Vật liệu cửa sổ dùng chung để đổi độ sáng
+  theo đồng hồ; OmniLight3D ở từng cột đèn chiếu sáng mặt đường.
+- Kênh và mặt nước đài phun dùng `shaders/canal_water.gdshader`; tia nước dùng
+  CPUParticles3D. Va chạm thành phố dùng CSGBox3D và BoxShape3D trong scene,
+  không dùng collider phức tạp từ toàn bộ mesh.
+
 ## Ảnh raster
 
 Bốn ảnh dưới đây được tạo mới bằng công cụ imagegen tích hợp trong phiên làm việc,
