@@ -98,6 +98,25 @@ godot --headless --path . --quit-after 120
 Để xem hình ảnh và chơi thử, chạy game bình thường bằng lệnh đầu tiên.
 Chỉ cần export template khi đóng gói game.
 
+## Chỉnh sprite bằng Aseprite
+
+Máy phát triển dùng Aseprite **1.3.18.7** tự biên dịch từ
+[mã nguồn chính thức](https://github.com/aseprite/aseprite/releases/tag/v1.3.18.7),
+với Skia `m124-08a5439a6b`, cấu hình Release, Clang và Make. Bản cài nằm ở
+`~/.local/opt/aseprite-1.3.18.7/`, lệnh `aseprite` trong `~/.local/bin/`.
+Gói nguồn này hiển thị phiên bản `1.3.18.7-dev` khi tự build; bản cài khoảng
+31 MiB gồm thông tin build, không tính các thư viện hệ thống đã có.
+
+```bash
+aseprite --version
+aseprite assets/characters/knight_run_diagonal.png
+```
+
+Giữ file nguồn có layer và timeline (`.aseprite`) trong `art_source/` khi chỉnh
+animation, rồi xuất PNG sang `assets/characters/` để Godot dùng. Aseprite là
+công cụ biên tập; người chơi chỉ cần Godot/bản game đã đóng gói. File thực thi,
+mã nguồn và thư mục build Aseprite được giữ ngoài repository.
+
 ## Chỉnh kiến trúc bằng Blender
 
 Mở `art_source/temple_architecture.blend` trong Blender: scene **Temple column**
