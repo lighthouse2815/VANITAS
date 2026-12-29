@@ -1,4 +1,4 @@
-"""Chat with Codex and Gemini, displaying their public CLI tool events."""
+"""Chat or work with Codex and Gemini, displaying public CLI tool events."""
 
 import argparse
 import curses
@@ -29,6 +29,39 @@ Khi được hỏi về source, dùng tool đọc đúng đoạn liên quan; kh�
 Trả lời tiếng Việt gọn, tối đa 180 từ, chỉ nêu kết quả/đề xuất công khai.
 Không tiết lộ suy luận nội bộ. Người điều phối quyết định việc áp dụng thay đổi.
 """
+WORK_RULES = """Bạn đang làm việc thật trong dự án Godot VANITAS cùng một AI khác.
+Hãy đọc implementation rồi thực hiện phần việc thuộc phạm vi của mình bằng tool,
+không chỉ trả lời kế hoạch. Hai AI dùng chung thư mục; giữ nguyên thay đổi chưa
+commit của người khác, không đổi branch, reset, stash hoặc tạo worktree.
+Không chạy/viết test tự động. Có thể kiểm tra cú pháp/import/build phù hợp;
+chỉ Codex chạy Godot import/build, Gemini không chạy Godot đồng thời.
+Không tự cài dependency, đọc credential, gọi agent phụ hoặc gửi tin bên ngoài.
+Không commit/push trong lượt worker này để tránh dùng chung Git index;
+điều phối viên rà diff rồi commit/push code riêng, giữ asset nháp chưa duyệt.
+Không xóa asset/file có sẵn; không thay asset runtime hoặc ghép proposal vào game.
+Không tải nhạc có bản quyền; không tái tạo giai điệu/hook của tác phẩm có bản quyền.
+Ảnh bitmap mới/chỉnh sửa cần công cụ imagegen; nếu không có công cụ cần thiết
+thì báo blocker cụ thể, không tạo ảnh/âm thanh giả để tuyên bố hoàn thành.
+Nhạc mới dùng công cụ Sound nếu có; không tự lấy nhạc từ nguồn ngoài hoặc
+đổi sang dịch vụ/tổng hợp nhạc bằng code. Thiếu công cụ thì bàn giao điều phối.
+Trả lời tiếng Việt gọn: file đã sửa, kiểm tra đã làm, điểm chờ điều phối/người dùng.
+Chỉ thông điệp công khai, không tiết lộ suy luận nội bộ.
+"""
+WORK_SCOPES = {
+    "Codex": """Tuyến CODE: chỉ sửa scripts/, scenes/, tools/, docs/, README.md,
+project.godot theo yêu cầu. Có thể viết đầu ra kỹ thuật tạm trong .godot/.
+Không sửa assets/ hoặc art_source/, không áp patch asset đang chờ duyệt.
+Nếu nhiệm vụ chỉ cần asset, báo không có phần code cần sửa thay vì bịa việc.
+""",
+    "Gemini": """Tuyến ASSET: chỉ ghi bản nháp trong art_source/proposals/.
+Được đọc source và asset hiện tại để hiểu giao diện. Dùng Aseprite/Blender
+đã có khi cần, lưu nguồn/bản xem trước và mô tả REVIEW.md trong proposal.
+Không sửa scripts/, scenes/, tools/, assets/, project.godot, README.md hoặc docs/.
+Không ghi đè proposal đang có; tạo tên mới cho bản thay thế. Nếu nhiệm vụ chỉ
+cần code, báo không có phần asset thay vì tự sửa code hoặc bịa asset.
+Mọi proposal phải ghi rõ CHỜ NGƯỜI DÙNG DUYỆT, không tự tích hợp hay commit.
+""",
+}
 
 
 def clean(value):
@@ -63,6 +96,7 @@ class Room:
                          "Gemini": {"model": None, "effort": "low"}}
         self.catalog = {"Codex": {}, "Gemini": {}}
         self.active_settings = {}
+        self.active_modes = {}
         self.running_since = {}
         self.models_ready = threading.Event()
         self.lock = threading.Lock()
@@ -71,6 +105,7 @@ class Room:
         self.closing = threading.Event()
         self.processes = {}
         self.rounds = 2
+        self.mode = "chat"
         self.round_label = ""
         self.busy = False
         self.echo = echo
@@ -85,6 +120,7 @@ class Room:
             event.update(self.active_settings.get(who, self.settings[who]))
             if self.round_label:
                 event["round"] = self.round_label
+            event["mode"] = self.active_modes.get(who, self.mode)
         with self.lock:
             self.events.append(event)
             with self.log.open("a") as output:
@@ -98,7 +134,7 @@ class Room:
             self.emit("Phòng", "LƯU Ý", "Đang đọc cấu hình model. Hãy gửi lại sau khi danh sách đã sẵn sàng.")
             return
         self.emit("Bạn", "CHAT", text)
-        self.tasks.put((text, target, {agent: value.copy() for agent, value in self.settings.items()}, self.rounds))
+        self.tasks.put((text, target, {agent: value.copy() for agent, value in self.settings.items()}, self.rounds, self.mode))
 
     def load_models(self):
         def cli(command):
@@ -238,22 +274,23 @@ class Room:
     def work(self):
         while not self.closing.is_set():
             try:
-                text, target, settings, rounds = self.tasks.get(timeout=0.2)
+                text, target, settings, rounds, mode = self.tasks.get(timeout=0.2)
             except queue.Empty:
                 continue
             self.cancel.clear()
             self.busy = True
             self.history.append(("Bạn", text))
             agents = ("Codex", "Gemini") if target == "Cả hai" else (target,)
-            def answer(agent, history, directive):
+            def answer(agent, history, directive, execution_mode):
                 try:
-                    return self.run_agent(agent, settings[agent], history, directive)
+                    return self.run_agent(agent, settings[agent], history, directive, execution_mode)
                 except Exception as error:
                     self.status[agent] = "Lỗi"
                     self.emit(agent, "LỖI", str(error))
                     return None
                 finally:
                     self.active_settings.pop(agent, None)
+                    self.active_modes.pop(agent, None)
                     self.running_since.pop(agent, None)
 
             try:
@@ -263,15 +300,21 @@ class Room:
                         if self.cancel.is_set() or self.closing.is_set():
                             break
                         history = tuple(self.history)
-                        if len(agents) == 1:
+                        execution_mode = "work" if mode == "work" and index == 0 else "chat"
+                        if execution_mode == "work":
+                            directive = "Thực hiện yêu cầu mới nhất ngay trong phạm vi tuyến của mình. Nêu các file thật đã sửa và phần cần bàn giao cho AI còn lại. Không chờ phản hồi AI khác trước khi làm phần độc lập."
+                        elif mode == "work":
+                            directive = "Rà soát kết quả công việc và diff hiện tại của cả hai tuyến, phản hồi phần giao nhau hoặc lỗi. Vòng này chỉ review, không sửa file, không chạy test. Nêu rõ asset đang chờ người dùng duyệt; code cần được điều phối viên kiểm tra và commit riêng."
+                        elif len(agents) == 1:
                             directive = "Trả lời trực tiếp yêu cầu mới nhất của người dùng."
                         elif index == 0:
                             directive = "Vòng 1: trả lời độc lập yêu cầu của người dùng. AI còn lại đang trả lời song song và bạn chưa nhận câu trả lời mới của họ. Không chờ hoặc giả lập ý kiến của AI khác."
                         else:
                             directive = "Phản hồi trực tiếp ý kiến của AI còn lại ở vòng trước: điểm đồng ý, điểm cần sửa hoặc bổ sung, và kết luận riêng. Có thể giữ bất đồng có căn cứ, không bắt buộc đồng thuận. Không nhận vai cấp trên hoặc cấp dưới."
-                        self.round_label = f"Vòng {index + 1}/{count} · " + ("độc lập" if index == 0 else "phản hồi nhau")
+                        phase = ("làm việc" if index == 0 else "review") if mode == "work" else ("độc lập" if index == 0 else "phản hồi nhau")
+                        self.round_label = f"Vòng {index + 1}/{count} · {phase}"
                         self.emit("Phòng", "VÒNG", self.round_label)
-                        futures = {agent: pool.submit(answer, agent, history, directive) for agent in agents}
+                        futures = {agent: pool.submit(answer, agent, history, directive, execution_mode) for agent in agents}
                         replies = {agent: future.result() for agent, future in futures.items()}
                         for agent in agents:
                             if replies[agent]:
@@ -287,32 +330,37 @@ class Room:
             self.busy = False
             self.tasks.task_done()
 
-    def run_agent(self, agent, settings, history, directive):
+    def run_agent(self, agent, settings, history, directive, mode="chat"):
         if self.cancel.is_set() or self.closing.is_set():
             return None
-        transcript = "\n\n".join(f"{who}: {text[:2200]}" for who, text in history)
-        prompt = RULES + f"\nBạn là {agent}. {directive}\n\nHỘI THOẠI GẦN NHẤT:\n" + transcript[-11000:]
+        transcript = "\n\n".join(f"{who}: {text if who == 'Bạn' else text[:2200]}" for who, text in history)
+        rules = WORK_RULES + WORK_SCOPES[agent] if mode == "work" else RULES
+        prompt = rules + f"\nBạn là {agent}. {directive}\n\nHỘI THOẠI GẦN NHẤT:\n" + transcript[-11000:]
+        timeout = 600 if mode == "work" else 180
         if agent == "Codex":
-            command = ["codex", "exec", "--ephemeral", "--sandbox", "read-only",
+            command = ["codex", "--ask-for-approval", "never", "exec", "--ephemeral", "--sandbox",
+                       "workspace-write" if mode == "work" else "read-only",
                        "--no-subagents", "--reasoning-summary", "none", "--verbosity", "low",
                        "--web-search", "disabled", "--json", "-"]
         else:
-            command = ["agy", "--mode", "plan", "--print-timeout",
-                       "180s", "--output-format", "stream-json", "-p", prompt]
+            command = ["agy", "--mode", "accept-edits" if mode == "work" else "plan", "--print-timeout",
+                       f"{timeout}s", "--output-format", "stream-json", "-p", prompt]
         for option in ("model", "effort"):
             if settings[option]:
                 index = 1 if agent == "Gemini" else len(command) - 1
                 command[index:index] = ["--" + option, settings[option]]
         self.active_settings[agent] = settings
+        self.active_modes[agent] = mode
         self.running_since[agent] = time.monotonic()
         self.status[agent] = "Đang làm việc"
-        self.emit(agent, "BẮT ĐẦU", self.model_label(agent, active=True) + "\nNhận lượt trao đổi · chỉ đọc/thảo luận.")
+        detail = ("Được sửa code trong dự án." if agent == "Codex" else "Được tạo bản nháp asset, chờ duyệt.") if mode == "work" else "Chỉ đọc/thảo luận."
+        self.emit(agent, "BẮT ĐẦU", self.model_label(agent, active=True) + "\n" + detail)
         process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                    text=True, start_new_session=True)
         with self.lock:
             self.processes[agent] = process
-        deadline = time.monotonic() + 180
+        deadline = time.monotonic() + timeout
 
         def watchdog():
             while process.poll() is None:
@@ -359,7 +407,7 @@ class Room:
             return None
         elif time.monotonic() > deadline:
             self.status[agent] = "Hết thời gian"
-            self.emit(agent, "LỖI", "Đã dừng sau giới hạn 180 giây.")
+            self.emit(agent, "LỖI", f"Đã dừng sau giới hạn {timeout} giây; thay đổi đã ghi vẫn được giữ để kiểm tra.")
             return None
         elif code != 0:
             self.status[agent] = "Lỗi"
@@ -408,6 +456,10 @@ class Room:
             self.emit(agent, "TOOL", name + arguments)
         elif kind == "item.completed" and item_type == "mcp_tool_call":
             self.emit(agent, "KẾT QUẢ", clean(item.get("result", {})))
+        elif kind == "item.completed" and item_type == "file_change":
+            changes = item.get("changes", [])
+            files = "\n".join(str(change.get("path", "")) for change in changes if isinstance(change, dict))
+            self.emit(agent, "FILE", str(item.get("status", "Đã sửa file")) + "\n" + files)
         elif kind == "item.completed" and item_type == "agent_message":
             text = item.get("text", "")
             if item.get("phase") == "analysis":
@@ -458,7 +510,7 @@ def screen(window, room):
         height, width = window.getmaxyx()
         available = max(1, height - 7)
         window.erase()
-        title = "VANITAS · Nhóm công việc"
+        title = "VANITAS · " + ("LÀM VIỆC" if room.mode == "work" else "CHAT")
         if room.round_label:
             title += " · " + room.round_label
         if room.tasks.qsize():
@@ -504,7 +556,8 @@ def screen(window, room):
                     seconds = max(0, int(time.monotonic() - since))
                     duration = f"{seconds // 60}:{seconds % 60:02d}"
                     sender = sender_label(agent, room.active_settings.get(agent, room.settings[agent]))
-                    activity.append(f"{sender} · {duration} · {room.status[agent].lower()}")
+                    mode_label = "làm việc" if room.active_modes.get(agent) == "work" else "thảo luận"
+                    activity.append(f"{sender} · {duration} · {mode_label} · {room.status[agent].lower()}")
             if not room.models_ready.is_set():
                 activity.append("Đang đọc cấu hình model…")
             if room.tasks.qsize() and len(activity) < 2:
@@ -537,6 +590,14 @@ def screen(window, room):
                 room.stop()
             elif message == "/stop":
                 room.stop()
+            elif message in {"/work", "/chat", "/mode"}:
+                if message != "/mode":
+                    room.mode = message[1:]
+                if room.mode == "work":
+                    detail = "LÀM VIỆC: Codex sửa code; Gemini chỉ ghi art_source/proposals/ và chờ duyệt. Vòng đầu thực hiện, các vòng sau review. Tối đa 600 giây mỗi lượt làm việc. Sau khi xong, đưa diff về điều phối viên để kiểm tra, commit/push code riêng."
+                else:
+                    detail = "CHAT: hai AI chỉ đọc/thảo luận, không sửa file; tối đa 180 giây mỗi lượt."
+                room.emit("Phòng", "CHẾ ĐỘ", detail + " Chế độ giữ theo lúc gửi, không đổi tác vụ đã xếp hàng. Ctrl+C dừng tiến trình, không hoàn tác file đã ghi.")
             elif message == "/tools":
                 show_tools = not show_tools
             elif message.split(" ", 1)[0] == "/rounds":
@@ -546,11 +607,11 @@ def screen(window, room):
                 elif len(value) != 1:
                     room.emit("Phòng", "LƯU Ý", "Cách dùng: /rounds 1, 2 hoặc 3.")
                     continue
-                room.emit("Phòng", "CẤU HÌNH", f"Cả hai: {room.rounds} vòng, tối đa {room.rounds * 2} lượt AI mỗi tin. Vòng đầu độc lập; các vòng sau tự phản hồi nhau. Áp dụng cho tin gửi sau.")
+                room.emit("Phòng", "CẤU HÌNH", f"Cả hai: {room.rounds} vòng, tối đa {room.rounds * 2} lượt AI mỗi tin. Ở /chat: trả lời độc lập rồi phản hồi nhau. Ở /work: thực hiện rồi review. Áp dụng cho tin gửi sau.")
             elif message.split(" ", 1)[0] in {"/models", "/model", "/effort"}:
                 room.configure(message)
             elif message == "/help":
-                room.emit("Phòng", "HƯỚNG DẪN", "Gõ tin rồi Enter; Tab chọn Cả hai/Codex/Gemini. Cả hai trả lời độc lập song song rồi tự phản hồi nhau; /rounds 1–3 đặt số vòng. Cuộn chuột, mũi tên hoặc PgUp/PgDn đọc lịch sử; End về tin mới. F2 hoặc /tools xem tool. /model, /models, /effort đổi cấu hình. Ctrl+C hoặc /stop dừng cả hai; /quit thoát. Nhật ký: " + str(room.log))
+                room.emit("Phòng", "HƯỚNG DẪN", "Gõ tin rồi Enter; Tab chọn AI. /work bật sửa code và tạo proposal asset; /chat chỉ đọc/thảo luận; /mode xem chế độ. /rounds 1–3 đặt số vòng. Cuộn chuột/PgUp/PgDn xem lịch sử; End về tin mới; F2 xem tool. /model, /models, /effort đổi cấu hình. Ctrl+C dừng nhưng không hoàn tác file; /quit thoát. Nhật ký: " + str(room.log))
             elif message:
                 room.submit(message, TARGETS[target])
         elif key in (curses.KEY_BACKSPACE, "\x7f", "\b"):
@@ -589,9 +650,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--demo", action="store_true", help="Start a real, read-only source discussion")
     parser.add_argument("--headless", action="store_true", help="Print public events without the interactive UI")
+    parser.add_argument("--work", action="store_true", help="Start in work mode; wait for a task before editing")
     args = parser.parse_args()
+    if args.demo and args.work:
+        parser.error("--demo chỉ dùng chat (chỉ đọc), không thể dùng cùng --work.")
     room = Room(echo=args.headless)
-    room.emit("Phòng", "SẴN SÀNG", "Chat cùng Codex và Gemini · thảo luận, chỉ đọc source.")
+    room.mode = "work" if args.work else "chat"
+    room.emit("Phòng", "SẴN SÀNG", "Codex + Gemini · /work để làm việc, /chat để thảo luận. Asset phải chờ duyệt.")
     if args.demo:
         room.models_ready.wait()
         room.submit("Dùng tool đọc 18 dòng đầu scripts/enemy.gd. Cho biết quỷ hiện là node gì và đang có cơ chế đuổi/đánh chưa. Nếu AI khác đã trả lời, đối chiếu với file rồi phản biện ngắn. Không sửa file.", "Cả hai")

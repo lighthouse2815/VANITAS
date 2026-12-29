@@ -113,6 +113,26 @@ python3 tools/agent_terminal.py
 ```
 
 Gõ tin nhắn rồi Enter để gửi. Tab chọn **Cả hai**, **Codex** hoặc **Gemini**.
+Gõ **`/work`** để giao việc thực hiện; **`/chat`** để chỉ trao đổi và **`/mode`**
+để xem chế độ. Chế độ ban đầu là chat; có thể mở thẳng bằng
+`python3 tools/agent_terminal.py --work`, rồi gửi công việc trong ô chat.
+
+Trong `/work`, Codex sửa phần code (`scripts/`, `scenes/`, `tools/`, `docs/`,
+README và cấu hình Godot); Gemini ghi nguồn, bản xem trước hoặc mô tả asset
+vào **`art_source/proposals/`**. Hai tuyến dùng chung thư mục, phân phạm vi qua
+chỉ dẫn giao việc. Phạm vi theo tuyến này không phải sandbox riêng từng file.
+Codex dùng sandbox workspace-write; agy dùng accept-edits, giữ cơ chế quyền
+của CLI. Nếu tool bị từ chối, agent phải báo blocker, không báo hoàn thành giả.
+Nếu Gemini không có công cụ sinh ảnh/âm thanh cần thiết, nó có thể chuẩn bị
+brief/nguồn biên tập và báo phần cần điều phối viên thực hiện; không tự thay
+bằng asset giả. Không có AI nào tự đưa proposal vào asset runtime hoặc
+commit/push bộ hình chưa duyệt. **Asset vẫn phải chờ người dùng duyệt.**
+
+Worker không commit/push để tránh cùng dùng Git index; sau lượt làm việc,
+đưa báo cáo/diff về cuộc chat điều phối chính để kiểm tra, commit và push
+phần code riêng. Bản nháp asset được giữ ngoài các commit cho tới khi duyệt.
+Không chạy test tự động; chỉ kiểm tra cú pháp/build/import cần thiết.
+
 Khi chọn **Cả hai**, Codex và Gemini chạy song song, nhận cùng một bản ngữ
 cảnh và trả lời độc lập ở vòng đầu. Sau khi cả hai xong, mỗi AI tự đọc và
 phản hồi ý kiến của bên còn lại ở vòng tiếp theo, không cần bạn chuyển tin.
@@ -121,9 +141,11 @@ Mỗi tin mặc định **2 vòng, tối đa 4 lượt AI**. Gõ **`/rounds 1`**
 hai câu trả lời độc lập, hoặc **`/rounds 2`**, **`/rounds 3`** để tự trao đổi
 thêm; `/rounds` xem mức hiện tại. Lựa chọn số vòng áp dụng cho tin gửi sau
 trong phiên này. Chọn riêng Codex/Gemini vẫn chỉ gọi AI đó một lượt.
+Ở `/work`, vòng đầu **thực hiện phần việc**, các vòng sau **chỉ review** source
+và báo cáo của nhau. Gửi yêu cầu `/work` tiếp theo để sửa theo kết quả review.
 
 Các tin người dùng gửi trong lúc AI đang chạy được xếp hàng cho cuộc trao
-đổi kế tiếp. Snapshot model/mức và số vòng giữ theo lúc gửi. Nếu một AI lỗi,
+đổi kế tiếp. Model/mức, số vòng và chế độ giữ theo lúc gửi. Nếu một AI lỗi,
 hết thời gian hoặc chưa trả lời, dừng các vòng tiếp theo và báo rõ. Ctrl+C
 hoặc `/stop` dừng cả hai AI cùng hàng đợi.
 
@@ -138,7 +160,8 @@ Sự kiện lấy từ `codex exec --json` và
 `agy --output-format stream-json`, không phải thông báo tool giả lập.
 Chỉ lưu các loại sự kiện công khai đã cho phép, bỏ qua reasoning/thinking;
 không ghi stream thô. Mỗi tin chỉ chuyển tối đa tám thông điệp gần nhất,
-giới hạn ngữ cảnh 11.000 ký tự, mỗi lượt tối đa 180 giây. Thêm vòng sẽ tăng
+giới hạn ngữ cảnh 11.000 ký tự. Lượt chat/review tối đa 180 giây, lượt làm việc
+tối đa 600 giây. Thêm vòng sẽ tăng
 số lần gọi và dùng quota của cả hai CLI; không có vòng lặp vô hạn.
 
 Gõ **`/model`** để xem model/mức của từng AI; thông tin cấu hình không chiếm
@@ -175,13 +198,13 @@ tường minh cho CLI và ghi ở sự kiện bắt đầu lượt. Lựa chọn
   theo dõi trực tiếp. Nội dung của phiên vẫn cuộn xem được sau nhiều lượt.
 - **F2** hoặc **`/tools`:** bật/tắt chi tiết tool trong luồng chat.
 - **Ctrl+C** hoặc **`/stop`:** dừng tác vụ và bỏ hàng đợi, giữ bảng mở.
+  File đã ghi trong `/work` vẫn còn để review, không tự hoàn tác.
 - **`/help`:** hướng dẫn và đường dẫn nhật ký của phiên.
 - **`/quit`:** thoát, dừng các tiến trình agent thuộc phiên này.
 
-Bản terminal hiện chỉ dành cho thảo luận/đọc source; Codex dùng sandbox
-read-only, agy dùng chế độ plan và chỉ dẫn chỉ đọc. Terminal không theo dõi
-các phiên AI được mở bên ngoài công cụ này. Asset vẫn cần người dùng duyệt
-trong cuộc chat chính trước khi tích hợp.
+Trong `/chat` và các vòng review, Codex dùng sandbox read-only, agy dùng plan
+và chỉ dẫn chỉ đọc. Terminal chỉ theo dõi các phiên AI do nó mở; việc đọc/sửa
+thật được thực hiện bằng các tool của CLI và hiển thị trong luồng sự kiện.
 
 Mở cuộc trao đổi minh họa thật về code quỷ hiện tại:
 
