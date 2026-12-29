@@ -36,6 +36,28 @@ cỏ xanh, đất nâu hoặc cát vàng, với ánh sáng ban ngày. Vì vậy,
 style là cách kết hợp sprite, cảnh và ánh sáng; tông tối là lựa chọn của
 khu vực đền trong VANITAS.
 
+## Tiêu chí đồng nhất và thẩm mỹ
+
+Ưu tiên sự phù hợp giữa nhân vật, cảnh vật và ánh sáng khi đánh giá bản mẫu.
+Mỗi góc cảnh cần có tuyến đi và điểm nhấn rõ, tỷ lệ kiến trúc hợp với nhân vật,
+và thứ bậc chi tiết từ silhouette lớn tới vật liệu rồi mới tới đạo cụ nhỏ.
+
+- Nhân vật giữ nét pixel và thiết kế riêng; nền 3D cách điệu có nhịp chi tiết
+  vừa phải để hình dáng hiệp sĩ vẫn rõ ở khoảng cách chơi thực tế.
+- Dùng một bảng màu có chủ đích cho từng khu vực. Bảng màu thử cho thành phố:
+  đá kem, vữa đất nhạt, mái xanh đá phiến, gỗ nâu sẫm, cây xanh rêu, nắng
+  hổ phách và điểm nhấn đỏ rượu; kiểm tra khi đặt cạnh sprite hiện có.
+- Vật liệu có độ mòn và biến thể vừa đủ; giữ kích thước mạch đá, ngói và gỗ
+  hợp tỷ lệ công trình. Phân bố chi tiết theo điểm nhìn của camera.
+- Ánh sáng thống nhất giữa nhân vật và môi trường; bóng xanh xám còn chi tiết,
+  vùng nắng ấm có điểm nhấn, chân nhân vật và lối đi đọc rõ.
+- Cây, nhà, đèn và lan can có cùng mức độ cách điệu. Đánh giá cả khung hình
+  ở góc máy gameplay trước khi tăng chi tiết từng model hoặc thêm hậu kỳ.
+
+Concept hình ảnh dùng để đánh giá hướng phối hợp các thành phần này. Chất
+lượng của bản dựng runtime cần được xem lại trong Godot sau khi tài nguyên
+đã được duyệt và tích hợp.
+
 ## Quan sát và cách áp dụng
 
 | Thành phần | Quan sát trong video | Hướng cho VANITAS |
