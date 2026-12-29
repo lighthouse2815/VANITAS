@@ -53,6 +53,7 @@ Chỉ cần export template khi đóng gói game.
 - `assets/characters/`: sprite sheet và animation nhân vật.
 - `assets/materials/`: texture đá và vật liệu dùng chung.
 - `assets/ART.md`: nguồn asset và prompt tạo hình ảnh.
+- `docs/STYLE_GUIDE.md`: quan sát từ video Ash of Light và hướng chỉnh hình ảnh.
 - `scripts/player.gd`: di chuyển theo camera, trọng lực và chọn animation.
 - `scripts/main.gd`: đặt lại nhân vật và thoát game.
 - `tests/smoke_test.gd`: kiểm tra di chuyển, animation, camera, va chạm và thao tác đặt lại.
