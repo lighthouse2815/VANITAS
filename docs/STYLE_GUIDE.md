@@ -19,6 +19,13 @@ Clip thứ hai được tìm qua [bài giới thiệu gameplay của Thisisgame]
 không nằm trong đánh giá này. Việc lấy mẫu không đủ để đo chính xác timing
 đòn đánh, tốc độ animation hoặc độ trễ camera.
 
+Lượt đối chiếu cảnh vật bổ sung dùng các bản video chỉ có hình đã lưu từ
+bốn nguồn trên: 11 mẫu thành phố cách 10 giây, 10 mẫu giao chiến ngoài trời
+cách khoảng 3,33 giây, 11 mẫu boss cách khoảng 16,67 giây và 7 mẫu di chuyển
+cách 10 giây. Các khung hình được mở trực tiếp bằng Video Understanding.
+Đây là xem lại bốn clip đã có; chưa truy cập được danh sách reel mới nhất
+trong tab Reels của kênh Facebook.
+
 ## Ngôn ngữ hình ảnh cần theo
 
 **Nhân vật pixel kiểu JRPG trong không gian 3D có chiều sâu, vật liệu giàu
@@ -87,6 +94,44 @@ N chuyển nhanh giữa các buổi, P dừng đồng hồ để xem bố cục.
 
 Thành phố hiện là khu đi lại có va chạm, chưa có người dân, mua bán hoặc
 nội thất nhà ở. Độ chi tiết kiến trúc và trang trí còn thấp hơn clip tham khảo.
+
+## Đối chiếu chi tiết cảnh vật
+
+Các mốc bên dưới thuộc video tương ứng trong bảng nguồn, không dùng chung
+một trục thời gian. Quan sát mô tả hình ảnh; cột đề xuất là hướng phát triển
+cho VANITAS, chưa phải thay đổi đã triển khai.
+
+| Thành phần | Bằng chứng đã xem | Hướng cho VANITAS |
+| --- | --- | --- |
+| Cao độ và chiều sâu thành phố | Clip thành phố 00:30 có cầu hẹp nối các vách đá cao; 00:40–01:00 có sân nhà thờ bán nguyệt trên hệ móng đá lớn, lan can, bậc thang và thác nước bên phải | Thử một cụm sân nâng với móng, bậc và lan can có chiều sâu. `NorthGround`, `SouthGround`, đường và `CathedralCourt` hiện gần cùng cao độ trong `tools/build_city_scene.py`; khi nâng nền phải đồng bộ đường đi, collider và vị trí tương tác E |
+| Nhịp kiến trúc và lát sàn | Thành phố 00:10 có đài phun giữa các vòng lát đá, bậc bao quanh và trụ lan can; 00:40 thấy lớp chân cột, khung cửa và bậc trước nhà thờ | Tách vật liệu đường đá cuội, quảng trường và tường. `paving` trong script dựng scene và `city_stone.tres` đều tái sử dụng `temple_stone.png`; bố cục sân có thể dùng mesh Blender riêng và tiếp tục tái sử dụng vật liệu chung |
+| Các lớp che khuất trong khung hình | Thành phố 00:00, 00:20 và 01:40 có mái nhà/cây ở tiền cảnh, tuyến đi ở giữa và công trình phía sau; một số vùng tiền cảnh mềm hơn vùng người chơi | Bố trí thêm lớp mái/cây ở rìa góc máy, giữ khoảng trống quanh tuyến chính và chân nhân vật. Xác định bố cục trước khi thêm hiệu ứng làm mờ; chưa suy ra được kỹ thuật hậu kỳ của clip |
+| Màu ánh sáng theo bối cảnh | Thành phố 00:50 có sắc đá ấm; 01:10 cùng khu nhà thờ chuyển sang xanh lạnh; 01:40 thấy cửa sổ và đèn sáng trên nền phố xanh | Tận dụng `scripts/city_lighting.gd` và `world_clock.gd` đang có, chọn các góc so sánh sáng/chiều/đêm. Giữ mặt đường và silhouette nhân vật đọc được trong bóng; chưa xác nhận độ dài hay cơ chế chu kỳ của game tham khảo |
+| Địa hình và thảm thực vật | Clip ngoài trời 00:13,33 có bờ đất lộ mặt bên, tầng cỏ phía trên, thang gỗ và lối đất trống; clip di chuyển 00:00–00:10 có bờ nước và các mảng cỏ cao/thấp xen kẽ | Khi làm vùng ngoài thành, dựng bờ đất, lối lên và ranh giới nước trước; dùng cụm cỏ/bụi/đá lặp có biến thể chiều cao và khoảng cách. Godot có MultiMeshInstance3D để chia sẻ mesh khi số lượng cụm tăng |
+| Bố cục khu đền | Clip boss 00:16,67–00:33,33 có sàn các vòng đá, cột nhiều lớp, phù điêu, bậc và chậu lửa ở biên; vùng giao chiến giữa phòng rộng và có sắc lạnh | Tiếp tục dùng nguồn Blender trong `tools/build_architecture.py`, làm rõ lớp chân/đầu cột và điểm nhấn hậu điện, giữ tâm sảnh thoáng cho combat và vùng báo đòn |
+
+Thứ tự ưu tiên cho vòng làm cảnh tiếp theo:
+
+1. Chọn cụm sân nhà thờ làm góc mẫu: chốt cao độ, móng, bậc, lan can và
+   đường tiếp cận bằng hình khối. Dùng Blender/Godot đang có; cập nhật script
+   dựng scene tương ứng để lần dựng lại không ghi đè bố cục đã chỉnh. Cầu
+   `MainBridge`/`WestBridge` hiện là khối hộp; bổ sung vòm và trụ đỡ nhìn rõ
+   từ camera khi dựng bản nháp model.
+2. Phân biệt vật liệu đường/quảng trường/tường, rồi tăng chi tiết kiến trúc
+   ở những vị trí camera nhìn rõ. Giữ collider đơn giản và tái sử dụng mesh.
+3. Bổ sung các lớp tiền cảnh và chi tiết ven tuyến đi, đối chiếu cùng góc máy
+   ở nhiều giờ bằng đồng hồ hiện tại. Giữ renderer Compatibility.
+4. Dùng cách dựng cao độ và cụm cây/cỏ đó cho một đoạn ngoài thành khi phần
+   sân mẫu đã ổn. Asset mới được chuẩn bị trong proposal để người dùng duyệt.
+
+Chưa đo được FOV, kích thước model, độ phân giải sprite gốc, cường độ sáng
+hay hiệu ứng hậu kỳ của game tham khảo từ những mẫu này. Không lấy các con
+số cấu hình của VANITAS làm thông số đã xác minh của Ash of Light.
+
+Agy đã xem thêm năm khung hình đại diện (thành phố 00:10, 00:40, 01:40;
+đồng cỏ 00:13,33; đền 00:33,33) và đối chiếu source bằng
+`gemini-helium-xhigh`, effort `xhigh`. Đây là review ảnh và implementation;
+không phải truy cập thành công tab Reels mới, không chạy game hay test.
 
 ## Đánh giá bản mẫu trước khi chỉnh (bd3f7c0)
 
