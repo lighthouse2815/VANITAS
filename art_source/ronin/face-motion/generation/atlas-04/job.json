@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "provider": "google",
+  "kind": "image",
+  "route": "antigravity-cli",
+  "requestedModel": "agy-image_gen",
+  "options": {
+    "tool": "image_gen",
+    "agentModel": "gemini-helium-xhigh"
+  },
+  "promptSha256": "d67f4473ee917ad69eee4a7ace4b05535a5555a501bc2897669f34789a04c650",
+  "references": [
+    {
+      "sha256": "72e5b5bbf9fa9372cd19286449289c419cbc86029c0d9de28ecccb990d0cc4a2",
+      "bytes": 55737
+    },
+    {
+      "sha256": "2dabca3b310747ab4d0a6dbeb1c1388cd21d4d51d91ee0520fa9a9bce1adc994",
+      "bytes": 9264
+    },
+    {
+      "sha256": "e3535ef18d983dec847822007e8286f4b27a3aff712c3ad656d483c8edfa510a",
+      "bytes": 101930
+    }
+  ],
+  "estimate": {
+    "usd": 0.0,
+    "currency": "USD",
+    "pricesVersion": "2026-12-27",
+    "items": [],
+    "basis": "subscription quota call: no per-call USD price; counted by call caps"
+  },
+  "artSource": "host_image",
+  "status": "done",
+  "artifact": {
+    "path": "generated.png",
+    "sha256": "c9329f279af2eb1eca0e2e724e2c5a364482f345fa10a48748e5ddafcae85d32",
+    "bytes": 1354695,
+    "format": "PNG",
+    "size": [
+      1248,
+      832
+    ]
+  }
+}

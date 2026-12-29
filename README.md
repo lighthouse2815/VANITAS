@@ -10,6 +10,12 @@ trúng đòn và gục. Mỗi hướng có hình riêng để giữ đúng tay k
 Idle có sáu frame thở nhẹ cho mỗi hướng, chân giữ cố định; tư thế cầm kiếm
 đã rút hiện giữ một frame.
 
+Vùng mặt đã được cập nhật theo mẫu pixel 128 px được duyệt: mắt vàng,
+mũi và miệng rõ hơn. Thân người và chuyển động giữ bộ cũ, tăng canvas bằng
+nearest; các góc quay lưng vẫn để tóc che mặt. Kích thước nhân vật trong thế
+giới không đổi. Nguồn chỉnh sửa và bản so sánh đủ 88 clip ở
+[`art_source/ronin/face-motion/`](art_source/ronin/face-motion/README.md).
+
 ## Chạy game
 
 Từ thư mục dự án:

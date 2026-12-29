@@ -1,0 +1,3260 @@
+{
+  "frames": [
+    {
+      "frame": "frame-000.png",
+      "source": "assets/characters/ronin/motion/frames/frame-201.png",
+      "side": "e",
+      "changed": 99,
+      "cover": 0.9967,
+      "atlas": 0,
+      "donorFrame": "frame-000.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-001.png",
+      "source": "assets/characters/ronin/motion/frames/frame-261.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-002.png",
+      "source": "assets/characters/ronin/motion/frames/frame-231.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-003.png",
+      "source": "assets/characters/ronin/motion/frames/frame-291.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-004.png",
+      "source": "assets/characters/ronin/motion/frames/frame-141.png",
+      "side": "s",
+      "changed": 177,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-004.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-005.png",
+      "source": "assets/characters/ronin/motion/frames/frame-171.png",
+      "side": "se",
+      "changed": 211,
+      "cover": 0.9986,
+      "atlas": 4,
+      "donorFrame": "frame-005.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-006.png",
+      "source": "assets/characters/ronin/motion/frames/frame-351.png",
+      "side": "sw",
+      "changed": 156,
+      "cover": 0.9986,
+      "atlas": 4,
+      "donorFrame": "frame-005.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-007.png",
+      "source": "assets/characters/ronin/motion/frames/frame-321.png",
+      "side": "w",
+      "changed": 91,
+      "cover": 0.9926,
+      "atlas": 8,
+      "donorFrame": "frame-007.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-008.png",
+      "source": "assets/characters/ronin/motion/frames/frame-203.png",
+      "side": "e",
+      "changed": 106,
+      "cover": 0.9992,
+      "atlas": 0,
+      "donorFrame": "frame-008.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-009.png",
+      "source": "assets/characters/ronin/motion/frames/frame-204.png",
+      "side": "e",
+      "changed": 104,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-009.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-010.png",
+      "source": "assets/characters/ronin/motion/frames/frame-205.png",
+      "side": "e",
+      "changed": 96,
+      "cover": 0.9992,
+      "atlas": 0,
+      "donorFrame": "frame-010.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-011.png",
+      "source": "assets/characters/ronin/motion/frames/frame-206.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9969,
+      "atlas": 0,
+      "donorFrame": "frame-011.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-012.png",
+      "source": "assets/characters/ronin/motion/frames/frame-263.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-013.png",
+      "source": "assets/characters/ronin/motion/frames/frame-264.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-014.png",
+      "source": "assets/characters/ronin/motion/frames/frame-265.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-015.png",
+      "source": "assets/characters/ronin/motion/frames/frame-266.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-016.png",
+      "source": "assets/characters/ronin/motion/frames/frame-233.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-017.png",
+      "source": "assets/characters/ronin/motion/frames/frame-234.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-018.png",
+      "source": "assets/characters/ronin/motion/frames/frame-235.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-019.png",
+      "source": "assets/characters/ronin/motion/frames/frame-236.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-020.png",
+      "source": "assets/characters/ronin/motion/frames/frame-293.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-021.png",
+      "source": "assets/characters/ronin/motion/frames/frame-294.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-022.png",
+      "source": "assets/characters/ronin/motion/frames/frame-295.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-023.png",
+      "source": "assets/characters/ronin/motion/frames/frame-296.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-024.png",
+      "source": "assets/characters/ronin/motion/frames/frame-143.png",
+      "side": "s",
+      "changed": 239,
+      "cover": 0.997,
+      "atlas": 2,
+      "donorFrame": "frame-024.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-025.png",
+      "source": "assets/characters/ronin/motion/frames/frame-144.png",
+      "side": "s",
+      "changed": 228,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-025.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-026.png",
+      "source": "assets/characters/ronin/motion/frames/frame-145.png",
+      "side": "s",
+      "changed": 220,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-026.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-027.png",
+      "source": "assets/characters/ronin/motion/frames/frame-146.png",
+      "side": "s",
+      "changed": 207,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-027.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-028.png",
+      "source": "assets/characters/ronin/motion/frames/frame-173.png",
+      "side": "se",
+      "changed": 178,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-028.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-029.png",
+      "source": "assets/characters/ronin/motion/frames/frame-174.png",
+      "side": "se",
+      "changed": 168,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-029.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-030.png",
+      "source": "assets/characters/ronin/motion/frames/frame-175.png",
+      "side": "se",
+      "changed": 177,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-030.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-031.png",
+      "source": "assets/characters/ronin/motion/frames/frame-176.png",
+      "side": "se",
+      "changed": 184,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-031.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-032.png",
+      "source": "assets/characters/ronin/motion/frames/frame-353.png",
+      "side": "sw",
+      "changed": 145,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-028.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-033.png",
+      "source": "assets/characters/ronin/motion/frames/frame-354.png",
+      "side": "sw",
+      "changed": 124,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-029.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-034.png",
+      "source": "assets/characters/ronin/motion/frames/frame-355.png",
+      "side": "sw",
+      "changed": 203,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-030.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-035.png",
+      "source": "assets/characters/ronin/motion/frames/frame-356.png",
+      "side": "sw",
+      "changed": 170,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-031.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-036.png",
+      "source": "assets/characters/ronin/motion/frames/frame-323.png",
+      "side": "w",
+      "changed": 128,
+      "cover": 0.9893,
+      "atlas": 8,
+      "donorFrame": "frame-036.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-037.png",
+      "source": "assets/characters/ronin/motion/frames/frame-324.png",
+      "side": "w",
+      "changed": 145,
+      "cover": 0.9946,
+      "atlas": 8,
+      "donorFrame": "frame-037.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-038.png",
+      "source": "assets/characters/ronin/motion/frames/frame-325.png",
+      "side": "w",
+      "changed": 133,
+      "cover": 0.9959,
+      "atlas": 8,
+      "donorFrame": "frame-038.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-039.png",
+      "source": "assets/characters/ronin/motion/frames/frame-326.png",
+      "side": "w",
+      "changed": 127,
+      "cover": 0.9912,
+      "atlas": 8,
+      "donorFrame": "frame-039.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-040.png",
+      "source": "assets/characters/ronin/motion/frames/frame-223.png",
+      "side": "e",
+      "changed": 91,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-040.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-041.png",
+      "source": "assets/characters/ronin/motion/frames/frame-224.png",
+      "side": "e",
+      "changed": 65,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-041.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-042.png",
+      "source": "assets/characters/ronin/motion/frames/frame-225.png",
+      "side": "e",
+      "changed": 125,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-042.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-043.png",
+      "source": "assets/characters/ronin/motion/frames/frame-283.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-044.png",
+      "source": "assets/characters/ronin/motion/frames/frame-284.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-045.png",
+      "source": "assets/characters/ronin/motion/frames/frame-285.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-046.png",
+      "source": "assets/characters/ronin/motion/frames/frame-253.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-047.png",
+      "source": "assets/characters/ronin/motion/frames/frame-254.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-048.png",
+      "source": "assets/characters/ronin/motion/frames/frame-255.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-049.png",
+      "source": "assets/characters/ronin/motion/frames/frame-313.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-050.png",
+      "source": "assets/characters/ronin/motion/frames/frame-314.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-051.png",
+      "source": "assets/characters/ronin/motion/frames/frame-315.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-052.png",
+      "source": "assets/characters/ronin/motion/frames/frame-163.png",
+      "side": "s",
+      "changed": 108,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-052.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-053.png",
+      "source": "assets/characters/ronin/motion/frames/frame-164.png",
+      "side": "s",
+      "changed": 104,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-053.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-054.png",
+      "source": "assets/characters/ronin/motion/frames/frame-165.png",
+      "side": "s",
+      "changed": 155,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-054.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-055.png",
+      "source": "assets/characters/ronin/motion/frames/frame-193.png",
+      "side": "se",
+      "changed": 113,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-055.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-056.png",
+      "source": "assets/characters/ronin/motion/frames/frame-194.png",
+      "side": "se",
+      "changed": 111,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-056.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-057.png",
+      "source": "assets/characters/ronin/motion/frames/frame-195.png",
+      "side": "se",
+      "changed": 187,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-057.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-058.png",
+      "source": "assets/characters/ronin/motion/frames/frame-373.png",
+      "side": "sw",
+      "changed": 84,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-055.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-059.png",
+      "source": "assets/characters/ronin/motion/frames/frame-374.png",
+      "side": "sw",
+      "changed": 103,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-056.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-060.png",
+      "source": "assets/characters/ronin/motion/frames/frame-375.png",
+      "side": "sw",
+      "changed": 154,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-057.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-061.png",
+      "source": "assets/characters/ronin/motion/frames/frame-343.png",
+      "side": "w",
+      "changed": 80,
+      "cover": 0.9923,
+      "atlas": 8,
+      "donorFrame": "frame-061.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-062.png",
+      "source": "assets/characters/ronin/motion/frames/frame-344.png",
+      "side": "w",
+      "changed": 88,
+      "cover": 0.9943,
+      "atlas": 8,
+      "donorFrame": "frame-062.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-063.png",
+      "source": "assets/characters/ronin/motion/frames/frame-345.png",
+      "side": "w",
+      "changed": 164,
+      "cover": 1.0,
+      "atlas": 8,
+      "donorFrame": "frame-063.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-064.png",
+      "source": "assets/characters/ronin/motion/frames/frame-214.png",
+      "side": "e",
+      "changed": 96,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-064.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-065.png",
+      "source": "assets/characters/ronin/motion/frames/frame-215.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9992,
+      "atlas": 0,
+      "donorFrame": "frame-065.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-066.png",
+      "source": "assets/characters/ronin/motion/frames/frame-216.png",
+      "side": "e",
+      "changed": 113,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-066.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-067.png",
+      "source": "assets/characters/ronin/motion/frames/frame-217.png",
+      "side": "e",
+      "changed": 86,
+      "cover": 0.9947,
+      "atlas": 0,
+      "donorFrame": "frame-067.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-068.png",
+      "source": "assets/characters/ronin/motion/frames/frame-218.png",
+      "side": "e",
+      "changed": 100,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-068.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-069.png",
+      "source": "assets/characters/ronin/motion/frames/frame-002.png",
+      "side": "e",
+      "changed": 91,
+      "cover": 0.9986,
+      "atlas": 0,
+      "donorFrame": "frame-069.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-070.png",
+      "source": "assets/characters/ronin/motion/frames/frame-274.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-071.png",
+      "source": "assets/characters/ronin/motion/frames/frame-275.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-072.png",
+      "source": "assets/characters/ronin/motion/frames/frame-276.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-073.png",
+      "source": "assets/characters/ronin/motion/frames/frame-277.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-074.png",
+      "source": "assets/characters/ronin/motion/frames/frame-278.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-075.png",
+      "source": "assets/characters/ronin/motion/frames/frame-004.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-076.png",
+      "source": "assets/characters/ronin/motion/frames/frame-244.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-077.png",
+      "source": "assets/characters/ronin/motion/frames/frame-245.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-078.png",
+      "source": "assets/characters/ronin/motion/frames/frame-246.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-079.png",
+      "source": "assets/characters/ronin/motion/frames/frame-247.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-080.png",
+      "source": "assets/characters/ronin/motion/frames/frame-248.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-081.png",
+      "source": "assets/characters/ronin/motion/frames/frame-003.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-082.png",
+      "source": "assets/characters/ronin/motion/frames/frame-304.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-083.png",
+      "source": "assets/characters/ronin/motion/frames/frame-305.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-084.png",
+      "source": "assets/characters/ronin/motion/frames/frame-306.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-085.png",
+      "source": "assets/characters/ronin/motion/frames/frame-307.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-086.png",
+      "source": "assets/characters/ronin/motion/frames/frame-308.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-087.png",
+      "source": "assets/characters/ronin/motion/frames/frame-005.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-088.png",
+      "source": "assets/characters/ronin/motion/frames/frame-154.png",
+      "side": "s",
+      "changed": 197,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-088.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-089.png",
+      "source": "assets/characters/ronin/motion/frames/frame-155.png",
+      "side": "s",
+      "changed": 98,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-089.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-090.png",
+      "source": "assets/characters/ronin/motion/frames/frame-156.png",
+      "side": "s",
+      "changed": 0
+    },
+    {
+      "frame": "frame-091.png",
+      "source": "assets/characters/ronin/motion/frames/frame-157.png",
+      "side": "s",
+      "changed": 228,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-091.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-092.png",
+      "source": "assets/characters/ronin/motion/frames/frame-158.png",
+      "side": "s",
+      "changed": 217,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-092.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-093.png",
+      "source": "assets/characters/ronin/motion/frames/frame-000.png",
+      "side": "s",
+      "changed": 226,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-093.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-094.png",
+      "source": "assets/characters/ronin/motion/frames/frame-184.png",
+      "side": "se",
+      "changed": 190,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-094.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-095.png",
+      "source": "assets/characters/ronin/motion/frames/frame-185.png",
+      "side": "se",
+      "changed": 146,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-095.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-096.png",
+      "source": "assets/characters/ronin/motion/frames/frame-186.png",
+      "side": "se",
+      "changed": 0
+    },
+    {
+      "frame": "frame-097.png",
+      "source": "assets/characters/ronin/motion/frames/frame-187.png",
+      "side": "se",
+      "changed": 175,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-097.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-098.png",
+      "source": "assets/characters/ronin/motion/frames/frame-188.png",
+      "side": "se",
+      "changed": 169,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-098.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-099.png",
+      "source": "assets/characters/ronin/motion/frames/frame-001.png",
+      "side": "se",
+      "changed": 208,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-099.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-100.png",
+      "source": "assets/characters/ronin/motion/frames/frame-364.png",
+      "side": "sw",
+      "changed": 150,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-094.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-101.png",
+      "source": "assets/characters/ronin/motion/frames/frame-365.png",
+      "side": "sw",
+      "changed": 170,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-095.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-102.png",
+      "source": "assets/characters/ronin/motion/frames/frame-366.png",
+      "side": "sw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-103.png",
+      "source": "assets/characters/ronin/motion/frames/frame-367.png",
+      "side": "sw",
+      "changed": 192,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-097.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-104.png",
+      "source": "assets/characters/ronin/motion/frames/frame-368.png",
+      "side": "sw",
+      "changed": 182,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-098.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-105.png",
+      "source": "assets/characters/ronin/motion/frames/frame-007.png",
+      "side": "sw",
+      "changed": 166,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-099.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-106.png",
+      "source": "assets/characters/ronin/motion/frames/frame-334.png",
+      "side": "w",
+      "changed": 0,
+      "cover": 0.0294,
+      "atlas": 8,
+      "donorFrame": "frame-106.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-107.png",
+      "source": "assets/characters/ronin/motion/frames/frame-335.png",
+      "side": "w",
+      "changed": 114,
+      "cover": 0.9932,
+      "atlas": 8,
+      "donorFrame": "frame-107.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-108.png",
+      "source": "assets/characters/ronin/motion/frames/frame-336.png",
+      "side": "w",
+      "changed": 0
+    },
+    {
+      "frame": "frame-109.png",
+      "source": "assets/characters/ronin/motion/frames/frame-337.png",
+      "side": "w",
+      "changed": 106,
+      "cover": 0.979,
+      "atlas": 8,
+      "donorFrame": "frame-109.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-110.png",
+      "source": "assets/characters/ronin/motion/frames/frame-338.png",
+      "side": "w",
+      "changed": 107,
+      "cover": 0.9869,
+      "atlas": 8,
+      "donorFrame": "frame-110.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-111.png",
+      "source": "assets/characters/ronin/motion/frames/frame-006.png",
+      "side": "w",
+      "changed": 97,
+      "cover": 0.9947,
+      "atlas": 8,
+      "donorFrame": "frame-111.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-112.png",
+      "source": "assets/characters/ronin/motion/frames/frame-196.png",
+      "side": "e",
+      "changed": 89,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-112.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-113.png",
+      "source": "assets/characters/ronin/motion/frames/frame-197.png",
+      "side": "e",
+      "changed": 95,
+      "cover": 0.9955,
+      "atlas": 0,
+      "donorFrame": "frame-113.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-114.png",
+      "source": "assets/characters/ronin/motion/frames/frame-198.png",
+      "side": "e",
+      "changed": 94,
+      "cover": 0.9952,
+      "atlas": 0,
+      "donorFrame": "frame-114.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-115.png",
+      "source": "assets/characters/ronin/motion/frames/frame-199.png",
+      "side": "e",
+      "changed": 93,
+      "cover": 0.9946,
+      "atlas": 0,
+      "donorFrame": "frame-115.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-116.png",
+      "source": "assets/characters/ronin/motion/frames/frame-200.png",
+      "side": "e",
+      "changed": 97,
+      "cover": 0.9925,
+      "atlas": 0,
+      "donorFrame": "frame-116.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-117.png",
+      "source": "assets/characters/ronin/motion/frames/frame-256.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-118.png",
+      "source": "assets/characters/ronin/motion/frames/frame-257.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-119.png",
+      "source": "assets/characters/ronin/motion/frames/frame-258.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-120.png",
+      "source": "assets/characters/ronin/motion/frames/frame-259.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-121.png",
+      "source": "assets/characters/ronin/motion/frames/frame-260.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-122.png",
+      "source": "assets/characters/ronin/motion/frames/frame-226.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-123.png",
+      "source": "assets/characters/ronin/motion/frames/frame-227.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-124.png",
+      "source": "assets/characters/ronin/motion/frames/frame-228.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-125.png",
+      "source": "assets/characters/ronin/motion/frames/frame-229.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-126.png",
+      "source": "assets/characters/ronin/motion/frames/frame-230.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-127.png",
+      "source": "assets/characters/ronin/motion/frames/frame-286.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-128.png",
+      "source": "assets/characters/ronin/motion/frames/frame-287.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-129.png",
+      "source": "assets/characters/ronin/motion/frames/frame-288.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-130.png",
+      "source": "assets/characters/ronin/motion/frames/frame-289.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-131.png",
+      "source": "assets/characters/ronin/motion/frames/frame-290.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-132.png",
+      "source": "assets/characters/ronin/motion/frames/frame-136.png",
+      "side": "s",
+      "changed": 202,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-132.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-133.png",
+      "source": "assets/characters/ronin/motion/frames/frame-137.png",
+      "side": "s",
+      "changed": 206,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-133.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-134.png",
+      "source": "assets/characters/ronin/motion/frames/frame-138.png",
+      "side": "s",
+      "changed": 200,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-134.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-135.png",
+      "source": "assets/characters/ronin/motion/frames/frame-139.png",
+      "side": "s",
+      "changed": 201,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-135.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-136.png",
+      "source": "assets/characters/ronin/motion/frames/frame-140.png",
+      "side": "s",
+      "changed": 206,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-136.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-137.png",
+      "source": "assets/characters/ronin/motion/frames/frame-166.png",
+      "side": "se",
+      "changed": 191,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-137.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-138.png",
+      "source": "assets/characters/ronin/motion/frames/frame-167.png",
+      "side": "se",
+      "changed": 218,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-138.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-139.png",
+      "source": "assets/characters/ronin/motion/frames/frame-168.png",
+      "side": "se",
+      "changed": 212,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-139.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-140.png",
+      "source": "assets/characters/ronin/motion/frames/frame-169.png",
+      "side": "se",
+      "changed": 209,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-140.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-141.png",
+      "source": "assets/characters/ronin/motion/frames/frame-170.png",
+      "side": "se",
+      "changed": 193,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-141.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-142.png",
+      "source": "assets/characters/ronin/motion/frames/frame-346.png",
+      "side": "sw",
+      "changed": 142,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-137.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-143.png",
+      "source": "assets/characters/ronin/motion/frames/frame-347.png",
+      "side": "sw",
+      "changed": 169,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-138.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-144.png",
+      "source": "assets/characters/ronin/motion/frames/frame-348.png",
+      "side": "sw",
+      "changed": 159,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-139.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-145.png",
+      "source": "assets/characters/ronin/motion/frames/frame-349.png",
+      "side": "sw",
+      "changed": 151,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-140.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-146.png",
+      "source": "assets/characters/ronin/motion/frames/frame-350.png",
+      "side": "sw",
+      "changed": 153,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-141.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-147.png",
+      "source": "assets/characters/ronin/motion/frames/frame-316.png",
+      "side": "w",
+      "changed": 91,
+      "cover": 0.9869,
+      "atlas": 8,
+      "donorFrame": "frame-147.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-148.png",
+      "source": "assets/characters/ronin/motion/frames/frame-317.png",
+      "side": "w",
+      "changed": 97,
+      "cover": 0.9926,
+      "atlas": 8,
+      "donorFrame": "frame-148.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-149.png",
+      "source": "assets/characters/ronin/motion/frames/frame-318.png",
+      "side": "w",
+      "changed": 97,
+      "cover": 0.9909,
+      "atlas": 8,
+      "donorFrame": "frame-149.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-150.png",
+      "source": "assets/characters/ronin/motion/frames/frame-319.png",
+      "side": "w",
+      "changed": 90,
+      "cover": 0.9865,
+      "atlas": 8,
+      "donorFrame": "frame-150.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-151.png",
+      "source": "assets/characters/ronin/motion/frames/frame-320.png",
+      "side": "w",
+      "changed": 73,
+      "cover": 0.9889,
+      "atlas": 8,
+      "donorFrame": "frame-151.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-152.png",
+      "source": "assets/characters/ronin/motion/frames/frame-220.png",
+      "side": "e",
+      "changed": 117,
+      "cover": 0.9993,
+      "atlas": 0,
+      "donorFrame": "frame-152.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-153.png",
+      "source": "assets/characters/ronin/motion/frames/frame-221.png",
+      "side": "e",
+      "changed": 124,
+      "cover": 1.0,
+      "atlas": 0,
+      "donorFrame": "frame-153.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-154.png",
+      "source": "assets/characters/ronin/motion/frames/frame-280.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-155.png",
+      "source": "assets/characters/ronin/motion/frames/frame-281.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-156.png",
+      "source": "assets/characters/ronin/motion/frames/frame-250.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-157.png",
+      "source": "assets/characters/ronin/motion/frames/frame-251.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-158.png",
+      "source": "assets/characters/ronin/motion/frames/frame-310.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-159.png",
+      "source": "assets/characters/ronin/motion/frames/frame-311.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-160.png",
+      "source": "assets/characters/ronin/motion/frames/frame-160.png",
+      "side": "s",
+      "changed": 179,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-160.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-161.png",
+      "source": "assets/characters/ronin/motion/frames/frame-161.png",
+      "side": "s",
+      "changed": 193,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-161.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-162.png",
+      "source": "assets/characters/ronin/motion/frames/frame-190.png",
+      "side": "se",
+      "changed": 169,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-162.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-163.png",
+      "source": "assets/characters/ronin/motion/frames/frame-191.png",
+      "side": "se",
+      "changed": 189,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-163.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-164.png",
+      "source": "assets/characters/ronin/motion/frames/frame-370.png",
+      "side": "sw",
+      "changed": 176,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-162.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-165.png",
+      "source": "assets/characters/ronin/motion/frames/frame-371.png",
+      "side": "sw",
+      "changed": 189,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-163.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-166.png",
+      "source": "assets/characters/ronin/motion/frames/frame-340.png",
+      "side": "w",
+      "changed": 121,
+      "cover": 0.9855,
+      "atlas": 8,
+      "donorFrame": "frame-166.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-167.png",
+      "source": "assets/characters/ronin/motion/frames/frame-341.png",
+      "side": "w",
+      "changed": 143,
+      "cover": 0.9813,
+      "atlas": 8,
+      "donorFrame": "frame-167.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-168.png",
+      "source": "assets/characters/ronin/idle/frames/frame-020.png",
+      "side": "e",
+      "changed": 88,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-169.png",
+      "source": "assets/characters/ronin/idle/frames/frame-021.png",
+      "side": "e",
+      "changed": 83,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-170.png",
+      "source": "assets/characters/ronin/idle/frames/frame-022.png",
+      "side": "e",
+      "changed": 83,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-171.png",
+      "source": "assets/characters/ronin/idle/frames/frame-023.png",
+      "side": "e",
+      "changed": 83,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-172.png",
+      "source": "assets/characters/ronin/idle/frames/frame-024.png",
+      "side": "e",
+      "changed": 83,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-173.png",
+      "source": "assets/characters/ronin/idle/frames/frame-025.png",
+      "side": "e",
+      "changed": 88,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-174.png",
+      "source": "assets/characters/ronin/idle/frames/frame-032.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-175.png",
+      "source": "assets/characters/ronin/idle/frames/frame-033.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-176.png",
+      "source": "assets/characters/ronin/idle/frames/frame-034.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-177.png",
+      "source": "assets/characters/ronin/idle/frames/frame-035.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-178.png",
+      "source": "assets/characters/ronin/idle/frames/frame-036.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-179.png",
+      "source": "assets/characters/ronin/idle/frames/frame-037.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-180.png",
+      "source": "assets/characters/ronin/idle/frames/frame-026.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-181.png",
+      "source": "assets/characters/ronin/idle/frames/frame-027.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-182.png",
+      "source": "assets/characters/ronin/idle/frames/frame-028.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-183.png",
+      "source": "assets/characters/ronin/idle/frames/frame-029.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-184.png",
+      "source": "assets/characters/ronin/idle/frames/frame-030.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-185.png",
+      "source": "assets/characters/ronin/idle/frames/frame-031.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-186.png",
+      "source": "assets/characters/ronin/idle/frames/frame-038.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-187.png",
+      "source": "assets/characters/ronin/idle/frames/frame-039.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-188.png",
+      "source": "assets/characters/ronin/idle/frames/frame-040.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-189.png",
+      "source": "assets/characters/ronin/idle/frames/frame-041.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-190.png",
+      "source": "assets/characters/ronin/idle/frames/frame-042.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-191.png",
+      "source": "assets/characters/ronin/idle/frames/frame-043.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-192.png",
+      "source": "assets/characters/ronin/idle/frames/frame-008.png",
+      "side": "s",
+      "changed": 226,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-193.png",
+      "source": "assets/characters/ronin/idle/frames/frame-009.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-194.png",
+      "source": "assets/characters/ronin/idle/frames/frame-010.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-195.png",
+      "source": "assets/characters/ronin/idle/frames/frame-011.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-196.png",
+      "source": "assets/characters/ronin/idle/frames/frame-012.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-197.png",
+      "source": "assets/characters/ronin/idle/frames/frame-013.png",
+      "side": "s",
+      "changed": 226,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-198.png",
+      "source": "assets/characters/ronin/idle/frames/frame-014.png",
+      "side": "se",
+      "changed": 208,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-199.png",
+      "source": "assets/characters/ronin/idle/frames/frame-015.png",
+      "side": "se",
+      "changed": 195,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-200.png",
+      "source": "assets/characters/ronin/idle/frames/frame-016.png",
+      "side": "se",
+      "changed": 205,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-201.png",
+      "source": "assets/characters/ronin/idle/frames/frame-017.png",
+      "side": "se",
+      "changed": 194,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-202.png",
+      "source": "assets/characters/ronin/idle/frames/frame-018.png",
+      "side": "se",
+      "changed": 208,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-203.png",
+      "source": "assets/characters/ronin/idle/frames/frame-019.png",
+      "side": "se",
+      "changed": 212,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-204.png",
+      "source": "assets/characters/ronin/idle/frames/frame-050.png",
+      "side": "sw",
+      "changed": 168,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-205.png",
+      "source": "assets/characters/ronin/idle/frames/frame-051.png",
+      "side": "sw",
+      "changed": 169,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-206.png",
+      "source": "assets/characters/ronin/idle/frames/frame-052.png",
+      "side": "sw",
+      "changed": 170,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-207.png",
+      "source": "assets/characters/ronin/idle/frames/frame-053.png",
+      "side": "sw",
+      "changed": 174,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-208.png",
+      "source": "assets/characters/ronin/idle/frames/frame-054.png",
+      "side": "sw",
+      "changed": 170,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-209.png",
+      "source": "assets/characters/ronin/idle/frames/frame-055.png",
+      "side": "sw",
+      "changed": 169,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-210.png",
+      "source": "assets/characters/ronin/idle/frames/frame-044.png",
+      "side": "w",
+      "changed": 98,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-211.png",
+      "source": "assets/characters/ronin/idle/frames/frame-045.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-212.png",
+      "source": "assets/characters/ronin/idle/frames/frame-046.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-213.png",
+      "source": "assets/characters/ronin/idle/frames/frame-047.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-214.png",
+      "source": "assets/characters/ronin/idle/frames/frame-048.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-215.png",
+      "source": "assets/characters/ronin/idle/frames/frame-049.png",
+      "side": "w",
+      "changed": 98,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-216.png",
+      "source": "assets/characters/ronin/motion/frames/frame-208.png",
+      "side": "e",
+      "changed": 65,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-217.png",
+      "source": "assets/characters/ronin/motion/frames/frame-209.png",
+      "side": "e",
+      "changed": 80,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-218.png",
+      "source": "assets/characters/ronin/motion/frames/frame-210.png",
+      "side": "e",
+      "changed": 70,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-219.png",
+      "source": "assets/characters/ronin/motion/frames/frame-211.png",
+      "side": "e",
+      "changed": 61,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-220.png",
+      "source": "assets/characters/ronin/motion/frames/frame-212.png",
+      "side": "e",
+      "changed": 72,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-221.png",
+      "source": "assets/characters/ronin/motion/frames/frame-268.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-222.png",
+      "source": "assets/characters/ronin/motion/frames/frame-269.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-223.png",
+      "source": "assets/characters/ronin/motion/frames/frame-270.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-224.png",
+      "source": "assets/characters/ronin/motion/frames/frame-271.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-225.png",
+      "source": "assets/characters/ronin/motion/frames/frame-272.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-226.png",
+      "source": "assets/characters/ronin/motion/frames/frame-238.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-227.png",
+      "source": "assets/characters/ronin/motion/frames/frame-239.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-228.png",
+      "source": "assets/characters/ronin/motion/frames/frame-240.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-229.png",
+      "source": "assets/characters/ronin/motion/frames/frame-241.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-230.png",
+      "source": "assets/characters/ronin/motion/frames/frame-242.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-231.png",
+      "source": "assets/characters/ronin/motion/frames/frame-298.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-232.png",
+      "source": "assets/characters/ronin/motion/frames/frame-299.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-233.png",
+      "source": "assets/characters/ronin/motion/frames/frame-300.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-234.png",
+      "source": "assets/characters/ronin/motion/frames/frame-301.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-235.png",
+      "source": "assets/characters/ronin/motion/frames/frame-302.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-236.png",
+      "source": "assets/characters/ronin/motion/frames/frame-148.png",
+      "side": "s",
+      "changed": 258,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-237.png",
+      "source": "assets/characters/ronin/motion/frames/frame-149.png",
+      "side": "s",
+      "changed": 227,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-238.png",
+      "source": "assets/characters/ronin/motion/frames/frame-150.png",
+      "side": "s",
+      "changed": 225,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-239.png",
+      "source": "assets/characters/ronin/motion/frames/frame-151.png",
+      "side": "s",
+      "changed": 253,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-240.png",
+      "source": "assets/characters/ronin/motion/frames/frame-152.png",
+      "side": "s",
+      "changed": 242,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-241.png",
+      "source": "assets/characters/ronin/motion/frames/frame-178.png",
+      "side": "se",
+      "changed": 159,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-242.png",
+      "source": "assets/characters/ronin/motion/frames/frame-179.png",
+      "side": "se",
+      "changed": 164,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-243.png",
+      "source": "assets/characters/ronin/motion/frames/frame-180.png",
+      "side": "se",
+      "changed": 156,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-244.png",
+      "source": "assets/characters/ronin/motion/frames/frame-181.png",
+      "side": "se",
+      "changed": 169,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-245.png",
+      "source": "assets/characters/ronin/motion/frames/frame-182.png",
+      "side": "se",
+      "changed": 171,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-246.png",
+      "source": "assets/characters/ronin/motion/frames/frame-358.png",
+      "side": "sw",
+      "changed": 192,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-247.png",
+      "source": "assets/characters/ronin/motion/frames/frame-359.png",
+      "side": "sw",
+      "changed": 161,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-248.png",
+      "source": "assets/characters/ronin/motion/frames/frame-360.png",
+      "side": "sw",
+      "changed": 139,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-249.png",
+      "source": "assets/characters/ronin/motion/frames/frame-361.png",
+      "side": "sw",
+      "changed": 160,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-250.png",
+      "source": "assets/characters/ronin/motion/frames/frame-362.png",
+      "side": "sw",
+      "changed": 164,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-251.png",
+      "source": "assets/characters/ronin/motion/frames/frame-328.png",
+      "side": "w",
+      "changed": 93,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-252.png",
+      "source": "assets/characters/ronin/motion/frames/frame-329.png",
+      "side": "w",
+      "changed": 82,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-253.png",
+      "source": "assets/characters/ronin/motion/frames/frame-330.png",
+      "side": "w",
+      "changed": 100,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-254.png",
+      "source": "assets/characters/ronin/motion/frames/frame-331.png",
+      "side": "w",
+      "changed": 83,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-255.png",
+      "source": "assets/characters/ronin/motion/frames/frame-332.png",
+      "side": "w",
+      "changed": 97,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-256.png",
+      "source": "assets/characters/ronin/motion/frames/frame-088.png",
+      "side": "e",
+      "changed": 84,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-257.png",
+      "source": "assets/characters/ronin/motion/frames/frame-089.png",
+      "side": "e",
+      "changed": 84,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-258.png",
+      "source": "assets/characters/ronin/motion/frames/frame-090.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-259.png",
+      "source": "assets/characters/ronin/motion/frames/frame-091.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-260.png",
+      "source": "assets/characters/ronin/motion/frames/frame-092.png",
+      "side": "e",
+      "changed": 86,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-261.png",
+      "source": "assets/characters/ronin/motion/frames/frame-093.png",
+      "side": "e",
+      "changed": 86,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-262.png",
+      "source": "assets/characters/ronin/motion/frames/frame-094.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-263.png",
+      "source": "assets/characters/ronin/motion/frames/frame-095.png",
+      "side": "e",
+      "changed": 85,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-264.png",
+      "source": "assets/characters/ronin/motion/frames/frame-104.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-265.png",
+      "source": "assets/characters/ronin/motion/frames/frame-105.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-266.png",
+      "source": "assets/characters/ronin/motion/frames/frame-106.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-267.png",
+      "source": "assets/characters/ronin/motion/frames/frame-107.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-268.png",
+      "source": "assets/characters/ronin/motion/frames/frame-108.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-269.png",
+      "source": "assets/characters/ronin/motion/frames/frame-109.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-270.png",
+      "source": "assets/characters/ronin/motion/frames/frame-110.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-271.png",
+      "source": "assets/characters/ronin/motion/frames/frame-111.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-272.png",
+      "source": "assets/characters/ronin/motion/frames/frame-096.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-273.png",
+      "source": "assets/characters/ronin/motion/frames/frame-097.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-274.png",
+      "source": "assets/characters/ronin/motion/frames/frame-098.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-275.png",
+      "source": "assets/characters/ronin/motion/frames/frame-099.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-276.png",
+      "source": "assets/characters/ronin/motion/frames/frame-100.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-277.png",
+      "source": "assets/characters/ronin/motion/frames/frame-101.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-278.png",
+      "source": "assets/characters/ronin/motion/frames/frame-102.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-279.png",
+      "source": "assets/characters/ronin/motion/frames/frame-103.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-280.png",
+      "source": "assets/characters/ronin/motion/frames/frame-112.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-281.png",
+      "source": "assets/characters/ronin/motion/frames/frame-113.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-282.png",
+      "source": "assets/characters/ronin/motion/frames/frame-114.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-283.png",
+      "source": "assets/characters/ronin/motion/frames/frame-115.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-284.png",
+      "source": "assets/characters/ronin/motion/frames/frame-116.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-285.png",
+      "source": "assets/characters/ronin/motion/frames/frame-117.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-286.png",
+      "source": "assets/characters/ronin/motion/frames/frame-118.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-287.png",
+      "source": "assets/characters/ronin/motion/frames/frame-119.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-288.png",
+      "source": "assets/characters/ronin/motion/frames/frame-072.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-289.png",
+      "source": "assets/characters/ronin/motion/frames/frame-073.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-290.png",
+      "source": "assets/characters/ronin/motion/frames/frame-074.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-291.png",
+      "source": "assets/characters/ronin/motion/frames/frame-075.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-292.png",
+      "source": "assets/characters/ronin/motion/frames/frame-076.png",
+      "side": "s",
+      "changed": 225,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-293.png",
+      "source": "assets/characters/ronin/motion/frames/frame-077.png",
+      "side": "s",
+      "changed": 225,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-294.png",
+      "source": "assets/characters/ronin/motion/frames/frame-078.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-295.png",
+      "source": "assets/characters/ronin/motion/frames/frame-079.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-296.png",
+      "source": "assets/characters/ronin/motion/frames/frame-080.png",
+      "side": "se",
+      "changed": 218,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-297.png",
+      "source": "assets/characters/ronin/motion/frames/frame-081.png",
+      "side": "se",
+      "changed": 216,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-298.png",
+      "source": "assets/characters/ronin/motion/frames/frame-082.png",
+      "side": "se",
+      "changed": 223,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-299.png",
+      "source": "assets/characters/ronin/motion/frames/frame-083.png",
+      "side": "se",
+      "changed": 200,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-300.png",
+      "source": "assets/characters/ronin/motion/frames/frame-084.png",
+      "side": "se",
+      "changed": 238,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-301.png",
+      "source": "assets/characters/ronin/motion/frames/frame-085.png",
+      "side": "se",
+      "changed": 207,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-302.png",
+      "source": "assets/characters/ronin/motion/frames/frame-086.png",
+      "side": "se",
+      "changed": 206,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-303.png",
+      "source": "assets/characters/ronin/motion/frames/frame-087.png",
+      "side": "se",
+      "changed": 239,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-304.png",
+      "source": "assets/characters/ronin/motion/frames/frame-128.png",
+      "side": "sw",
+      "changed": 181,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-305.png",
+      "source": "assets/characters/ronin/motion/frames/frame-129.png",
+      "side": "sw",
+      "changed": 202,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-306.png",
+      "source": "assets/characters/ronin/motion/frames/frame-130.png",
+      "side": "sw",
+      "changed": 202,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-307.png",
+      "source": "assets/characters/ronin/motion/frames/frame-131.png",
+      "side": "sw",
+      "changed": 204,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-308.png",
+      "source": "assets/characters/ronin/motion/frames/frame-132.png",
+      "side": "sw",
+      "changed": 214,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-309.png",
+      "source": "assets/characters/ronin/motion/frames/frame-133.png",
+      "side": "sw",
+      "changed": 214,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-310.png",
+      "source": "assets/characters/ronin/motion/frames/frame-134.png",
+      "side": "sw",
+      "changed": 245,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-311.png",
+      "source": "assets/characters/ronin/motion/frames/frame-135.png",
+      "side": "sw",
+      "changed": 200,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-312.png",
+      "source": "assets/characters/ronin/motion/frames/frame-120.png",
+      "side": "w",
+      "changed": 107,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-313.png",
+      "source": "assets/characters/ronin/motion/frames/frame-121.png",
+      "side": "w",
+      "changed": 107,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-314.png",
+      "source": "assets/characters/ronin/motion/frames/frame-122.png",
+      "side": "w",
+      "changed": 105,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-315.png",
+      "source": "assets/characters/ronin/motion/frames/frame-123.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-316.png",
+      "source": "assets/characters/ronin/motion/frames/frame-124.png",
+      "side": "w",
+      "changed": 107,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-317.png",
+      "source": "assets/characters/ronin/motion/frames/frame-125.png",
+      "side": "w",
+      "changed": 107,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-318.png",
+      "source": "assets/characters/ronin/motion/frames/frame-126.png",
+      "side": "w",
+      "changed": 105,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-319.png",
+      "source": "assets/characters/ronin/motion/frames/frame-127.png",
+      "side": "w",
+      "changed": 105,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-320.png",
+      "source": "assets/characters/ronin/motion/frames/frame-024.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-321.png",
+      "source": "assets/characters/ronin/motion/frames/frame-025.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-322.png",
+      "source": "assets/characters/ronin/motion/frames/frame-026.png",
+      "side": "e",
+      "changed": 85,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-323.png",
+      "source": "assets/characters/ronin/motion/frames/frame-027.png",
+      "side": "e",
+      "changed": 85,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-324.png",
+      "source": "assets/characters/ronin/motion/frames/frame-028.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-325.png",
+      "source": "assets/characters/ronin/motion/frames/frame-029.png",
+      "side": "e",
+      "changed": 82,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-326.png",
+      "source": "assets/characters/ronin/motion/frames/frame-030.png",
+      "side": "e",
+      "changed": 85,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-327.png",
+      "source": "assets/characters/ronin/motion/frames/frame-031.png",
+      "side": "e",
+      "changed": 85,
+      "cover": 0.9968,
+      "atlas": 0,
+      "donorFrame": "frame-168.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-328.png",
+      "source": "assets/characters/ronin/motion/frames/frame-040.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-329.png",
+      "source": "assets/characters/ronin/motion/frames/frame-041.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-330.png",
+      "source": "assets/characters/ronin/motion/frames/frame-042.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-331.png",
+      "source": "assets/characters/ronin/motion/frames/frame-043.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-332.png",
+      "source": "assets/characters/ronin/motion/frames/frame-044.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-333.png",
+      "source": "assets/characters/ronin/motion/frames/frame-045.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-334.png",
+      "source": "assets/characters/ronin/motion/frames/frame-046.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-335.png",
+      "source": "assets/characters/ronin/motion/frames/frame-047.png",
+      "side": "n",
+      "changed": 0
+    },
+    {
+      "frame": "frame-336.png",
+      "source": "assets/characters/ronin/motion/frames/frame-032.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-337.png",
+      "source": "assets/characters/ronin/motion/frames/frame-033.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-338.png",
+      "source": "assets/characters/ronin/motion/frames/frame-034.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-339.png",
+      "source": "assets/characters/ronin/motion/frames/frame-035.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-340.png",
+      "source": "assets/characters/ronin/motion/frames/frame-036.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-341.png",
+      "source": "assets/characters/ronin/motion/frames/frame-037.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-342.png",
+      "source": "assets/characters/ronin/motion/frames/frame-038.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-343.png",
+      "source": "assets/characters/ronin/motion/frames/frame-039.png",
+      "side": "ne",
+      "changed": 0
+    },
+    {
+      "frame": "frame-344.png",
+      "source": "assets/characters/ronin/motion/frames/frame-048.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-345.png",
+      "source": "assets/characters/ronin/motion/frames/frame-049.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-346.png",
+      "source": "assets/characters/ronin/motion/frames/frame-050.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-347.png",
+      "source": "assets/characters/ronin/motion/frames/frame-051.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-348.png",
+      "source": "assets/characters/ronin/motion/frames/frame-052.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-349.png",
+      "source": "assets/characters/ronin/motion/frames/frame-053.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-350.png",
+      "source": "assets/characters/ronin/motion/frames/frame-054.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-351.png",
+      "source": "assets/characters/ronin/motion/frames/frame-055.png",
+      "side": "nw",
+      "changed": 0
+    },
+    {
+      "frame": "frame-352.png",
+      "source": "assets/characters/ronin/motion/frames/frame-008.png",
+      "side": "s",
+      "changed": 226,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-353.png",
+      "source": "assets/characters/ronin/motion/frames/frame-009.png",
+      "side": "s",
+      "changed": 226,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-354.png",
+      "source": "assets/characters/ronin/motion/frames/frame-010.png",
+      "side": "s",
+      "changed": 225,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-355.png",
+      "source": "assets/characters/ronin/motion/frames/frame-011.png",
+      "side": "s",
+      "changed": 225,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-356.png",
+      "source": "assets/characters/ronin/motion/frames/frame-012.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-357.png",
+      "source": "assets/characters/ronin/motion/frames/frame-013.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-358.png",
+      "source": "assets/characters/ronin/motion/frames/frame-014.png",
+      "side": "s",
+      "changed": 225,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-359.png",
+      "source": "assets/characters/ronin/motion/frames/frame-015.png",
+      "side": "s",
+      "changed": 224,
+      "cover": 1.0,
+      "atlas": 2,
+      "donorFrame": "frame-192.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-360.png",
+      "source": "assets/characters/ronin/motion/frames/frame-016.png",
+      "side": "se",
+      "changed": 210,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-361.png",
+      "source": "assets/characters/ronin/motion/frames/frame-017.png",
+      "side": "se",
+      "changed": 226,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-362.png",
+      "source": "assets/characters/ronin/motion/frames/frame-018.png",
+      "side": "se",
+      "changed": 203,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-363.png",
+      "source": "assets/characters/ronin/motion/frames/frame-019.png",
+      "side": "se",
+      "changed": 205,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-364.png",
+      "source": "assets/characters/ronin/motion/frames/frame-020.png",
+      "side": "se",
+      "changed": 207,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-365.png",
+      "source": "assets/characters/ronin/motion/frames/frame-021.png",
+      "side": "se",
+      "changed": 205,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-366.png",
+      "source": "assets/characters/ronin/motion/frames/frame-022.png",
+      "side": "se",
+      "changed": 217,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-367.png",
+      "source": "assets/characters/ronin/motion/frames/frame-023.png",
+      "side": "se",
+      "changed": 194,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-368.png",
+      "source": "assets/characters/ronin/motion/frames/frame-064.png",
+      "side": "sw",
+      "changed": 201,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-369.png",
+      "source": "assets/characters/ronin/motion/frames/frame-065.png",
+      "side": "sw",
+      "changed": 206,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-370.png",
+      "source": "assets/characters/ronin/motion/frames/frame-066.png",
+      "side": "sw",
+      "changed": 185,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-371.png",
+      "source": "assets/characters/ronin/motion/frames/frame-067.png",
+      "side": "sw",
+      "changed": 212,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-372.png",
+      "source": "assets/characters/ronin/motion/frames/frame-068.png",
+      "side": "sw",
+      "changed": 206,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-373.png",
+      "source": "assets/characters/ronin/motion/frames/frame-069.png",
+      "side": "sw",
+      "changed": 213,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-374.png",
+      "source": "assets/characters/ronin/motion/frames/frame-070.png",
+      "side": "sw",
+      "changed": 211,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-375.png",
+      "source": "assets/characters/ronin/motion/frames/frame-071.png",
+      "side": "sw",
+      "changed": 211,
+      "cover": 1.0,
+      "atlas": 4,
+      "donorFrame": "frame-198.png",
+      "mirroredFaceOnly": true
+    },
+    {
+      "frame": "frame-376.png",
+      "source": "assets/characters/ronin/motion/frames/frame-056.png",
+      "side": "w",
+      "changed": 105,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-377.png",
+      "source": "assets/characters/ronin/motion/frames/frame-057.png",
+      "side": "w",
+      "changed": 105,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-378.png",
+      "source": "assets/characters/ronin/motion/frames/frame-058.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-379.png",
+      "source": "assets/characters/ronin/motion/frames/frame-059.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-380.png",
+      "source": "assets/characters/ronin/motion/frames/frame-060.png",
+      "side": "w",
+      "changed": 105,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-381.png",
+      "source": "assets/characters/ronin/motion/frames/frame-061.png",
+      "side": "w",
+      "changed": 105,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-382.png",
+      "source": "assets/characters/ronin/motion/frames/frame-062.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    },
+    {
+      "frame": "frame-383.png",
+      "source": "assets/characters/ronin/motion/frames/frame-063.png",
+      "side": "w",
+      "changed": 103,
+      "cover": 0.9937,
+      "atlas": 8,
+      "donorFrame": "frame-210.png",
+      "mirroredFaceOnly": false
+    }
+  ],
+  "readyAtlases": [
+    0,
+    2,
+    4,
+    8
+  ],
+  "changedFrames": 235,
+  "alphaAndBody": "unchanged from resized approved source outside face mask"
+}

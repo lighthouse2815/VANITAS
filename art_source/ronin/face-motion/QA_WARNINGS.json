@@ -1,0 +1,55 @@
+{
+  "status": "warn",
+  "checks": [
+    {
+      "id": "near_duplicate_holds",
+      "status": "warn",
+      "value": 3,
+      "threshold": 0
+    },
+    {
+      "id": "loop_seam",
+      "status": "needs-visual-review",
+      "value": 1.285058,
+      "threshold": null
+    }
+  ],
+  "lint": [
+    {
+      "code": "near_duplicate_hold",
+      "severity": "warning",
+      "message": "Clip idle_ne holds near-identical frames [180, 181] at positions [0, 1] (500 ms); merge them into one frame with the summed duration or redraw the pose.",
+      "clip": "idle_ne"
+    },
+    {
+      "code": "near_duplicate_hold",
+      "severity": "warning",
+      "message": "Clip idle_ne holds near-identical frames [182, 183] at positions [2, 3] (500 ms); merge them into one frame with the summed duration or redraw the pose.",
+      "clip": "idle_ne"
+    },
+    {
+      "code": "near_duplicate_hold",
+      "severity": "warning",
+      "message": "Clip idle_s holds near-identical frames [195, 196] at positions [3, 4] (500 ms); merge them into one frame with the summed duration or redraw the pose.",
+      "clip": "idle_s"
+    }
+  ],
+  "inheritedWarnings": [
+    "The approved original body motion retains its existing head-grid, roll, and death-contact advisories; see ../motion/QA_WARNINGS.md and ../idle/QA_WARNINGS.json."
+  ],
+  "generationLimit": {
+    "attempts": 10,
+    "imagesReturned": 4,
+    "rateLimited": 6,
+    "remainingCallsStopped": true,
+    "message": "RESOURCE_EXHAUSTED HTTP 429 on image model; reuse generated face pixels, no provider/model substitution."
+  },
+  "composition": {
+    "visibleFaceCandidates": 236,
+    "framesWithChangedFacePixels": 235,
+    "totalFrames": 384,
+    "backAndOccludedViews": "Preserved source pixels; no face painted onto rear hair.",
+    "southwest": "Mirror generated SE facial pixels only; all costume/hair/weapon remain original SW pixels.",
+    "outsideFaceMask": "Exact equality to approved source after nearest resizing; alpha unchanged."
+  }
+}

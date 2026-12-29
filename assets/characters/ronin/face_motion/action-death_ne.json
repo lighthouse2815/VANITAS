@@ -1,0 +1,43 @@
+{
+  "schema": "generate2dsprite.godot_sprite3d.v1",
+  "clip": "death_ne",
+  "frame_size": [
+    260,
+    192
+  ],
+  "output_origin": [
+    123.58024691358025,
+    166.4
+  ],
+  "sprite3d_offset": [
+    6.419753086419746,
+    70.4
+  ],
+  "reference_subject_height_px": 128.0,
+  "world_height": 1.6064,
+  "recommended_pixel_size": 0.01255,
+  "rendered_subject_height_world": 1.6064,
+  "scale_source": "--world-height",
+  "billboard": "fixed-y",
+  "texture_filter": "nearest",
+  "duration_ms": 233,
+  "fps": 4.285714285714286,
+  "frames": [
+    "frames/frame-046.png",
+    "frames/frame-047.png",
+    "frames/frame-048.png"
+  ],
+  "frame_sha256": [
+    "963c69bb82b0c044560dc77169e94dde1a3d5fcaae5c4ae55a2d8f86c2b437d1",
+    "2ae0345d32aada975a0e88c7c97aab969f0f1517c25d43102160b7d5f137a3e9",
+    "0aef0e22b70fe0767aeea10d846aa32bfb639b6f0f1f5d4ded8613b86c0fb1fd"
+  ],
+  "durations_ms": [
+    83,
+    117,
+    500
+  ],
+  "loop": false,
+  "loop_policy": "oneshot",
+  "events_ms": []
+}

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="ronin.tres" id="1_frames"]
+
+[node name="ronin" type="AnimatedSprite3D"]
+offset = Vector2(6.419753086419746, 70.4)
+pixel_size = 0.01255
+billboard = 2
+texture_filter = 0
+sprite_frames = ExtResource("1_frames")
+animation = &"armed_idle_e"
+autoplay = "armed_idle_e"

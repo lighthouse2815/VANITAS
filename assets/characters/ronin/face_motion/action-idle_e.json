@@ -1,0 +1,52 @@
+{
+  "schema": "generate2dsprite.godot_sprite3d.v1",
+  "clip": "idle_e",
+  "frame_size": [
+    260,
+    192
+  ],
+  "output_origin": [
+    123.58024691358025,
+    166.4
+  ],
+  "sprite3d_offset": [
+    6.419753086419746,
+    70.4
+  ],
+  "reference_subject_height_px": 128.0,
+  "world_height": 1.6064,
+  "recommended_pixel_size": 0.01255,
+  "rendered_subject_height_world": 1.6064,
+  "scale_source": "--world-height",
+  "billboard": "fixed-y",
+  "texture_filter": "nearest",
+  "duration_ms": 245,
+  "fps": 4.08997955010225,
+  "frames": [
+    "frames/frame-168.png",
+    "frames/frame-169.png",
+    "frames/frame-170.png",
+    "frames/frame-171.png",
+    "frames/frame-172.png",
+    "frames/frame-173.png"
+  ],
+  "frame_sha256": [
+    "ee13d966c93bbb6c88f6df85188538ed8a6624456837913eb5128c7d655d1431",
+    "ee0f07526567f5d4e9625325f9b058f50a0bc83b1c2a9d0d7adf21c5c35f8214",
+    "bcd145436027ee8b5ec876b311e4e3c83d8e3969b03c4b0f16b45f7bae6c063d",
+    "6d66b5ff43f08181ba04d0bc54b8cb85bfd46285f1a53293e156d9b0b908a4b2",
+    "44d59eaf1ddb0bbcc7feaf1219e8301de5b5bd184c00c61fc67ac0cf0899a91a",
+    "c6f5fb6113a40ada747a74ba8e6d046ad9a35650c2ff5fc8a7cf973dbaf9b189"
+  ],
+  "durations_ms": [
+    267,
+    233,
+    233,
+    267,
+    233,
+    234
+  ],
+  "loop": true,
+  "loop_policy": "cycle",
+  "events_ms": []
+}

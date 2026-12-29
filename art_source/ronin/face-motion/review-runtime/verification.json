@@ -1,0 +1,26 @@
+{
+  "godotVersion": "4.7.2.stable.official.ed1daf0bf",
+  "godotImport": "exit 0, no ERROR / SCRIPT ERROR / Parse Error",
+  "cityHeadlessStartup": "90 iterations, exit 0",
+  "templeHeadlessStartup": "90 iterations, exit 0",
+  "manualVisualInspection": "city at default FOV and wheel zoom; HTML preview at same rendered body height; five visible-face contact pages reviewed",
+  "aseprite": {
+    "timelinePositions": 472,
+    "tags": 88,
+    "rgba": "exact match for every played position",
+    "timingToleranceMs": 1,
+    "canvas": [
+      260,
+      192
+    ]
+  },
+  "runtimeContractComparison": {
+    "clips": 88,
+    "uniqueFrames": 384,
+    "durationDifferences": [],
+    "loopDifferences": [],
+    "eventDifferences": []
+  },
+  "automatedGameplayTests": "not run per AGENTS.md",
+  "limits": "Manual city inspection did not exercise every action in-game; existing body motion and gameplay remain unchanged. Face crops and all clip packaging reviewed separately."
+}

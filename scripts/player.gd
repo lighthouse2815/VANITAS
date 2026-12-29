@@ -5,8 +5,9 @@ signal died
 
 const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
 const SPRITE_DIRECTIONS := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
-const SPRITE_OFFSET := Vector2(4.0, 44.0)
-const JUMP_FRAME_LIFT := [0.0, 4.0, 16.0, 10.0, 0.0, 0.0]
+# Canvas 260×192, cùng gốc chân và chiều cao thế giới với bộ 80 px trước đây.
+const SPRITE_OFFSET := Vector2(6.419753, 70.4)
+const JUMP_FRAME_LIFT := [0.0, 6.4, 25.6, 16.0, 0.0, 0.0]
 
 @export var camera: Camera3D
 @export_range(1, 1000, 1) var max_health: int = 100

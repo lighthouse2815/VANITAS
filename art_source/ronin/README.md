@@ -1,5 +1,10 @@
 # Nữ kiếm sĩ ronin — thiết kế đã duyệt
 
+**Bộ runtime hiện tại:** [face-motion/](face-motion/README.md), cập nhật vùng
+mặt theo [mẫu 128 px đã duyệt](face/README.md). Giữ động tác, trang phục,
+kiếm và tám hướng từ bộ motion/idle dưới đây. Các phần mô tả hai hình tĩnh
+bên dưới là lịch sử nguồn, không còn là implementation runtime.
+
 Người dùng đã duyệt bản ronin v3 trong cuộc chat chính ngày 29/12/2026,
 với phản hồi **“ok day”**. Hai tư thế được duyệt là kiếm trong vỏ và kiếm
 đã rút. Proposal ban đầu tại `art_source/proposals/copper-swordswoman-v3-ronin/`

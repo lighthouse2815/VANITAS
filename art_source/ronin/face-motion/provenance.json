@@ -1,0 +1,49 @@
+{
+  "approval": {
+    "reply": "ok",
+    "continued": "lam di",
+    "date": "2026-12-30",
+    "scope": "Mẫu mặt 128 px đã duyệt, cập nhật đồng bộ các hướng và animation."
+  },
+  "art_source": "host_image",
+  "route": "antigravity-cli",
+  "model": "agy-image_gen",
+  "agentModel": "gemini-helium-xhigh",
+  "effort": "xhigh",
+  "generatedAtlases": [
+    {
+      "atlas": 0,
+      "sha256": "7154b7d99d5269a4d44569b454c8ebfedf089ffc9a3e4cae4a09398b3891294c",
+      "source_job": "art_source/proposals/ronin-face-motion-v1/head-patches-v2/atlas-00/generated/job.json"
+    },
+    {
+      "atlas": 2,
+      "sha256": "bf4b984046d8ae84d69d763dbe8d4f8e2ee8d754c479e27226cd639c6c7f95d4",
+      "source_job": "art_source/proposals/ronin-face-motion-v1/head-patches-v2/atlas-02/generated/job.json"
+    },
+    {
+      "atlas": 4,
+      "sha256": "c9329f279af2eb1eca0e2e724e2c5a364482f345fa10a48748e5ddafcae85d32",
+      "source_job": "art_source/proposals/ronin-face-motion-v1/head-patches-v2/atlas-04/generated/job.json"
+    },
+    {
+      "atlas": 8,
+      "sha256": "8f4800e133ed0ab26063b4dde83e6f916de391ca8d73d7b0e3d6eecd04aa2512",
+      "source_job": "art_source/proposals/ronin-face-motion-v1/head-patches-v2/atlas-08/generated/job.json"
+    }
+  ],
+  "method": "Imagegen redraws facial crops, a canonical face is reused in idle/walk/run; generated face pixels are registered to approved pose masks. Body nearest-resized from 80 to 128 reference rows, not repainted. All original alpha, motion phases and non-face pixels preserved after resize.",
+  "identity_reference": "../face/master/ronin.png",
+  "originalMotion": "../motion",
+  "originalIdle": "../idle",
+  "canvas": [
+    260,
+    192
+  ],
+  "anchor": [
+    123.58024691358025,
+    166.4
+  ],
+  "worldHeight": 1.6064,
+  "pixelSize": 0.01255
+}
