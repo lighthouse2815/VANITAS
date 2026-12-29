@@ -1,0 +1,65 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_health_hud.gd" id="hud"]
+
+[sub_resource type="StyleBoxFlat" id="background"]
+bg_color = Color(0.035, 0.025, 0.035, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.68, 0.16, 0.17, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="HealthHUD" type="CanvasLayer"]
+layer = 2
+script = ExtResource("hud")
+
+[node name="Health" type="Control" parent="."]
+offset_left = 28.0
+offset_top = 132.0
+offset_right = 300.0
+offset_bottom = 184.0
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Health"]
+offset_right = 272.0
+offset_bottom = 25.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "Sinh lực · 100 / 100"
+mouse_filter = 2
+
+[node name="Bar" type="ProgressBar" parent="Health"]
+offset_top = 30.0
+offset_right = 272.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("background")
+theme_override_styles/fill = SubResource("fill")
+value = 100.0
+show_percentage = false
+
+[node name="Death" type="Label" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_right = 360.0
+offset_top = -45.0
+offset_bottom = 45.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.55, 0.42, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 3
+text = "Bạn đã gục ngã\nĐang trở về điểm xuất phát…"
+horizontal_alignment = 1

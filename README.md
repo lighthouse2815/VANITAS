@@ -64,6 +64,12 @@ lăn không thể chém, không gây sát thương và vẫn bị tường, vậ
 Giữ Space không tự lặp lăn. Góc phải hiển thị trạng thái sẵn sàng/hồi chiêu.
 Quái hiện chưa đánh lại, nên mốc này chưa có kiểm tra né sát thương hoặc bất tử.
 
+Người chơi có 100 sinh lực, hiển thị dưới bảng tên khu vực. API nhận sát thương
+phát tín hiệu cập nhật HUD, lóe đỏ và đẩy lùi; trong 0,7 giây sau đòn trúng
+không nhận thêm sát thương. Hết máu sẽ khóa thao tác rồi hồi đủ sinh lực tại
+điểm xuất phát sau 1,5 giây, có 1 giây bảo vệ lúc hồi sinh. R không hồi máu.
+Phần AI quỷ đánh lại và animation mới đang ở bản nháp chờ duyệt asset.
+
 Nhảy dùng vận tốc bật lên 5,5 m/s và trọng lực 3D của Godot, cao khoảng 1,5 m
 trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; nhân vật dùng pha co chân
 của bộ chạy tám hướng khi ở trên không, cùng AnimationPlayer tạo độ giãn lúc

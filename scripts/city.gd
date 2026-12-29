@@ -25,6 +25,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if player.get("is_dead") and not event.is_action_pressed("quit_game"):
+		return
 	if event.is_action_pressed("interact") and gate.overlaps_body(player) and not _changing_scene:
 		_changing_scene = true
 		get_viewport().set_input_as_handled()

@@ -37,6 +37,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if player.get("is_dead") and not event.is_action_pressed("quit_game"):
+		return
 	if event.is_action_pressed("reset_player"):
 		player.call("cancel_attack")
 		player.call("cancel_roll")

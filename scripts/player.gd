@@ -1,8 +1,12 @@
 extends CharacterBody3D
 
+signal health_changed(current: int, maximum: int)
+signal died
+
 const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
 
 @export var camera: Camera3D
+@export_range(1, 1000, 1) var max_health: int = 100
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 4.5
 @export_range(0.1, 20.0, 0.1) var run_speed: float = 7.5
 @export_range(0.1, 100.0, 0.1) var acceleration: float = 24.0
@@ -24,6 +28,8 @@ const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", 
 @onready var _model_rest: Transform3D = model.transform
 @onready var _sprite_rest: Transform3D = sprite.transform
 
+var health: int = 0
+var is_dead: bool = false
 var facing: String = "down"
 var attack_active: bool = false
 var attack_direction := Vector3.FORWARD
@@ -34,9 +40,22 @@ var _last_direction := Vector3.BACK
 var _roll_elapsed: float = 0.0
 var _roll_spin: float = 1.0
 var _hit_ids: Array[int] = []
+var _invulnerable_timer: float = 0.0
+var _knockback_velocity := Vector3.ZERO
+var _flash_tween: Tween
+var _spawn_transform: Transform3D
+
+
+func _ready() -> void:
+	add_to_group("players")
+	_spawn_transform = global_transform
+	health = max_health
+	health_changed.emit(health, max_health)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_dead:
+		return
 	if event.is_action_pressed("dodge"):
 		_start_roll()
 		get_viewport().set_input_as_handled()
@@ -51,6 +70,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_invulnerable_timer = maxf(_invulnerable_timer - delta, 0.0)
+	if is_dead:
+		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if attack_animation.is_playing() or is_rolling:
 		input = Vector2.ZERO
@@ -73,6 +95,10 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	else:
 		velocity.y = 0.0
+
+	_knockback_velocity = _knockback_velocity.move_toward(Vector3.ZERO, 22.0 * delta)
+	velocity.x += _knockback_velocity.x
+	velocity.z += _knockback_velocity.z
 
 	move_and_slide()
 	if is_jumping and is_on_floor():
@@ -238,3 +264,57 @@ func _set_facing(input: Vector2) -> void:
 	if not input.is_zero_approx():
 		var sector := posmod(roundi(input.angle() / (PI / 4.0)), FACING_DIRECTIONS.size())
 		facing = FACING_DIRECTIONS[sector]
+
+
+func take_damage(amount: int, direction: Vector3) -> void:
+	if is_dead or amount <= 0 or _invulnerable_timer > 0.0:
+		return
+	health = maxi(health - amount, 0)
+	health_changed.emit(health, max_health)
+	cancel_attack(false)
+	cancel_roll()
+	var kb_dir := direction.slide(Vector3.UP)
+	if not kb_dir.is_zero_approx():
+		_knockback_velocity = kb_dir.normalized() * 4.5
+	if is_instance_valid(_flash_tween):
+		_flash_tween.kill()
+	sprite.modulate = Color(1.8, 0.35, 0.35, 1.0)
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(sprite, "modulate", Color.WHITE, 0.18)
+	if health == 0:
+		is_dead = true
+		_invulnerable_timer = 0.0
+		_knockback_velocity = Vector3.ZERO
+		cancel_attack()
+		cancel_roll()
+		cancel_jump()
+		velocity = Vector3.ZERO
+		sprite.pause()
+		died.emit()
+		get_tree().create_timer(1.5).timeout.connect(_revive_at_spawn)
+		return
+	_invulnerable_timer = 0.7
+
+
+func respawn() -> void:
+	is_dead = false
+	health = max_health
+	_invulnerable_timer = 0.0
+	_knockback_velocity = Vector3.ZERO
+	velocity = Vector3.ZERO
+	cancel_attack()
+	cancel_roll()
+	cancel_jump()
+	if is_instance_valid(_flash_tween):
+		_flash_tween.kill()
+	sprite.modulate = Color.WHITE
+	sprite.play("idle_" + facing)
+	health_changed.emit(health, max_health)
+
+
+func _revive_at_spawn() -> void:
+	if not is_dead:
+		return
+	global_transform = _spawn_transform
+	respawn()
+	_invulnerable_timer = 1.0
