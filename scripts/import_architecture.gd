@@ -28,6 +28,11 @@ const PLANTER_SUN := preload("res://assets/materials/planter_leaves_sun.tres")
 const PALM_BARK := preload("res://assets/materials/palm_bark.tres")
 const PALM_FROND_MID := preload("res://assets/materials/palm_frond_mid.tres")
 const PALM_FROND_SUN := preload("res://assets/materials/palm_frond_sun.tres")
+const COURT_PAVING := preload("res://assets/materials/court/paving.tres")
+const COURT_STONE := preload("res://assets/materials/court/stone.tres")
+const COURT_TRIM := preload("res://assets/materials/court/trim.tres")
+const COURT_ROCK := preload("res://assets/materials/court/rock.tres")
+const COURT_MOSS := preload("res://assets/materials/court/moss.tres")
 
 
 func _post_import(scene: Node) -> Object:
@@ -38,6 +43,16 @@ func _post_import(scene: Node) -> Object:
 			if material == null:
 				continue
 			match material.resource_name:
+				"CourtPaving":
+					instance.set_surface_override_material(index, COURT_PAVING)
+				"CourtStone":
+					instance.set_surface_override_material(index, COURT_STONE)
+				"CourtTrim":
+					instance.set_surface_override_material(index, COURT_TRIM)
+				"CourtRock":
+					instance.set_surface_override_material(index, COURT_ROCK)
+				"CourtMoss":
+					instance.set_surface_override_material(index, COURT_MOSS)
 				"CarvedStone":
 					instance.set_surface_override_material(index, STONE)
 				"Masonry":

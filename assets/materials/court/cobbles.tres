@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/court/cobbles.png" id="albedo"]
+
+[resource]
+albedo_texture = ExtResource("albedo")
+albedo_color = Color(0.88, 0.9, 0.96, 1)
+roughness = 0.9
+metallic_specular = 0.08
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.24, 0.24, 0.24)
+texture_filter = 3
