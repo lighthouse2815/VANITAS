@@ -19,6 +19,15 @@ const BROADLEAF_BARK := preload("res://assets/materials/broadleaf_bark.tres")
 const BROADLEAF_LEAVES_SHADOW := preload("res://assets/materials/broadleaf_leaves_shadow.tres")
 const BROADLEAF_LEAVES_MID := preload("res://assets/materials/broadleaf_leaves_mid.tres")
 const BROADLEAF_LEAVES_SUN := preload("res://assets/materials/broadleaf_leaves_sun.tres")
+const CYPRESS_SHADOW := preload("res://assets/materials/cypress_leaves_shadow.tres")
+const CYPRESS_MID := preload("res://assets/materials/cypress_leaves_mid.tres")
+const CYPRESS_SUN := preload("res://assets/materials/cypress_leaves_sun.tres")
+const PLANTER_SHADOW := preload("res://assets/materials/planter_leaves_shadow.tres")
+const PLANTER_MID := preload("res://assets/materials/planter_leaves_mid.tres")
+const PLANTER_SUN := preload("res://assets/materials/planter_leaves_sun.tres")
+const PALM_BARK := preload("res://assets/materials/palm_bark.tres")
+const PALM_FROND_MID := preload("res://assets/materials/palm_frond_mid.tres")
+const PALM_FROND_SUN := preload("res://assets/materials/palm_frond_sun.tres")
 
 
 func _post_import(scene: Node) -> Object:
@@ -63,4 +72,22 @@ func _post_import(scene: Node) -> Object:
 					instance.set_surface_override_material(index, BROADLEAF_LEAVES_MID)
 				"BroadleafLeavesSun":
 					instance.set_surface_override_material(index, BROADLEAF_LEAVES_SUN)
+				"CypressShadow":
+					instance.set_surface_override_material(index, CYPRESS_SHADOW)
+				"CypressMid":
+					instance.set_surface_override_material(index, CYPRESS_MID)
+				"CypressSun":
+					instance.set_surface_override_material(index, CYPRESS_SUN)
+				"PlanterShadow":
+					instance.set_surface_override_material(index, PLANTER_SHADOW)
+				"PlanterMid":
+					instance.set_surface_override_material(index, PLANTER_MID)
+				"PlanterSun":
+					instance.set_surface_override_material(index, PLANTER_SUN)
+				"PalmBark":
+					instance.set_surface_override_material(index, PALM_BARK)
+				"PalmFrondMid":
+					instance.set_surface_override_material(index, PALM_FROND_MID)
+				"PalmFrondSun":
+					instance.set_surface_override_material(index, PALM_FROND_SUN)
 	return scene

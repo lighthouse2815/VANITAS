@@ -378,6 +378,12 @@ với bồn đá bát giác, thân vỏ cây pixel và tán lá thẻ alpha-cuto
 blender --background --factory-startup --python-exit-code 1 --python tools/build_city.py -- --broadleaf
 ```
 
+Bộ cây bách, bồn hoa tím/kem và cây dừa xuất riêng bằng cờ `--foliage-kit`:
+
+```bash
+blender --background --factory-startup --python-exit-code 1 --python tools/build_city.py -- --foliage-kit
+```
+
 Vật liệu đá dùng lại texture hiện có, gỗ dùng albedo tạo bằng imagegen;
 nguồn thiết kế và prompt nằm trong `art_source/city_style/terraced/`.
 Cầu có collider chia theo độ cong, cầu thang dùng ramp. Camera nhìn chéo

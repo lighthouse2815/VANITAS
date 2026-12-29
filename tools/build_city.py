@@ -417,6 +417,12 @@ def _wants_broadleaf():
     return "--broadleaf" in sys.argv[sys.argv.index("--") + 1:]
 
 
+def _wants_foliage_kit():
+    if "--" not in sys.argv:
+        return False
+    return "--foliage-kit" in sys.argv[sys.argv.index("--") + 1:]
+
+
 def _hash01(seed):
     val = sin(seed * 12.9898 + 78.233) * 43758.5453123
     return val - int(val) if val >= 0 else val - (int(val) - 1)
@@ -2078,8 +2084,214 @@ if _wants_terraced_kit():
     build_terraced_kit()
     raise SystemExit(0)
 
+def _export_foliage_glb(name):
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.export_scene.gltf(
+        filepath=str(OUTPUT / f"{name}.glb"),
+        export_format="GLB",
+        use_selection=True,
+        use_active_scene=True,
+        export_yup=True,
+        export_cameras=False,
+        export_lights=False,
+        export_normals=True,
+        export_texcoords=True,
+        export_apply=True,
+    )
+    print(f"CITY_ASSET: {name} (HD-2D v1)")
+
+
+def _add_palm_frond_mesh(verts, faces, uvs, normals, base_pos, yaw, pitch, length, width, droop, canopy_center):
+    segs = 6
+    base_idx = len(verts)
+    ca, sa = cos(yaw), sin(yaw)
+    fwd = Vector((ca, sa, 0.0))
+    side = Vector((-sa, ca, 0.0))
+    for i in range(segs + 1):
+        t = i / segs
+        r = length * t
+        z_off = length * (pitch * t - droop * (t * t))
+        spine = Vector(base_pos) + fwd * r + Vector((0.0, 0.0, z_off))
+        half_w = width * 0.5
+        v_fold = half_w * 0.20 * (1.0 - 0.5 * t)
+        pts = [
+            spine - side * half_w - Vector((0.0, 0.0, v_fold)),
+            spine + Vector((0.0, 0.0, v_fold * 0.4)),
+            spine + side * half_w - Vector((0.0, 0.0, v_fold)),
+        ]
+        for p, v_uv in zip(pts, (0.0, 0.5, 1.0)):
+            verts.append(tuple(p))
+            uvs.append((0.02 + t * 0.96, v_uv))
+            normals.append(tuple((p - canopy_center + Vector((0, 0, 0.6))).normalized()))
+    for i in range(segs):
+        r0 = base_idx + i * 3
+        r1 = r0 + 3
+        faces.append((r0, r0 + 1, r1 + 1, r1))
+        faces.append((r0 + 1, r0 + 2, r1 + 2, r1 + 1))
+
+
+def build_cypress():
+    """Build approved HD-2D flame-shaped cypress in carved stone pot."""
+    new_scene("cypress")
+    mat_dir = ROOT / "assets" / "materials"
+    pot_stone = surface("TerraceStone", (0.62, 0.56, 0.46), roughness=0.80)
+    pot_trim = surface("TerraceTrim", (0.74, 0.68, 0.57), roughness=0.68)
+    core_mat = surface("CypressCore", (0.05, 0.11, 0.085), roughness=0.88)
+    bark_mat = _make_broadleaf_textured_mat("BroadleafBark", mat_dir / "broadleaf_bark.png", roughness=0.85)
+    cyp_shadow = _make_broadleaf_textured_mat("CypressShadow", mat_dir / "cypress_atlas.png", tint=(0.48, 0.66, 0.58), alpha_clip=True, roughness=0.84)
+    cyp_mid = _make_broadleaf_textured_mat("CypressMid", mat_dir / "cypress_atlas.png", tint=(0.74, 0.86, 0.64), alpha_clip=True, roughness=0.78)
+    cyp_sun = _make_broadleaf_textured_mat("CypressSun", mat_dir / "cypress_atlas.png", tint=(0.94, 1.00, 0.72), alpha_clip=True, roughness=0.72)
+
+    lathe("CypressPotBody", [(0.0, 0.0), (0.64, 0.0), (0.66, 0.12), (0.60, 0.14), (0.60, 0.42), (0.50, 0.42)], pot_stone, segments=16)
+    lathe("CypressPotRim", [(0.50, 0.41), (0.66, 0.41), (0.68, 0.49), (0.52, 0.49), (0.52, 0.41)], pot_trim, segments=16)
+    lathe("CypressSoil", [(0.0, 0.44), (0.30, 0.43), (0.53, 0.40)], soil, segments=14, smooth=True)
+    _build_uv_tube("CypressTrunk", [(0.0, 0.0, 0.40), (0.01, 0.0, 1.10), (0.0, 0.0, 1.95)], [0.16, 0.12, 0.08], bark_mat, segments=10)
+    lathe("CypressCore", [(0.0, 1.35), (0.24, 1.70), (0.26, 2.35), (0.20, 3.05), (0.10, 3.75), (0.0, 4.10)], core_mat, segments=10, smooth=True)
+
+    UV_DENSE, UV_AIRY = (0.01, 0.51, 0.49, 0.99), (0.51, 0.51, 0.99, 0.99)
+    UV_TIP, UV_SKIRT = (0.01, 0.01, 0.49, 0.49), (0.51, 0.01, 0.99, 0.49)
+    buckets = {"shadow": ([], [], [], []), "mid": ([], [], [], []), "sun": ([], [], [], [])}
+    rng = random.Random(202)
+    for z, rad, cw, ch, n_cards, tier_name, uv_pool in [
+        (1.48, 0.30, 1.15, 1.18, 7, "shadow", [UV_SKIRT, UV_DENSE]),
+        (1.96, 0.34, 1.12, 1.22, 7, "shadow", [UV_DENSE, UV_SKIRT]),
+        (2.44, 0.30, 1.06, 1.18, 7, "mid", [UV_DENSE, UV_AIRY]),
+        (2.94, 0.24, 0.96, 1.14, 6, "mid", [UV_DENSE, UV_AIRY]),
+        (3.44, 0.18, 0.82, 1.06, 6, "sun", [UV_DENSE, UV_AIRY]),
+        (3.90, 0.11, 0.64, 0.96, 5, "sun", [UV_TIP, UV_DENSE]),
+    ]:
+        verts, faces, uvs, norms = buckets[tier_name]
+        phase = z * 1.7
+        for i in range(n_cards):
+            ang = phase + i * (2.0 * pi / n_cards) + rng.uniform(-0.12, 0.12)
+            _add_arched_leaf_card(
+                verts, faces, uvs, norms,
+                (cos(ang) * rad, sin(ang) * rad, z + rng.uniform(-0.05, 0.05)),
+                (1.38 + rng.uniform(-0.08, 0.08), rng.uniform(-0.08, 0.08), ang - pi * 0.5),
+                cw, ch, rng.choice(uv_pool), Vector((0.0, 0.0, z - 0.18)), arch=0.20,
+            )
+    m_verts, m_faces, m_uvs, m_norms = buckets["mid"]
+    for z_mid, w_mid in [(2.2, 1.05), (3.1, 0.86)]:
+        for k in range(3):
+            _add_arched_leaf_card(m_verts, m_faces, m_uvs, m_norms, (0.0, 0.0, z_mid), (pi * 0.5, 0.0, k * (pi / 3.0)), w_mid, w_mid * 1.15, UV_DENSE, Vector((0.0, 0.0, z_mid - 0.2)), arch=0.14)
+    s_verts, s_faces, s_uvs, s_norms = buckets["sun"]
+    for k in range(3):
+        _add_arched_leaf_card(s_verts, s_faces, s_uvs, s_norms, (0.0, 0.0, 4.40), (pi * 0.5, 0.0, k * (pi / 3.0) + 0.3), 0.62, 1.08, UV_TIP, Vector((0.0, 0.0, 4.1)), arch=0.10)
+    for tier_name, mat in [("shadow", cyp_shadow), ("mid", cyp_mid), ("sun", cyp_sun)]:
+        v, f, u, n = buckets[tier_name]
+        _link_uv_mesh(f"CypressLeaves_{tier_name}", v, f, mat, uvs=u, smooth=True, custom_normals=n)
+    _export_foliage_glb("cypress")
+
+
+def build_stone_planter():
+    """Build approved HD-2D 1.5m stone planter with violet and cream blossoms."""
+    new_scene("stone_planter")
+    mat_dir = ROOT / "assets" / "materials"
+    p_stone = surface("TerraceStone", (0.62, 0.56, 0.46), roughness=0.80)
+    p_trim = surface("TerraceTrim", (0.74, 0.68, 0.57), roughness=0.68)
+    core_mat = surface("PlanterCore", (0.05, 0.11, 0.085), roughness=0.88)
+    pl_shadow = _make_broadleaf_textured_mat("PlanterShadow", mat_dir / "planter_atlas.png", tint=(0.56, 0.72, 0.62), alpha_clip=True, roughness=0.84)
+    pl_mid = _make_broadleaf_textured_mat("PlanterMid", mat_dir / "planter_atlas.png", tint=(0.86, 0.92, 0.74), alpha_clip=True, roughness=0.76)
+    pl_sun = _make_broadleaf_textured_mat("PlanterSun", mat_dir / "planter_atlas.png", tint=(1.00, 1.00, 0.86), alpha_clip=True, roughness=0.72)
+
+    cube("PlanterPlinth", (0, 0, 0.05), (1.50, 1.50, 0.10), p_stone, bevel=0.016)
+    cube("PlanterBody", (0, 0, 0.25), (1.38, 1.38, 0.30), p_stone, bevel=0.018)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cube(f"Pilaster_{sx}_{sy}", (sx * 0.63, sy * 0.63, 0.26), (0.20, 0.20, 0.34), p_stone, bevel=0.015)
+    for sy in (-1, 1):
+        cube(f"RimFB_{sy}", (0, sy * 0.65, 0.45), (1.50, 0.18, 0.085), p_trim, bevel=0.015)
+    for sx in (-1, 1):
+        cube(f"RimLR_{sx}", (sx * 0.65, 0, 0.45), (0.18, 1.14, 0.085), p_trim, bevel=0.015)
+    cube("PlanterSoil", (0, 0, 0.41), (1.16, 1.16, 0.06), soil, bevel=0.0)
+
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0, location=(0.0, 0.0, 0.62))
+    core = bpy.context.object
+    core.name = "PlanterCore"
+    core.scale = (0.36, 0.36, 0.18)
+    for p in core.data.polygons:
+        p.use_smooth = True
+    core.data.materials.append(core_mat)
+
+    UV_SHRUB, UV_VIOLET = (0.01, 0.51, 0.49, 0.99), (0.51, 0.51, 0.99, 0.99)
+    UV_CREAM, UV_HANG = (0.01, 0.01, 0.49, 0.49), (0.51, 0.01, 0.99, 0.49)
+    shrub_center = Vector((0.0, 0.0, 0.55))
+    buckets = {"shadow": ([], [], [], []), "mid": ([], [], [], []), "sun": ([], [], [], [])}
+    rng = random.Random(303)
+    for loc, rad, tier, uv_pool in [
+        ((-0.34, -0.32, 0.62), 0.46, "shadow", [UV_SHRUB]),
+        ((0.34, -0.30, 0.62), 0.46, "shadow", [UV_SHRUB]),
+        ((-0.32, 0.32, 0.64), 0.46, "shadow", [UV_SHRUB]),
+        ((0.32, 0.32, 0.64), 0.46, "shadow", [UV_SHRUB]),
+        ((-0.26, -0.18, 0.72), 0.48, "mid", [UV_VIOLET, UV_SHRUB]),
+        ((0.28, -0.20, 0.74), 0.48, "mid", [UV_CREAM, UV_VIOLET]),
+        ((0.0, 0.26, 0.76), 0.48, "mid", [UV_VIOLET, UV_SHRUB]),
+        ((-0.06, -0.02, 0.86), 0.52, "sun", [UV_VIOLET, UV_CREAM]),
+        ((0.18, 0.08, 0.84), 0.44, "sun", [UV_CREAM, UV_VIOLET]),
+    ]:
+        verts, faces, uvs, norms = buckets[tier]
+        cx, cy, cz = loc
+        base_yaw = rng.uniform(0, pi)
+        for k in range(3):
+            yaw = base_yaw + k * (2.0 * pi / 3.0) + rng.uniform(-0.15, 0.15)
+            _add_arched_leaf_card(verts, faces, uvs, norms, (cx, cy, cz), (rng.uniform(0.55, 0.88), rng.uniform(-0.14, 0.14), yaw), rad * 1.32, rad * 1.08, rng.choice(uv_pool), shrub_center, arch=0.18)
+        _add_arched_leaf_card(verts, faces, uvs, norms, (cx, cy, cz + rad * 0.22), (rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25), rng.uniform(0, 2 * pi)), rad * 1.25, rad * 1.18, rng.choice(uv_pool), shrub_center, arch=0.22)
+    m_verts, m_faces, m_uvs, m_norms = buckets["mid"]
+    for side_ang in (0.0, pi * 0.5, pi, 1.5 * pi):
+        _add_arched_leaf_card(m_verts, m_faces, m_uvs, m_norms, (cos(side_ang) * 0.66, sin(side_ang) * 0.66, 0.44), (1.18, 0.0, side_ang - pi * 0.5), 0.52, 0.42, UV_HANG, shrub_center, arch=0.14)
+    for tier, mat in [("shadow", pl_shadow), ("mid", pl_mid), ("sun", pl_sun)]:
+        v, f, u, n = buckets[tier]
+        _link_uv_mesh(f"PlanterLeaves_{tier}", v, f, mat, uvs=u, smooth=True, custom_normals=n)
+    _export_foliage_glb("stone_planter")
+
+
+def build_coconut_palm():
+    """Build approved HD-2D curved coconut palm with ringed bark and arching alpha fronds."""
+    new_scene("coconut_palm")
+    mat_dir = ROOT / "assets" / "materials"
+    coconut_mat = surface("CoconutShell", (0.20, 0.12, 0.07), roughness=0.68)
+    palm_bark_mat = _make_broadleaf_textured_mat("PalmBark", mat_dir / "palm_bark.png", roughness=0.86)
+    frond_mid_mat = _make_broadleaf_textured_mat("PalmFrondMid", mat_dir / "palm_frond.png", tint=(0.78, 0.88, 0.62), alpha_clip=True, roughness=0.76)
+    frond_sun_mat = _make_broadleaf_textured_mat("PalmFrondSun", mat_dir / "palm_frond.png", tint=(0.98, 1.00, 0.72), alpha_clip=True, roughness=0.72)
+
+    lathe("PalmSoilMound", [(0.0, 0.14), (0.36, 0.10), (0.54, 0.0)], soil, segments=12, smooth=True)
+    for k in range(5):
+        ang = k * (2.0 * pi / 5.0) + 0.3
+        ca, sa = cos(ang), sin(ang)
+        _build_uv_tube(f"PalmRoot_{k}", [(ca * 0.14, sa * 0.14, 0.34), (ca * 0.34, sa * 0.34, 0.12), (ca * 0.46, sa * 0.46, 0.02)], [0.08, 0.055, 0.025], palm_bark_mat, segments=7, v_start=0.2, v_end=0.0)
+    trunk_pts = [(0.0, 0.0, 0.0), (0.04, 0.01, 0.85), (0.11, 0.02, 1.75), (0.22, 0.03, 2.65), (0.34, 0.02, 3.45), (0.42, 0.02, 4.18)]
+    _build_uv_tube("PalmTrunk", trunk_pts, [0.25, 0.21, 0.185, 0.165, 0.145, 0.12], palm_bark_mat, segments=12, v_start=0.0, v_end=3.2)
+
+    crown_pt = Vector((0.42, 0.02, 4.18))
+    for nut in range(3):
+        ang = nut * (2.0 * pi / 3.0) + 0.5
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=7, radius=0.14, location=(crown_pt.x + cos(ang) * 0.17, crown_pt.y + sin(ang) * 0.17, 4.02))
+        c = bpy.context.object
+        c.name = f"Coconut_{nut}"
+        c.scale = (0.95, 0.90, 1.15)
+        for p in c.data.polygons:
+            p.use_smooth = True
+        c.data.materials.append(coconut_mat)
+
+    mid_buf, sun_buf = ([], [], [], []), ([], [], [], [])
+    rng = random.Random(505)
+    for i in range(7):
+        _add_palm_frond_mesh(*mid_buf, crown_pt + Vector((0, 0, -0.02)), i * (2.0 * pi / 7.0) + rng.uniform(-0.1, 0.1), 0.38 + rng.uniform(-0.06, 0.06), 2.15 + rng.uniform(-0.12, 0.15), 1.22, 0.72, crown_pt)
+    for i in range(5):
+        _add_palm_frond_mesh(*sun_buf, crown_pt + Vector((0, 0, 0.06)), i * (2.0 * pi / 5.0) + 0.35 + rng.uniform(-0.1, 0.1), 0.68 + rng.uniform(-0.06, 0.08), 1.82 + rng.uniform(-0.10, 0.12), 1.10, 0.62, crown_pt)
+    _link_uv_mesh("PalmFronds_mid", mid_buf[0], mid_buf[1], frond_mid_mat, uvs=mid_buf[2], smooth=True, custom_normals=mid_buf[3])
+    _link_uv_mesh("PalmFronds_sun", sun_buf[0], sun_buf[1], frond_sun_mat, uvs=sun_buf[2], smooth=True, custom_normals=sun_buf[3])
+    _export_foliage_glb("coconut_palm")
+
+
 if _wants_broadleaf():
     build_broadleaf_tree()
+    raise SystemExit(0)
+
+if _wants_foliage_kit():
+    build_cypress()
+    build_stone_planter()
+    build_coconut_palm()
     raise SystemExit(0)
 
 
@@ -2244,48 +2456,7 @@ cylinder("Market bottle", (0.14, -0.22, 1.06), 0.075, 0.34, glass, 10)
 cylinder("Market bowl", (0.16, 0.12, 0.96), 0.16, 0.14, limestone_trim, 14)
 save_asset("market_stall")
 
-new_scene("cypress")
-# Carved low stone curb matching existing planter footprint
-cylinder("Planter base", (0, 0, 0.06), 0.68, 0.12, stone, 16)
-cylinder("Planter", (0, 0, 0.28), 0.64, 0.36, stone, 16)
-lathe(
-    "Planter rim",
-    [(0.54, 0.44), (0.69, 0.44), (0.69, 0.52), (0.54, 0.52), (0.54, 0.44)],
-    limestone_trim,
-    segments=16,
-)
-cylinder("Planter soil", (0, 0, 0.44), 0.56, 0.08, soil, 14)
-branch_between("Trunk", (0, 0, 0.42), (0, 0, 1.85), 0.16, 0.09, wood, segments=10)
-# Organic clustered flame-shaped cypress crown (~1.8m wide, ~4.8m tall)
-cypress_clusters = [
-    # Lower shaded moss skirt
-    ((0.36, 0.12, 1.48), (0.52, 0.48, 0.66), leaves_dark, 0.4),
-    ((-0.34, 0.22, 1.54), (0.50, 0.52, 0.68), leaves_dark, 1.7),
-    ((-0.08, -0.36, 1.46), (0.52, 0.46, 0.64), leaves_dark, 2.9),
-    ((0.12, -0.1, 1.78), (0.58, 0.56, 0.72), leaves_dark, 4.1),
-    # Mid lush olive-moss body
-    ((0.28, -0.24, 2.18), (0.48, 0.46, 0.72), leaves, 0.9),
-    ((-0.3, -0.05, 2.3), (0.46, 0.48, 0.74), leaves, 2.1),
-    ((0.02, 0.3, 2.26), (0.48, 0.44, 0.72), leaves, 3.3),
-    ((-0.12, -0.16, 2.86), (0.46, 0.44, 0.74), leaves, 4.8),
-    ((0.22, 0.12, 2.98), (0.42, 0.40, 0.70), leaves_light, 5.5),
-    # Upper tapering flame tufts
-    ((-0.14, 0.16, 3.48), (0.36, 0.36, 0.64), leaves, 1.2),
-    ((0.1, -0.12, 3.62), (0.34, 0.32, 0.62), leaves_light, 2.6),
-    ((0.0, 0.02, 4.08), (0.28, 0.28, 0.58), leaves, 3.8),
-    ((0.02, -0.03, 4.34), (0.19, 0.19, 0.42), leaves_light, 4.6),
-]
-for idx, (loc, scale, mat, phase) in enumerate(cypress_clusters):
-    foliage_puff(f"Cypress foliage {idx}", loc, scale, mat, phase=phase, subdivisions=2, jitter=0.17, taper=0.22)
-    cx, cy, cz = loc
-    sx, sy, sz = scale
-    for sprig in range(12):
-        angle = sprig * 2.399 + phase
-        horizontal = 0.55 + (sprig % 3) * 0.12
-        start = (cx + cos(angle) * sx * 0.7, cy + sin(angle) * sy * 0.7, cz + (sprig % 3 - 1) * sz * 0.22)
-        direction = (cos(angle) * horizontal, sin(angle) * horizontal, 0.48 + (sprig % 4) * 0.12)
-        leaf_blade(f"Cypress pointed leaf {idx}-{sprig}", start, direction, 0.38 + (sprig % 2) * 0.06, 0.13, mat, droop=0.04)
-save_asset("cypress")
+build_cypress()
 
 new_scene("street_lamp")
 cylinder("Base plinth", (0, 0, 0.07), 0.28, 0.14, iron, 8)
@@ -2534,76 +2705,8 @@ save_asset("cathedral")
 
 build_broadleaf_tree()
 
-new_scene("coconut_palm")
-cylinder("Palm root base", (0, 0, 0.08), 0.34, 0.16, soil, 12)
-for ring, z in enumerate([0.55, 1.05, 1.55, 2.05, 2.55, 3.05, 3.55]):
-    cylinder(f"Trunk growth ring {ring}", (0, 0, z), 0.19 - ring * 0.012, 0.075, limestone_trim, 12)
-branch_between("Curved palm trunk lower", (0, 0, 0.12), (0.06, 0.0, 2.7), 0.24, 0.17, wood, segments=12)
-branch_between("Curved palm trunk crown", (0.06, 0, 2.7), (0.43, 0.02, 4.15), 0.17, 0.115, wood, segments=12)
-for frond in range(11):
-    angle = frond * 2.0 * pi / 11.0
-    horizontal = 1.0 + 0.16 * (frond % 3)
-    direction = (cos(angle) * horizontal, sin(angle) * horizontal, 0.2 + 0.16 * (frond % 4))
-    start = (0.43, 0.02, 4.12 + 0.035 * (frond % 2))
-    length = 2.05 + 0.18 * (frond % 3)
-    branch_between(f"Palm frond rib {frond}", start, (start[0] + direction[0] * length, start[1] + direction[1] * length, start[2] + direction[2] * length * 0.52), 0.055, 0.018, leaves_light if frond % 3 == 0 else leaves, segments=7)
-    dx, dy = direction[0], direction[1]
-    magnitude = hypot(dx, dy)
-    dx, dy = dx / magnitude, dy / magnitude
-    side = (-dy, dx)
-    for leaflet in range(13):
-        t = 0.22 + leaflet * 0.057
-        center = (start[0] + dx * length * t, start[1] + dy * length * t, start[2] + direction[2] * length * t * 0.52)
-        fan = (0.35 + 0.38 * sin(pi * t)) * (1 if leaflet % 2 == 0 else -1)
-        for edge in (-1, 1):
-            leaf_direction = (dx * 0.32 + side[0] * fan * edge, dy * 0.32 + side[1] * fan * edge, -0.52 - 0.25 * abs(edge))
-            leaf_blade(f"Palm leaflet {frond}-{leaflet}-{edge}", center, leaf_direction, 0.52, 0.09, leaves_light if (frond + leaflet) % 5 == 0 else leaves, droop=0.22)
-for nut in range(3):
-    angle = nut * 2.0 * pi / 3.0
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.16, location=(0.4 + cos(angle) * 0.2, sin(angle) * 0.2, 4.02))
-    bpy.context.object.name = "Coconut"
-    bpy.context.object.scale = (1.0, 0.86, 1.15)
-    bpy.context.object.data.materials.append(wood)
-save_asset("coconut_palm")
-
-new_scene("stone_planter")
-# Carved ~1.5m square, 0.5m tall warm limestone planter
-cube("Planter plinth", (0, 0, 0.05), (1.50, 1.50, 0.10), stone, 0.018)
-cube("Planter body", (0, 0, 0.26), (1.40, 1.40, 0.32), stone, 0.02)
-for sx in (-1, 1):
-    for sy in (-1, 1):
-        cube("Corner pilaster", (sx * 0.64, sy * 0.64, 0.27), (0.18, 0.18, 0.34), stone, 0.015)
-for sy in (-1, 1):
-    cube("Rim front back", (0, sy * 0.66, 0.46), (1.50, 0.18, 0.08), limestone_trim, 0.015)
-for sx in (-1, 1):
-    cube("Rim left right", (sx * 0.66, 0, 0.46), (0.18, 1.14, 0.08), limestone_trim, 0.015)
-cube("Planter soil", (0, 0, 0.41), (1.18, 1.18, 0.06), soil, 0)
-# Low organic moss-olive shrub with restrained cream and muted blush blossoms
-planter_foliage = [
-    ((0.0, 0.0, 0.66), (0.48, 0.46, 0.28), leaves_dark, 0.5),
-    ((-0.34, -0.26, 0.60), (0.34, 0.32, 0.22), leaves, 1.6),
-    ((0.36, -0.24, 0.61), (0.34, 0.30, 0.22), leaves, 2.7),
-    ((-0.32, 0.30, 0.62), (0.32, 0.32, 0.22), leaves_dark, 3.8),
-    ((0.32, 0.28, 0.62), (0.32, 0.30, 0.22), leaves, 4.9),
-    ((0.02, -0.14, 0.78), (0.36, 0.34, 0.22), leaves_light, 1.1),
-    ((-0.08, 0.16, 0.75), (0.32, 0.30, 0.20), leaves_light, 3.3),
-]
-for idx, (loc, scale, mat, phase) in enumerate(planter_foliage):
-    foliage_puff(f"Shrub puff {idx}", loc, scale, mat, phase=phase, subdivisions=2, jitter=0.14)
-blossoms = [
-    ((-0.32, -0.44, 0.74), flower_cream, 0.06),
-    ((-0.12, -0.36, 0.88), flower_cream, 0.058),
-    ((0.22, -0.38, 0.76), flower_cream, 0.056),
-    ((0.40, -0.16, 0.78), flower_rose, 0.055),
-    ((-0.04, 0.04, 0.96), flower_cream, 0.06),
-    ((0.22, 0.22, 0.84), flower_cream, 0.052),
-    ((-0.28, 0.18, 0.82), flower_rose, 0.054),
-    ((0.04, 0.38, 0.78), flower_rose, 0.052),
-    ((-0.44, -0.06, 0.74), flower_cream, 0.052),
-]
-for idx, (loc, mat, rad) in enumerate(blossoms):
-    foliage_puff(f"Blossom {idx}", loc, (rad, rad, rad * 0.85), mat, phase=idx * 1.1, subdivisions=1, jitter=0.07)
-save_asset("stone_planter")
+build_coconut_palm()
+build_stone_planter()
 
 bpy.data.scenes.remove(bpy.data.scenes.get("Scene"))
 bpy.context.window.scene = bpy.data.scenes.get("townhouse")
