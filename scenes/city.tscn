@@ -1,4 +1,4 @@
-[gd_scene load_steps=183 format=3]
+[gd_scene load_steps=423 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
@@ -13,6 +13,14 @@
 [ext_resource type="Material" path="res://assets/materials/city_paving.tres" id="paving_material"]
 
 [ext_resource type="Material" path="res://assets/materials/terraced/stone.tres" id="stone_material"]
+
+[ext_resource type="Material" path="res://assets/materials/court/cobbles.tres" id="road_material"]
+
+[ext_resource type="Material" path="res://assets/materials/court/flagstones.tres" id="plaza_material"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/cathedral_court.glb" id="cathedral_court"]
+
+[ext_resource type="Shader" path="res://assets/shaders/court_waterfall.gdshader" id="court_waterfall_shader"]
 
 [ext_resource type="Shader" path="res://assets/shaders/canal_water.gdshader" id="water_shader"]
 
@@ -425,24 +433,964 @@ size = Vector3(4.3, 0.9, 4.3)
 size = Vector3(15.5, 13.2, 8.8)
 
 
-[sub_resource type="ConvexPolygonShape3D" id="court_ramp"]
-points = PackedVector3Array(-3.2, 0, -12, 3.2, 0, -12, -3.2, 0, -15.6, 3.2, 0, -15.6, -3.2, 1.08, -15.6, 3.2, 1.08, -15.6)
+[sub_resource type="ConvexPolygonShape3D" id="court_deck"]
+points = PackedVector3Array(11.000000, -0.500000, 0.000000, 11.000000, 0.000000, 0.000000, 10.991519, -0.500000, 0.302301, 10.991519, 0.000000, 0.302301, 10.966091, -0.500000, 0.604135, 10.966091, 0.000000, 0.604135, 10.923753, -0.500000, 0.905038, 10.923753, 0.000000, 0.905038, 10.864572, -0.500000, 1.204545, 10.864572, 0.000000, 1.204545, 10.788638, -0.500000, 1.502195, 10.788638, 0.000000, 1.502195, 10.696069, -0.500000, 1.797529, 10.696069, 0.000000, 1.797529, 10.587008, -0.500000, 2.090091, 10.587008, 0.000000, 2.090091, 10.461622, -0.500000, 2.379431, 10.461622, 0.000000, 2.379431, 10.320105, -0.500000, 2.665101, 10.320105, 0.000000, 2.665101, 10.162675, -0.500000, 2.946662, 10.162675, 0.000000, 2.946662, 9.989575, -0.500000, 3.223680, 9.989575, 0.000000, 3.223680, 9.801072, -0.500000, 3.495727, 9.801072, 0.000000, 3.495727, 9.597456, -0.500000, 3.762384, 9.597456, 0.000000, 3.762384, 9.379042, -0.500000, 4.023239, 9.379042, 0.000000, 4.023239, 9.146166, -0.500000, 4.277891, 9.146166, 0.000000, 4.277891, 8.899187, -0.500000, 4.525946, 8.899187, 0.000000, 4.525946, 8.638486, -0.500000, 4.767023, 8.638486, 0.000000, 4.767023, 8.364466, -0.500000, 5.000750, 8.364466, 0.000000, 5.000750, 8.077548, -0.500000, 5.226766, 8.077548, 0.000000, 5.226766, 7.778175, -0.500000, 5.444722, 7.778175, 0.000000, 5.444722, 7.466808, -0.500000, 5.654283, 7.466808, 0.000000, 5.654283, 7.143929, -0.500000, 5.855126, 7.143929, 0.000000, 5.855126, 6.810033, -0.500000, 6.046940, 6.810033, 0.000000, 6.046940, 6.465638, -0.500000, 6.229431, 6.465638, 0.000000, 6.229431, 6.111273, -0.500000, 6.402316, 6.111273, 0.000000, 6.402316, 5.747484, -0.500000, 6.565329, 5.747484, 0.000000, 6.565329, 5.374834, -0.500000, 6.718219, 5.374834, 0.000000, 6.718219, 4.993895, -0.500000, 6.860750, 4.993895, 0.000000, 6.860750, 4.605257, -0.500000, 6.992702, 4.605257, 0.000000, 6.992702, 4.209518, -0.500000, 7.113872, 4.209518, 0.000000, 7.113872, 3.807288, -0.500000, 7.224073, 3.807288, 0.000000, 7.224073, 3.399187, -0.500000, 7.323135, 3.399187, 0.000000, 7.323135, 2.985845, -0.500000, 7.410905, 2.985845, 0.000000, 7.410905, 2.567899, -0.500000, 7.487248, 2.567899, 0.000000, 7.487248, 2.145994, -0.500000, 7.552047, 2.145994, 0.000000, 7.552047, 1.720779, -0.500000, 7.605200, 1.720779, 0.000000, 7.605200, 1.292911, -0.500000, 7.646627, 1.292911, 0.000000, 7.646627, 0.863050, -0.500000, 7.676263, 0.863050, 0.000000, 7.676263, 0.431858, -0.500000, 7.694064, 0.431858, 0.000000, 7.694064, 0.000000, -0.500000, 7.700000, 0.000000, 0.000000, 7.700000, -0.431858, -0.500000, 7.694064, -0.431858, 0.000000, 7.694064, -0.863050, -0.500000, 7.676263, -0.863050, 0.000000, 7.676263, -1.292911, -0.500000, 7.646627, -1.292911, 0.000000, 7.646627, -1.720779, -0.500000, 7.605200, -1.720779, 0.000000, 7.605200, -2.145994, -0.500000, 7.552047, -2.145994, 0.000000, 7.552047, -2.567899, -0.500000, 7.487248, -2.567899, 0.000000, 7.487248, -2.985845, -0.500000, 7.410905, -2.985845, 0.000000, 7.410905, -3.399187, -0.500000, 7.323135, -3.399187, 0.000000, 7.323135, -3.807288, -0.500000, 7.224073, -3.807288, 0.000000, 7.224073, -4.209518, -0.500000, 7.113872, -4.209518, 0.000000, 7.113872, -4.605257, -0.500000, 6.992702, -4.605257, 0.000000, 6.992702, -4.993895, -0.500000, 6.860750, -4.993895, 0.000000, 6.860750, -5.374834, -0.500000, 6.718219, -5.374834, 0.000000, 6.718219, -5.747484, -0.500000, 6.565329, -5.747484, 0.000000, 6.565329, -6.111273, -0.500000, 6.402316, -6.111273, 0.000000, 6.402316, -6.465638, -0.500000, 6.229431, -6.465638, 0.000000, 6.229431, -6.810033, -0.500000, 6.046940, -6.810033, 0.000000, 6.046940, -7.143929, -0.500000, 5.855126, -7.143929, 0.000000, 5.855126, -7.466808, -0.500000, 5.654283, -7.466808, 0.000000, 5.654283, -7.778175, -0.500000, 5.444722, -7.778175, 0.000000, 5.444722, -8.077548, -0.500000, 5.226766, -8.077548, 0.000000, 5.226766, -8.364466, -0.500000, 5.000750, -8.364466, 0.000000, 5.000750, -8.638486, -0.500000, 4.767023, -8.638486, 0.000000, 4.767023, -8.899187, -0.500000, 4.525946, -8.899187, 0.000000, 4.525946, -9.146166, -0.500000, 4.277891, -9.146166, 0.000000, 4.277891, -9.379042, -0.500000, 4.023239, -9.379042, 0.000000, 4.023239, -9.597456, -0.500000, 3.762384, -9.597456, 0.000000, 3.762384, -9.801072, -0.500000, 3.495727, -9.801072, 0.000000, 3.495727, -9.989575, -0.500000, 3.223680, -9.989575, 0.000000, 3.223680, -10.162675, -0.500000, 2.946662, -10.162675, 0.000000, 2.946662, -10.320105, -0.500000, 2.665101, -10.320105, 0.000000, 2.665101, -10.461622, -0.500000, 2.379431, -10.461622, 0.000000, 2.379431, -10.587008, -0.500000, 2.090091, -10.587008, 0.000000, 2.090091, -10.696069, -0.500000, 1.797529, -10.696069, 0.000000, 1.797529, -10.788638, -0.500000, 1.502195, -10.788638, 0.000000, 1.502195, -10.864572, -0.500000, 1.204545, -10.864572, 0.000000, 1.204545, -10.923753, -0.500000, 0.905038, -10.923753, 0.000000, 0.905038, -10.966091, -0.500000, 0.604135, -10.966091, 0.000000, 0.604135, -10.991519, -0.500000, 0.302301, -10.991519, 0.000000, 0.302301, -11.000000, -0.500000, 0.000000, -11.000000, 0.000000, 0.000000, -11.000000, -0.500000, -7.700000, -11.000000, 0.000000, -7.700000, 11.000000, -0.500000, -7.700000, 11.000000, 0.000000, -7.700000)
 
 
-[sub_resource type="BoxShape3D" id="CourtFront_1_barrier"]
-size = Vector3(7.6499999999999995, 1.2, 0.4)
+[sub_resource type="BoxShape3D" id="court_pier"]
+size = Vector3(1.38, 12.35, 1.75)
 
 
-[sub_resource type="BoxShape3D" id="CourtSide_1_barrier"]
-size = Vector3(0.4, 1.2, 6.35)
+[sub_resource type="BoxShape3D" id="court_rail_0_0"]
+size = Vector3(0.262442509075419, 1.35, 0.4)
 
 
-[sub_resource type="BoxShape3D" id="CourtFront1_barrier"]
-size = Vector3(7.6499999999999995, 1.2, 0.4)
+[sub_resource type="BoxShape3D" id="court_rail_0_1"]
+size = Vector3(0.2636445191641954, 1.35, 0.4)
 
 
-[sub_resource type="BoxShape3D" id="CourtSide1_barrier"]
-size = Vector3(0.4, 1.2, 6.35)
+[sub_resource type="BoxShape3D" id="court_rail_0_2"]
+size = Vector3(0.2648443937428229, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_3"]
+size = Vector3(0.2660404349811609, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_4"]
+size = Vector3(0.26723098436033904, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_5"]
+size = Vector3(0.2684144234523972, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_6"]
+size = Vector3(0.26958917454324927, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_7"]
+size = Vector3(0.27075370111554836, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_8"]
+size = Vector3(0.27190650820709583, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_9"]
+size = Vector3(0.27304614265925475, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_10"]
+size = Vector3(0.2741711932687927, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_11"]
+size = Vector3(0.2752802908555273, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_12"]
+size = Vector3(0.27637210825702563, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_13"]
+size = Vector3(0.27744536026073296, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_14"]
+size = Vector3(0.2784988034828788, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_15"]
+size = Vector3(0.2795312362025879, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_16"]
+size = Vector3(0.28054149815889257, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_17"]
+size = Vector3(0.2815284703174338, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_18"]
+size = Vector3(0.28249107461297185, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_19"]
+size = Vector3(0.2834282736731778, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_20"]
+size = Vector3(0.28433907052847546, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_21"]
+size = Vector3(0.2852225083122737, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_22"]
+size = Vector3(0.286077669955216, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_23"]
+size = Vector3(0.28690367787688886, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_24"]
+size = Vector3(0.2876996936776991, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_25"]
+size = Vector3(0.28846491783351513, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_26"]
+size = Vector3(0.28919858939515775, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_27"]
+size = Vector3(0.2898999856946666, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_28"]
+size = Vector3(0.2905684220598084, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_29"]
+size = Vector3(0.2912032515383036, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_30"]
+size = Vector3(0.2918038646328157, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_31"]
+size = Vector3(0.2923696890477109, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_32"]
+size = Vector3(0.29290018944836604, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_33"]
+size = Vector3(0.29339486723368824, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_34"]
+size = Vector3(0.2938532603223924, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_35"]
+size = Vector3(0.29427494295347745, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_36"]
+size = Vector3(0.2946595255012334, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_37"]
+size = Vector3(0.295006654305118, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_38"]
+size = Vector3(0.29531601151460196, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_39"]
+size = Vector3(0.2955873149493311, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_40"]
+size = Vector3(0.2958203179745305, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_41"]
+size = Vector3(0.2960148093919235, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_42"]
+size = Vector3(0.2961706133461084, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_43"]
+size = Vector3(0.2962875892464767, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_44"]
+size = Vector3(0.29636563170477986, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_45"]
+size = Vector3(0.2964046704882226, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_46"]
+size = Vector3(0.2964046704882226, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_47"]
+size = Vector3(0.2963656317047799, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_48"]
+size = Vector3(0.29628758924647663, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_49"]
+size = Vector3(0.29617061334610606, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_50"]
+size = Vector3(0.29601480939192576, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_51"]
+size = Vector3(0.295820317974533, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_52"]
+size = Vector3(0.2955873149493289, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_53"]
+size = Vector3(0.2953160115146019, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_54"]
+size = Vector3(0.2950066543051156, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_55"]
+size = Vector3(0.2946595255012352, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_56"]
+size = Vector3(0.2942749429534757, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_57"]
+size = Vector3(0.2938532603223924, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_58"]
+size = Vector3(0.2933948672336901, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_59"]
+size = Vector3(0.29290018944836693, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_60"]
+size = Vector3(0.2923696890477109, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_61"]
+size = Vector3(0.2918038646328155, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_62"]
+size = Vector3(0.2912032515383062, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_63"]
+size = Vector3(0.290568422059806, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_64"]
+size = Vector3(0.28989998569466613, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_65"]
+size = Vector3(0.28919858939515986, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_66"]
+size = Vector3(0.2884649178335126, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_67"]
+size = Vector3(0.2876996936777, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_68"]
+size = Vector3(0.28690367787689086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_69"]
+size = Vector3(0.286077669955216, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_70"]
+size = Vector3(0.28522250831227175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_71"]
+size = Vector3(0.2843390705284774, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_72"]
+size = Vector3(0.2834282736731758, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_73"]
+size = Vector3(0.28249107461297185, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_74"]
+size = Vector3(0.2815284703174338, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_75"]
+size = Vector3(0.2805414981588922, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_76"]
+size = Vector3(0.2795312362025871, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_77"]
+size = Vector3(0.2784988034828788, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_78"]
+size = Vector3(0.2774453602607342, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_79"]
+size = Vector3(0.2763721082570233, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_80"]
+size = Vector3(0.2752802908555273, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_81"]
+size = Vector3(0.27417119326879347, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_82"]
+size = Vector3(0.273046142659254, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_83"]
+size = Vector3(0.27190650820709583, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_84"]
+size = Vector3(0.2707537011155528, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_85"]
+size = Vector3(0.2695891745432448, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_86"]
+size = Vector3(0.2684144234523964, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_87"]
+size = Vector3(0.26723098436033854, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_88"]
+size = Vector3(0.2660404349811609, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_89"]
+size = Vector3(0.2648443937428254, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_90"]
+size = Vector3(0.2636445191641954, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_0_91"]
+size = Vector3(0.262442509075419, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_0"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_1"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_2"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_3"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_4"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_5"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_6"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_7"]
+size = Vector3(0.38583333333333425, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_8"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_9"]
+size = Vector3(0.38583333333333425, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_10"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_11"]
+size = Vector3(0.3858333333333329, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_12"]
+size = Vector3(0.3858333333333338, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_13"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_14"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_15"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_16"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_17"]
+size = Vector3(0.38583333333333425, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_18"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_19"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_20"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_21"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_22"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_1_23"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_0"]
+size = Vector3(0.28688742054616523, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_1"]
+size = Vector3(0.28703186992382423, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_2"]
+size = Vector3(0.2873200541251125, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_3"]
+size = Vector3(0.2877505529379527, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_4"]
+size = Vector3(0.28832125801188974, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_5"]
+size = Vector3(0.28902939847219083, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_6"]
+size = Vector3(0.28987157387157214, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_2_7"]
+size = Vector3(0.2908437935359325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_0"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_1"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_2"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_3"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_4"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_5"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_6"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_7"]
+size = Vector3(0.38583333333333425, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_8"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_9"]
+size = Vector3(0.38583333333333425, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_10"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_11"]
+size = Vector3(0.3858333333333329, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_12"]
+size = Vector3(0.3858333333333338, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_13"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_14"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_15"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_16"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_17"]
+size = Vector3(0.38583333333333425, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_18"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_19"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_20"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_21"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_22"]
+size = Vector3(0.38583333333333336, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_3_23"]
+size = Vector3(0.3858333333333325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_0"]
+size = Vector3(0.28688742054616523, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_1"]
+size = Vector3(0.28703186992382423, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_2"]
+size = Vector3(0.2873200541251125, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_3"]
+size = Vector3(0.2877505529379527, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_4"]
+size = Vector3(0.28832125801188974, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_5"]
+size = Vector3(0.28902939847219083, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_6"]
+size = Vector3(0.28987157387157214, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_4_7"]
+size = Vector3(0.2908437935359325, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_0"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_1"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_2"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_3"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_4"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_5"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_6"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_7"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_8"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_9"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_10"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_11"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_12"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_13"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_14"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_15"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_16"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_5_17"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_0"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_1"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_2"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_3"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_4"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_5"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_6"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_7"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_8"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_9"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_10"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_11"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_12"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_13"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_14"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_15"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_16"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_6_17"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_0"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_1"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_2"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_3"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_4"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_5"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_6"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_7"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_8"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_9"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_10"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_11"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_12"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_13"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_14"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_15"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_16"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_7_17"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_0"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_1"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_2"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_3"]
+size = Vector3(0.4011111111111113, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_4"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_5"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_6"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_7"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_8"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_9"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_10"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_11"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_12"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_13"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_14"]
+size = Vector3(0.40111111111111175, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_15"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_16"]
+size = Vector3(0.40111111111111, 1.35, 0.4)
+
+
+[sub_resource type="BoxShape3D" id="court_rail_8_17"]
+size = Vector3(0.40111111111111086, 1.35, 0.4)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_side_ramp_0"]
+points = PackedVector3Array(-11.425000, 0.000000, 2.550000, -11.425000, -0.400000, 2.550000, -11.425000, -1.080000, 8.150000, -11.425000, -1.480000, 8.150000, -8.775000, 0.000000, 2.550000, -8.775000, -0.400000, 2.550000, -8.775000, -1.080000, 8.150000, -8.775000, -1.480000, 8.150000)
+
+
+[sub_resource type="BoxShape3D" id="court_landing_0"]
+size = Vector3(3.3, 0.24, 1.7)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_approach_0_0"]
+points = PackedVector3Array(-11.380000, -0.350000, 8.000000, -11.380000, 0.000000, 8.000000, -11.380000, 11.650000, -15.040000, -11.380000, 12.000000, -15.040000, -8.820000, -0.350000, 8.000000, -8.820000, 0.000000, 8.000000, -8.820000, 11.650000, -15.040000, -8.820000, 12.000000, -15.040000)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_approach_0_m1"]
+points = PackedVector3Array(-11.694000, 0.000000, 8.000000, -11.694000, 1.850000, 8.000000, -11.694000, 12.000000, -15.040000, -11.694000, 13.850000, -15.040000, -11.394000, 0.000000, 8.000000, -11.394000, 1.850000, 8.000000, -11.394000, 12.000000, -15.040000, -11.394000, 13.850000, -15.040000)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_approach_0_1"]
+points = PackedVector3Array(-8.806000, 0.000000, 8.000000, -8.806000, 1.850000, 8.000000, -8.806000, 12.000000, -15.040000, -8.806000, 13.850000, -15.040000, -8.506000, 0.000000, 8.000000, -8.506000, 1.850000, 8.000000, -8.506000, 12.000000, -15.040000, -8.506000, 13.850000, -15.040000)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_side_ramp_1"]
+points = PackedVector3Array(8.775000, 0.000000, 2.550000, 8.775000, -0.400000, 2.550000, 8.775000, -1.080000, 8.150000, 8.775000, -1.480000, 8.150000, 11.425000, 0.000000, 2.550000, 11.425000, -0.400000, 2.550000, 11.425000, -1.080000, 8.150000, 11.425000, -1.480000, 8.150000)
+
+
+[sub_resource type="BoxShape3D" id="court_landing_1"]
+size = Vector3(3.3, 0.24, 1.7)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_approach_1_0"]
+points = PackedVector3Array(8.820000, -0.350000, 8.000000, 8.820000, 0.000000, 8.000000, 8.820000, 11.650000, -15.040000, 8.820000, 12.000000, -15.040000, 11.380000, -0.350000, 8.000000, 11.380000, 0.000000, 8.000000, 11.380000, 11.650000, -15.040000, 11.380000, 12.000000, -15.040000)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_approach_1_m1"]
+points = PackedVector3Array(8.506000, 0.000000, 8.000000, 8.506000, 1.850000, 8.000000, 8.506000, 12.000000, -15.040000, 8.506000, 13.850000, -15.040000, 8.806000, 0.000000, 8.000000, 8.806000, 1.850000, 8.000000, 8.806000, 12.000000, -15.040000, 8.806000, 13.850000, -15.040000)
+
+
+[sub_resource type="ConvexPolygonShape3D" id="court_approach_1_1"]
+points = PackedVector3Array(11.394000, 0.000000, 8.000000, 11.394000, 1.850000, 8.000000, 11.394000, 12.000000, -15.040000, 11.394000, 13.850000, -15.040000, 11.694000, 0.000000, 8.000000, 11.694000, 1.850000, 8.000000, 11.694000, 12.000000, -15.040000, 11.694000, 13.850000, -15.040000)
 
 
 [sub_resource type="BoxShape3D" id="CourtTree_8_8_shape"]
@@ -461,12 +1409,18 @@ size = Vector3(1.2, 2, 1.2)
 size = Vector3(1.2, 2, 1.2)
 
 
-[sub_resource type="BoxShape3D" id="CourtFlowers_3_8_shape"]
-size = Vector3(1.5, 0.5, 1.5)
+[sub_resource type="PlaneMesh" id="court_headwater_mesh"]
+size = Vector2(3, 3.7)
+material = SubResource("water")
 
 
-[sub_resource type="BoxShape3D" id="CourtFlowers3_8_shape"]
-size = Vector3(1.5, 0.5, 1.5)
+[sub_resource type="ShaderMaterial" id="court_falling_water"]
+shader = ExtResource("court_waterfall_shader")
+
+
+[sub_resource type="QuadMesh" id="court_waterfall_mesh"]
+size = Vector2(2.4, 15)
+material = SubResource("court_falling_water")
 
 
 [sub_resource type="BoxShape3D" id="WestHouse0_shape"]
@@ -806,35 +1760,35 @@ material = ExtResource("stone_material")
 position = Vector3(0, 0.02, -8.75)
 size = Vector3(6.5, 0.04, 40.5)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="SouthAvenue" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.02, 27)
 size = Vector3(6.5, 0.04, 21)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="MarketStreet" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.025, 5)
 size = Vector3(63, 0.05, 5.5)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="CanalPromenadeNorth" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.025, 9.9)
 size = Vector3(63, 0.05, 3.1)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="CanalPromenadeSouth" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.025, 18.1)
 size = Vector3(63, 0.05, 3.1)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="Plaza" type="CSGCylinder3D" parent="."]
@@ -843,7 +1797,7 @@ radius = 10.5
 height = 0.08
 sides = 64
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("plaza_material")
 
 
 [node name="PlazaBorder" type="MeshInstance3D" parent="."]
@@ -1790,7 +2744,7 @@ initial_velocity_max = 1.5
 cast_shadow = 0
 
 [node name="Cathedral" type="Node3D" parent="."]
-position = Vector3(0, 1.08, -24)
+position = Vector3(0, 13.08, -24)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -1805,153 +2759,1575 @@ position = Vector3(0, 6.6, -2.7)
 shape = SubResource("Cathedral_shape")
 
 
-[node name="CathedralFoundation" type="CSGBox3D" parent="."]
-position = Vector3(0, 0.52, -23.3)
-size = Vector3(22, 1.04, 15.4)
-use_collision = true
-material = ExtResource("stone_material")
-
-
-[node name="CathedralCourt" type="CSGBox3D" parent="."]
-position = Vector3(0, 1.06, -23.3)
-size = Vector3(22, 0.04, 15.4)
-use_collision = true
-material = ExtResource("paving_material")
-
-
-[node name="CourtStairs" type="Node3D" parent="."]
-position = Vector3(0, 0, -13.8)
+[node name="CathedralCourt" type="Node3D" parent="."]
+position = Vector3(0, 13.08, -23.3)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="CourtStairs" instance=ExtResource("terrace_stairs")]
+[node name="Model" parent="CathedralCourt" instance=ExtResource("cathedral_court")]
 
 
-[node name="CourtRamp" type="StaticBody3D" parent="."]
+[node name="Body" type="StaticBody3D" parent="CathedralCourt"]
 
 
-[node name="Shape" type="CollisionShape3D" parent="CourtRamp"]
-shape = SubResource("court_ramp")
+[node name="Deck" type="CollisionShape3D" parent="CathedralCourt/Body"]
+shape = SubResource("court_deck")
 
 
-[node name="CourtFront-1Segment0" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(-9.837499999999999, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="Pier-9.2_-4.75" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-9.2, -6.825, 4.75)
+shape = SubResource("court_pier")
 
 
-[node name="CourtFront-1Segment1" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(-8.0125, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="Pier-4.6_-4.75" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-4.6, -6.825, 4.75)
+shape = SubResource("court_pier")
 
 
-[node name="CourtFront-1Segment2" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(-6.1875, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="Pier0_-4.75" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(0, -6.825, 4.75)
+shape = SubResource("court_pier")
 
 
-[node name="CourtFront-1Segment3" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(-4.362499999999999, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="Pier4.6_-4.75" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(4.6, -6.825, 4.75)
+shape = SubResource("court_pier")
 
 
-[node name="CourtFront-1Body" type="StaticBody3D" parent="."]
-position = Vector3(-7.1, 1.6800000000000002, -15.6)
+[node name="Pier9.2_-4.75" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(9.2, -6.825, 4.75)
+shape = SubResource("court_pier")
 
 
-[node name="Shape" type="CollisionShape3D" parent="CourtFront-1Body"]
-shape = SubResource("CourtFront_1_barrier")
+[node name="Pier-9.2_4.7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-9.2, -6.825, -4.7)
+shape = SubResource("court_pier")
 
 
-[node name="CourtSide-1Segment0" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(-10.8, 1.08, -20.6)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.0, 1, 1)
+[node name="Pier-4.6_4.7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-4.6, -6.825, -4.7)
+shape = SubResource("court_pier")
 
 
-[node name="CourtSide-1Segment1" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(-10.8, 1.08, -18.6)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.0, 1, 1)
+[node name="Pier0_4.7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(0, -6.825, -4.7)
+shape = SubResource("court_pier")
 
 
-[node name="CourtSide-1Segment2" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(-10.8, 1.08, -16.6)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.0, 1, 1)
+[node name="Pier4.6_4.7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(4.6, -6.825, -4.7)
+shape = SubResource("court_pier")
 
 
-[node name="CourtSide-1Body" type="StaticBody3D" parent="."]
-position = Vector3(-10.8, 1.6800000000000002, -18.6)
+[node name="Pier9.2_4.7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(9.2, -6.825, -4.7)
+shape = SubResource("court_pier")
 
 
-[node name="Shape" type="CollisionShape3D" parent="CourtSide-1Body"]
-shape = SubResource("CourtSide_1_barrier")
+[node name="court_rail_0_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.247579342350104, 0.66, 4.82896649937053)
+rotation_degrees = Vector3(0, -140.41885324233937, 0)
+shape = SubResource("court_rail_0_0")
 
 
-[node name="CourtFront1Segment0" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(4.3625, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="court_rail_0_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.113174240999726, 0.66, 4.937946484144534)
+rotation_degrees = Vector3(0, -141.5048697606541, 0)
+shape = SubResource("court_rail_0_1")
 
 
-[node name="CourtFront1Segment1" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(6.1875, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="court_rail_0_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(7.975794647271725, 0.66, 5.045116094366991)
+rotation_degrees = Vector3(0, -142.57596562643, 0)
+shape = SubResource("court_rail_0_2")
 
 
-[node name="CourtFront1Segment2" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(8.0125, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="court_rail_0_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(7.83549092795748, 0.66, 5.150436038981248)
+rotation_degrees = Vector3(0, -143.6324821801564, 0)
+shape = SubResource("court_rail_0_3")
 
 
-[node name="CourtFront1Segment3" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(9.8375, 1.08, -15.6)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.9125, 1, 1)
+[node name="court_rail_0_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(7.692314521905861, 0.66, 5.25386770506428)
+rotation_degrees = Vector3(0, -144.6747701125204, 0)
+shape = SubResource("court_rail_0_4")
 
 
-[node name="CourtFront1Body" type="StaticBody3D" parent="."]
-position = Vector3(7.1, 1.6800000000000002, -15.6)
+[node name="court_rail_0_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(7.54631792116447, 0.66, 5.355373171983147)
+rotation_degrees = Vector3(0, -145.70318782608035, 0)
+shape = SubResource("court_rail_0_5")
 
 
-[node name="Shape" type="CollisionShape3D" parent="CourtFront1Body"]
-shape = SubResource("CourtFront1_barrier")
+[node name="court_rail_0_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(7.397554651734742, 0.66, 5.454915225297648)
+rotation_degrees = Vector3(0, -146.71809993756477, 0)
+shape = SubResource("court_rail_0_6")
 
 
-[node name="CourtSide1Segment0" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(10.8, 1.08, -20.6)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.0, 1, 1)
+[node name="court_rail_0_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(7.2460792539479755, 0.66, 5.552457370404062)
+rotation_degrees = Vector3(0, -147.71987591539636, 0)
+shape = SubResource("court_rail_0_7")
 
 
-[node name="CourtSide1Segment1" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(10.8, 1.08, -18.6)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.0, 1, 1)
+[node name="court_rail_0_8" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(7.0919472624694855, 0.66, 5.647963845914985)
+rotation_degrees = Vector3(0, -148.70888884641667, 0)
+shape = SubResource("court_rail_0_8")
 
 
-[node name="CourtSide1Segment2" parent="." instance=ExtResource("terrace_rail")]
-position = Vector3(10.8, 1.08, -16.6)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.0, 1, 1)
+[node name="court_rail_0_9" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(6.935215185938205, 0.66, 5.741399636770344)
+rotation_degrees = Vector3(0, -149.68551432531996, 0)
+shape = SubResource("court_rail_0_9")
 
 
-[node name="CourtSide1Body" type="StaticBody3D" parent="."]
-position = Vector3(10.8, 1.6800000000000002, -18.6)
+[node name="court_rail_0_10" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(6.775940486249212, 0.66, 5.832730487074798)
+rotation_degrees = Vector3(0, -150.6501294600123, 0)
+shape = SubResource("court_rail_0_10")
 
 
-[node name="Shape" type="CollisionShape3D" parent="CourtSide1Body"]
-shape = SubResource("CourtSide1_barrier")
+[node name="court_rail_0_11" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(6.614181557486757, 0.66, 5.9219229126568)
+rotation_degrees = Vector3(0, -151.60311198596148, 0)
+shape = SubResource("court_rail_0_11")
+
+
+[node name="court_rail_0_12" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(6.4499977045155354, 0.66, 6.008944213344734)
+rotation_degrees = Vector3(0, -152.54483948256117, 0)
+shape = SubResource("court_rail_0_12")
+
+
+[node name="court_rail_0_13" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(6.283449121238043, 0.66, 6.093762484955613)
+rotation_degrees = Vector3(0, -153.47568868459166, 0)
+shape = SubResource("court_rail_0_13")
+
+
+[node name="court_rail_0_14" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(6.114596868525986, 0.66, 6.176346630991949)
+rotation_degrees = Vector3(0, -154.39603488198787, 0)
+shape = SubResource("court_rail_0_14")
+
+
+[node name="court_rail_0_15" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(5.943502851833841, 0.66, 6.256666374042513)
+rotation_degrees = Vector3(0, -155.3062514013357, 0)
+shape = SubResource("court_rail_0_15")
+
+
+[node name="court_rail_0_16" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(5.77022979850277, 0.66, 6.334692266882778)
+rotation_degrees = Vector3(0, -156.20670916273636, 0)
+shape = SubResource("court_rail_0_16")
+
+
+[node name="court_rail_0_17" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(5.594841234763205, 0.66, 6.4103957032710195)
+rotation_degrees = Vector3(0, -157.0977763059791, 0)
+shape = SubResource("court_rail_0_17")
+
+
+[node name="court_rail_0_18" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(5.417401462444548, 0.66, 6.483748928436068)
+rotation_degrees = Vector3(0, -157.97981788024697, 0)
+shape = SubResource("court_rail_0_18")
+
+
+[node name="court_rail_0_19" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(5.2379755354005155, 0.66, 6.5547250492529106)
+rotation_degrees = Vector3(0, -158.85319559190995, 0)
+shape = SubResource("court_rail_0_19")
+
+
+[node name="court_rail_0_20" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(5.056629235658772, 0.66, 6.623298044102377)
+rotation_degrees = Vector3(0, -159.71826760527932, 0)
+shape = SubResource("court_rail_0_20")
+
+
+[node name="court_rail_0_21" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(4.873429049303583, 0.66, 6.689442772411315)
+rotation_degrees = Vector3(0, -160.57538839152423, 0)
+shape = SubResource("court_rail_0_21")
+
+
+[node name="court_rail_0_22" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(4.688442142100374, 0.66, 6.753134983869758)
+rotation_degrees = Vector3(0, -161.42490862128494, 0)
+shape = SubResource("court_rail_0_22")
+
+
+[node name="court_rail_0_23" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(4.501736334871067, 0.66, 6.814351327321688)
+rotation_degrees = Vector3(0, -162.26717509682896, 0)
+shape = SubResource("court_rail_0_23")
+
+
+[node name="court_rail_0_24" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(4.313380078629282, 0.66, 6.873069359326156)
+rotation_degrees = Vector3(0, -163.10253071991283, 0)
+shape = SubResource("court_rail_0_24")
+
+
+[node name="court_rail_0_25" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(4.123442429484478, 0.66, 6.929267552385608)
+rotation_degrees = Vector3(0, -163.93131449180635, 0)
+shape = SubResource("court_rail_0_25")
+
+
+[node name="court_rail_0_26" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(3.9319930233242664, 0.66, 6.982925302838404)
+rotation_degrees = Vector3(0, -164.7538615422264, 0)
+shape = SubResource("court_rail_0_26")
+
+
+[node name="court_rail_0_27" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(3.7391020502841497, 0.66, 7.034022938412633)
+rotation_degrees = Vector3(0, -165.57050318419186, 0)
+shape = SubResource("court_rail_0_27")
+
+
+[node name="court_rail_0_28" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(3.5448402290140626, 0.66, 7.082541725438464)
+rotation_degrees = Vector3(0, -166.3815669920748, 0)
+shape = SubResource("court_rail_0_28")
+
+
+[node name="court_rail_0_29" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(3.349278780751152, 0.66, 7.1284638757163705)
+rotation_degrees = Vector3(0, -167.18737690035556, 0)
+shape = SubResource("court_rail_0_29")
+
+
+[node name="court_rail_0_30" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(3.152489403208291, 0.66, 7.171772553038734)
+rotation_degrees = Vector3(0, -167.98825332081816, 0)
+shape = SubResource("court_rail_0_30")
+
+
+[node name="court_rail_0_31" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(2.9545442442879035, 0.66, 7.212451879362418)
+rotation_degrees = Vector3(0, -168.78451327612993, 0)
+shape = SubResource("court_rail_0_31")
+
+
+[node name="court_rail_0_32" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(2.7555158756307447, 0.66, 7.2504869406300525)
+rotation_degrees = Vector3(0, -169.57647054793608, 0)
+shape = SubResource("court_rail_0_32")
+
+
+[node name="court_rail_0_33" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(2.5554772660093215, 0.66, 7.285863792237903)
+rotation_degrees = Vector3(0, -170.36443583779317, 0)
+shape = SubResource("court_rail_0_33")
+
+
+[node name="court_rail_0_34" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(2.3545017545757174, 0.66, 7.318569464148309)
+rotation_degrees = Vector3(0, -171.1487169394062, 0)
+shape = SubResource("court_rail_0_34")
+
+
+[node name="court_rail_0_35" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(2.1526630239736297, 0.66, 7.3485919656448235)
+rotation_degrees = Vector3(0, -171.92961892080493, 0)
+shape = SubResource("court_rail_0_35")
+
+
+[node name="court_rail_0_36" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(1.9500350733244693, 0.66, 7.375920289728312)
+rotation_degrees = Vector3(0, -172.70744431521217, 0)
+shape = SubResource("court_rail_0_36")
+
+
+[node name="court_rail_0_37" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(1.7466921910974336, 0.66, 7.40054441715239)
+rotation_degrees = Vector3(0, -173.48249331949654, 0)
+shape = SubResource("court_rail_0_37")
+
+
+[node name="court_rail_0_38" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(1.5427089278734978, 0.66, 7.422455320096731)
+rotation_degrees = Vector3(0, -174.2550639991951, 0)
+shape = SubResource("court_rail_0_38")
+
+
+[node name="court_rail_0_39" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(1.3381600690133117, 0.66, 7.441644965476888)
+rotation_degrees = Vector3(0, -175.02545249920516, 0)
+shape = SubResource("court_rail_0_39")
+
+
+[node name="court_rail_0_40" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(1.133120607239016, 0.66, 7.458106317889429)
+rotation_degrees = Vector3(0, -175.7939532593172, 0)
+shape = SubResource("court_rail_0_40")
+
+
+[node name="court_rail_0_41" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(0.9276657151400387, 0.66, 7.471833342191287)
+rotation_degrees = Vector3(0, -176.56085923385754, 0)
+shape = SubResource("court_rail_0_41")
+
+
+[node name="court_rail_0_42" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(0.7218707176129381, 0.66, 7.482821005712394)
+rotation_degrees = Vector3(0, -177.32646211474892, 0)
+shape = SubResource("court_rail_0_42")
+
+
+[node name="court_rail_0_43" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(0.5158110642454236, 0.66, 7.491065280100784)
+rotation_degrees = Vector3(0, -178.0910525573781, 0)
+shape = SubResource("court_rail_0_43")
+
+
+[node name="court_rail_0_44" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(0.3095623016546501, 0.66, 7.496563142799493)
+rotation_degrees = Vector3(0, -178.8549204086966, 0)
+shape = SubResource("court_rail_0_44")
+
+
+[node name="court_rail_0_45" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(0.10320004578993494, 0.66, 7.499312578154694)
+rotation_degrees = Vector3(0, -179.61835493701426, 0)
+shape = SubResource("court_rail_0_45")
+
+
+[node name="court_rail_0_46" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-0.10320004578993361, 0.66, 7.499312578154694)
+rotation_degrees = Vector3(0, 179.61835493701426, 0)
+shape = SubResource("court_rail_0_46")
+
+
+[node name="court_rail_0_47" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-0.3095623016546488, 0.66, 7.496563142799493)
+rotation_degrees = Vector3(0, 178.8549204086966, 0)
+shape = SubResource("court_rail_0_47")
+
+
+[node name="court_rail_0_48" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-0.5158110642454223, 0.66, 7.491065280100784)
+rotation_degrees = Vector3(0, 178.0910525573781, 0)
+shape = SubResource("court_rail_0_48")
+
+
+[node name="court_rail_0_49" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-0.7218707176129355, 0.66, 7.482821005712394)
+rotation_degrees = Vector3(0, 177.32646211474892, 0)
+shape = SubResource("court_rail_0_49")
+
+
+[node name="court_rail_0_50" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-0.9276657151400363, 0.66, 7.471833342191287)
+rotation_degrees = Vector3(0, 176.5608592338578, 0)
+shape = SubResource("court_rail_0_50")
+
+
+[node name="court_rail_0_51" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-1.1331206072390159, 0.66, 7.458106317889429)
+rotation_degrees = Vector3(0, 175.79395325931702, 0)
+shape = SubResource("court_rail_0_51")
+
+
+[node name="court_rail_0_52" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-1.3381600690133117, 0.66, 7.441644965476888)
+rotation_degrees = Vector3(0, 175.0254524992051, 0)
+shape = SubResource("court_rail_0_52")
+
+
+[node name="court_rail_0_53" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-1.5427089278734964, 0.66, 7.422455320096731)
+rotation_degrees = Vector3(0, 174.25506399919536, 0)
+shape = SubResource("court_rail_0_53")
+
+
+[node name="court_rail_0_54" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-1.7466921910974311, 0.66, 7.400544417152391)
+rotation_degrees = Vector3(0, 173.48249331949648, 0)
+shape = SubResource("court_rail_0_54")
+
+
+[node name="court_rail_0_55" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-1.9500350733244667, 0.66, 7.375920289728313)
+rotation_degrees = Vector3(0, 172.70744431521226, 0)
+shape = SubResource("court_rail_0_55")
+
+
+[node name="court_rail_0_56" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-2.152663023973627, 0.66, 7.348591965644825)
+rotation_degrees = Vector3(0, 171.92961892080484, 0)
+shape = SubResource("court_rail_0_56")
+
+
+[node name="court_rail_0_57" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-2.354501754575714, 0.66, 7.318569464148309)
+rotation_degrees = Vector3(0, 171.1487169394062, 0)
+shape = SubResource("court_rail_0_57")
+
+
+[node name="court_rail_0_58" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-2.555477266009319, 0.66, 7.285863792237903)
+rotation_degrees = Vector3(0, 170.364435837793, 0)
+shape = SubResource("court_rail_0_58")
+
+
+[node name="court_rail_0_59" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-2.755515875630744, 0.66, 7.2504869406300525)
+rotation_degrees = Vector3(0, 169.5764705479361, 0)
+shape = SubResource("court_rail_0_59")
+
+
+[node name="court_rail_0_60" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-2.9545442442879026, 0.66, 7.212451879362418)
+rotation_degrees = Vector3(0, 168.78451327612993, 0)
+shape = SubResource("court_rail_0_60")
+
+
+[node name="court_rail_0_61" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-3.15248940320829, 0.66, 7.171772553038735)
+rotation_degrees = Vector3(0, 167.9882533208184, 0)
+shape = SubResource("court_rail_0_61")
+
+
+[node name="court_rail_0_62" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-3.3492787807511526, 0.66, 7.1284638757163705)
+rotation_degrees = Vector3(0, 167.1873769003552, 0)
+shape = SubResource("court_rail_0_62")
+
+
+[node name="court_rail_0_63" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-3.5448402290140626, 0.66, 7.082541725438464)
+rotation_degrees = Vector3(0, 166.38156699207488, 0)
+shape = SubResource("court_rail_0_63")
+
+
+[node name="court_rail_0_64" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-3.7391020502841483, 0.66, 7.034022938412633)
+rotation_degrees = Vector3(0, 165.57050318419184, 0)
+shape = SubResource("court_rail_0_64")
+
+
+[node name="court_rail_0_65" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-3.9319930233242664, 0.66, 6.982925302838404)
+rotation_degrees = Vector3(0, 164.75386154222653, 0)
+shape = SubResource("court_rail_0_65")
+
+
+[node name="court_rail_0_66" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-4.123442429484477, 0.66, 6.929267552385608)
+rotation_degrees = Vector3(0, 163.93131449180612, 0)
+shape = SubResource("court_rail_0_66")
+
+
+[node name="court_rail_0_67" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-4.313380078629281, 0.66, 6.873069359326156)
+rotation_degrees = Vector3(0, 163.10253071991292, 0)
+shape = SubResource("court_rail_0_67")
+
+
+[node name="court_rail_0_68" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-4.501736334871067, 0.66, 6.814351327321688)
+rotation_degrees = Vector3(0, 162.26717509682888, 0)
+shape = SubResource("court_rail_0_68")
+
+
+[node name="court_rail_0_69" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-4.688442142100374, 0.66, 6.753134983869758)
+rotation_degrees = Vector3(0, 161.42490862128494, 0)
+shape = SubResource("court_rail_0_69")
+
+
+[node name="court_rail_0_70" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-4.873429049303583, 0.66, 6.689442772411315)
+rotation_degrees = Vector3(0, 160.57538839152429, 0)
+shape = SubResource("court_rail_0_70")
+
+
+[node name="court_rail_0_71" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-5.056629235658772, 0.66, 6.623298044102376)
+rotation_degrees = Vector3(0, 159.7182676052793, 0)
+shape = SubResource("court_rail_0_71")
+
+
+[node name="court_rail_0_72" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-5.2379755354005155, 0.66, 6.5547250492529106)
+rotation_degrees = Vector3(0, 158.85319559191, 0)
+shape = SubResource("court_rail_0_72")
+
+
+[node name="court_rail_0_73" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-5.417401462444547, 0.66, 6.483748928436068)
+rotation_degrees = Vector3(0, 157.97981788024697, 0)
+shape = SubResource("court_rail_0_73")
+
+
+[node name="court_rail_0_74" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-5.594841234763203, 0.66, 6.4103957032710195)
+rotation_degrees = Vector3(0, 157.0977763059791, 0)
+shape = SubResource("court_rail_0_74")
+
+
+[node name="court_rail_0_75" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-5.770229798502769, 0.66, 6.3346922668827785)
+rotation_degrees = Vector3(0, 156.2067091627366, 0)
+shape = SubResource("court_rail_0_75")
+
+
+[node name="court_rail_0_76" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-5.94350285183384, 0.66, 6.2566663740425135)
+rotation_degrees = Vector3(0, 155.3062514013356, 0)
+shape = SubResource("court_rail_0_76")
+
+
+[node name="court_rail_0_77" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-6.114596868525984, 0.66, 6.176346630991951)
+rotation_degrees = Vector3(0, 154.39603488198787, 0)
+shape = SubResource("court_rail_0_77")
+
+
+[node name="court_rail_0_78" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-6.283449121238041, 0.66, 6.093762484955613)
+rotation_degrees = Vector3(0, 153.47568868459155, 0)
+shape = SubResource("court_rail_0_78")
+
+
+[node name="court_rail_0_79" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-6.449997704515534, 0.66, 6.008944213344735)
+rotation_degrees = Vector3(0, 152.54483948256143, 0)
+shape = SubResource("court_rail_0_79")
+
+
+[node name="court_rail_0_80" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-6.614181557486754, 0.66, 5.921922912656802)
+rotation_degrees = Vector3(0, 151.60311198596148, 0)
+shape = SubResource("court_rail_0_80")
+
+
+[node name="court_rail_0_81" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-6.775940486249209, 0.66, 5.8327304870748)
+rotation_degrees = Vector3(0, 150.6501294600124, 0)
+shape = SubResource("court_rail_0_81")
+
+
+[node name="court_rail_0_82" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-6.935215185938203, 0.66, 5.741399636770346)
+rotation_degrees = Vector3(0, 149.68551432531982, 0)
+shape = SubResource("court_rail_0_82")
+
+
+[node name="court_rail_0_83" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-7.091947262469482, 0.66, 5.647963845914987)
+rotation_degrees = Vector3(0, 148.70888884641667, 0)
+shape = SubResource("court_rail_0_83")
+
+
+[node name="court_rail_0_84" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-7.246079253947975, 0.66, 5.5524573704040625)
+rotation_degrees = Vector3(0, 147.71987591539624, 0)
+shape = SubResource("court_rail_0_84")
+
+
+[node name="court_rail_0_85" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-7.397554651734741, 0.66, 5.454915225297649)
+rotation_degrees = Vector3(0, 146.71809993756486, 0)
+shape = SubResource("court_rail_0_85")
+
+
+[node name="court_rail_0_86" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-7.5463179211644675, 0.66, 5.355373171983149)
+rotation_degrees = Vector3(0, 145.7031878260802, 0)
+shape = SubResource("court_rail_0_86")
+
+
+[node name="court_rail_0_87" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-7.692314521905858, 0.66, 5.253867705064282)
+rotation_degrees = Vector3(0, 144.67477011252063, 0)
+shape = SubResource("court_rail_0_87")
+
+
+[node name="court_rail_0_88" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-7.835490927957476, 0.66, 5.150436038981251)
+rotation_degrees = Vector3(0, 143.6324821801564, 0)
+shape = SubResource("court_rail_0_88")
+
+
+[node name="court_rail_0_89" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-7.975794647271722, 0.66, 5.045116094366993)
+rotation_degrees = Vector3(0, 142.5759656264299, 0)
+shape = SubResource("court_rail_0_89")
+
+
+[node name="court_rail_0_90" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.113174240999722, 0.66, 4.937946484144536)
+rotation_degrees = Vector3(0, 141.5048697606541, 0)
+shape = SubResource("court_rail_0_90")
+
+
+[node name="court_rail_0_91" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.247579342350104, 0.66, 4.828966499370532)
+rotation_degrees = Vector3(0, 140.41885324233937, 0)
+shape = SubResource("court_rail_0_91")
+
+
+[node name="court_rail_1_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -7.352083333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_0")
+
+
+[node name="court_rail_1_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -7.05625)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_1")
+
+
+[node name="court_rail_1_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -6.760416666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_2")
+
+
+[node name="court_rail_1_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -6.464583333333334)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_3")
+
+
+[node name="court_rail_1_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -6.168749999999999)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_4")
+
+
+[node name="court_rail_1_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -5.872916666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_5")
+
+
+[node name="court_rail_1_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -5.577083333333334)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_6")
+
+
+[node name="court_rail_1_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -5.28125)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_7")
+
+
+[node name="court_rail_1_8" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -4.985416666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_8")
+
+
+[node name="court_rail_1_9" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -4.689583333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_9")
+
+
+[node name="court_rail_1_10" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -4.39375)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_10")
+
+
+[node name="court_rail_1_11" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -4.097916666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_11")
+
+
+[node name="court_rail_1_12" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -3.802083333333334)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_12")
+
+
+[node name="court_rail_1_13" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -3.50625)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_13")
+
+
+[node name="court_rail_1_14" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -3.2104166666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_14")
+
+
+[node name="court_rail_1_15" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -2.9145833333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_15")
+
+
+[node name="court_rail_1_16" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -2.6187500000000004)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_16")
+
+
+[node name="court_rail_1_17" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -2.322916666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_17")
+
+
+[node name="court_rail_1_18" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -2.027083333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_18")
+
+
+[node name="court_rail_1_19" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -1.7312499999999997)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_19")
+
+
+[node name="court_rail_1_20" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -1.4354166666666668)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_20")
+
+
+[node name="court_rail_1_21" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -1.1395833333333338)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_21")
+
+
+[node name="court_rail_1_22" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -0.8437500000000004)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_22")
+
+
+[node name="court_rail_1_23" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.78, 0.66, -0.5479166666666675)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_1_23")
+
+
+[node name="court_rail_2_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.778143083193818, 0.66, 0.0984261954578432)
+rotation_degrees = Vector3(0, -88.91918126821653, 0)
+shape = SubResource("court_rail_2_0")
+
+
+[node name="court_rail_2_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.770716695427357, 0.66, 0.2952107684675874)
+rotation_degrees = Vector3(0, -86.7591293108742, 0)
+shape = SubResource("court_rail_2_1")
+
+
+[node name="court_rail_2_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.75586903684592, 0.66, 0.49179193448759767)
+rotation_degrees = Vector3(0, -84.60381560755947, 0)
+shape = SubResource("court_rail_2_2")
+
+
+[node name="court_rail_2_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.733610337826782, 0.66, 0.6880342445861627)
+rotation_degrees = Vector3(0, -82.45633861769018, 0)
+shape = SubResource("court_rail_2_3")
+
+
+[node name="court_rail_2_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.70395593512404, 0.66, 0.8838024833110727)
+rotation_degrees = Vector3(0, -80.3197079791942, 0)
+shape = SubResource("court_rail_2_4")
+
+
+[node name="court_rail_2_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.666926261301239, 0.66, 1.0789617618561664)
+rotation_degrees = Vector3(0, -78.19681237521752, 0)
+shape = SubResource("court_rail_2_5")
+
+
+[node name="court_rail_2_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.622546830652869, 0.66, 1.2733776110028119)
+rotation_degrees = Vector3(0, -76.09039059008495, 0)
+shape = SubResource("court_rail_2_6")
+
+
+[node name="court_rail_2_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.570848221624427, 0.66, 1.4669160737722822)
+rotation_degrees = Vector3(0, -74.00300639000133, 0)
+shape = SubResource("court_rail_2_7")
+
+
+[node name="court_rail_3_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -7.352083333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_0")
+
+
+[node name="court_rail_3_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -7.05625)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_1")
+
+
+[node name="court_rail_3_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -6.760416666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_2")
+
+
+[node name="court_rail_3_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -6.464583333333334)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_3")
+
+
+[node name="court_rail_3_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -6.168749999999999)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_4")
+
+
+[node name="court_rail_3_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -5.872916666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_5")
+
+
+[node name="court_rail_3_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -5.577083333333334)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_6")
+
+
+[node name="court_rail_3_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -5.28125)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_7")
+
+
+[node name="court_rail_3_8" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -4.985416666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_8")
+
+
+[node name="court_rail_3_9" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -4.689583333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_9")
+
+
+[node name="court_rail_3_10" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -4.39375)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_10")
+
+
+[node name="court_rail_3_11" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -4.097916666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_11")
+
+
+[node name="court_rail_3_12" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -3.802083333333334)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_12")
+
+
+[node name="court_rail_3_13" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -3.50625)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_13")
+
+
+[node name="court_rail_3_14" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -3.2104166666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_14")
+
+
+[node name="court_rail_3_15" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -2.9145833333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_15")
+
+
+[node name="court_rail_3_16" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -2.6187500000000004)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_16")
+
+
+[node name="court_rail_3_17" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -2.322916666666667)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_17")
+
+
+[node name="court_rail_3_18" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -2.027083333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_18")
+
+
+[node name="court_rail_3_19" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -1.7312499999999997)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_19")
+
+
+[node name="court_rail_3_20" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -1.4354166666666668)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_20")
+
+
+[node name="court_rail_3_21" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -1.1395833333333338)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_21")
+
+
+[node name="court_rail_3_22" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -0.8437500000000004)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_22")
+
+
+[node name="court_rail_3_23" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.78, 0.66, -0.5479166666666675)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_3_23")
+
+
+[node name="court_rail_4_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.778143083193818, 0.66, 0.0984261954578432)
+rotation_degrees = Vector3(0, -91.08081873178347, 0)
+shape = SubResource("court_rail_4_0")
+
+
+[node name="court_rail_4_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.770716695427357, 0.66, 0.2952107684675874)
+rotation_degrees = Vector3(0, -93.24087068912581, 0)
+shape = SubResource("court_rail_4_1")
+
+
+[node name="court_rail_4_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.75586903684592, 0.66, 0.49179193448759767)
+rotation_degrees = Vector3(0, -95.39618439244055, 0)
+shape = SubResource("court_rail_4_2")
+
+
+[node name="court_rail_4_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.733610337826782, 0.66, 0.6880342445861627)
+rotation_degrees = Vector3(0, -97.54366138230984, 0)
+shape = SubResource("court_rail_4_3")
+
+
+[node name="court_rail_4_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.70395593512404, 0.66, 0.8838024833110727)
+rotation_degrees = Vector3(0, -99.6802920208058, 0)
+shape = SubResource("court_rail_4_4")
+
+
+[node name="court_rail_4_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.666926261301239, 0.66, 1.0789617618561664)
+rotation_degrees = Vector3(0, -101.80318762478248, 0)
+shape = SubResource("court_rail_4_5")
+
+
+[node name="court_rail_4_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.622546830652869, 0.66, 1.2733776110028119)
+rotation_degrees = Vector3(0, -103.90960940991506, 0)
+shape = SubResource("court_rail_4_6")
+
+
+[node name="court_rail_4_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.570848221624427, 0.66, 1.4669160737722822)
+rotation_degrees = Vector3(0, -105.99699360999867, 0)
+shape = SubResource("court_rail_4_7")
+
+
+[node name="court_rail_5_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.63, 2.7055555555555553)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_0")
+
+
+[node name="court_rail_5_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.5700000000000001, 3.0166666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_1")
+
+
+[node name="court_rail_5_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.51, 3.3277777777777775)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_2")
+
+
+[node name="court_rail_5_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.45, 3.6388888888888884)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_3")
+
+
+[node name="court_rail_5_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.39, 3.9499999999999997)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_4")
+
+
+[node name="court_rail_5_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.32999999999999996, 4.261111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_5")
+
+
+[node name="court_rail_5_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.27, 4.572222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_6")
+
+
+[node name="court_rail_5_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.20999999999999996, 4.883333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_7")
+
+
+[node name="court_rail_5_8" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.15000000000000002, 5.194444444444445)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_8")
+
+
+[node name="court_rail_5_9" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.08999999999999997, 5.5055555555555555)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_9")
+
+
+[node name="court_rail_5_10" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, 0.029999999999999916, 5.816666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_10")
+
+
+[node name="court_rail_5_11" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, -0.030000000000000027, 6.127777777777776)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_11")
+
+
+[node name="court_rail_5_12" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, -0.08999999999999997, 6.438888888888888)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_12")
+
+
+[node name="court_rail_5_13" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, -0.15000000000000002, 6.75)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_13")
+
+
+[node name="court_rail_5_14" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, -0.21000000000000008, 7.061111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_14")
+
+
+[node name="court_rail_5_15" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, -0.27000000000000013, 7.372222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_15")
+
+
+[node name="court_rail_5_16" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, -0.32999999999999996, 7.683333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_16")
+
+
+[node name="court_rail_5_17" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-11.58, -0.39, 7.994444444444444)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_5_17")
+
+
+[node name="court_rail_6_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.63, 2.7055555555555553)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_0")
+
+
+[node name="court_rail_6_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.5700000000000001, 3.0166666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_1")
+
+
+[node name="court_rail_6_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.51, 3.3277777777777775)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_2")
+
+
+[node name="court_rail_6_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.45, 3.6388888888888884)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_3")
+
+
+[node name="court_rail_6_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.39, 3.9499999999999997)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_4")
+
+
+[node name="court_rail_6_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.32999999999999996, 4.261111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_5")
+
+
+[node name="court_rail_6_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.27, 4.572222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_6")
+
+
+[node name="court_rail_6_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.20999999999999996, 4.883333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_7")
+
+
+[node name="court_rail_6_8" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.15000000000000002, 5.194444444444445)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_8")
+
+
+[node name="court_rail_6_9" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.08999999999999997, 5.5055555555555555)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_9")
+
+
+[node name="court_rail_6_10" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, 0.029999999999999916, 5.816666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_10")
+
+
+[node name="court_rail_6_11" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, -0.030000000000000027, 6.127777777777776)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_11")
+
+
+[node name="court_rail_6_12" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, -0.08999999999999997, 6.438888888888888)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_12")
+
+
+[node name="court_rail_6_13" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, -0.15000000000000002, 6.75)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_13")
+
+
+[node name="court_rail_6_14" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, -0.21000000000000008, 7.061111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_14")
+
+
+[node name="court_rail_6_15" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, -0.27000000000000013, 7.372222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_15")
+
+
+[node name="court_rail_6_16" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, -0.32999999999999996, 7.683333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_16")
+
+
+[node name="court_rail_6_17" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-8.62, -0.39, 7.994444444444444)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_6_17")
+
+
+[node name="court_rail_7_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.63, 2.7055555555555553)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_0")
+
+
+[node name="court_rail_7_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.5700000000000001, 3.0166666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_1")
+
+
+[node name="court_rail_7_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.51, 3.3277777777777775)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_2")
+
+
+[node name="court_rail_7_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.45, 3.6388888888888884)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_3")
+
+
+[node name="court_rail_7_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.39, 3.9499999999999997)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_4")
+
+
+[node name="court_rail_7_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.32999999999999996, 4.261111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_5")
+
+
+[node name="court_rail_7_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.27, 4.572222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_6")
+
+
+[node name="court_rail_7_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.20999999999999996, 4.883333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_7")
+
+
+[node name="court_rail_7_8" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.15000000000000002, 5.194444444444445)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_8")
+
+
+[node name="court_rail_7_9" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.08999999999999997, 5.5055555555555555)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_9")
+
+
+[node name="court_rail_7_10" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, 0.029999999999999916, 5.816666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_10")
+
+
+[node name="court_rail_7_11" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, -0.030000000000000027, 6.127777777777776)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_11")
+
+
+[node name="court_rail_7_12" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, -0.08999999999999997, 6.438888888888888)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_12")
+
+
+[node name="court_rail_7_13" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, -0.15000000000000002, 6.75)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_13")
+
+
+[node name="court_rail_7_14" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, -0.21000000000000008, 7.061111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_14")
+
+
+[node name="court_rail_7_15" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, -0.27000000000000013, 7.372222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_15")
+
+
+[node name="court_rail_7_16" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, -0.32999999999999996, 7.683333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_16")
+
+
+[node name="court_rail_7_17" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(8.62, -0.39, 7.994444444444444)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_7_17")
+
+
+[node name="court_rail_8_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.63, 2.7055555555555553)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_0")
+
+
+[node name="court_rail_8_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.5700000000000001, 3.0166666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_1")
+
+
+[node name="court_rail_8_2" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.51, 3.3277777777777775)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_2")
+
+
+[node name="court_rail_8_3" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.45, 3.6388888888888884)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_3")
+
+
+[node name="court_rail_8_4" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.39, 3.9499999999999997)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_4")
+
+
+[node name="court_rail_8_5" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.32999999999999996, 4.261111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_5")
+
+
+[node name="court_rail_8_6" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.27, 4.572222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_6")
+
+
+[node name="court_rail_8_7" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.20999999999999996, 4.883333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_7")
+
+
+[node name="court_rail_8_8" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.15000000000000002, 5.194444444444445)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_8")
+
+
+[node name="court_rail_8_9" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.08999999999999997, 5.5055555555555555)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_9")
+
+
+[node name="court_rail_8_10" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, 0.029999999999999916, 5.816666666666666)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_10")
+
+
+[node name="court_rail_8_11" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, -0.030000000000000027, 6.127777777777776)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_11")
+
+
+[node name="court_rail_8_12" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, -0.08999999999999997, 6.438888888888888)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_12")
+
+
+[node name="court_rail_8_13" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, -0.15000000000000002, 6.75)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_13")
+
+
+[node name="court_rail_8_14" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, -0.21000000000000008, 7.061111111111111)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_14")
+
+
+[node name="court_rail_8_15" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, -0.27000000000000013, 7.372222222222222)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_15")
+
+
+[node name="court_rail_8_16" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, -0.32999999999999996, 7.683333333333333)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_16")
+
+
+[node name="court_rail_8_17" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(11.58, -0.39, 7.994444444444444)
+rotation_degrees = Vector3(0, -90.0, 0)
+shape = SubResource("court_rail_8_17")
+
+
+[node name="court_side_ramp_0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+shape = SubResource("court_side_ramp_0")
+
+
+[node name="Landing0" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(-10.1, -1.2, 8.7)
+shape = SubResource("court_landing_0")
+
+
+[node name="CourtApproach0" type="Node3D" parent="."]
+
+
+[node name="Body" type="StaticBody3D" parent="CourtApproach0"]
+
+
+[node name="Flight0" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 0.0, 6.56)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight1" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 1.5, 3.6799999999999997)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight2" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 3.0, 0.7999999999999989)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight3" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 4.5, -2.080000000000002)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight4" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 6.0, -4.960000000000001)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight5" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 7.5, -7.840000000000002)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight6" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 9.0, -10.720000000000002)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight7" parent="CourtApproach0" instance=ExtResource("terrace_stairs")]
+position = Vector3(-10.1, 10.5, -13.600000000000001)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="court_approach_0_0" type="CollisionShape3D" parent="CourtApproach0/Body"]
+shape = SubResource("court_approach_0_0")
+
+
+[node name="court_approach_0_m1" type="CollisionShape3D" parent="CourtApproach0/Body"]
+shape = SubResource("court_approach_0_m1")
+
+
+[node name="court_approach_0_1" type="CollisionShape3D" parent="CourtApproach0/Body"]
+shape = SubResource("court_approach_0_1")
+
+
+[node name="court_side_ramp_1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+shape = SubResource("court_side_ramp_1")
+
+
+[node name="Landing1" type="CollisionShape3D" parent="CathedralCourt/Body"]
+position = Vector3(10.1, -1.2, 8.7)
+shape = SubResource("court_landing_1")
+
+
+[node name="CourtApproach1" type="Node3D" parent="."]
+
+
+[node name="Body" type="StaticBody3D" parent="CourtApproach1"]
+
+
+[node name="Flight0" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 0.0, 6.56)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight1" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 1.5, 3.6799999999999997)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight2" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 3.0, 0.7999999999999989)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight3" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 4.5, -2.080000000000002)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight4" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 6.0, -4.960000000000001)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight5" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 7.5, -7.840000000000002)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight6" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 9.0, -10.720000000000002)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="Flight7" parent="CourtApproach1" instance=ExtResource("terrace_stairs")]
+position = Vector3(10.1, 10.5, -13.600000000000001)
+scale = Vector3(0.4, 1.3888888888888888, 0.8)
+
+
+[node name="court_approach_1_0" type="CollisionShape3D" parent="CourtApproach1/Body"]
+shape = SubResource("court_approach_1_0")
+
+
+[node name="court_approach_1_m1" type="CollisionShape3D" parent="CourtApproach1/Body"]
+shape = SubResource("court_approach_1_m1")
+
+
+[node name="court_approach_1_1" type="CollisionShape3D" parent="CourtApproach1/Body"]
+shape = SubResource("court_approach_1_1")
 
 
 [node name="CourtTree-8.8" type="Node3D" parent="."]
-position = Vector3(-8.8, 1.08, -18.0)
+position = Vector3(-8.8, 13.08, -22.0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -1967,7 +4343,7 @@ shape = SubResource("CourtTree_8_8_shape")
 
 
 [node name="CourtTree-5.2" type="Node3D" parent="."]
-position = Vector3(-5.2, 1.08, -18.0)
+position = Vector3(-5.2, 13.08, -22.0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -1983,7 +4359,7 @@ shape = SubResource("CourtTree_5_2_shape")
 
 
 [node name="CourtTree5.2" type="Node3D" parent="."]
-position = Vector3(5.2, 1.08, -18.0)
+position = Vector3(5.2, 13.08, -22.0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -1999,7 +4375,7 @@ shape = SubResource("CourtTree5_2_shape")
 
 
 [node name="CourtTree8.8" type="Node3D" parent="."]
-position = Vector3(8.8, 1.08, -18.0)
+position = Vector3(8.8, 13.08, -22.0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -2014,48 +4390,44 @@ position = Vector3(0, 1.0, 0)
 shape = SubResource("CourtTree8_8_shape")
 
 
-[node name="CourtFlowers-3.8" type="Node3D" parent="."]
-position = Vector3(-3.8, 1.08, -16.4)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="CourtFlowers-3.8" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="CourtFlowers-3.8"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="CourtFlowers-3.8/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("CourtFlowers_3_8_shape")
-
-
-[node name="CourtFlowers3.8" type="Node3D" parent="."]
-position = Vector3(3.8, 1.08, -16.4)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="CourtFlowers3.8" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="CourtFlowers3.8"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="CourtFlowers3.8/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("CourtFlowers3_8_shape")
-
-
 [node name="CourtFire-3.9" parent="." instance=ExtResource("brazier")]
-position = Vector3(-3.9, 1.08, -19.4)
+position = Vector3(-3.9, 13.08, -23.0)
 
 
 [node name="CourtFire3.9" parent="." instance=ExtResource("brazier")]
-position = Vector3(3.9, 1.08, -19.4)
+position = Vector3(3.9, 13.08, -23.0)
+
+
+[node name="CourtHeadwater" type="MeshInstance3D" parent="."]
+position = Vector3(14.2, 13.12, -12.55)
+mesh = SubResource("court_headwater_mesh")
+cast_shadow = 0
+
+
+[node name="CourtWaterfall" type="MeshInstance3D" parent="."]
+position = Vector3(14.2, 5.61, -10.68)
+mesh = SubResource("court_waterfall_mesh")
+cast_shadow = 0
+
+
+[node name="CourtSpray" type="CPUParticles3D" parent="."]
+position = Vector3(14.2, -0.4, -10.3)
+amount = 36
+lifetime = 1.8
+preprocess = 1.8
+emission_shape = 1
+emission_box_extents = Vector3(1.4, 0.15, 0.55)
+mesh = SubResource("drop")
+direction = Vector3(0, 1, 0)
+spread = 55.0
+gravity = Vector3(0, -0.5, 0)
+initial_velocity_min = 0.35
+initial_velocity_max = 0.85
+cast_shadow = 0
 
 
 [node name="TempleGate" type="Area3D" parent="."]
-position = Vector3(0, 2.08, -21)
+position = Vector3(0, 14.08, -21)
 collision_layer = 0
 collision_mask = 2
 
@@ -2065,7 +4437,7 @@ shape = SubResource("gate_range")
 
 
 [node name="WestHouse0" type="Node3D" parent="."]
-position = Vector3(-15, 0, -10)
+position = Vector3(-19.5, 0, -10)
 rotation_degrees = Vector3(0, 90, 0)
 
 
@@ -2084,11 +4456,11 @@ shape = SubResource("WestHouse0_shape")
 position = Vector3(-7.5, 0.025, -10)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="WestHouse1" type="Node3D" parent="."]
-position = Vector3(-15, 0, -2)
+position = Vector3(-15.0, 0, -2)
 rotation_degrees = Vector3(0, 90, 0)
 
 
@@ -2107,11 +4479,11 @@ shape = SubResource("WestHouse1_shape")
 position = Vector3(-7.5, 0.025, -2)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="WestHouse2" type="Node3D" parent="."]
-position = Vector3(-8.4, 0, 6.0)
+position = Vector3(-16, 0, 6.0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -2138,7 +4510,7 @@ omni_attenuation = 1.5
 position = Vector3(-7.5, 0.025, 6)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="WestHouse3" type="Node3D" parent="."]
@@ -2169,11 +4541,11 @@ omni_attenuation = 1.5
 position = Vector3(-7.5, 0.025, 25)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="WestHouse4" type="Node3D" parent="."]
-position = Vector3(-15, 0, 33)
+position = Vector3(-15.0, 0, 33)
 rotation_degrees = Vector3(0, 90, 0)
 
 
@@ -2192,7 +4564,7 @@ shape = SubResource("WestHouse4_shape")
 position = Vector3(-7.5, 0.025, 33)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="WestOuterHouse0" type="Node3D" parent="."]
@@ -2260,7 +4632,7 @@ shape = SubResource("WestOuterHouse3_shape")
 
 
 [node name="EastHouse0" type="Node3D" parent="."]
-position = Vector3(15, 0, -10)
+position = Vector3(19.5, 0, -10)
 rotation_degrees = Vector3(0, -90, 0)
 
 
@@ -2279,11 +4651,11 @@ shape = SubResource("EastHouse0_shape")
 position = Vector3(7.5, 0.025, -10)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="EastHouse1" type="Node3D" parent="."]
-position = Vector3(15, 0, -2)
+position = Vector3(15.0, 0, -2)
 rotation_degrees = Vector3(0, -90, 0)
 
 
@@ -2302,11 +4674,11 @@ shape = SubResource("EastHouse1_shape")
 position = Vector3(7.5, 0.025, -2)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="EastHouse2" type="Node3D" parent="."]
-position = Vector3(9.0, 0, 6.0)
+position = Vector3(16, 0, 6.0)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -2333,7 +4705,7 @@ omni_attenuation = 1.5
 position = Vector3(7.5, 0.025, 6)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="EastHouse3" type="Node3D" parent="."]
@@ -2364,11 +4736,11 @@ omni_attenuation = 1.5
 position = Vector3(7.5, 0.025, 25)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="EastHouse4" type="Node3D" parent="."]
-position = Vector3(15, 0, 33)
+position = Vector3(15.0, 0, 33)
 rotation_degrees = Vector3(0, -90, 0)
 
 
@@ -2387,7 +4759,7 @@ shape = SubResource("EastHouse4_shape")
 position = Vector3(7.5, 0.025, 33)
 size = Vector3(12, 0.05, 2)
 use_collision = true
-material = ExtResource("paving_material")
+material = ExtResource("road_material")
 
 
 [node name="EastOuterHouse0" type="Node3D" parent="."]
@@ -2487,7 +4859,7 @@ shape = SubResource("Market1_shape")
 
 
 [node name="Market2" type="Node3D" parent="."]
-position = Vector3(-8, 0, -6.5)
+position = Vector3(-6.5, 0, -6.5)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -2503,7 +4875,7 @@ shape = SubResource("Market2_shape")
 
 
 [node name="Market3" type="Node3D" parent="."]
-position = Vector3(8, 0, -6.5)
+position = Vector3(6.5, 0, -6.5)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -2711,7 +5083,7 @@ shape = SubResource("Tree11_shape")
 
 
 [node name="Broadleaf0" type="Node3D" parent="."]
-position = Vector3(-11, 0, -5)
+position = Vector3(-19, 0, -5)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -2727,7 +5099,7 @@ shape = SubResource("Broadleaf0_shape")
 
 
 [node name="Broadleaf1" type="Node3D" parent="."]
-position = Vector3(11, 0, -5)
+position = Vector3(19, 0, -5)
 rotation_degrees = Vector3(0, 73, 0)
 
 
@@ -3095,7 +5467,7 @@ distance_fade_shadow = 26.0
 
 
 [node name="Lamp4" type="Node3D" parent="."]
-position = Vector3(-8, 1.08, -16)
+position = Vector3(-8, 13.08, -16)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -3127,7 +5499,7 @@ distance_fade_shadow = 26.0
 
 
 [node name="Lamp5" type="Node3D" parent="."]
-position = Vector3(8, 1.08, -16)
+position = Vector3(8, 13.08, -16)
 rotation_degrees = Vector3(0, 0, 0)
 
 

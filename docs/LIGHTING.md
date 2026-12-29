@@ -48,3 +48,11 @@ chỉnh bằng imagegen. Đã import và render trực tiếp; chưa đo FPS đa
 - [Ban ngày lúc 16:00](screenshots/lighting/city-day.png).
 - [Ban đêm lúc 22:00](screenshots/lighting/city-night.png).
 - [Ánh lửa trong Đền Tro](screenshots/lighting/temple-fire.png).
+
+## Sân nhà thờ trên cao
+
+Bộ sân đã duyệt được tích hợp trong `scenes/city.tscn` và generator.
+Diorama HD trở thành mặc định, tắt dither ở chế độ này, giảm blur/viền tối.
+Nắng và trăng đổi yaw để nắng chiều chiếu mặt đứng nhà thờ; ánh nền ban đêm
+ở mức 0,14, ban ngày có hậu kỳ ở mức 0,28. Chu kỳ, cửa sổ và đèn tiếp tục
+được điều khiển bởi `WorldClock` và `city_lighting.gd`.

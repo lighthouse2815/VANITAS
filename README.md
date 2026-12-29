@@ -41,13 +41,17 @@ godot --path .
   khơi lại đài lửa khi đứng gần đài.
 - **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm.
-- **V:** đổi kiểu hiển thị toàn cảnh thành phố (HD-2D Pixel 2× → HD-2D Diorama nét HD → tắt hậu kỳ).
+- **V:** đổi kiểu hiển thị toàn cảnh thành phố (HD-2D Diorama nét HD → tắt hậu kỳ → HD-2D Pixel 2×).
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 
 Game bắt đầu tại **thành phố Bình Minh**: quảng trường có đài phun nước,
 nhà khung gỗ mái xanh, quầy chợ, hàng cây, kênh nước và hai cây cầu đi qua được.
-Đi về phía trên bản đồ để tới nhà thờ và bấm E vào Đền Tro.
+Đi lên một trong hai tuyến cầu thang ở hai bên quảng trường để tới sân
+nhà thờ trên cao, rồi bấm E trước cửa để vào Đền Tro. Sân bán nguyệt có
+lan can đá, móng/trụ và vòm rỗng; bên phải có thác nước. Đường phố,
+quảng trường và sân dùng ba kiểu lát riêng. Xem
+[bản tích hợp sân nhà thờ](docs/CATHEDRAL_COURT_PROPOSAL.md).
 Chu kỳ ngày đêm dài 8 phút thực: hướng và màu nắng, bóng đổ, ánh trăng,
 bầu trời và sương đổi theo giờ; đèn phố và cửa sổ sáng dần khi trời tối.
 Đồng hồ tiếp tục chạy khi vào đền và giữ giờ khi quay lại thành phố.

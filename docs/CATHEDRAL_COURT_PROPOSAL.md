@@ -1,53 +1,52 @@
-# Trạng thái bản dựng sân nhà thờ HD-2D
+# Sân nhà thờ HD-2D đã tích hợp
 
-**CHỜ NGƯỜI DÙNG DUYỆT — chưa tích hợp runtime.**
+**ĐÃ DUYỆT VÀ TÍCH HỢP** — người dùng xác nhận “tich hop luon di” ngày 30/12/2026.
 
-Bản dựng triển khai theo bộ 18 ảnh đã nghiên cứu trong
-[tài liệu tham khảo](REFERENCE_STUDY_2026-12-30.md), ưu tiên sân nhà thờ
-chính diện và các góc hai bên. Bộ proposal được lưu cục bộ tại
-`art_source/proposals/cathedral-court-hd2d-v1/`, chưa đưa vào Git theo quy tắc
-duyệt asset của dự án. Tài liệu này ghi nhận phần đã thực hiện và giới hạn.
+Bản dựng theo bộ 18 ảnh trong [nghiên cứu tham khảo](REFERENCE_STUDY_2026-12-30.md).
+Game tải asset trực tiếp từ `assets/`, không phụ thuộc thư mục proposal cục bộ.
+Nguồn và prompt được lưu tại `art_source/city_style/cathedral_court/`.
 
-## Phần đã chuẩn bị
+## Cảnh và đường đi
 
-- Nguồn Blender và GLB cho sân rộng 22 m, mặt trước bán ellipse sâu 7,7 m,
-  gờ viền nhiều lớp và lan can đá tiện chạy theo cung.
-- Hệ móng với cột cao và bốn nhịp vòm rỗng; hai lối bậc bên hông rộng
-  2,65 m, lan can mở ở đầu bậc, chiếu nghỉ dưới có trụ đỡ.
-- Vách đá phân tầng, gờ gãy, cỏ/rêu, đá vụn và khe cấp nước cho thác.
-- Ba texture tạo bằng imagegen: sân phiến chữ nhật, đường đá cuội và
-  quảng trường phiến đa giác. Texture đá/cỏ dùng lại từ proposal rừng.
-- Preview Godot tải model và vật liệu trong RAM, có sprite ronin, cây,
-  nhà thờ/đèn hiện tại, ánh sáng chiều/tối, thác động và bọt chân thác.
-- Bảy ảnh viewport 1280 × 800: sân trước/sau, hai góc bên, góc đêm và
-  quảng trường trước/sau. Hình render bằng Godot, không phải concept AI.
+- Sân rộng 22 m, mặt trước bán ellipse sâu 7,7 m, lan can đá tiện và gờ viền
+  nhiều lớp; dưới sân có trụ cao và bốn nhịp vòm rỗng.
+- Sân và nhà thờ ở cao độ 13,08 m để hệ trụ hiện trên nền thành phố. Hai lối
+  bậc bên hông xuống chiếu nghỉ ở 12 m; mỗi bên nối tiếp tám module cầu thang
+  đã có để về quảng trường. Tuyến tiếp cận dài 23,04 m, rộng đi lại 2,56 m.
+- Từ quảng trường, đi ra trái/phải đến chân thang, lên sân rồi tới cửa nhà
+  thờ để bấm E vào Đền Tro. R vẫn về quảng trường; từ đền trở lại thành phố
+  vẫn dùng cơ chế chuyển scene hiện có.
+- Nhà, quầy chợ và cây sát hai tuyến thang được dịch để chừa lối. Kênh,
+  cầu, quảng trường và điểm xuất phát vẫn thuộc scene thành phố.
+- Mặt sân dùng collider convex, cầu thang dùng mặt dốc liên tục thay cho
+  từng mép bậc trang trí. Lan can, chiếu nghỉ và trụ có collider riêng;
+  vách đá dùng collider trimesh tĩnh của riêng mesh đá.
 
-## Kiểm tra thực tế
+## Vật liệu và ánh sáng
 
-- Blender xuất `.blend`/`.glb` thành công; metadata: 5 mesh, 39.770 vertex,
-  76.374 tam giác. Script tái sử dụng primitive hiện có trong
-  `tools/build_city.py`, không thực thi các job export runtime của file đó.
-- Đã kiểm tra cú pháp Python, parse GDScript, import editor và render
-  shader/model bằng Godot Compatibility. Không chạy test tự động.
-- Preview có collider trimesh để xem thử. Chưa xác minh hết đường đi,
-  va chạm từng bậc, vật che, mọi mức zoom hoặc hiệu năng đa thiết bị.
-- Chưa nối hai chiếu nghỉ dưới vào đường thành phố, chưa bật E vào đền
-  trong preview, chưa thay `scenes/city.tscn` hay generator thành phố.
-- Agy dừng trước khi trả file; model/preview được thực hiện trực tiếp
-  bằng Blender/Godot cục bộ, chưa có review độc lập hoàn tất.
+Ba nhóm lát riêng: đá chữ nhật trên sân, đá cuội cho đường và phiến đa giác
+cho quảng trường. Vách đá/cỏ dùng lại texture có sẵn. Thác dùng shader động,
+khe nước phía trên dùng shader nước kênh hiện có, chân thác có hạt nước.
 
-## Xem và tiếp tục
+Diorama HD là chế độ mặc định. V chuyển qua tắt hậu kỳ, Pixel 2× rồi trở lại
+Diorama HD. Hướng nắng chiều được chỉnh để chiếu lên mặt đứng nhà thờ; giữ
+đồng hồ ngày/đêm, ánh nền lạnh và đèn/cửa sổ sáng khi tối.
 
-Từ thư mục dự án, chạy bộ proposal cục bộ:
+## Dựng lại và kiểm tra
 
 ```bash
-godot --path . --script art_source/proposals/cathedral-court-hd2d-v1/preview.gd
+blender --background --factory-startup --python-exit-code 1 --python tools/build_cathedral_court.py
+python3 tools/build_city_scene.py
+godot --headless --editor --path . --import
 ```
 
-WASD đi, cuộn chuột zoom, N đổi buổi, R về sân, Esc thoát. Trong thư mục
-proposal có `REVIEW.md` ghi nguồn, lệnh dựng/render lại và ảnh đối chiếu.
+Nguồn: `art_source/cathedral_court.blend`; GLB:
+`assets/models/city/cathedral_court.glb`. Metadata
+`art_source/cathedral_court_geometry.json` giữ đường bao, tuyến lan can và
+đầu/cuối bậc để generator dựng collider đồng bộ. Bộ model gồm 5 mesh,
+39.770 vertex và 76.374 tam giác; không thêm dependency.
 
-Sau khi người dùng duyệt rõ ràng: nối đường và cao độ, dùng collider phù hợp,
-giữ tương tác E, cập nhật generator, kiểm tra import rồi commit/push bộ asset
-và phần runtime liên quan. Phần tài liệu tiến độ được commit riêng;
-asset chờ duyệt tiếp tục ở máy cục bộ.
+Đã kiểm tra cú pháp, import Godot và render tại quảng trường, chân/giữa/đầu
+thang, sân, cửa đền và ban đêm. Nhân vật đứng trên bề mặt tương ứng trong
+các khung hình; gợi ý E hiện ở cửa. Không chạy test tự động. Chưa rà hết
+mọi va chạm khi di chuyển/lăn/nhảy hoặc đo hiệu năng trên nhiều thiết bị.

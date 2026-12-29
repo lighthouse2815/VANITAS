@@ -14,7 +14,7 @@ dest_files=["res://.godot/imported/cathedral.glb-f40f025faf6c987def10dbe7f588874
 [params]
 
 nodes/root_type=""
-nodes/root_name=""
+nodes/root_name="cathedral"
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true

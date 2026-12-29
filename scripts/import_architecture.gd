@@ -58,7 +58,7 @@ func _post_import(scene: Node) -> Object:
 				"Masonry":
 					instance.set_surface_override_material(index, MASONRY)
 				"CityStone":
-					instance.set_surface_override_material(index, CITY_STONE)
+					instance.set_surface_override_material(index, COURT_STONE if get_source_file().ends_with("/cathedral.glb") else CITY_STONE)
 				"WindowGlow":
 					instance.set_surface_override_material(index, LANTERN if scene.name in [&"street_lamp", &"ornate_lamp"] else WINDOWS)
 				"TerraceStone":
@@ -105,4 +105,6 @@ func _post_import(scene: Node) -> Object:
 					instance.set_surface_override_material(index, PALM_FROND_MID)
 				"PalmFrondSun":
 					instance.set_surface_override_material(index, PALM_FROND_SUN)
+		if scene.name == &"cathedral_court" and instance.name == &"CourtRock":
+			instance.create_trimesh_collision()
 	return scene

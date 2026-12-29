@@ -4,7 +4,7 @@ const SHADOWED_LAMP_COUNT := 4
 
 var windows: StandardMaterial3D = preload("res://assets/materials/city_windows.tres")
 var lanterns: StandardMaterial3D = preload("res://assets/materials/city_lantern.tres")
-var style_mode: int = 0 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
+var style_mode: int = 1 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 @onready var sun: DirectionalLight3D = $Sun
 @onready var moon: DirectionalLight3D = $Moon
@@ -37,8 +37,8 @@ func _apply_style_mode() -> void:
 		sun.shadow_blur = 1.0
 	else:
 		mat.set_shader_parameter("enabled", true)
-		mat.set_shader_parameter("blur_strength", 1.0)
-		mat.set_shader_parameter("vignette_strength", 0.28)
+		mat.set_shader_parameter("blur_strength", 1.0 if style_mode == 0 else 0.65)
+		mat.set_shader_parameter("vignette_strength", 0.28 if style_mode == 0 else 0.16)
 		sun.shadow_opacity = 0.68
 		sun.shadow_blur = 1.8
 		if style_mode == 0:
@@ -48,7 +48,7 @@ func _apply_style_mode() -> void:
 		else:
 			mat.set_shader_parameter("pixel_size", 1.0)
 			mat.set_shader_parameter("color_levels", 0.0)
-			mat.set_shader_parameter("dither_strength", 0.015)
+			mat.set_shader_parameter("dither_strength", 0.0)
 
 
 func _process(_delta: float) -> void:
@@ -57,17 +57,17 @@ func _process(_delta: float) -> void:
 	var daylight := smoothstep(-0.12, 0.25, elevation)
 	var high_sun := smoothstep(0.1, 0.75, elevation)
 	var post_active := style_mode != 2
-	sun.rotation = Vector3(-angle, -0.55, 0.0)
-	sun.light_energy = daylight * (lerpf(0.76, 0.90, high_sun) if post_active else lerpf(0.9, 1.15, high_sun))
+	sun.rotation = Vector3(-angle, PI - 0.55, 0.0)
+	sun.light_energy = daylight * (lerpf(0.68, 0.84, high_sun) if post_active else lerpf(0.9, 1.15, high_sun))
 	sun.light_color = Color(1.0, 0.50, 0.24).lerp(Color(1.0, 0.80, 0.58), high_sun)
 	sun.visible = elevation > -0.1
-	moon.rotation = Vector3(-angle - PI, -0.55, 0.0)
+	moon.rotation = Vector3(-angle - PI, PI - 0.55, 0.0)
 	moon.light_energy = (1.0 - daylight) * 0.085
 	moon.visible = daylight < 1.0
 	environment.ambient_light_color = Color(0.26, 0.34, 0.56).lerp(
 		Color(0.50, 0.56, 0.78) if post_active else Color(0.58, 0.68, 0.83), daylight
 	)
-	environment.ambient_light_energy = lerpf(0.055, 0.36 if post_active else 0.22, daylight)
+	environment.ambient_light_energy = lerpf(0.14, 0.28 if post_active else 0.22, daylight)
 	environment.tonemap_exposure = lerpf(0.84, 0.85 if post_active else 0.92, daylight)
 	environment.glow_bloom = lerpf(0.10, 0.05, daylight) if post_active else 0.0
 	environment.glow_hdr_threshold = lerpf(0.85, 1.05, daylight) if post_active else 0.9

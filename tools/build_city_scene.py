@@ -1,8 +1,9 @@
 """Write the editable city scene using the models exported by build_city.py."""
 
 from pathlib import Path
-from math import ceil
+from math import atan2, ceil, degrees, hypot
 import re
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 resources = []
@@ -29,7 +30,7 @@ def node(name, kind, parent=".", properties="", instance=None):
 
 
 def box(name, position, size, material="paving", parent=".", collision=False):
-    material_ref = f'ExtResource("{material}_material")' if material in {"paving", "stone"} else f'SubResource("{material}")'
+    material_ref = f'ExtResource("{material}_material")' if material in {"paving", "stone", "road", "plaza"} else f'SubResource("{material}")'
     node(name, "CSGBox3D", parent,
          f'position = Vector3({position})\nsize = Vector3({size})\nuse_collision = {str(collision).lower()}\nmaterial = {material_ref}\n')
 
@@ -92,6 +93,10 @@ external("PackedScene", "scenes/player.tscn", "player")
 external("PackedScene", "scenes/brazier.tscn", "brazier")
 external("Material", "assets/materials/city_paving.tres", "paving_material")
 external("Material", "assets/materials/terraced/stone.tres", "stone_material")
+external("Material", "assets/materials/court/cobbles.tres", "road_material")
+external("Material", "assets/materials/court/flagstones.tres", "plaza_material")
+external("PackedScene", "assets/models/city/cathedral_court.glb", "cathedral_court")
+external("Shader", "assets/shaders/court_waterfall.gdshader", "court_waterfall_shader")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
 external("Shader", "assets/shaders/hd2d_surface.gdshader", "hd2d_shader")
 external("Shader", "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
@@ -159,12 +164,12 @@ box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", collision=True)
 box("SouthGround", "0, -0.3, 27.25", "76, 0.6, 21.5", collision=True)
 box("DistantGround", "0, -2.3, 0", "180, 0.3, 150", "grass")
 box("CanalBed", "0, -2.1, 14", "100, 0.2, 5", "stone")
-box("NorthAvenue", "0, 0.02, -8.75", "6.5, 0.04, 40.5", collision=True)
-box("SouthAvenue", "0, 0.02, 27", "6.5, 0.04, 21", collision=True)
-box("MarketStreet", "0, 0.025, 5", "63, 0.05, 5.5", collision=True)
-box("CanalPromenadeNorth", "0, 0.025, 9.9", "63, 0.05, 3.1", collision=True)
-box("CanalPromenadeSouth", "0, 0.025, 18.1", "63, 0.05, 3.1", collision=True)
-node("Plaza", "CSGCylinder3D", ".", 'position = Vector3(0, 0.04, -1)\nradius = 10.5\nheight = 0.08\nsides = 64\nuse_collision = true\nmaterial = ExtResource("paving_material")\n')
+box("NorthAvenue", "0, 0.02, -8.75", "6.5, 0.04, 40.5", "road", collision=True)
+box("SouthAvenue", "0, 0.02, 27", "6.5, 0.04, 21", "road", collision=True)
+box("MarketStreet", "0, 0.025, 5", "63, 0.05, 5.5", "road", collision=True)
+box("CanalPromenadeNorth", "0, 0.025, 9.9", "63, 0.05, 3.1", "road", collision=True)
+box("CanalPromenadeSouth", "0, 0.025, 18.1", "63, 0.05, 3.1", "road", collision=True)
+node("Plaza", "CSGCylinder3D", ".", 'position = Vector3(0, 0.04, -1)\nradius = 10.5\nheight = 0.08\nsides = 64\nuse_collision = true\nmaterial = ExtResource("plaza_material")\n')
 node("PlazaBorder", "MeshInstance3D", ".", 'position = Vector3(0, 0.11, -1)\nmesh = SubResource("plaza_border")\n')
 node("Canal", "MeshInstance3D", ".", 'position = Vector3(0, -0.8, 14)\nmesh = SubResource("canal_mesh")\ncast_shadow = 0\n')
 for name, x in [("MainBridge", 0), ("WestBridge", -23)]:
@@ -190,24 +195,77 @@ gravity = Vector3(0, -4, 0)
 initial_velocity_min = 0.4
 initial_velocity_max = 1.5
 cast_shadow = 0''')
-court_height = 1.08
+# Raise the approved terrace so its supports meet the lower town level.
+court_height = 13.08
+court_z = -23.3
+layout = json.loads((ROOT / "art_source/cathedral_court_geometry.json").read_text())
 model("Cathedral", "cathedral", 0, -24, collision=(15.5, 13.2, 8.8), y=court_height, collision_z=-2.7)
-box("CathedralFoundation", "0, 0.52, -23.3", "22, 1.04, 15.4", "stone", collision=True)
-box("CathedralCourt", "0, 1.06, -23.3", "22, 0.04, 15.4", collision=True)
-model("CourtStairs", "terrace_stairs", 0, -13.8)
-# A single convex ramp keeps the eight decorative treads walkable.
-resource("ConvexPolygonShape3D", "court_ramp", 'points = PackedVector3Array(-3.2, 0, -12, 3.2, 0, -12, -3.2, 0, -15.6, 3.2, 0, -15.6, -3.2, 1.08, -15.6, 3.2, 1.08, -15.6)\n')
-node("CourtRamp", "StaticBody3D")
-node("Shape", "CollisionShape3D", "CourtRamp", 'shape = SubResource("court_ramp")\n')
-for sign in [-1, 1]:
-    balustrade("CourtFront" + str(sign), sign * 7.1, -15.6, 7.3, y=court_height)
-    balustrade("CourtSide" + str(sign), sign * 10.8, -18.6, 6, y=court_height, along_x=False)
+model("CathedralCourt", "cathedral_court", 0, court_z, y=court_height)
+node("Body", "StaticBody3D", "CathedralCourt")
+# One convex deck and slope colliders avoid exposing decorative tread edges to physics.
+deck = [(x, y, z) for x, z in layout["deck_outline"] for y in (-0.5, 0.0)]
+coordinates = ", ".join(f"{v:.6f}" for point in deck for v in point)
+resource("ConvexPolygonShape3D", "court_deck", f'points = PackedVector3Array({coordinates})\n')
+node("Deck", "CollisionShape3D", "CathedralCourt/Body", 'shape = SubResource("court_deck")\n')
+resource("BoxShape3D", "court_pier", 'size = Vector3(1.38, 12.35, 1.75)\n')
+for row in [-4.75, 4.7]:
+    for x in [-9.2, -4.6, 0, 4.6, 9.2]:
+        node(f"Pier{x}_{row}", "CollisionShape3D", "CathedralCourt/Body",
+             f'position = Vector3({x}, -6.825, {-row})\nshape = SubResource("court_pier")\n')
+for index, path in enumerate(layout["rail_paths"]):
+    for segment, (a, b) in enumerate(zip(path, path[1:])):
+        dx, dz = b[0] - a[0], b[2] - a[2]
+        identity = f"court_rail_{index}_{segment}"
+        resource("BoxShape3D", identity, f'size = Vector3({hypot(dx, dz) + 0.09}, 1.35, 0.4)\n')
+        center = [(a[k] + b[k]) / 2 for k in range(3)]
+        node(identity, "CollisionShape3D", "CathedralCourt/Body",
+             f'position = Vector3({center[0]}, {center[1] + 0.66}, {center[2]})\nrotation_degrees = Vector3(0, {-degrees(atan2(dz, dx))}, 0)\nshape = SubResource("{identity}")\n')
+for index, stair in enumerate(layout["stairs"]):
+    top, bottom = stair["godot_top"], stair["godot_bottom"]
+    points = [(top[0] + side * stair["width"] / 2, height - inset, depth)
+              for side in (-1, 1)
+              for height, depth in [(top[1], top[2]), (bottom[1], bottom[2])]
+              for inset in (0.0, 0.4)]
+    identity = f"court_side_ramp_{index}"
+    coordinates = ", ".join(f"{v:.6f}" for point in points for v in point)
+    resource("ConvexPolygonShape3D", identity, f'points = PackedVector3Array({coordinates})\n')
+    node(identity, "CollisionShape3D", "CathedralCourt/Body", f'shape = SubResource("{identity}")\n')
+    resource("BoxShape3D", f"court_landing_{index}", 'size = Vector3(3.3, 0.24, 1.7)\n')
+    node(f"Landing{index}", "CollisionShape3D", "CathedralCourt/Body",
+         f'position = Vector3({top[0]}, -1.2, {bottom[2] + 0.55})\nshape = SubResource("court_landing_{index}")\n')
+    # Reuse eight existing stair modules per side to descend 12 m into the plaza.
+    approach = f"CourtApproach{index}"
+    node(approach, "Node3D")
+    node("Body", "StaticBody3D", approach)
+    run = 8 * 3.6 * 0.8
+    north_z, south_z = -15.04, 8.0
+    for flight in range(8):
+        node(f"Flight{flight}", None, approach,
+             f'position = Vector3({top[0]}, {flight * 1.5}, {south_z - (flight + 0.5) * run / 8})\nscale = Vector3(0.4, {1.5 / 1.08}, 0.8)\n', "terrace_stairs")
+    for side in (0, -1, 1):
+        x = top[0] + side * 3.61 * 0.4
+        half_width = 1.28 if side == 0 else 0.15
+        thickness, above = (0.35, 0.0) if side == 0 else (0.0, 1.85)
+        points = [(x + edge * half_width, height + offset, depth)
+                  for edge in (-1, 1)
+                  for height, depth in [(0.0, south_z), (12.0, north_z)]
+                  for offset in (-thickness, above)]
+        identity = f"court_approach_{index}_{side}".replace("-", "m")
+        coordinates = ", ".join(f"{v:.6f}" for point in points for v in point)
+        resource("ConvexPolygonShape3D", identity, f'points = PackedVector3Array({coordinates})\n')
+        node(identity, "CollisionShape3D", approach + "/Body", f'shape = SubResource("{identity}")\n')
+
 for x in [-8.8, -5.2, 5.2, 8.8]:
-    model("CourtTree" + str(x), "cypress", x, -18.0, collision=(1.2, 2, 1.2), y=court_height)
-for x in [-3.8, 3.8]:
-    model("CourtFlowers" + str(x), "stone_planter", x, -16.4, collision=(1.5, 0.5, 1.5), y=court_height)
+    model("CourtTree" + str(x), "cypress", x, -22.0, collision=(1.2, 2, 1.2), y=court_height)
 for x in [-3.9, 3.9]:
-    node("CourtFire" + str(x), None, ".", f'position = Vector3({x}, {court_height}, -19.4)\n', "brazier")
+    node("CourtFire" + str(x), None, ".", f'position = Vector3({x}, {court_height}, -23.0)\n', "brazier")
+# Existing water shader supplies the headwater; the waterfall uses the approved shader.
+resource("PlaneMesh", "court_headwater_mesh", 'size = Vector2(3, 3.7)\nmaterial = SubResource("water")\n')
+node("CourtHeadwater", "MeshInstance3D", ".", f'position = Vector3(14.2, {court_height + 0.04}, -12.55)\nmesh = SubResource("court_headwater_mesh")\ncast_shadow = 0\n')
+resource("ShaderMaterial", "court_falling_water", 'shader = ExtResource("court_waterfall_shader")\n')
+resource("QuadMesh", "court_waterfall_mesh", 'size = Vector2(2.4, 15)\nmaterial = SubResource("court_falling_water")\n')
+node("CourtWaterfall", "MeshInstance3D", ".", f'position = Vector3(14.2, {court_height - 7.47}, -10.68)\nmesh = SubResource("court_waterfall_mesh")\ncast_shadow = 0\n')
+node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.4, -10.3)\namount = 36\nlifetime = 1.8\npreprocess = 1.8\nemission_shape = 1\nemission_box_extents = Vector3(1.4, 0.15, 0.55)\nmesh = SubResource("drop")\ndirection = Vector3(0, 1, 0)\nspread = 55.0\ngravity = Vector3(0, -0.5, 0)\ninitial_velocity_min = 0.35\ninitial_velocity_max = 0.85\ncast_shadow = 0\n')
 node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
 
@@ -215,7 +273,7 @@ for side, x, rotation in [("West", -15, 90), ("East", 15, -90)]:
     for index, z in enumerate([-10, -2, 6, 25, 33]):
         kind = ["townhouse", "inn", "cottage"][index % 3]
         if index in (2, 3):
-            house_x = (-8.4 if x < 0 else 9.0) if index == 2 else (-11.5 if x < 0 else 11.5)
+            house_x = (-16 if x < 0 else 16) if index == 2 else (-11.5 if x < 0 else 11.5)
             house_z = 6.0 if index == 2 else (24.5 if x < 0 else 25.5)
             model(side + "House" + str(index), "canal_townhouse", house_x,
                   house_z, 0, (5.2, 5.4, 4.4))
@@ -223,15 +281,15 @@ for side, x, rotation in [("West", -15, 90), ("East", 15, -90)]:
                  'position = Vector3(1.45, 3.3, 2.4)\nlight_color = Color(1, 0.48, 0.16, 1)\nlight_energy = 0.0\nomni_range = 4.0\nomni_attenuation = 1.5\n')
             nodes[-1] = nodes[-1].replace('type="OmniLight3D"', 'type="OmniLight3D" groups=["city_window_lights"]')
         else:
-            model(side + "House" + str(index), kind, x, z, rotation, (5.2, 4, 4.4))
-        box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2", collision=True)
+            model(side + "House" + str(index), kind, x * (1.3 if index == 0 else 1.0), z, rotation, (5.2, 4, 4.4))
+        box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2", material="road", collision=True)
     for index, z in enumerate([-12, 1, 24, 33]):
         model(side + "OuterHouse" + str(index), "cottage" if index % 2 else "townhouse", x * 1.75, z, rotation, (5.2, 4, 4.4))
-for index, (x, z) in enumerate([(-6.5, 1.4), (6.5, 1.4), (-8, -6.5), (8, -6.5)]):
+for index, (x, z) in enumerate([(-6.5, 1.4), (6.5, 1.4), (-6.5, -6.5), (6.5, -6.5)]):
     model("Market" + str(index), "market_stall", x, z, collision=(2.6, 1.8, 1.6))
 for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-14, 21), (14, 21), (-23, 8), (23, 8), (-23, 20), (23, 20),(-23,-20),(23,-20)]):
     model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2))
-for index, (x, z) in enumerate([(-11, -5), (11, -5), (-17, 8), (17, 8), (-23, -23), (23, -23)]):
+for index, (x, z) in enumerate([(-19, -5), (19, -5), (-17, 8), (17, 8), (-23, -23), (23, -23)]):
     model("Broadleaf" + str(index), "broadleaf_tree", x, z, rotation=index * 73, collision=(1.55, 2, 1.55))
 for index, (x, z) in enumerate([(-27, -27), (27, -27), (-27, 27), (27, 27)]):
     model("Palm" + str(index), "coconut_palm", x, z, rotation=index * 71, collision=(1.2, 5.2, 1.2))
