@@ -1,10 +1,12 @@
-[gd_scene load_steps=177 format=3]
+[gd_scene load_steps=180 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
 [ext_resource type="Script" path="res://scripts/city_lighting.gd" id="lighting"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+
+[ext_resource type="PackedScene" path="res://scenes/brazier.tscn" id="brazier"]
 
 [ext_resource type="Material" path="res://assets/materials/city_paving.tres" id="paving_material"]
 
@@ -135,15 +137,15 @@ fog_depth_begin = 45.0
 fog_depth_end = 110.0
 fog_light_color = Color(0.32, 0.42, 0.62, 1)
 glow_enabled = true
-glow_intensity = 0.42
-glow_strength = 0.58
-glow_bloom = 0.08
-glow_blend_mode = 0
-glow_hdr_threshold = 0.82
-glow_map_strength = 0.24
+glow_intensity = 0.7
+glow_bloom = 0.0
+glow_hdr_threshold = 0.9
+ssao_enabled = true
+ssao_radius = 0.65
+ssao_intensity = 1.25
 adjustment_enabled = true
-adjustment_contrast = 1.08
-adjustment_saturation = 0.92
+adjustment_contrast = 1.16
+adjustment_saturation = 0.94
 tonemap_exposure = 0.85
 
 [sub_resource type="SphereShape3D" id="gate_range"]
@@ -715,6 +717,14 @@ size = Vector3(0.65, 2.8, 0.65)
 size = Vector3(0.65, 2.8, 0.65)
 
 
+[sub_resource type="BoxShape3D" id="Lamp14_shape"]
+size = Vector3(0.65, 2.8, 0.65)
+
+
+[sub_resource type="BoxShape3D" id="Lamp15_shape"]
+size = Vector3(0.65, 2.8, 0.65)
+
+
 [node name="City" type="Node3D"]
 script = ExtResource("city")
 
@@ -731,7 +741,7 @@ environment = SubResource("environment")
 light_color = Color(1, 0.73, 0.46, 1)
 light_energy = 1.2
 shadow_enabled = true
-shadow_opacity = 0.86
+shadow_opacity = 0.95
 directional_shadow_max_distance = 75.0
 directional_shadow_blend_splits = true
 
@@ -2026,6 +2036,14 @@ position = Vector3(0, 0.25, 0)
 shape = SubResource("CourtFlowers3_8_shape")
 
 
+[node name="CourtFire-3.9" parent="." instance=ExtResource("brazier")]
+position = Vector3(-3.9, 1.08, -19.4)
+
+
+[node name="CourtFire3.9" parent="." instance=ExtResource("brazier")]
+position = Vector3(3.9, 1.08, -19.4)
+
+
 [node name="TempleGate" type="Area3D" parent="."]
 position = Vector3(0, 2.08, -21)
 collision_layer = 0
@@ -2098,6 +2116,14 @@ position = Vector3(0, 2.7, 0)
 shape = SubResource("WestHouse2_shape")
 
 
+[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="WestHouse2"]
+position = Vector3(1.45, 3.3, 2.4)
+light_color = Color(1, 0.48, 0.16, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.5
+
+
 [node name="WestPath2" type="CSGBox3D" parent="."]
 position = Vector3(-7.5, 0.025, 6)
 size = Vector3(12, 0.05, 2)
@@ -2119,6 +2145,14 @@ rotation_degrees = Vector3(0, 0, 0)
 [node name="Shape" type="CollisionShape3D" parent="WestHouse3/Body"]
 position = Vector3(0, 2.7, 0)
 shape = SubResource("WestHouse3_shape")
+
+
+[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="WestHouse3"]
+position = Vector3(1.45, 3.3, 2.4)
+light_color = Color(1, 0.48, 0.16, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.5
 
 
 [node name="WestPath3" type="CSGBox3D" parent="."]
@@ -2277,6 +2311,14 @@ position = Vector3(0, 2.7, 0)
 shape = SubResource("EastHouse2_shape")
 
 
+[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="EastHouse2"]
+position = Vector3(1.45, 3.3, 2.4)
+light_color = Color(1, 0.48, 0.16, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.5
+
+
 [node name="EastPath2" type="CSGBox3D" parent="."]
 position = Vector3(7.5, 0.025, 6)
 size = Vector3(12, 0.05, 2)
@@ -2298,6 +2340,14 @@ rotation_degrees = Vector3(0, 0, 0)
 [node name="Shape" type="CollisionShape3D" parent="EastHouse3/Body"]
 position = Vector3(0, 2.7, 0)
 shape = SubResource("EastHouse3_shape")
+
+
+[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="EastHouse3"]
+position = Vector3(1.45, 3.3, 2.4)
+light_color = Color(1, 0.48, 0.16, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.5
 
 
 [node name="EastPath3" type="CSGBox3D" parent="."]
@@ -2923,10 +2973,19 @@ shape = SubResource("Lamp0_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp0"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp1" type="Node3D" parent="."]
@@ -2946,10 +3005,19 @@ shape = SubResource("Lamp1_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp1"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp2" type="Node3D" parent="."]
@@ -2969,10 +3037,19 @@ shape = SubResource("Lamp2_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp2"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp3" type="Node3D" parent="."]
@@ -2992,10 +3069,19 @@ shape = SubResource("Lamp3_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp3"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp4" type="Node3D" parent="."]
@@ -3015,10 +3101,19 @@ shape = SubResource("Lamp4_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp4"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp5" type="Node3D" parent="."]
@@ -3038,10 +3133,19 @@ shape = SubResource("Lamp5_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp5"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp6" type="Node3D" parent="."]
@@ -3061,10 +3165,19 @@ shape = SubResource("Lamp6_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp6"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp7" type="Node3D" parent="."]
@@ -3084,10 +3197,19 @@ shape = SubResource("Lamp7_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp7"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp8" type="Node3D" parent="."]
@@ -3107,10 +3229,19 @@ shape = SubResource("Lamp8_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp8"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp9" type="Node3D" parent="."]
@@ -3130,10 +3261,19 @@ shape = SubResource("Lamp9_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp9"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp10" type="Node3D" parent="."]
@@ -3153,10 +3293,19 @@ shape = SubResource("Lamp10_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp10"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp11" type="Node3D" parent="."]
@@ -3176,10 +3325,19 @@ shape = SubResource("Lamp11_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp11"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp12" type="Node3D" parent="."]
@@ -3199,10 +3357,19 @@ shape = SubResource("Lamp12_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp12"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Lamp13" type="Node3D" parent="."]
@@ -3222,10 +3389,83 @@ shape = SubResource("Lamp13_shape")
 
 
 [node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp13"]
-position = Vector3(0.48, 2.9, 0)
-light_color = Color(1, 0.62, 0.28, 1)
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
 light_energy = 0.0
-omni_range = 6.5
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
+
+
+[node name="Lamp14" type="Node3D" parent="."]
+position = Vector3(-2.75, 1.09, 14)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp14" instance=ExtResource("ornate_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp14"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp14/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp14_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp14"]
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
+light_energy = 0.0
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
+
+
+[node name="Lamp15" type="Node3D" parent="."]
+position = Vector3(2.75, 1.09, 14)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Lamp15" instance=ExtResource("ornate_lamp")]
+
+
+[node name="Body" type="StaticBody3D" parent="Lamp15"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp15/Body"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Lamp15_shape")
+
+
+[node name="Light" type="OmniLight3D" groups=["city_lamps"] parent="Lamp15"]
+position = Vector3(0.48, 2.55, 0)
+light_color = Color(1, 0.53, 0.2, 1)
+light_energy = 0.0
+omni_range = 5.8
+omni_attenuation = 1.25
+shadow_enabled = true
+shadow_opacity = 0.88
+shadow_normal_bias = 0.6
+omni_shadow_mode = 1
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 10.0
+distance_fade_shadow = 26.0
 
 
 [node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("player")]

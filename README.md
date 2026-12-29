@@ -33,6 +33,10 @@ nhà khung gỗ mái xanh, quầy chợ, hàng cây, kênh nước và hai cây 
 Chu kỳ ngày đêm dài 8 phút thực: hướng và màu nắng, bóng đổ, ánh trăng,
 bầu trời và sương đổi theo giờ; đèn phố và cửa sổ sáng dần khi trời tối.
 Đồng hồ tiếp tục chạy khi vào đền và giữ giờ khi quay lại thành phố.
+Ban đêm tối hơn, với vùng sáng vàng từ đèn, cửa sổ và hai chậu lửa trước nhà
+thờ. Cầu có đèn riêng; các đèn gần nhân vật đổ bóng động. Trong đền, ánh lửa
+nổi trên nền xanh tối và từng chậu lửa nhấp nháy lệch pha. Xem
+[cấu hình ánh sáng](docs/LIGHTING.md) và ảnh runtime trong tài liệu.
 Các căn nhà/quầy chợ hiện là cảnh quan có va chạm, chưa có nội thất hay mua bán.
 
 Lối vào đền nối liền với đại sảnh, có sàn đá, trụ cổng, cửa vòm, mộ đá và chậu lửa

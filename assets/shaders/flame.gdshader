@@ -22,6 +22,6 @@ void fragment() {
 	vec3 color = mix(vec3(0.85, 0.08, 0.01), vec3(1.0, 0.48, 0.035), smoothstep(0.05, 0.55, heat));
 	color = mix(color, vec3(1.0, 0.92, 0.6), smoothstep(0.55, 0.98, heat));
 	ALBEDO = color;
-	EMISSION = color * 0.25;
+	EMISSION = color * 2.2;
 	ALPHA = body * fade * 0.95;
 }

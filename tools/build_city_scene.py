@@ -88,6 +88,7 @@ def bridge(name, x, z):
 external("Script", "scripts/city.gd", "city")
 external("Script", "scripts/city_lighting.gd", "lighting")
 external("PackedScene", "scenes/player.tscn", "player")
+external("PackedScene", "scenes/brazier.tscn", "brazier")
 external("Material", "assets/materials/city_paving.tres", "paving_material")
 external("Material", "assets/materials/terraced/stone.tres", "stone_material")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
@@ -124,15 +125,15 @@ fog_depth_begin = 45.0
 fog_depth_end = 110.0
 fog_light_color = Color(0.32, 0.42, 0.62, 1)
 glow_enabled = true
-glow_intensity = 0.42
-glow_strength = 0.58
-glow_bloom = 0.08
-glow_blend_mode = 0
-glow_hdr_threshold = 0.82
-glow_map_strength = 0.24
+glow_intensity = 0.7
+glow_bloom = 0.0
+glow_hdr_threshold = 0.9
+ssao_enabled = true
+ssao_radius = 0.65
+ssao_intensity = 1.25
 adjustment_enabled = true
-adjustment_contrast = 1.08
-adjustment_saturation = 0.92
+adjustment_contrast = 1.16
+adjustment_saturation = 0.94
 tonemap_exposure = 0.85''')
 resource("SphereShape3D", "gate_range", 'radius = 2.3\n')
 resource("StyleBoxFlat", "panel", '''bg_color = Color(0.025, 0.04, 0.05, 0.87)
@@ -146,7 +147,7 @@ border_color = Color(0.76, 0.61, 0.35, 1)''')
 node("City", "Node3D", None, 'script = ExtResource("city")\n')
 node("Lighting", "Node3D", ".", 'script = ExtResource("lighting")\n')
 node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResource("environment")\n')
-node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.73, 0.46, 1)\nlight_energy = 1.2\nshadow_enabled = true\nshadow_opacity = 0.86\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
+node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.73, 0.46, 1)\nlight_energy = 1.2\nshadow_enabled = true\nshadow_opacity = 0.95\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
 node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-35, -35, 0)\n')
 node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 24)\ncurrent = true\nfov = 44.0\nfar = 160.0\n')
@@ -202,6 +203,8 @@ for x in [-8.8, -5.2, 5.2, 8.8]:
     model("CourtTree" + str(x), "cypress", x, -18.0, collision=(1.2, 2, 1.2), y=court_height)
 for x in [-3.8, 3.8]:
     model("CourtFlowers" + str(x), "stone_planter", x, -16.4, collision=(1.5, 0.5, 1.5), y=court_height)
+for x in [-3.9, 3.9]:
+    node("CourtFire" + str(x), None, ".", f'position = Vector3({x}, {court_height}, -19.4)\n', "brazier")
 node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
 
@@ -213,6 +216,9 @@ for side, x, rotation in [("West", -15, 90), ("East", 15, -90)]:
             house_z = 6.0 if index == 2 else (24.5 if x < 0 else 25.5)
             model(side + "House" + str(index), "canal_townhouse", house_x,
                   house_z, 0, (5.2, 5.4, 4.4))
+            node("WindowLight", "OmniLight3D", side + "House" + str(index),
+                 'position = Vector3(1.45, 3.3, 2.4)\nlight_color = Color(1, 0.48, 0.16, 1)\nlight_energy = 0.0\nomni_range = 4.0\nomni_attenuation = 1.5\n')
+            nodes[-1] = nodes[-1].replace('type="OmniLight3D"', 'type="OmniLight3D" groups=["city_window_lights"]')
         else:
             model(side + "House" + str(index), kind, x, z, rotation, (5.2, 4, 4.4))
         box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2", collision=True)
@@ -228,10 +234,11 @@ for index, (x, z) in enumerate([(-27, -27), (27, -27), (-27, 27), (27, 27)]):
     model("Palm" + str(index), "coconut_palm", x, z, rotation=index * 71, collision=(1.2, 5.2, 1.2))
 for index, (x, z) in enumerate([(-4, -1), (4, -1), (-5.5, -8), (5.5, -8), (-5.5, 9.2), (5.5, 9.2)]):
     model("Flowers" + str(index), "stone_planter", x, z, collision=(1.5, 0.5, 1.5))
-for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-5, -9), (5, -9), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (22, 8), (-22, 20), (22, 20)]):
-    lamp_y = court_height if z <= -15.6 and abs(x) < 11 else 0
+for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-5, -9), (5, -9), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (22, 8), (-22, 20), (22, 20), (-2.75, 14), (2.75, 14)]):
+    lamp_y = 1.09 if z == 14 else (court_height if z <= -15.6 and abs(x) < 11 else 0)
     model("Lamp" + str(index), "ornate_lamp", x, z, collision=(0.65, 2.8, 0.65), y=lamp_y)
-    node("Light", "OmniLight3D", "Lamp" + str(index), 'position = Vector3(0.48, 2.9, 0)\nlight_color = Color(1, 0.62, 0.28, 1)\nlight_energy = 0.0\nomni_range = 6.5\n')
+    # Emit below the opaque lantern housing so it does not occlude its own shadow light.
+    node("Light", "OmniLight3D", "Lamp" + str(index), 'position = Vector3(0.48, 2.55, 0)\nlight_color = Color(1, 0.53, 0.2, 1)\nlight_energy = 0.0\nomni_range = 5.8\nomni_attenuation = 1.25\nshadow_enabled = true\nshadow_opacity = 0.88\nshadow_normal_bias = 0.6\nomni_shadow_mode = 1\ndistance_fade_enabled = true\ndistance_fade_begin = 34.0\ndistance_fade_length = 10.0\ndistance_fade_shadow = 26.0\n')
     nodes[-1] = nodes[-1].replace('type="OmniLight3D"', 'type="OmniLight3D" groups=["city_lamps"]')
 
 node("Player", None, ".", 'position = Vector3(0, 0.05, 7)\ncamera = NodePath("../CameraRig/Camera3D")\n', "player")
