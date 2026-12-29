@@ -2,7 +2,7 @@ extends Node
 
 @export_range(60.0, 3600.0, 30.0) var cycle_seconds: float = 480.0
 
-var hour: float = 20.0
+var hour: float = 18.0
 var paused: bool = false
 
 

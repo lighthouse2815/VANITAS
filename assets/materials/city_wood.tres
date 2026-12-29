@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/hd2d_surface.gdshader" id="1_shader"]
+
+[sub_resource type="FastNoiseLite" id="wood_noise"]
+seed = 2818
+frequency = 0.09
+fractal_octaves = 2
+
+[sub_resource type="Gradient" id="wood_colors"]
+colors = PackedColorArray(0.075, 0.045, 0.035, 1, 0.29, 0.16, 0.085, 1)
+
+[sub_resource type="NoiseTexture2D" id="wood_texture"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("wood_noise")
+color_ramp = SubResource("wood_colors")
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/albedo_texture = SubResource("wood_texture")
+shader_parameter/albedo_tint = Color(1, 0.88, 0.72, 1)
+shader_parameter/texture_scale = 0.85
+shader_parameter/pixels_per_tile = 32.0
+shader_parameter/color_levels = 7.0
+shader_parameter/roughness = 0.68
+shader_parameter/specular_strength = 0.1
+shader_parameter/pattern_mode = 2

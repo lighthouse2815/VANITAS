@@ -66,13 +66,14 @@ external("PackedScene", "scenes/player.tscn", "player")
 external("Material", "assets/materials/city_paving.tres", "paving_material")
 external("Material", "assets/materials/city_stone.tres", "stone_material")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
+external("Shader", "assets/shaders/hd2d_surface.gdshader", "hd2d_shader")
 for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "coconut_palm", "street_lamp", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
 
 resource("FastNoiseLite", "grass_noise", 'seed = 2815\nfrequency = 0.035\nfractal_octaves = 2\n')
 resource("Gradient", "grass_colors", 'colors = PackedColorArray(0.14, 0.2, 0.075, 1, 0.25, 0.31, 0.12, 1)\n')
 resource("NoiseTexture2D", "grass_texture", 'width = 256\nheight = 256\nseamless = true\nnoise = SubResource("grass_noise")\ncolor_ramp = SubResource("grass_colors")\n')
-resource("StandardMaterial3D", "grass", 'albedo_texture = SubResource("grass_texture")\nroughness = 1.0\nuv1_scale = Vector3(0.1, 0.1, 0.1)\nuv1_triplanar = true\nuv1_world_triplanar = true\n')
+resource("ShaderMaterial", "grass", 'shader = ExtResource("hd2d_shader")\nshader_parameter/albedo_texture = SubResource("grass_texture")\nshader_parameter/albedo_tint = Color(0.82, 0.92, 0.72, 1)\nshader_parameter/texture_scale = 0.52\nshader_parameter/pixels_per_tile = 36.0\nshader_parameter/color_levels = 8.0\nshader_parameter/roughness = 0.86\nshader_parameter/specular_strength = 0.06\nshader_parameter/pattern_mode = 3\n')
 resource("CylinderMesh", "baluster", 'top_radius = 0.08\nbottom_radius = 0.12\nheight = 0.68\nradial_segments = 8\nmaterial = ExtResource("stone_material")\n')
 resource("TorusMesh", "plaza_border", 'inner_radius = 3.15\nouter_radius = 3.28\nrings = 64\nring_segments = 8\nmaterial = ExtResource("stone_material")\n')
 resource("ShaderMaterial", "water", 'shader = ExtResource("water_shader")\n')
@@ -88,7 +89,7 @@ resource("Sky", "sky", 'sky_material = SubResource("sky_material")\n')
 resource("Environment", "environment", '''background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 2
-ambient_light_energy = 0.55
+ambient_light_energy = 0.48
 tonemap_mode = 2
 reflected_light_source = 1
 fog_enabled = true
@@ -102,6 +103,7 @@ glow_strength = 0.58
 glow_bloom = 0.08
 glow_blend_mode = 0
 glow_hdr_threshold = 0.82
+glow_map_strength = 0.24
 adjustment_enabled = true
 adjustment_contrast = 1.08
 adjustment_saturation = 0.92''')
@@ -117,7 +119,7 @@ border_color = Color(0.76, 0.61, 0.35, 1)''')
 node("City", "Node3D", None, 'script = ExtResource("city")\n')
 node("Lighting", "Node3D", ".", 'script = ExtResource("lighting")\n')
 node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResource("environment")\n')
-node("Sun", "DirectionalLight3D", "Lighting", 'shadow_enabled = true\nshadow_opacity = 0.78\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
+node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.73, 0.46, 1)\nlight_energy = 1.2\nshadow_enabled = true\nshadow_opacity = 0.86\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
 node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-40, 0, 0)\n')
 node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 24)\ncurrent = true\nfov = 44.0\nfar = 160.0\n')
