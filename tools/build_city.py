@@ -163,6 +163,27 @@ def branch_between(name, p0, p1, r1, r2, mat, segments=8):
     return obj
 
 
+def leaf_blade(name, start, direction, length, width, mat, droop=0.0):
+    dx, dy, dz = direction
+    magnitude = max(1e-5, hypot(hypot(dx, dy), dz))
+    dx, dy, dz = dx / magnitude, dy / magnitude, dz / magnitude
+    side = (-dy, dx, 0.0)
+    side_mag = max(1e-5, hypot(side[0], side[1]))
+    side = (side[0] / side_mag, side[1] / side_mag, 0.0)
+    sx, sy, sz = start
+    points = [
+        (sx, sy, sz),
+        (sx + dx * length * 0.48 + side[0] * width * 0.55,
+         sy + dy * length * 0.48 + side[1] * width * 0.55,
+         sz + dz * length * 0.48 - droop * length * 0.12),
+        (sx + dx * length * 0.48 - side[0] * width * 0.55,
+         sy + dy * length * 0.48 - side[1] * width * 0.55,
+         sz + dz * length * 0.48 - droop * length * 0.12),
+        (sx + dx * length, sy + dy * length, sz + dz * length - droop * length),
+    ]
+    return geometry(name, points, [(0, 1, 3), (0, 3, 2)], mat)
+
+
 def brace_xz(name, p0, p1, y, thickness, depth, mat):
     dx, dz = p1[0] - p0[0], p1[1] - p0[1]
     length = hypot(dx, dz)
@@ -859,7 +880,52 @@ broadleaf_clusters = [
 ]
 for idx, (loc, scale, mat, phase) in enumerate(broadleaf_clusters):
     foliage_puff(f"Crown puff {idx}", loc, scale, mat, phase=phase, subdivisions=2, jitter=0.16, taper=0.05)
+for cluster, (cx, cy, cz, radius, mat) in enumerate([
+    (-0.95, -0.72, 3.55, 0.38, leaves_dark),
+    (0.78, -0.92, 3.72, 0.40, leaves),
+    (-0.62, -0.88, 4.2, 0.36, leaves),
+    (0.62, -0.78, 4.45, 0.36, leaves_light),
+    (0.0, -0.76, 4.82, 0.30, leaves_light),
+]):
+    for leaf_index in range(11):
+        angle = leaf_index * 2.399 + cluster * 0.63
+        radial = radius * (0.42 + 0.5 * ((leaf_index % 4) / 3.0))
+        start = (cx + cos(angle) * radial, cy + sin(angle) * radial * 0.42, cz + (leaf_index % 3 - 1) * 0.1)
+        direction = (cos(angle) * 0.75, sin(angle) * 0.45, (leaf_index % 3 - 0.35) * 0.42)
+        leaf_blade(f"Broadleaf leaf {cluster}-{leaf_index}", start, direction, 0.34 + (leaf_index % 3) * 0.06, 0.095, mat, droop=0.08)
 save_asset("broadleaf_tree")
+
+new_scene("coconut_palm")
+cylinder("Palm root base", (0, 0, 0.08), 0.34, 0.16, soil, 12)
+for ring, z in enumerate([0.55, 1.05, 1.55, 2.05, 2.55, 3.05, 3.55]):
+    cylinder(f"Trunk growth ring {ring}", (0, 0, z), 0.19 - ring * 0.012, 0.075, limestone_trim, 12)
+branch_between("Curved palm trunk lower", (0, 0, 0.12), (0.06, 0.0, 2.7), 0.24, 0.17, wood, segments=12)
+branch_between("Curved palm trunk crown", (0.06, 0, 2.7), (0.43, 0.02, 4.15), 0.17, 0.115, wood, segments=12)
+for frond in range(11):
+    angle = frond * 2.0 * pi / 11.0
+    horizontal = 1.0 + 0.16 * (frond % 3)
+    direction = (cos(angle) * horizontal, sin(angle) * horizontal, 0.2 + 0.16 * (frond % 4))
+    start = (0.43, 0.02, 4.12 + 0.035 * (frond % 2))
+    length = 2.05 + 0.18 * (frond % 3)
+    branch_between(f"Palm frond rib {frond}", start, (start[0] + direction[0] * length, start[1] + direction[1] * length, start[2] + direction[2] * length * 0.52), 0.055, 0.018, leaves_light if frond % 3 == 0 else leaves, segments=7)
+    dx, dy = direction[0], direction[1]
+    magnitude = hypot(dx, dy)
+    dx, dy = dx / magnitude, dy / magnitude
+    side = (-dy, dx)
+    for leaflet in range(13):
+        t = 0.22 + leaflet * 0.057
+        center = (start[0] + dx * length * t, start[1] + dy * length * t, start[2] + direction[2] * length * t * 0.52)
+        fan = (0.35 + 0.38 * sin(pi * t)) * (1 if leaflet % 2 == 0 else -1)
+        for edge in (-1, 1):
+            leaf_direction = (dx * 0.32 + side[0] * fan * edge, dy * 0.32 + side[1] * fan * edge, -0.52 - 0.25 * abs(edge))
+            leaf_blade(f"Palm leaflet {frond}-{leaflet}-{edge}", center, leaf_direction, 0.52, 0.09, leaves_light if (frond + leaflet) % 5 == 0 else leaves, droop=0.22)
+for nut in range(3):
+    angle = nut * 2.0 * pi / 3.0
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.16, location=(0.4 + cos(angle) * 0.2, sin(angle) * 0.2, 4.02))
+    bpy.context.object.name = "Coconut"
+    bpy.context.object.scale = (1.0, 0.86, 1.15)
+    bpy.context.object.data.materials.append(wood)
+save_asset("coconut_palm")
 
 new_scene("stone_planter")
 # Carved ~1.5m square, 0.5m tall warm limestone planter

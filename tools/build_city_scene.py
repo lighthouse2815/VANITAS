@@ -66,7 +66,7 @@ external("PackedScene", "scenes/player.tscn", "player")
 external("Material", "assets/materials/city_paving.tres", "paving_material")
 external("Material", "assets/materials/city_stone.tres", "stone_material")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
-for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "street_lamp", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
+for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "coconut_palm", "street_lamp", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
 
 resource("FastNoiseLite", "grass_noise", 'seed = 2815\nfrequency = 0.035\nfractal_octaves = 2\n')
@@ -197,6 +197,8 @@ for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-8, 22), 
     model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2))
 for index, (x, z) in enumerate([(-11, -5), (11, -5), (-10, 8), (10, 8), (-23, -23), (23, -23)]):
     model("Broadleaf" + str(index), "broadleaf_tree", x, z, collision=(0.8, 2, 0.8))
+for index, (x, z) in enumerate([(-27, -27), (27, -27), (-27, 27), (27, 27)]):
+    model("Palm" + str(index), "coconut_palm", x, z, rotation=index * 71, collision=(1.2, 5.2, 1.2))
 for index, (x, z) in enumerate([(-4, -1), (4, -1), (-5.5, -8), (5.5, -8), (-8, 7), (8, 7)]):
     model("Flowers" + str(index), "stone_planter", x, z, collision=(1.5, 0.5, 1.5))
 for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-5, -9), (5, -9), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (22, 8), (-22, 20), (22, 20)]):

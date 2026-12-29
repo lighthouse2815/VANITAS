@@ -1,4 +1,4 @@
-[gd_scene load_steps=102 format=3]
+[gd_scene load_steps=107 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/city/market_stall.glb" id="market_stall"]
 
 [ext_resource type="PackedScene" path="res://assets/models/city/cypress.glb" id="cypress"]
+
+[ext_resource type="PackedScene" path="res://assets/models/city/coconut_palm.glb" id="coconut_palm"]
 
 [ext_resource type="PackedScene" path="res://assets/models/city/street_lamp.glb" id="street_lamp"]
 
@@ -343,6 +345,22 @@ size = Vector3(0.8, 2, 0.8)
 
 [sub_resource type="BoxShape3D" id="Broadleaf5_shape"]
 size = Vector3(0.8, 2, 0.8)
+
+
+[sub_resource type="BoxShape3D" id="Palm0_shape"]
+size = Vector3(1.2, 5.2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Palm1_shape"]
+size = Vector3(1.2, 5.2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Palm2_shape"]
+size = Vector3(1.2, 5.2, 1.2)
+
+
+[sub_resource type="BoxShape3D" id="Palm3_shape"]
+size = Vector3(1.2, 5.2, 1.2)
 
 
 [sub_resource type="BoxShape3D" id="Flowers0_shape"]
@@ -2563,6 +2581,70 @@ rotation_degrees = Vector3(0, 0, 0)
 [node name="Shape" type="CollisionShape3D" parent="Broadleaf5/Body"]
 position = Vector3(0, 1.0, 0)
 shape = SubResource("Broadleaf5_shape")
+
+
+[node name="Palm0" type="Node3D" parent="."]
+position = Vector3(-27, 0, -27)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Palm0" instance=ExtResource("coconut_palm")]
+
+
+[node name="Body" type="StaticBody3D" parent="Palm0"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Palm0/Body"]
+position = Vector3(0, 2.6, 0)
+shape = SubResource("Palm0_shape")
+
+
+[node name="Palm1" type="Node3D" parent="."]
+position = Vector3(27, 0, -27)
+rotation_degrees = Vector3(0, 71, 0)
+
+
+[node name="Model" parent="Palm1" instance=ExtResource("coconut_palm")]
+
+
+[node name="Body" type="StaticBody3D" parent="Palm1"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Palm1/Body"]
+position = Vector3(0, 2.6, 0)
+shape = SubResource("Palm1_shape")
+
+
+[node name="Palm2" type="Node3D" parent="."]
+position = Vector3(-27, 0, 27)
+rotation_degrees = Vector3(0, 142, 0)
+
+
+[node name="Model" parent="Palm2" instance=ExtResource("coconut_palm")]
+
+
+[node name="Body" type="StaticBody3D" parent="Palm2"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Palm2/Body"]
+position = Vector3(0, 2.6, 0)
+shape = SubResource("Palm2_shape")
+
+
+[node name="Palm3" type="Node3D" parent="."]
+position = Vector3(27, 0, 27)
+rotation_degrees = Vector3(0, 213, 0)
+
+
+[node name="Model" parent="Palm3" instance=ExtResource("coconut_palm")]
+
+
+[node name="Body" type="StaticBody3D" parent="Palm3"]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Palm3/Body"]
+position = Vector3(0, 2.6, 0)
+shape = SubResource("Palm3_shape")
 
 
 [node name="Flowers0" type="Node3D" parent="."]
