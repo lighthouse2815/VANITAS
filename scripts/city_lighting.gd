@@ -4,12 +4,51 @@ const SHADOWED_LAMP_COUNT := 4
 
 var windows: StandardMaterial3D = preload("res://assets/materials/city_windows.tres")
 var lanterns: StandardMaterial3D = preload("res://assets/materials/city_lantern.tres")
+var style_mode: int = 0 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 @onready var sun: DirectionalLight3D = $Sun
 @onready var moon: DirectionalLight3D = $Moon
 @onready var environment: Environment = $WorldEnvironment.environment
 @onready var sky_material: ProceduralSkyMaterial = environment.sky.sky_material
 @onready var player: Node3D = $"../Player"
+@onready var post_rect: ColorRect = get_node_or_null("../HD2DPostLayer/PostRect")
+
+
+func _ready() -> void:
+	_apply_style_mode()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is not InputEventKey or not event.pressed or event.echo:
+		return
+	if event.physical_keycode == KEY_V:
+		style_mode = (style_mode + 1) % 3
+		_apply_style_mode()
+		get_viewport().set_input_as_handled()
+
+
+func _apply_style_mode() -> void:
+	if post_rect == null or post_rect.material is not ShaderMaterial:
+		return
+	var mat := post_rect.material as ShaderMaterial
+	if style_mode == 2:
+		mat.set_shader_parameter("enabled", false)
+		sun.shadow_opacity = 0.95
+		sun.shadow_blur = 1.0
+	else:
+		mat.set_shader_parameter("enabled", true)
+		mat.set_shader_parameter("blur_strength", 1.0)
+		mat.set_shader_parameter("vignette_strength", 0.28)
+		sun.shadow_opacity = 0.68
+		sun.shadow_blur = 1.8
+		if style_mode == 0:
+			mat.set_shader_parameter("pixel_size", 2.0)
+			mat.set_shader_parameter("color_levels", 28.0)
+			mat.set_shader_parameter("dither_strength", 0.022)
+		else:
+			mat.set_shader_parameter("pixel_size", 1.0)
+			mat.set_shader_parameter("color_levels", 0.0)
+			mat.set_shader_parameter("dither_strength", 0.015)
 
 
 func _process(_delta: float) -> void:
@@ -17,21 +56,30 @@ func _process(_delta: float) -> void:
 	var elevation := sin(angle)
 	var daylight := smoothstep(-0.12, 0.25, elevation)
 	var high_sun := smoothstep(0.1, 0.75, elevation)
+	var post_active := style_mode != 2
 	sun.rotation = Vector3(-angle, -0.55, 0.0)
-	sun.light_energy = daylight * lerpf(0.9, 1.15, high_sun)
-	sun.light_color = Color(1.0, 0.52, 0.24).lerp(Color(1.0, 0.85, 0.67), high_sun)
+	sun.light_energy = daylight * (lerpf(0.76, 0.90, high_sun) if post_active else lerpf(0.9, 1.15, high_sun))
+	sun.light_color = Color(1.0, 0.50, 0.24).lerp(Color(1.0, 0.80, 0.58), high_sun)
 	sun.visible = elevation > -0.1
 	moon.rotation = Vector3(-angle - PI, -0.55, 0.0)
 	moon.light_energy = (1.0 - daylight) * 0.085
 	moon.visible = daylight < 1.0
-	environment.ambient_light_color = Color(0.28, 0.35, 0.55).lerp(Color(0.58, 0.68, 0.83), daylight)
-	environment.ambient_light_energy = lerpf(0.045, 0.22, daylight)
-	environment.tonemap_exposure = lerpf(0.82, 0.92, daylight)
+	environment.ambient_light_color = Color(0.26, 0.34, 0.56).lerp(
+		Color(0.50, 0.56, 0.78) if post_active else Color(0.58, 0.68, 0.83), daylight
+	)
+	environment.ambient_light_energy = lerpf(0.055, 0.36 if post_active else 0.22, daylight)
+	environment.tonemap_exposure = lerpf(0.84, 0.85 if post_active else 0.92, daylight)
+	environment.glow_bloom = lerpf(0.10, 0.05, daylight) if post_active else 0.0
+	environment.glow_hdr_threshold = lerpf(0.85, 1.05, daylight) if post_active else 0.9
 	var horizon := Color(0.7, 0.34, 0.18).lerp(Color(0.68, 0.79, 0.87), high_sun)
 	sky_material.sky_top_color = Color(0.004, 0.009, 0.025).lerp(Color(0.25, 0.47, 0.7), daylight)
 	sky_material.sky_horizon_color = Color(0.012, 0.02, 0.045).lerp(horizon, daylight)
 	sky_material.ground_horizon_color = sky_material.sky_horizon_color
 	environment.fog_light_color = sky_material.sky_horizon_color
+	if post_active and post_rect != null and post_rect.material is ShaderMaterial:
+		var mat := post_rect.material as ShaderMaterial
+		mat.set_shader_parameter("bloom_strength", lerpf(0.22, 0.14, daylight))
+		mat.set_shader_parameter("split_tone_amount", lerpf(0.28, 1.0, daylight))
 	var night := 1.0 - smoothstep(-0.04, 0.18, elevation)
 	windows.emission_energy_multiplier = night * 1.8
 	windows.albedo_color = Color(0.22, 0.32, 0.4).lerp(Color(1.0, 0.57, 0.2), night)

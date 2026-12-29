@@ -1,7 +1,7 @@
 extends Camera3D
 
-@export_range(15.0, 60.0, 1.0) var closest_fov: float = 22.0
-@export_range(20.0, 80.0, 1.0) var widest_fov: float = 48.0
+@export_range(12.0, 60.0, 1.0) var closest_fov: float = 16.0
+@export_range(20.0, 80.0, 1.0) var widest_fov: float = 38.0
 
 
 func _unhandled_input(event: InputEvent) -> void:

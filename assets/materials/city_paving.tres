@@ -14,4 +14,4 @@ normal_scale = 0.18
 uv1_triplanar = true
 uv1_world_triplanar = true
 uv1_scale = Vector3(0.25, 0.25, 0.25)
-texture_filter = 2
+texture_filter = 0

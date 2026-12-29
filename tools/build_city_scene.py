@@ -94,6 +94,7 @@ external("Material", "assets/materials/city_paving.tres", "paving_material")
 external("Material", "assets/materials/terraced/stone.tres", "stone_material")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
 external("Shader", "assets/shaders/hd2d_surface.gdshader", "hd2d_shader")
+external("Shader", "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
 for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "coconut_palm", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
 for asset in ["canal_townhouse", "canal_bridge", "terrace_stairs", "ornate_lamp", "terrace_rail"]:
@@ -122,13 +123,13 @@ tonemap_mode = 2
 reflected_light_source = 1
 fog_enabled = true
 fog_mode = 1
-fog_depth_begin = 45.0
-fog_depth_end = 110.0
+fog_depth_begin = 38.0
+fog_depth_end = 96.0
 fog_light_color = Color(0.32, 0.42, 0.62, 1)
 glow_enabled = true
-glow_intensity = 0.7
-glow_bloom = 0.0
-glow_hdr_threshold = 0.9
+glow_intensity = 0.55
+glow_bloom = 0.05
+glow_hdr_threshold = 1.05
 ssao_enabled = true
 ssao_radius = 0.65
 ssao_intensity = 1.25
@@ -136,6 +137,7 @@ adjustment_enabled = true
 adjustment_contrast = 1.16
 adjustment_saturation = 0.94
 tonemap_exposure = 0.85''')
+resource("ShaderMaterial", "hd2d_post", 'shader = ExtResource("hd2d_post_shader")\n')
 resource("SphereShape3D", "gate_range", 'radius = 2.3\n')
 resource("StyleBoxFlat", "panel", '''bg_color = Color(0.025, 0.04, 0.05, 0.87)
 content_margin_left = 18.0
@@ -148,10 +150,10 @@ border_color = Color(0.76, 0.61, 0.35, 1)''')
 node("City", "Node3D", None, 'script = ExtResource("city")\n')
 node("Lighting", "Node3D", ".", 'script = ExtResource("lighting")\n')
 node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResource("environment")\n')
-node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.73, 0.46, 1)\nlight_energy = 1.2\nshadow_enabled = true\nshadow_opacity = 0.95\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
+node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.78, 0.52, 1)\nlight_energy = 0.86\nshadow_enabled = true\nshadow_opacity = 0.68\nshadow_blur = 1.8\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
 node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-35, -35, 0)\n')
-node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 24)\ncurrent = true\nfov = 30.0\nfar = 160.0\nscript = ExtResource("game_camera")\n')
+node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 32.5)\ncurrent = true\nfov = 22.0\nfar = 160.0\nscript = ExtResource("game_camera")\n')
 
 box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", collision=True)
 box("SouthGround", "0, -0.3, 27.25", "76, 0.6, 21.5", collision=True)
@@ -244,7 +246,9 @@ for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-5, -9), (5, -9), (-8, -16
 
 node("Player", None, ".", 'position = Vector3(0, 0.05, 7)\ncamera = NodePath("../CameraRig/Camera3D")\n', "player")
 nodes[-1] = nodes[-1].replace('parent="." instance=', 'parent="." node_paths=PackedStringArray("camera") instance=')
-node("Interface", "CanvasLayer")
+node("HD2DPostLayer", "CanvasLayer", ".", 'layer = 1\n')
+node("PostRect", "ColorRect", "HD2DPostLayer", 'anchors_preset = 15\nanchor_right = 1.0\nanchor_bottom = 1.0\ngrow_horizontal = 2\ngrow_vertical = 2\nmouse_filter = 2\nmaterial = SubResource("hd2d_post")\n')
+node("Interface", "CanvasLayer", ".", 'layer = 5\n')
 node("HUD", "Control", "Interface", 'layout_mode = 3\nanchors_preset = 15\nanchor_right = 1.0\nanchor_bottom = 1.0\ngrow_horizontal = 2\ngrow_vertical = 2\nmouse_filter = 2\n')
 node("TitlePanel", "PanelContainer", "Interface/HUD", 'offset_left = 28.0\noffset_top = 24.0\noffset_right = 340.0\nmouse_filter = 2\ntheme_override_styles/panel = SubResource("panel")\n')
 node("Labels", "VBoxContainer", "Interface/HUD/TitlePanel", 'layout_mode = 2\nmouse_filter = 2\n')
@@ -252,8 +256,8 @@ node("Title", "Label", "Interface/HUD/TitlePanel/Labels", 'layout_mode = 2\nthem
 node("Subtitle", "Label", "Interface/HUD/TitlePanel/Labels", 'layout_mode = 2\ntheme_override_colors/font_color = Color(0.87, 0.77, 0.56, 1)\ntext = "Thành phố Bình Minh · Quảng trường"\n')
 for name, top, text, size in [("Clock", 30, "16:00 · Ngày / đêm", 22), ("RollStatus", 64, "Ctrl · Lăn né sẵn sàng", 15)]:
     node(name, "Label", "Interface/HUD", f'anchor_left = 1.0\nanchor_right = 1.0\noffset_left = -330.0\noffset_right = -28.0\noffset_top = {top}.0\noffset_bottom = {top + 30}.0\nmouse_filter = 2\ntheme_override_colors/font_color = Color(0.95, 0.85, 0.64, 1)\ntheme_override_colors/font_shadow_color = Color(0, 0, 0, 1)\ntheme_override_constants/shadow_offset_y = 2\ntheme_override_font_sizes/font_size = {size}\ntext = "{text}"\nhorizontal_alignment = 2\n')
-node("Controls", "PanelContainer", "Interface/HUD", 'anchor_left = 0.5\nanchor_top = 1.0\nanchor_right = 0.5\nanchor_bottom = 1.0\noffset_left = -365.0\noffset_top = -92.0\noffset_right = 365.0\noffset_bottom = -24.0\nmouse_filter = 2\ntheme_override_styles/panel = SubResource("panel")\n')
-node("Hint", "Label", "Interface/HUD/Controls", 'layout_mode = 2\ntext = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn · Chuột trái: chém\\nLăn chuột: zoom · E: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"\nhorizontal_alignment = 1\n')
+node("Controls", "PanelContainer", "Interface/HUD", 'anchor_left = 0.5\nanchor_top = 1.0\nanchor_right = 0.5\nanchor_bottom = 1.0\noffset_left = -410.0\noffset_top = -92.0\noffset_right = 410.0\noffset_bottom = -24.0\nmouse_filter = 2\ntheme_override_styles/panel = SubResource("panel")\n')
+node("Hint", "Label", "Interface/HUD/Controls", 'layout_mode = 2\ntext = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn · Chuột trái: chém\\nLăn chuột: zoom · E: vào đền · N: đổi buổi · P: dừng giờ · V: đổi kiểu HD-2D · R: về quảng trường · Esc: thoát"\nhorizontal_alignment = 1\n')
 node("GateHint", "Label", "Interface/HUD", 'visible = false\nanchor_left = 0.5\nanchor_right = 0.5\nanchor_top = 1.0\nanchor_bottom = 1.0\noffset_left = -300.0\noffset_right = 300.0\noffset_top = -138.0\noffset_bottom = -102.0\ntheme_override_font_sizes/font_size = 20\ntheme_override_colors/font_color = Color(1, 0.83, 0.48, 1)\ntext = "E · Vào Đền Tro"\nhorizontal_alignment = 1\nmouse_filter = 2\n')
 
 body = "\n".join(resources) + "\n" + "\n".join(nodes)

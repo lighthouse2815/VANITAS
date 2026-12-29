@@ -17,7 +17,7 @@ corner_radius_bottom_left = 4
 corner_radius_bottom_right = 4
 
 [node name="HealthHUD" type="CanvasLayer"]
-layer = 2
+layer = 5
 script = ExtResource("hud")
 
 [node name="Health" type="Control" parent="."]

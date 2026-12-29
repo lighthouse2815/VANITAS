@@ -40,6 +40,7 @@ godot --path .
   khơi lại đài lửa khi đứng gần đài.
 - **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm.
+- **V:** đổi kiểu hiển thị toàn cảnh thành phố (HD-2D Pixel 2× → HD-2D Diorama nét HD → tắt hậu kỳ).
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 
