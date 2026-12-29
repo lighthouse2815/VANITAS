@@ -116,6 +116,16 @@ Gõ tin nhắn rồi Enter để gửi. Tab chọn **Cả hai**, **Codex** hoặ
 Gõ **`/work`** để giao việc thực hiện; **`/chat`** để chỉ trao đổi và **`/mode`**
 để xem chế độ. Chế độ ban đầu là chat; có thể mở thẳng bằng
 `python3 tools/agent_terminal.py --work`, rồi gửi công việc trong ô chat.
+Có thể bật chế độ và gửi ngay trên cùng một dòng, ví dụ:
+
+```text
+/work Codex sửa AI quỷ bằng asset hiện có; Gemini chuẩn bị bản nháp animation.
+/chat Rà lại phương án trước khi sửa tiếp.
+```
+
+`/work` hoặc `/chat` đứng riêng chỉ đổi chế độ. Khi kèm nội dung, phần nội dung
+được gửi tới AI đang chọn bằng Tab sau khi đổi chế độ; không còn bị hiểu là
+tin chat chứa chữ `/work`.
 
 Trong `/work`, Codex sửa phần code (`scripts/`, `scenes/`, `tools/`, `docs/`,
 README và cấu hình Godot); Gemini ghi nguồn, bản xem trước hoặc mô tả asset

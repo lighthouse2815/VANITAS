@@ -590,14 +590,20 @@ def screen(window, room):
                 room.stop()
             elif message == "/stop":
                 room.stop()
-            elif message in {"/work", "/chat", "/mode"}:
-                if message != "/mode":
-                    room.mode = message[1:]
+            elif message and message.split(maxsplit=1)[0] in {"/work", "/chat", "/mode"}:
+                parts = message.split(maxsplit=1)
+                if parts[0] == "/mode" and len(parts) > 1:
+                    room.emit("Phòng", "LƯU Ý", "Gõ /mode để xem chế độ; /work nội dung để giao việc.")
+                    continue
+                if parts[0] != "/mode":
+                    room.mode = parts[0][1:]
                 if room.mode == "work":
                     detail = "LÀM VIỆC: Codex sửa code; Gemini chỉ ghi art_source/proposals/ và chờ duyệt. Vòng đầu thực hiện, các vòng sau review. Tối đa 600 giây mỗi lượt làm việc. Sau khi xong, đưa diff về điều phối viên để kiểm tra, commit/push code riêng."
                 else:
                     detail = "CHAT: hai AI chỉ đọc/thảo luận, không sửa file; tối đa 180 giây mỗi lượt."
                 room.emit("Phòng", "CHẾ ĐỘ", detail + " Chế độ giữ theo lúc gửi, không đổi tác vụ đã xếp hàng. Ctrl+C dừng tiến trình, không hoàn tác file đã ghi.")
+                if len(parts) > 1:
+                    room.submit(parts[1], TARGETS[target])
             elif message == "/tools":
                 show_tools = not show_tools
             elif message.split(" ", 1)[0] == "/rounds":
@@ -611,7 +617,7 @@ def screen(window, room):
             elif message.split(" ", 1)[0] in {"/models", "/model", "/effort"}:
                 room.configure(message)
             elif message == "/help":
-                room.emit("Phòng", "HƯỚNG DẪN", "Gõ tin rồi Enter; Tab chọn AI. /work bật sửa code và tạo proposal asset; /chat chỉ đọc/thảo luận; /mode xem chế độ. /rounds 1–3 đặt số vòng. Cuộn chuột/PgUp/PgDn xem lịch sử; End về tin mới; F2 xem tool. /model, /models, /effort đổi cấu hình. Ctrl+C dừng nhưng không hoàn tác file; /quit thoát. Nhật ký: " + str(room.log))
+                room.emit("Phòng", "HƯỚNG DẪN", "Gõ tin rồi Enter; Tab chọn AI. /work nội dung: bật làm việc và giao việc ngay; /work đứng riêng chỉ đổi chế độ. /chat nội dung: thảo luận; /mode xem chế độ. /rounds 1–3 đặt số vòng. Cuộn chuột/PgUp/PgDn xem lịch sử; End về tin mới; F2 xem tool. /model, /models, /effort đổi cấu hình. Ctrl+C dừng nhưng không hoàn tác file; /quit thoát. Nhật ký: " + str(room.log))
             elif message:
                 room.submit(message, TARGETS[target])
         elif key in (curses.KEY_BACKSPACE, "\x7f", "\b"):
