@@ -36,6 +36,47 @@ cỏ xanh, đất nâu hoặc cát vàng, với ánh sáng ban ngày. Vì vậy,
 style là cách kết hợp sprite, cảnh và ánh sáng; tông tối là lựa chọn của
 khu vực đền trong VANITAS.
 
+## Đối chiếu ảnh sân nhà thờ người dùng gửi
+
+Ảnh tĩnh gửi ngày 30/12/2026 cho thấy nhà thờ phía sau, nhân vật ở giữa sân,
+lan can bán nguyệt, hệ trụ đá cao phía dưới và thác bên phải. Các nhận định
+dưới đây dựa trên ảnh này; không xác minh được pipeline nội bộ của game.
+
+| Thành phần | Đọc từ hình ảnh | Cách áp dụng cho VANITAS |
+| --- | --- | --- |
+| Tổng thể | Phong cách HD-2D/2.5D: nhân vật pixel rõ trên nền kiến trúc có chiều sâu, ánh sáng và bóng liên tục | Giữ sprite trong thế giới 3D, kết hợp bằng tỷ lệ, ánh sáng và bảng màu |
+| Cảnh vật | Nhà thờ, bậc, lan can, mặt sân và móng có mặt trên/mặt bên, phối cảnh và che khuất nhất quán; rất có khả năng là mesh 3D | Dựng silhouette và các lớp khối thật; không chỉ dán ảnh mặt tiền lên một mặt phẳng |
+| Nhân vật | Viền tối dạng bậc pixel, màu chia mảng, ít chi tiết thể tích hơn cảnh; có dấu hiệu là sprite 2D đặt trong cảnh 3D | Dùng AnimatedSprite3D billboard đang có; từ một ảnh chưa thể phân biệt chắc sprite vẽ tay hay render sẵn từ 3D |
+| Camera | Gần chính diện mặt tiền, nhìn xuống vừa phải, mặt đứng chiếm ưu thế; độ thu nhỏ theo chiều sâu khá nhẹ | Dùng phối cảnh FOV hẹp và yaw 0°, tránh xoay chéo làm bố cục thành góc nhìn chéo hai mặt nhà; chưa xác định chắc trực giao hay phối cảnh từ ảnh |
+| Ánh sáng | Sắc vàng hồng trên đá sáng, vùng khuất chuyển tím xanh; bóng kéo dài theo một hướng trên sân | Nắng xiên thấp làm nguồn chính, ambient lạnh nhẹ để vùng râm còn chi tiết; đèn phố là điểm sáng phụ |
+| Bóng | Cây và cột đèn có bóng dài; bóng nền còn đọc được mạch đá, vùng sát tiếp xúc tối hơn | Bóng DirectionalLight3D cho cảnh; giữ bóng nhân vật theo nguồn sáng và bóng tiếp xúc dưới chân; không thể xác định kỹ thuật bóng của ảnh gốc |
+| Nhà và lan can | Gothic fantasy cách điệu, đá vôi sáng, cửa vòm nhọn, khung cửa sâu, chân/đầu cột và gờ nhiều lớp | Chi tiết lớn bằng mesh, chi tiết nhỏ bằng texture/normal; vật liệu nhám, màu biến thiên nhẹ, bề mặt tránh bóng như nhựa |
+| Sân lát | Phiến đá chữ nhật dài, mạch so le, màu be hồng/xám ấm; cạnh mòn và chênh màu nhẹ giữa các viên | Texture lát sàn riêng, đúng tỷ lệ viên đá; không dùng cùng mật độ gạch như tường hoặc rải nhiễu đều khắp mặt sân |
+| Vách đá, núi | Ảnh thấy rõ vách dựng dưới sân, khối đá chia tầng và mảng rêu/cỏ; không thấy đủ để kết luận cách dựng toàn bộ núi xa | Mesh vách đá có mặt gãy lớn, màu nâu xám và xanh rêu; cảnh xa có thể dùng mesh giản lược hoặc ảnh nền tùy góc nhìn |
+| Cây và nước | Cây có silhouette thon, tán chia cụm; thác thành dải mềm và mờ hơn kiến trúc | Cây có thể là mesh hoặc các mặt phẳng ghép; nước có thể dùng shader/mặt phẳng. Một ảnh không xác nhận cấu trúc asset |
+| Hậu kỳ | Tổng thể mềm, xa nhạt/mờ hơn gần, có điểm sáng nhỏ và viền tối nhẹ | Có thể đạt bằng sương, bloom nhẹ, grading sáng ấm/bóng lạnh và làm mềm theo chiều sâu; chưa thể khẳng định DOF, SSAO, GI hay bộ lọc cụ thể |
+
+Điểm quyết định chiều sâu của ảnh là **sân nằm trên hệ móng và trụ cao**,
+không chỉ góc máy. Lan can ở tiền cảnh, nhân vật ở trung cảnh và mặt tiền
+nhà thờ ở hậu cảnh tạo ba lớp rõ. Móng, vách đá và thác mở tiếp không gian
+xuống dưới, khiến sân có cảm giác nằm trong một vùng cảnh rộng.
+
+### Cấu hình camera đã áp dụng
+
+- Thành phố: pitch từ -35° sang **-25°**, yaw từ -35° sang **0°**;
+  giữ khoảng cách 32,5 m và FOV dọc 22°.
+- Đền Tro: pitch từ -38° sang **-25°**, yaw **0°**;
+  giữ khoảng cách 21 m và FOV dọc 30°.
+- Giữ zoom chuột 16–38°, bám mượt và giới hạn camera hiện tại. Script dựng
+  thành phố được cập nhật cùng scene để dựng lại vẫn giữ góc mới.
+
+Đây là thông số chọn cho VANITAS để tiến gần bố cục ảnh, không phải số đo
+camera gốc. Camera thấp hơn sẽ làm vật thể tiền cảnh che nhiều hơn; cần
+tiếp tục xem khi đi sát nhà, cây và lan can. Đã render đối chiếu quảng trường,
+sân nhà thờ và lối vào đền, chưa kiểm tra toàn bộ đường đi hoặc mọi mức zoom.
+Thay đổi này chỉ chỉnh góc nhìn; chưa đổi asset, vật liệu, ánh sáng hoặc
+cao độ địa hình để sao chép toàn bộ cảm giác của ảnh.
+
 ## Tiêu chí đồng nhất và thẩm mỹ
 
 Ưu tiên sự phù hợp giữa nhân vật, cảnh vật và ánh sáng khi đánh giá bản mẫu.
@@ -209,8 +250,9 @@ tường, chân không trượt hoặc nổi khỏi sàn, vật cản không che
 
 - Đã dựng lối vào nối đại sảnh, trụ cổng mở và hậu điện; giữ vùng đi lại
   giữa phòng thoáng, mở rộng kiến trúc ra ngoài khung hình.
-- Camera đang dùng phối cảnh FOV 42°, pitch -38°, yaw 0°, bám mượt và có
-  giới hạn ở các biên. Đây là cấu hình thử của VANITAS.
+- Camera đền hiện dùng phối cảnh FOV 30°, pitch -25°, yaw 0°, bám mượt và có
+  giới hạn ở các biên. Thành phố dùng cùng pitch/yaw, FOV 22°; xem phần
+  đối chiếu ảnh sân nhà thờ ở trên.
 - Đã tách sàn phiến đá lớn, tường gạch nhỏ và cột đá chạm; dùng chung
   normal map và tiếp tục giữ renderer Compatibility.
 - Lửa dùng một mặt phẳng với shader tạo hình có đầu ngọn, lõi sáng và
