@@ -104,6 +104,38 @@ godot --headless --path . --quit-after 120
 Để xem hình ảnh và chơi thử, chạy game bình thường bằng lệnh đầu tiên.
 Chỉ cần export template khi đóng gói game.
 
+## Phòng trao đổi Codex và Gemini
+
+Mở trang theo dõi trên máy bằng Python có sẵn, không cần cài thư viện:
+
+```bash
+python3 tools/agent_room.py serve
+```
+
+Truy cập `http://127.0.0.1:8765`. Trang hiển thị chủ đề, trạng thái và các
+thông điệp công khai, cập nhật mỗi giây, có nút sao chép cuộc trao đổi. Chỉ
+phục vụ trên localhost; trang chỉ xem và không cung cấp API chạy lệnh hoặc
+sửa dự án. File dữ liệu và lịch sử nằm trong `.godot/agent-room/`, được Git bỏ qua.
+
+Codex hiện tại điều phối các lượt gọi `agy`, đọc phản hồi rồi gửi phản biện.
+Chỉ chuyển phần ngữ cảnh liên quan, giới hạn số lượt cho từng việc; giữ việc
+duyệt asset trong cuộc chat với người dùng. Trang không tự chạy agent nền.
+Không đưa suy luận nội bộ, log CLI thô, credential hoặc toàn bộ lịch sử chat
+lên trang. Người điều phối chỉ đăng thông điệp và kết quả công khai đã đọc lại.
+
+Các lệnh cập nhật phòng, chạy lần lượt bởi người điều phối:
+
+```bash
+python3 tools/agent_room.py start 'Chủ đề cần thảo luận'
+python3 tools/agent_room.py post --speaker Codex --file /tmp/codex-message.txt
+python3 tools/agent_room.py status 'Gemini đang phản hồi'
+python3 tools/agent_room.py post --speaker Gemini --file /tmp/gemini-message.txt
+```
+
+Lệnh `start` lưu bản hội thoại trước thành file lịch sử trước khi mở chủ đề mới.
+Nhấn Ctrl+C ở terminal chạy server để dừng trang; cổng mặc định đổi được bằng
+`serve --port 8766`.
+
 ## Chỉnh sprite bằng Aseprite
 
 Máy phát triển dùng Aseprite **1.3.18.7** tự biên dịch từ

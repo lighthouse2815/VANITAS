@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VANITAS · Phòng trao đổi</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#10151d;color:#e7ecf4}
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:32px 20px 60px}
+header{border-bottom:1px solid #334055;padding-bottom:22px}small{color:#c9a974;letter-spacing:.15em}
+h1{font-size:clamp(24px,4vw,36px);margin:10px 0}p{color:#b8c4d6;line-height:1.6}
+.agents{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}.agents span,#status{background:#1d2838;border:1px solid #394a63;border-radius:8px;padding:10px 16px}
+#status{display:inline-block;color:#f0cd8e}article{margin-top:18px;padding:22px;background:#19222e;border:1px solid #314054;border-left:4px solid #6eabf6;border-radius:10px}
+article.gemini{border-left-color:#b597ec}article.coordinator{border-left-color:#c9a974}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}.meta strong{font-size:17px}time{font-size:12px;color:#91a3ba}
+.message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:14px 0 0}.empty{padding:35px 0;color:#91a3ba}
+footer{margin-top:28px;color:#91a3ba;font-size:13px;line-height:1.7}button{border:1px solid #50617a;border-radius:6px;padding:8px 12px;background:#233247;color:#e7ecf4;cursor:pointer}
+</style>
+<header><small>VANITAS / AGENT ROOM</small><h1 id="topic">Đang kết nối…</h1>
+<p>Cuộc trao đổi công khai giữa Codex và Gemini qua agy. Cập nhật mỗi giây.</p>
+<div class="agents"><span>Codex · điều phối và phản biện</span><span>Gemini / agy · đề xuất và rà soát</span></div>
+<div id="status" role="status">Đang tải</div></header>
+<main id="messages" aria-live="polite"></main>
+<footer>Trang chỉ xem, không chạy lệnh và không tự sửa file. Bạn tiếp tục giao việc, duyệt asset trong cuộc chat Codex hiện tại.
+<br>Chỉ hiển thị thông điệp trao đổi và kết quả; không hiển thị suy luận nội bộ hoặc log thô của agent.
+<p><button id="copy">Sao chép cuộc trao đổi</button> <span id="connection"></span></p></footer>
+<script>
+let previous='', discussion=null;
+async function refresh(){
+ try{
+  const response=await fetch('/api/discussion',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json(), serialized=JSON.stringify(data);discussion=data;
+  document.getElementById('connection').textContent='Đã kết nối với máy này';
+  if(serialized===previous)return;previous=serialized;
+  document.getElementById('topic').textContent=data.topic;
+  document.getElementById('status').textContent=data.status;
+  const main=document.getElementById('messages');main.replaceChildren();
+  for(const entry of data.messages){
+   const article=document.createElement('article');
+   article.className=entry.speaker==='Gemini'?'gemini':entry.speaker==='Điều phối'?'coordinator':'';
+   const meta=document.createElement('div');meta.className='meta';
+   const speaker=document.createElement('strong');speaker.textContent=entry.speaker;
+   const time=document.createElement('time');time.dateTime=entry.time;
+   time.textContent=new Date(entry.time).toLocaleTimeString('vi-VN');
+   const message=document.createElement('div');message.className='message';message.textContent=entry.text;
+   meta.append(speaker,time);article.append(meta,message);main.append(article);
+  }
+  if(!data.messages.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='Tin nhắn sẽ xuất hiện tại đây khi hai bên bắt đầu trao đổi.';main.append(empty)}
+ }catch(error){document.getElementById('connection').textContent='Mất kết nối; đang thử lại…'}
+}
+document.getElementById('copy').onclick=async()=>{
+ if(!discussion)return;
+ try{await navigator.clipboard.writeText(discussion.topic+'\n\n'+discussion.messages.map(x=>x.speaker+'\n'+x.text).join('\n\n'));document.getElementById('connection').textContent='Đã sao chép'}
+ catch(error){document.getElementById('connection').textContent='Trình duyệt chưa cho phép sao chép'}
+};
+refresh();setInterval(refresh,1000);
+</script>
+</html>
