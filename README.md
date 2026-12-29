@@ -4,6 +4,11 @@ Bản chơi thử game 2.5D fantasy, nhân vật pixel trong thành phố và kh
 Dùng Godot Standard
 4.7.2 và GDScript, không cần .NET SDK hay thư viện bên ngoài.
 
+Nhân vật điều khiển là nữ kiếm sĩ ronin tóc cam đã được duyệt. Bộ hình
+hiện có hai tư thế tĩnh: kiếm trong vỏ khi di chuyển/đứng yên và kiếm đã
+rút khi đánh; hình lật trái/phải theo hướng di chuyển hoặc ngắm. Chưa có
+frame đi/chạy riêng, góc nhìn sau hay animation rút/tra kiếm.
+
 ## Chạy game
 
 Từ thư mục dự án:
@@ -14,9 +19,8 @@ godot --path .
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
-  nhả Shift trở lại đi bộ. Chạy dùng bộ sprite riêng tám hướng: thân nghiêng,
-  chân co/duỗi và áo choàng bay. Nhịp bước bám tốc độ di chuyển thực, dừng khi
-  bị vật cản chặn; hãm nhanh hơn khi thả phím hoặc quay đầu.
+  nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;
+  đi/chạy hiện cùng dùng tư thế kiếm trong vỏ của ronin.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
 - **Space:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **J:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
@@ -41,11 +45,10 @@ Các căn nhà/quầy chợ hiện là cảnh quan có va chạm, chưa có nộ
 
 Lối vào đền nối liền với đại sảnh, có sàn đá, trụ cổng, cửa vòm, mộ đá và chậu lửa
 có va chạm. Camera phối cảnh bám mượt theo nhân vật, giữ góc nhìn theo trục
-phòng và giới hạn vị trí ở gần các biên. Nhân vật có animation đi bộ, chạy và
-đứng yên tám hướng, gồm bốn hướng chéo với hình nhìn trước/sau riêng. Nhấn
-hai phím hướng để đi chéo; thả phím giữ hướng cuối cùng. Ngắm chém và bắt đầu
-lăn cũng chọn hình trong tám hướng. Sprite luôn hướng về camera và vẫn bị
-vật thể 3D che khuất.
+phòng và giới hạn vị trí ở gần các biên. Nhấn hai phím hướng để đi chéo;
+thả phím giữ hướng cuối cùng. Di chuyển, ngắm chém và lăn vẫn dùng hướng
+thực trong không gian 3D; phần hình ronin hiện lật trái/phải từ một góc
+ba phần tư. Sprite luôn hướng về camera và vẫn bị vật thể 3D che khuất.
 Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khác nhau. Ngọn lửa
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
@@ -65,8 +68,10 @@ ngừng va chạm ngay khi hết máu và chỉ xóa quỷ sau khi phát hết a
 
 Mỗi nhát kiếm của người chơi gây 20 sát thương. Đòn chém có nhịp lấy đà,
 vùng gây sát thương, hồi đòn và hồi chiêu
-0,5 giây; mỗi cú bấm chỉ đánh một lần. Khi chém, nhân vật dừng lại, kiếm vung
-và hiện cung chém. Đòn đánh không gây sát thương qua tường hoặc vật cản.
+0,5 giây; mỗi cú bấm chỉ đánh một lần. Khi chém, nhân vật dừng lại, chuyển
+sang tư thế rút katana và hiện cung chém; kết thúc đòn trở về tư thế trong
+vỏ. Kiếm 3D cũ được ẩn để không hiện trùng với katana trong sprite.
+Đòn đánh không gây sát thương qua tường hoặc vật cản.
 Quái hiện lượng máu, lóe sáng và hiện số sát thương khi trúng; hết máu sẽ tan
 biến và ngừng cản đường. Hạ quỷ và khơi đài lửa theo bất kỳ thứ tự nào đều
 cập nhật thông báo hoàn thành Đền Tro.
@@ -91,9 +96,9 @@ Animation quỷ được điều khiển theo trạng thái AI bằng AnimatedSp
 nguồn chỉnh sửa nằm trong `art_source/ash_wraith/`.
 
 Nhảy dùng vận tốc bật lên 5,5 m/s và trọng lực 3D của Godot, cao khoảng 1,5 m
-trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; nhân vật dùng pha co chân
-của bộ chạy tám hướng khi ở trên không, cùng AnimationPlayer tạo độ giãn lúc
-bật và độ nhún khi tiếp đất. Chỉ nhảy lại sau khi chạm đất; giữ J không tự lặp
+trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; ronin giữ tư thế kiếm
+trong vỏ khi ở trên không, cùng AnimationPlayer tạo độ giãn lúc bật và độ
+nhún khi tiếp đất. Chỉ nhảy lại sau khi chạm đất; giữ J không tự lặp
 nhảy. Không bắt đầu nhảy trong lúc chém/lăn và không chém/lăn khi ở trên không.
 Nếu nhảy hụt xuống kênh, nhân vật tự về quảng trường khi rơi xuống dưới bản đồ;
 cũng có thể bấm R để trở về ngay.

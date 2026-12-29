@@ -189,8 +189,9 @@
     "warnings": []
   },
   "limitations": [
-    "Static design states only; no motion, common root or logical pixel grid verified.",
-    "Single-frame scale and anchor variation checks were skipped by the processor."
+    "Two static poses with runtime offset registration; no walk/run frames, rear views, drawing/sheathing animation or verified logical pixel grid.",
+    "Single-frame scale and anchor variation checks were skipped by the processor.",
+    "Combat damage and enemy interactions were not rechecked in this visual integration."
   ],
   "automated_tests_run": false,
   "godot_import": {
@@ -198,5 +199,23 @@
     "engine": "4.7.2.stable",
     "exit_code": 0,
     "new_textures_imported": 2
+  },
+  "runtime_integration": {
+    "godot_import_exit_code": 0,
+    "headless_startup_command": "godot --headless --path . --quit-after 120",
+    "headless_startup_exit_code": 0,
+    "manual_visual_review": [
+      "City scene renders the ronin in place of the knight.",
+      "Sprite mirrors when moving to the left.",
+      "Attacking shows the drawn-katana pose and existing slash trail; no old 3D sword.",
+      "Jumping lifts the sprite and returns to the ground."
+    ],
+    "automated_tests_run": false,
+    "game_script_errors_observed": false,
+    "renderer": "OpenGL Compatibility on Intel Mesa; NVIDIA initialization failed and the existing Intel fallback rendered the game.",
+    "temple_startup": {
+      "command": "godot --headless --path . res://scenes/main.tscn --quit-after 120",
+      "exit_code": 0
+    }
   }
 }

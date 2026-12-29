@@ -75,8 +75,10 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   được thiết kế theo yêu cầu. Nguồn Aseprite, master đã chốt, prompt và
   provenance nằm trong `art_source/ronin/`.
 - `characters/ronin/states.tres`: hai trạng thái tĩnh `sheathed` và `drawn`,
-  mỗi trạng thái một frame không lặp. Chưa thay nhân vật đang chơi; chưa
-  có bộ tám hướng, animation hoặc lưới pixel cuối đã xác minh.
+  mỗi trạng thái một frame không lặp, đang dùng cho nhân vật điều khiển.
+  Metadata offset căn cùng gốc chân khi đổi trạng thái; script lật hình
+  trái/phải theo hướng di chuyển/ngắm. Chưa có bộ tám hướng, frame đi/chạy,
+  animation rút/tra kiếm hoặc lưới pixel cuối đã xác minh.
 - `characters/ash_wraith.png`: sprite RGBA quỷ tro gốc, giữ làm tham chiếu thiết kế.
 - `characters/ash_wraith_combat.png`: atlas RGBA 1256 × 1256 đã được người dùng
   duyệt, xuất từ nguồn `art_source/ash_wraith/ash-wraith-combat.aseprite` bằng
@@ -96,7 +98,8 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
 - Lửa dùng QuadMesh, NoiseTexture2D, shader `shaders/flame.gdshader` và
   AnimationPlayer; bóng chân dùng shader nhỏ
   `shaders/ground_shadow.gdshader`.
-- Kiếm dùng BoxMesh; cung chém dùng PlaneMesh và shader `shaders/slash.gdshader`.
+- Katana nằm trong sprite ronin; bộ kiếm BoxMesh cũ được giữ trong scene
+  nhưng ẩn. Cung chém dùng PlaneMesh và shader `shaders/slash.gdshader`.
 
 ## Prompt đi chéo
 

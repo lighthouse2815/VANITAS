@@ -12,7 +12,7 @@
     "proposal": "art_source/proposals/copper-swordswoman-v3-ronin"
   },
   "asset_library_integrated": true,
-  "gameplay_integrated": false,
+  "gameplay_integrated": true,
   "static_states": [
     "sheathed",
     "drawn"
@@ -58,5 +58,21 @@
       "sha256": "ee6259578cce17688894b0e8036f2be5b2b13acdbefe5736c1802e09c71ad8ab",
       "prompt": "PROMPT_DRAWN_FIX.txt"
     }
-  ]
+  ],
+  "gameplay_scene": "scenes/player.tscn",
+  "runtime_registration": {
+    "frame_canvas": [
+      314,
+      314
+    ],
+    "pixel_size": 0.0064,
+    "sprite_height": 0.8064,
+    "feet_y": 283,
+    "sheathed_anchor_x": 174.881536,
+    "drawn_anchor_x": 151.71123,
+    "sheathed_offset_x": -17.881536,
+    "drawn_offset_x": 5.28877,
+    "flip_offset_x_with_sprite": true,
+    "source_images_modified": false
+  }
 }

@@ -52,6 +52,7 @@ func _ready() -> void:
 	_spawn_transform = global_transform
 	health = max_health
 	health_changed.emit(health, max_health)
+	_update_sprite()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -117,23 +118,7 @@ func _physics_process(delta: float) -> void:
 	if not attack_animation.is_playing() and not is_rolling:
 		if not input.is_zero_approx():
 			_set_facing(input)
-		var moving_speed := get_real_velocity().slide(Vector3.UP).length()
-		if not is_on_floor():
-			sprite.play("run_" + facing)
-			sprite.pause()
-			sprite.frame = 1
-		elif moving_speed > 0.1:
-			var animation_name := ("run_" if Input.is_action_pressed("sprint") else "walk_") + facing
-			var frame := sprite.frame
-			var progress := sprite.frame_progress
-			var preserve_step := sprite.animation != animation_name and (
-				sprite.animation.begins_with("walk_") or sprite.animation.begins_with("run_")
-			)
-			sprite.play(animation_name, clampf(moving_speed / speed, 0.1, 1.0))
-			if preserve_step:
-				sprite.set_frame_and_progress(frame, progress)
-		else:
-			sprite.play("idle_" + facing)
+	_update_sprite()
 
 	if attack_active:
 		_apply_attack_hits()
@@ -148,6 +133,7 @@ func cancel_attack(reset_cooldown: bool = true) -> void:
 	$AttackPivot/Trail.hide()
 	$Model.scale = Vector3.ONE
 	_hit_ids.clear()
+	_update_sprite()
 
 
 func _start_attack(mouse_position: Vector2) -> void:
@@ -168,7 +154,6 @@ func _start_attack(mouse_position: Vector2) -> void:
 	_last_direction = attack_direction
 	attack_pivot.rotation.y = atan2(-attack_direction.x, -attack_direction.z)
 	_set_facing(mouse_position - camera.unproject_position(global_position))
-	sprite.play("idle_" + facing)
 	velocity.x = 0.0
 	velocity.z = 0.0
 	_hit_ids.clear()
@@ -176,6 +161,7 @@ func _start_attack(mouse_position: Vector2) -> void:
 	attack_cooldown.start()
 	attack_animation.play("slash")
 	attack_animation.advance(0.0)
+	_update_sprite()
 
 
 func cancel_roll(reset_cooldown: bool = true) -> void:
@@ -202,7 +188,7 @@ func _start_roll() -> void:
 	model.global_basis = camera.global_basis.orthonormalized()
 	sprite.position = Vector3.ZERO
 	sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	sprite.play("idle_" + facing)
+	_update_sprite()
 	roll_duration.start()
 	roll_cooldown.start()
 
@@ -216,7 +202,7 @@ func _finish_roll() -> void:
 	model.transform = _model_rest
 	sprite.transform = _sprite_rest
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sprite.play("idle_" + facing)
+	_update_sprite()
 
 
 func _start_jump() -> void:
@@ -277,6 +263,18 @@ func _set_facing(input: Vector2) -> void:
 	if not input.is_zero_approx():
 		var sector := posmod(roundi(input.angle() / (PI / 4.0)), FACING_DIRECTIONS.size())
 		facing = FACING_DIRECTIONS[sector]
+		if not is_zero_approx(input.x):
+			sprite.flip_h = input.x < 0.0
+
+
+func _update_sprite() -> void:
+	var pose: StringName = &"drawn" if attack_animation.is_playing() else &"sheathed"
+	if sprite.animation != pose:
+		sprite.play(pose)
+	var pose_offset: Vector2 = sprite.sprite_frames.get_meta(String(pose) + "_offset", Vector2.ZERO)
+	if sprite.flip_h:
+		pose_offset.x = -pose_offset.x
+	sprite.offset = pose_offset
 
 
 func take_damage(amount: int, direction: Vector3) -> void:
@@ -315,7 +313,7 @@ func respawn() -> void:
 	if is_instance_valid(_flash_tween):
 		_flash_tween.kill()
 	sprite.modulate = Color.WHITE
-	sprite.play("idle_" + facing)
+	_update_sprite()
 	health_changed.emit(health, max_health)
 
 

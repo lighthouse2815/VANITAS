@@ -19,6 +19,8 @@ với phản hồi **“ok day”**. Hai tư thế được duyệt là kiếm t
   314 × 314 trong `assets/characters/ronin/`, nhân vật cùng cao 251 px.
 - `../../assets/characters/ronin/states.tres`: SpriteFrames có đúng hai
   trạng thái tĩnh `sheathed` và `drawn`, mỗi trạng thái một frame, không lặp.
+  Metadata `sheathed_offset` và `drawn_offset` căn chân hai hình vào gốc
+  người chơi mà không chỉnh PNG đã duyệt.
 - `PROMPT_*.txt`, `design-spec.json`, `provenance.json`, `qa-summary.json`:
   prompt, mô tả, nguồn, ghi nhận duyệt và kết quả kiểm tra.
 
@@ -38,11 +40,19 @@ dọn nhiễu alpha và chuẩn hóa kích thước bản xem đã được duy�
 
 ## Phạm vi hiện tại
 
-Bộ này chốt **thiết kế và hai trạng thái trang bị tĩnh**. Chưa phải bộ nhân
-vật chơi đủ tám hướng hoặc animation rút/tra kiếm, di chuyển và chiến đấu.
-Hai frame chưa được đăng ký chung điểm neo để phát nối như animation;
-lưới pixel cuối chưa được xác minh. Resource được lưu riêng, chưa thay
-SpriteFrames của nhân vật đang chơi.
+Bộ này chốt **thiết kế và hai trạng thái trang bị tĩnh**, đã thay hiệp sĩ
+trong `scenes/player.tscn` theo yêu cầu tiếp theo của người dùng. Khi di
+chuyển/đứng yên dùng `sheathed`; trong đòn đánh dùng `drawn`, kết thúc hoặc
+hủy đòn trở về `sheathed`. Hình lật trái/phải theo input hoặc hướng ngắm.
+Kiếm BoxMesh cũ được ẩn, giữ cung chém và hitbox hiện có.
+
+Hai hình 314 px có gốc chân đo tại (174,881536; 283) và (151,71123; 283).
+Offset ngang tương ứng là -17,881536 và 5,28877 px, đổi dấu khi lật hình;
+sprite ở độ cao 0,8064 m với pixel size 0,0064 để căn chân. PNG giữ nguyên.
+Đây vẫn chưa phải bộ tám hướng hoặc animation rút/tra kiếm, di chuyển và
+chiến đấu; lưới pixel cuối chưa được xác minh. Đi/chạy/nhảy hiện dùng tư thế
+trong vỏ; lăn, nhảy và phản hồi trúng đòn tiếp tục dùng chuyển động Godot
+đã có. Thông số vật lý, sát thương và hồi chiêu không đổi.
 
 QA kỹ thuật của hai bản 314 px không có frame trống, chạm biên hoặc bị ép
 vào ô. PNG xuất từ Aseprite khớp từng pixel RGBA với bản preview đã duyệt.

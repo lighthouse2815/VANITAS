@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/ronin/katana_drawn.png" id="2_drawn"]
 
 [resource]
+metadata/sheathed_offset = Vector2(-17.881536, 0)
+metadata/drawn_offset = Vector2(5.28877, 0)
 animations = [{
 "frames": [{
 "duration": 1.0,
