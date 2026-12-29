@@ -1,0 +1,51 @@
+# Nữ kiếm sĩ ronin — thiết kế đã duyệt
+
+Người dùng đã duyệt bản ronin v3 trong cuộc chat chính ngày 29/12/2026,
+với phản hồi **“ok day”**. Hai tư thế được duyệt là kiếm trong vỏ và kiếm
+đã rút. Proposal ban đầu tại `art_source/proposals/copper-swordswoman-v3-ronin/`
+được giữ nguyên như bản trình duyệt; thư mục này lưu bộ nguồn chính thức.
+
+## Bộ nguồn và asset
+
+- `design-sheathed.aseprite`, `design-drawn.aseprite`: thiết kế đầy đủ
+  1254 × 1254, mỗi file một frame; chưa tách layer cơ thể/vũ khí.
+- `design-drawn.png`: PNG thiết kế đã rút kiếm.
+- `master/`: master trong vỏ đã được chốt bằng `master_still.py approve`
+  của skill `generate2dsprite`, dùng cho các bước làm sprite/chuyển động sau.
+  `source.png` giữ nguyên PNG thiết kế trong vỏ; `master.png` là bản nền
+  chroma key và `master_rgba.png` là bản cắt nền, cùng 1024 × 1024. Nhân vật
+  cao 788 px, lề trên 138 px; `master.json` ghi scale, framing và nhận diện.
+- `sprite-sheathed.aseprite`, `sprite-drawn.aseprite`: nguồn xuất hai PNG
+  314 × 314 trong `assets/characters/ronin/`, nhân vật cùng cao 251 px.
+- `../../assets/characters/ronin/states.tres`: SpriteFrames có đúng hai
+  trạng thái tĩnh `sheathed` và `drawn`, mỗi trạng thái một frame, không lặp.
+- `PROMPT_*.txt`, `design-spec.json`, `provenance.json`, `qa-summary.json`:
+  prompt, mô tả, nguồn, ghi nhận duyệt và kết quả kiểm tra.
+
+Xuất lại từ thư mục gốc dự án:
+
+```bash
+aseprite --batch art_source/ronin/sprite-sheathed.aseprite --save-as assets/characters/ronin/katana_sheathed.png
+aseprite --batch art_source/ronin/sprite-drawn.aseprite --save-as assets/characters/ronin/katana_drawn.png
+godot --headless --editor --path . --import
+```
+
+Ảnh được tạo/chỉnh bằng imagegen tích hợp (`host-image_gen`), tham chiếu
+mặt và tóc Ishmael LCD OSIR Team từ kho asset người dùng. Trang phục ronin
+và katana được thiết kế theo yêu cầu; không sao chép nguyên sprite Limbus
+vào thư viện runtime. Aseprite dùng lưu nguồn và xuất PNG; script của skill
+dọn nhiễu alpha và chuẩn hóa kích thước bản xem đã được duyệt.
+
+## Phạm vi hiện tại
+
+Bộ này chốt **thiết kế và hai trạng thái trang bị tĩnh**. Chưa phải bộ nhân
+vật chơi đủ tám hướng hoặc animation rút/tra kiếm, di chuyển và chiến đấu.
+Hai frame chưa được đăng ký chung điểm neo để phát nối như animation;
+lưới pixel cuối chưa được xác minh. Resource được lưu riêng, chưa thay
+SpriteFrames của nhân vật đang chơi.
+
+QA kỹ thuật của hai bản 314 px không có frame trống, chạm biên hoặc bị ép
+vào ô. PNG xuất từ Aseprite khớp từng pixel RGBA với bản preview đã duyệt.
+Master đã chuẩn hóa không có cảnh báo; các con số chi tiết nằm trong
+`qa-summary.json` và `master/master.json`. Godot 4.7.2 đã import hai texture
+thành công bằng lệnh trên. Không chạy test tự động.

@@ -1,0 +1,27 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "vanitas-ishmael-ronin-v3",
+  "subject": "the same orange-haired Ishmael-faced swordswoman in dark ronin clothes with one Japanese katana",
+  "identity": "Preserve version 2 face and all hair exactly: pale freckled rounded face, yellow-gold half-lidded eyes, tired cold expression, vivid long orange hair, eyebrow-length bangs, cheek locks and separate dark brown braided headband. Wear layered ink-black and deep indigo crossover kimono and split haori, compact blackened-steel lamellar shoulder armor and forearm guard, dark-red obi sash, tapered divided hakama trousers, wrapped shins, black boots and dark gloves. Exactly one long slim Japanese katana with black ivory-diamond tsuka, small round bronze tsuba, black lacquered saya and dark-red sageo.",
+  "pose": "grounded relaxed ready stance; two review states: katana fully sheathed at left hip with hand on tsuka, and the same katana fully drawn in right-hand low guard with empty saya at left hip",
+  "recap": "Ishmael-faced orange-haired ronin with dark braided headband, black-indigo haori, black lamellar armor, oxblood obi and one black-hilted katana",
+  "facing": "right",
+  "facing_parts": null,
+  "view": "three-quarter front view facing lower-right on the screen, viewed from an elevated camera about 30 to 35 degrees above the ground, matching one VANITAS knight sprite rather than a flat side-view fighter",
+  "class": "hero",
+  "finish": "pixel",
+  "key": "#FF00FF",
+  "genre": "for VANITAS, a dark fantasy HD-2D adventure with billboard character sprites in a 3D town",
+  "pronoun": "she",
+  "identity_ref": null,
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [
+    "extra characters or repeated views",
+    "oversized anime eyes or childlike proportions",
+    "extra weapons, extra fingers, fused hands or floating equipment",
+    "attack trails, effects, background scenery or ground shadow"
+  ],
+  "opaque_parts": null,
+  "extra": "Two static state candidates requested by the user, not an animation. Face and hairstyle remain from version 2. No runtime integration before review."
+}

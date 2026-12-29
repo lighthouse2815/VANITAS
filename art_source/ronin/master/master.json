@@ -1,0 +1,170 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.3"
+  },
+  "created": "2026-12-29T11:27:32.385Z",
+  "name": "vanitas-ishmael-ronin-v3",
+  "subject": "the same orange-haired Ishmael-faced swordswoman in dark ronin clothes with one Japanese katana",
+  "identity_recap": "Ishmael-faced orange-haired ronin with dark braided headband, black-indigo haori, black lamellar armor, oxblood obi and one black-hilted katana",
+  "facing": "right",
+  "view": "three-quarter front view facing lower-right on the screen, viewed from an elevated camera about 30 to 35 degrees above the ground, matching one VANITAS knight sprite rather than a flat side-view fighter",
+  "finish": "pixel",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      273,
+      138,
+      751,
+      926
+    ],
+    "anchor": [
+      545.0,
+      926.0
+    ],
+    "opaque_area_px": 211084,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "0b37b3b64b96b56bda9f482e8ac89e754fa643047dc8d82dad88b1c0464c9f36",
+      "bytes": 381715,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "0e5b347bf86f877b25024a2eb7e8e5a9f22d3e9a9a37ffc8de131173813e1755",
+      "bytes": 445332,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "ddfbbd2a9e4d501ecf2adb857f264a4c26b03521823e3a7972c0881a18a1339b",
+      "bytes": 709111,
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "cc694ab8b926d31031ee138e0b34ab55f4bda67728527472f965783615814498",
+      "bytes": 2132
+    },
+    "prompt": null
+  },
+  "references": [],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_subject_bbox": [
+      243,
+      145,
+      855,
+      1157
+    ],
+    "crop_box": [
+      237,
+      139,
+      861,
+      1163
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.7786561264822134,
+    "offset": [
+      84.51778656126487,
+      25.09486166007906
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 6386,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "host-image_gen",
+  "provenance": {
+    "command": "external",
+    "run": null,
+    "take": null,
+    "source_name": "katana-sheathed.png",
+    "source_sha256": "ddfbbd2a9e4d501ecf2adb857f264a4c26b03521823e3a7972c0881a18a1339b",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        0.0,
+        255.0
+      ],
+      "source": "native_alpha",
+      "valid": false,
+      "ring_share": 0.0,
+      "coverage": 0.0,
+      "distance_from_declared": 0.0
+    },
+    "quality": "native_alpha",
+    "qa": {
+      "key": [
+        255.0,
+        0.0,
+        255.0
+      ],
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.003597553663508814,
+      "semitransparent_fraction": 0.9977447049893264,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 364919,
+      "outer_ring_px": 8339,
+      "thresholds": {
+        "key_tolerance": 48.0,
+        "spill_threshold": 20.0,
+        "min_pocket_area": 16,
+        "opaque_alpha": 128,
+        "spill_hue_balance": 0.5
+      },
+      "method": "forge_matte.matte_qa v1: straight-colour key distance and dominance on the keyed image; two-channel keys count spill only where the key channels are balanced"
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,62 @@
+{
+  "art_source": "host_image",
+  "route": "host-image_gen",
+  "tool": "image_gen.imagegen",
+  "skill": "generate2dsprite",
+  "model": null,
+  "estimateUsd": null,
+  "approval": {
+    "status": "approved",
+    "date": "2026-12-29",
+    "evidence": "User approved the shown v3 sheathed/drawn ronin design in the main chat with: ok day",
+    "proposal": "art_source/proposals/copper-swordswoman-v3-ronin"
+  },
+  "asset_library_integrated": true,
+  "gameplay_integrated": false,
+  "static_states": [
+    "sheathed",
+    "drawn"
+  ],
+  "animation_generated": false,
+  "logical_pixel_grid_verified": false,
+  "master": "master/master.json",
+  "source_files": {
+    "sheathed_png": "master/source.png",
+    "drawn_png": "design-drawn.png",
+    "sheathed_design": "design-sheathed.aseprite",
+    "drawn_design": "design-drawn.aseprite",
+    "sheathed_sprite": "sprite-sheathed.aseprite",
+    "drawn_sprite": "sprite-drawn.aseprite"
+  },
+  "runtime_resource": "../../assets/characters/ronin/states.tres",
+  "qa": "qa-summary.json",
+  "prompts": [
+    "PROMPT_SHEATHED.txt",
+    "PROMPT_DRAWN.txt",
+    "PROMPT_DRAWN_FIX.txt"
+  ],
+  "identity_reference": {
+    "name": "Ishmael — LCD OSIR Team",
+    "source": "user-provided local Limbus asset library",
+    "path": "/home/lighthouse2815/Projects/project/limbus-assets/images/sprites/01de8dd39e3f135d24fa5e307c996d81_5e6bda62/idle__1451986993501069521.png",
+    "sha256": "3d740cfdc7d9c67df1a527c63d1d7919ea60dc012c4312325b698c9f2a0fb8d3",
+    "role": "face and hair identity; original reference not copied into runtime"
+  },
+  "generation_history": [
+    {
+      "step": "katana-sheathed.png",
+      "sha256": "ddfbbd2a9e4d501ecf2adb857f264a4c26b03521823e3a7972c0881a18a1339b",
+      "prompt": "PROMPT_SHEATHED.txt"
+    },
+    {
+      "step": "katana-drawn-take1.png",
+      "sha256": "9575b89759b1948c92d6358a5eb6c637144269621597c1d6f0d2d8252d93d84b",
+      "prompt": "PROMPT_DRAWN.txt"
+    },
+    {
+      "step": "katana-drawn.png",
+      "sha256": "ee6259578cce17688894b0e8036f2be5b2b13acdbefe5736c1802e09c71ad8ab",
+      "prompt": "PROMPT_DRAWN_FIX.txt"
+    }
+  ]
+}

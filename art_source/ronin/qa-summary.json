@@ -1,0 +1,202 @@
+{
+  "states": {
+    "sheathed": {
+      "source_processor": {
+        "name": "generate2dsprite.py process",
+        "version": "1.1.3"
+      },
+      "source_qa_status": "pass",
+      "checks": [
+        {
+          "id": "empty_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "paste_clamped_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "output_edge_touch_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "source_edge_touch_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "body_scale_cv",
+          "status": "skipped",
+          "value": 0.0,
+          "threshold": null
+        },
+        {
+          "id": "anchor_y_std",
+          "status": "skipped",
+          "value": 0.0,
+          "threshold": null
+        }
+      ],
+      "alpha_hygiene": {
+        "mode": "both",
+        "floor": 4,
+        "solid_min": 32,
+        "attach_radius": 2,
+        "connectivity": 8,
+        "floor_px": 11250,
+        "detached_px": 0,
+        "detached_components": 0,
+        "max_removed_alpha": 4
+      },
+      "preview_body_height_px": 251.0,
+      "export_size": [
+        314,
+        314
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "export_matches_approved_rgba": true,
+      "runtime_path": "assets/characters/ronin/katana_sheathed.png",
+      "runtime_sha256": "205b6a5efe3bba19e3364fcd84b158dac79911f0366c609eac9d3e47dbda7ae8"
+    },
+    "drawn": {
+      "source_processor": {
+        "name": "generate2dsprite.py process",
+        "version": "1.1.3"
+      },
+      "source_qa_status": "pass",
+      "checks": [
+        {
+          "id": "empty_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "paste_clamped_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "output_edge_touch_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "source_edge_touch_frames",
+          "status": "pass",
+          "value": [],
+          "threshold": []
+        },
+        {
+          "id": "body_scale_cv",
+          "status": "skipped",
+          "value": 0.0,
+          "threshold": null
+        },
+        {
+          "id": "anchor_y_std",
+          "status": "skipped",
+          "value": 0.0,
+          "threshold": null
+        }
+      ],
+      "alpha_hygiene": {
+        "mode": "both",
+        "floor": 4,
+        "solid_min": 32,
+        "attach_radius": 2,
+        "connectivity": 8,
+        "floor_px": 9929,
+        "detached_px": 0,
+        "detached_components": 0,
+        "max_removed_alpha": 4
+      },
+      "preview_body_height_px": 251.0,
+      "export_size": [
+        314,
+        314
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "export_matches_approved_rgba": true,
+      "runtime_path": "assets/characters/ronin/katana_drawn.png",
+      "runtime_sha256": "b3ecaf3e5a5b727e1f9156c94e021b1831554b8ecf5e89b5e1eaa8918c3ae24a"
+    }
+  },
+  "master": {
+    "tool": {
+      "name": "master_still",
+      "version": "1.1.3"
+    },
+    "framing": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "subject_height_px": 788,
+      "top_margin_px": 138,
+      "lead_px": 0,
+      "preset": "hero",
+      "subject_bbox": [
+        273,
+        138,
+        751,
+        926
+      ],
+      "anchor": [
+        545.0,
+        926.0
+      ],
+      "opaque_area_px": 211084,
+      "width_limited": false
+    },
+    "matte_qa": {
+      "key": [
+        255.0,
+        0.0,
+        255.0
+      ],
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.003597553663508814,
+      "semitransparent_fraction": 0.9977447049893264,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 364919,
+      "outer_ring_px": 8339,
+      "thresholds": {
+        "key_tolerance": 48.0,
+        "spill_threshold": 20.0,
+        "min_pocket_area": 16,
+        "opaque_alpha": 128,
+        "spill_hue_balance": 0.5
+      },
+      "method": "forge_matte.matte_qa v1: straight-colour key distance and dominance on the keyed image; two-channel keys count spill only where the key channels are balanced"
+    },
+    "warnings": []
+  },
+  "limitations": [
+    "Static design states only; no motion, common root or logical pixel grid verified.",
+    "Single-frame scale and anchor variation checks were skipped by the processor."
+  ],
+  "automated_tests_run": false,
+  "godot_import": {
+    "command": "godot --headless --editor --path . --import",
+    "engine": "4.7.2.stable",
+    "exit_code": 0,
+    "new_textures_imported": 2
+  }
+}

@@ -68,6 +68,15 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   với animation đi bộ/đứng yên và chạy cho cả tám hướng. Đi bộ 8 fps, chạy
   12 fps ở tốc độ đầy đủ; tốc độ phát được điều chỉnh theo chuyển động thực.
   Giữ pha bước khi đổi hướng hoặc chuyển đi/chạy. Ảnh đi bộ gốc được giữ nguyên.
+- `characters/ronin/katana_sheathed.png`, `katana_drawn.png`: hai tư thế
+  nữ kiếm sĩ ronin đã được người dùng duyệt, PNG RGBA 314 × 314, nhân vật
+  cao 251 px. Tạo/chỉnh bằng imagegen tích hợp, lấy mặt và tóc Ishmael LCD
+  từ kho người dùng làm tham chiếu; trang phục ronin đen chàm và katana
+  được thiết kế theo yêu cầu. Nguồn Aseprite, master đã chốt, prompt và
+  provenance nằm trong `art_source/ronin/`.
+- `characters/ronin/states.tres`: hai trạng thái tĩnh `sheathed` và `drawn`,
+  mỗi trạng thái một frame không lặp. Chưa thay nhân vật đang chơi; chưa
+  có bộ tám hướng, animation hoặc lưới pixel cuối đã xác minh.
 - `characters/ash_wraith.png`: sprite RGBA quỷ tro gốc, giữ làm tham chiếu thiết kế.
 - `characters/ash_wraith_combat.png`: atlas RGBA 1256 × 1256 đã được người dùng
   duyệt, xuất từ nguồn `art_source/ash_wraith/ash-wraith-combat.aseprite` bằng
