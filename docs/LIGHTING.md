@@ -56,3 +56,15 @@ Diorama HD trở thành mặc định, tắt dither ở chế độ này, giảm
 Nắng và trăng đổi yaw để nắng chiều chiếu mặt đứng nhà thờ; ánh nền ban đêm
 ở mức 0,14, ban ngày có hậu kỳ ở mức 0,28. Chu kỳ, cửa sổ và đèn tiếp tục
 được điều khiển bởi `WorldClock` và `city_lighting.gd`.
+
+## Giữ nét nhân vật
+
+Sprite ronin tiếp tục dùng nearest và ảnh nguồn không có mipmap. Camera
+mặc định dùng FOV 18° ở thành phố, 24° trong đền để nhân vật lớn hơn trên
+màn hình. Zoom chuột vẫn giữ giới hạn 16–38°.
+
+Hậu kỳ thành phố nhận vùng nét theo vị trí nhân vật chiếu lên màn hình,
+cập nhật cả khi camera di chuyển, zoom hoặc nhân vật nhảy. Trong vùng đó,
+shader giữ mẫu ở độ phân giải gốc và bỏ blur, bloom, dither, chia nấc màu.
+Ánh sáng, che khuất bởi cảnh 3D và phần hình sprite không thay đổi. Vùng nét
+là một ellipse có rìa chuyển mềm, không phải mask tách riêng từng pixel của sprite.

@@ -48,5 +48,14 @@ Nguồn: `art_source/cathedral_court.blend`; GLB:
 
 Đã kiểm tra cú pháp, import Godot và render tại quảng trường, chân/giữa/đầu
 thang, sân, cửa đền và ban đêm. Nhân vật đứng trên bề mặt tương ứng trong
-các khung hình; gợi ý E hiện ở cửa. Không chạy test tự động. Chưa rà hết
+các khung hình; đã bấm E trong cửa sổ game và xác nhận vào Đền Tro. Không chạy test tự động. Chưa rà hết
 mọi va chạm khi di chuyển/lăn/nhảy hoặc đo hiệu năng trên nhiều thiết bị.
+
+## Ảnh runtime sau tích hợp
+
+- [Sân ban ngày, nhân vật ở mức zoom mới](screenshots/court/court-day.png).
+- [Sân ban đêm](screenshots/court/court-night.png).
+- [Chiếu nghỉ nối hai tuyến bậc](screenshots/court/approach-top.png).
+- [Quảng trường với vật liệu lát mới](screenshots/court/plaza.png).
+
+Các ảnh là viewport Godot 1280 × 800 của workspace; không chỉnh bằng imagegen.

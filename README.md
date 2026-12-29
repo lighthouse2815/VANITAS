@@ -28,6 +28,8 @@ godot --path .
 - **Cuộn chuột:** phóng/thu góc nhìn. Camera nhìn chính diện theo trục đường,
   chếch xuống 25° để thấy mặt đứng công trình và sàn; cả thành phố và đền
   dùng cùng góc nghiêng và cách điều chỉnh zoom.
+  Mức zoom mặc định gần hơn để thấy rõ nhân vật; hậu kỳ thành phố giữ nét
+  sprite quanh người chơi khi nhân vật di chuyển hoặc nhảy.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
   nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;
   đi/chạy dùng hai chu kỳ riêng với kiếm trong vỏ, tiến frame theo quãng

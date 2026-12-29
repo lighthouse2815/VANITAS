@@ -118,7 +118,7 @@ rotation_degrees = Vector3(-25, 0, 0)
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
 position = Vector3(0, 0, 21)
 current = true
-fov = 30.0
+fov = 24.0
 near = 0.1
 far = 100.0
 script = ExtResource("10_camera")

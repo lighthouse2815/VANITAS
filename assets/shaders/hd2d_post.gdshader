@@ -12,6 +12,8 @@ uniform float color_levels = 28.0;       // 0 = disabled, e.g. 28.0 = subtle JRP
 uniform float split_tone_amount = 1.0;   // faded down slightly at night to keep deep contrast
 uniform vec3 shadow_tint : source_color = vec3(0.10, 0.12, 0.22);
 uniform vec3 highlight_tint : source_color = vec3(1.04, 0.96, 0.84);
+// Center and radii in screen UV: retain native sprite detail inside this area.
+uniform vec4 sharp_focus = vec4(-10.0, -10.0, 0.01, 0.01);
 
 float bayer4(vec2 p) {
 	ivec2 ip = ivec2(mod(floor(p), 4.0));
@@ -66,13 +68,15 @@ void fragment() {
 	if (!enabled) {
 		COLOR = texture(screen_tex, SCREEN_UV);
 	} else {
-		vec2 uv = snap_uv(SCREEN_UV, vp_size);
+		float actor_mask = 1.0 - smoothstep(0.85, 1.10,
+			length((SCREEN_UV - sharp_focus.xy) / max(sharp_focus.zw, vec2(0.001))));
+		vec2 uv = mix(snap_uv(SCREEN_UV, vp_size), SCREEN_UV, actor_mask);
 		vec3 col = texture(screen_tex, uv).rgb;
 
 		if (blur_strength > 0.001) {
 			float top_mask = smoothstep(0.20, 0.0, SCREEN_UV.y);
 			float bot_mask = smoothstep(0.84, 1.0, SCREEN_UV.y);
-			float dof = clamp(max(top_mask, bot_mask * 0.70), 0.0, 1.0) * blur_strength;
+			float dof = clamp(max(top_mask, bot_mask * 0.70), 0.0, 1.0) * blur_strength * (1.0 - actor_mask);
 			if (dof > 0.01) {
 				vec3 blurred = sample_soft_blur(uv, SCREEN_PIXEL_SIZE, 1.8 + 2.4 * dof);
 				col = mix(col, blurred, dof * 0.72);
@@ -80,7 +84,7 @@ void fragment() {
 		}
 
 		if (bloom_strength > 0.001) {
-			col += sample_bloom(uv, SCREEN_PIXEL_SIZE) * bloom_strength;
+			col += sample_bloom(uv, SCREEN_PIXEL_SIZE) * bloom_strength * (1.0 - actor_mask);
 		}
 
 		float lum = dot(col, vec3(0.299, 0.587, 0.114));
@@ -94,9 +98,10 @@ void fragment() {
 		col = mix(vec3(l2), col, 1.10);
 
 		vec2 dither_coord = (pixel_size > 1.01) ? floor(SCREEN_UV * (vp_size / pixel_size)) : FRAGCOORD.xy;
-		float d = bayer4(dither_coord) * dither_strength;
+		float d = bayer4(dither_coord) * dither_strength * (1.0 - actor_mask);
 		if (color_levels > 1.0) {
-			col = floor((col + vec3(d)) * color_levels + vec3(0.5)) / color_levels;
+			vec3 reduced = floor((col + vec3(d)) * color_levels + vec3(0.5)) / color_levels;
+			col = mix(reduced, col, actor_mask);
 		} else {
 			col += vec3(d * 0.35);
 		}

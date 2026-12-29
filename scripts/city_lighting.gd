@@ -80,6 +80,17 @@ func _process(_delta: float) -> void:
 		var mat := post_rect.material as ShaderMaterial
 		mat.set_shader_parameter("bloom_strength", lerpf(0.22, 0.14, daylight))
 		mat.set_shader_parameter("split_tone_amount", lerpf(0.28, 1.0, daylight))
+		var camera := get_viewport().get_camera_3d()
+		if camera != null:
+			var center := player.global_position + Vector3.UP
+			var point := camera.unproject_position(center)
+			var edge_x := camera.unproject_position(center + camera.global_basis.x * 1.15)
+			var edge_y := camera.unproject_position(center + camera.global_basis.y * 1.35)
+			var size := get_viewport().get_visible_rect().size
+			mat.set_shader_parameter("sharp_focus", Vector4(
+				point.x / size.x, point.y / size.y,
+				absf(edge_x.x - point.x) / size.x, absf(edge_y.y - point.y) / size.y
+			))
 	var night := 1.0 - smoothstep(-0.04, 0.18, elevation)
 	windows.emission_energy_multiplier = night * 1.8
 	windows.albedo_color = Color(0.22, 0.32, 0.4).lerp(Color(1.0, 0.57, 0.2), night)

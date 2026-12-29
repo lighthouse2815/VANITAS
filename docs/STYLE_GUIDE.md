@@ -71,9 +71,9 @@ xuống dưới, khiến sân có cảm giác nằm trong một vùng cảnh r�
 ### Cấu hình camera đã áp dụng
 
 - Thành phố: pitch từ -35° sang **-25°**, yaw từ -35° sang **0°**;
-  giữ khoảng cách 32,5 m và FOV dọc 22°.
+  khoảng cách 32,5 m, FOV dọc hiện tại **18°** để nhìn rõ sprite.
 - Đền Tro: pitch từ -38° sang **-25°**, yaw **0°**;
-  giữ khoảng cách 21 m và FOV dọc 30°.
+  khoảng cách 21 m, FOV dọc hiện tại **24°**.
 - Giữ zoom chuột 16–38°, bám mượt và giới hạn camera hiện tại. Script dựng
   thành phố được cập nhật cùng scene để dựng lại vẫn giữ góc mới.
 
@@ -257,8 +257,8 @@ tường, chân không trượt hoặc nổi khỏi sàn, vật cản không che
 
 - Đã dựng lối vào nối đại sảnh, trụ cổng mở và hậu điện; giữ vùng đi lại
   giữa phòng thoáng, mở rộng kiến trúc ra ngoài khung hình.
-- Camera đền hiện dùng phối cảnh FOV 30°, pitch -25°, yaw 0°, bám mượt và có
-  giới hạn ở các biên. Thành phố dùng cùng pitch/yaw, FOV 22°; xem phần
+- Camera đền hiện dùng phối cảnh FOV 24°, pitch -25°, yaw 0°, bám mượt và có
+  giới hạn ở các biên. Thành phố dùng cùng pitch/yaw, FOV 18°; xem phần
   đối chiếu ảnh sân nhà thờ ở trên.
 - Đã tách sàn phiến đá lớn, tường gạch nhỏ và cột đá chạm; dùng chung
   normal map và tiếp tục giữ renderer Compatibility.
