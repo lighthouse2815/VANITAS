@@ -46,8 +46,13 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   bốn hướng, mỗi hướng bốn pha chạy. Tạo bằng imagegen tích hợp với bộ đi bộ
   làm ảnh tham chiếu để giữ thiết kế giáp, mũ, khăn đỏ và áo choàng. Tư thế chạy
   có sải chân rộng, pha co chân và thân nghiêng; không trích sprite từ video.
+- `characters/knight_walk_diagonal.png`, `knight_run_diagonal.png`: hai sheet
+  RGBA 1254 × 1254 đi/chạy chéo, mỗi sheet bốn hàng, mỗi hàng bốn pha. Thứ tự
+  hàng: xuống phải, xuống trái, lên phải, lên trái. Hai hướng đi lên dùng góc
+  nhìn sau của mũ và áo choàng, hai hướng đi xuống dùng góc nhìn trước.
+  Tạo bằng imagegen tích hợp, dùng sprite VANITAS làm tham chiếu thiết kế.
 - `characters/knight_frames.tres`: AtlasTexture chia theo kích thước thực tế,
-  với animation đi bộ/đứng yên và chạy cho cả bốn hướng. Đi bộ 8 fps, chạy
+  với animation đi bộ/đứng yên và chạy cho cả tám hướng. Đi bộ 8 fps, chạy
   12 fps ở tốc độ đầy đủ; tốc độ phát được điều chỉnh theo chuyển động thực.
   Giữ pha bước khi đổi hướng hoặc chuyển đi/chạy. Ảnh đi bộ gốc được giữ nguyên.
 - `characters/ash_wraith.png`: sprite RGBA quỷ tro; idle dùng AnimationPlayer,
@@ -62,6 +67,14 @@ Không cần cài công cụ tạo ảnh hoặc SDK để chạy dự án.
   AnimationPlayer; bóng chân dùng shader nhỏ
   `shaders/ground_shadow.gdshader`.
 - Kiếm dùng BoxMesh; cung chém dùng PlaneMesh và shader `shaders/slash.gdshader`.
+
+## Prompt đi chéo
+
+Use case: precise-object-edit. Asset type: transparent RGBA WALKING spritesheet extending the original VANITAS knight to diagonal directions. Input image is the identity/style/scale reference only: the existing cardinal walking sheet. Draw a NEW square sheet with EXACTLY FOUR equal rows and FOUR equal columns, sixteen separate complete sprites, four frames per row. Keep precisely the same original knight: weathered silver enclosed helmet, narrow black visor slit, charcoal navy ragged cloak, burgundy scarf, brown boots, belt and sheathed sword. Same pixel-art clusters, dark outline, camera elevated about 35 degrees and character size relative to each cell. CRITICAL: ALL views must be DIAGONAL, genuinely redrawn three-quarter views, NOT cardinal views or rotated flat sprites. Row 1: SOUTHEAST, walking toward lower RIGHT of screen, FRONT-RIGHT three-quarter view, visor and chest visible, helmet face pointing bottom-right. Row 2: SOUTHWEST, toward lower LEFT, FRONT-LEFT three-quarter view, visor and chest visible, helmet face bottom-left. Row 3: NORTHEAST, toward upper RIGHT, REAR-RIGHT three-quarter view, back of helmet and cloak dominate, small right side of helmet visible, NO full front visor or chest. Row 4: NORTHWEST, toward upper LEFT, REAR-LEFT three-quarter view, back helmet/cloak dominate with small left side visible, NO full front visor/chest. Every frame within a row faces the SAME diagonal. Columns are a restrained WALK cycle: right-foot contact, passing upright, left-foot contact, opposite passing. Arms swing opposite legs, feet follow the diagonal ground plane, cloak subtly changes between frames. Ensure opposite feet advance in columns 1 and 3. Keep each sprite's body centered consistently in its cell; same scale as reference (helmet top about 14% cell height, grounded feet baseline about 94%); no cumulative frame drift. No new equipment, no white-haired person, no redesign, no motion trails, no ground shadow, no text, labels, grid or background. Actual transparent alpha everywhere between sprites, crisp pixel edges. This sheet contains ONLY the four missing diagonal directions; do not include pure front, profile or pure back views.
+
+## Prompt chạy chéo
+
+Use case: precise-object-edit. Asset type: transparent RGBA diagonal RUN spritesheet for the original VANITAS knight. Input image 1 is the DIAGONAL walking sheet to edit; image 2 is the cardinal running sheet as a RUN POSE and identity reference. Make a new companion square sheet of exactly FOUR equal rows and FOUR equal columns, 16 complete sprites. Keep the exact diagonal views and row layout of image 1. Row 1 SOUTHEAST/down-right FRONT-RIGHT three-quarter view; row 2 SOUTHWEST/down-left FRONT-LEFT three-quarter; row 3 NORTHEAST/up-right REAR-RIGHT three-quarter with back of helmet and cloak dominant; row 4 NORTHWEST/up-left REAR-LEFT three-quarter with back helmet/cloak dominant. All frames within each row face the same diagonal. Do not substitute cardinal front, pure back or profile views. Change WALK into energetic RUN poses matching image 2: longer splayed stride, visibly bent knees, folded rear leg, pumping elbows, torso leans into travel, scarf/cloak trail and flutter with the stride. Columns: right-foot contact, first airborne passing with tucked rear leg, left-foot contact with opposite arm, opposite airborne passing. Ensure two opposite contacts, not repeated identical legs. Keep identity: silver enclosed weathered helmet, black visor slit, navy charcoal ragged cloak, burgundy scarf, leather boots, belt and sheathed sword. Keep pixel cluster style, black outline, camera elevation, scale and registration identical to image 1; helmet size same, top about 14% cell height, grounded feet baseline about 94% cell height; flight feet slightly raised, head stable; no per-frame zoom or drift. Existing original character only; no additional equipment or redesign. Transparent alpha background, padding between all sprites, no grid, no labels, no text, no motion lines, no shadow, no environment. Crisp pixel art, not painterly. Draw actual new run limb poses rather than rotating or stretching the walking sprite.
 
 ## Prompt animation chạy
 
