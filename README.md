@@ -125,6 +125,35 @@ không ghi stream thô. Mỗi tin chỉ chuyển tối đa tám thông điệp g
 giới hạn ngữ cảnh 11.000 ký tự, mỗi lượt tối đa 180 giây. Vẫn dùng quota của
 cả hai CLI, không bảo đảm ít token hơn cuộc chat đơn.
 
+Hai dòng đầu hiển thị **model, mức suy luận và trạng thái** của từng AI.
+Ban đầu Codex đọc model/mức từ `~/.codex/config.toml` (hoặc `CODEX_HOME`),
+Gemini đọc model qua `/model` của agy với mức `low`. Lựa chọn đã lưu riêng
+cho phòng chat sẽ được ưu tiên khi mở lại. Nếu không xác định được một mục,
+bảng ghi rõ `CLI mặc định`, không đoán tên model.
+
+Các lệnh gõ trực tiếp trong ô chat:
+
+```text
+/models
+/models codex
+/models gemini
+/model
+/model codex gpt-6.1-sol low
+/model gemini gemini-4-hydrogen-high
+/effort codex high
+/effort gemini low
+```
+
+`/models` liệt kê model và mức hỗ trợ do các CLI cung cấp; `/model` không
+tham số hiển thị cấu hình lượt tiếp theo và lượt đang chạy. Các tên model
+trong ví dụ phụ thuộc danh sách trên máy. Với Gemini, đổi mức sẽ chọn đúng
+biến thể model tương ứng trong catalog.
+
+Thay đổi chỉ áp dụng cho **tin nhắn gửi sau khi đổi**; tác vụ đang chạy và
+các tin đã xếp hàng giữ cấu hình lúc gửi. Cấu hình model/mức được truyền
+tường minh cho CLI và ghi ở sự kiện bắt đầu lượt. Lựa chọn lưu tại
+`.godot/agent-room/terminal-settings.json`, không sửa cấu hình Codex/agy chung.
+
 - **Page Up / Page Down:** cuộn lịch sử, về cuối để theo dõi trực tiếp.
 - **Ctrl+C** hoặc **`/stop`:** dừng tác vụ và bỏ hàng đợi, giữ bảng mở.
 - **`/help`:** hướng dẫn và đường dẫn nhật ký của phiên.

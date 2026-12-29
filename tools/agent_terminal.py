@@ -6,11 +6,13 @@ import json
 import os
 import queue
 import re
+import shlex
 import signal
 import subprocess
 import threading
 import time
 import textwrap
+import tomllib
 from collections import deque
 from datetime import datetime
 from pathlib import Path
@@ -44,6 +46,11 @@ class Room:
         self.events = deque(maxlen=300)
         self.history = deque(maxlen=8)
         self.status = {"Codex": "Chờ", "Gemini": "Chờ"}
+        self.settings = {"Codex": {"model": None, "effort": None},
+                         "Gemini": {"model": None, "effort": "low"}}
+        self.catalog = {"Codex": {}, "Gemini": {}}
+        self.active_settings = {}
+        self.models_ready = threading.Event()
         self.lock = threading.Lock()
         self.tasks = queue.Queue()
         self.cancel = threading.Event()
@@ -51,6 +58,7 @@ class Room:
         self.process = None
         self.busy = False
         self.echo = echo
+        threading.Thread(target=self.load_models, daemon=True).start()
         self.worker = threading.Thread(target=self.work, daemon=True)
         self.worker.start()
 
@@ -65,8 +73,128 @@ class Room:
                 print(f"{event['time']} {who} [{kind}]\n{event['text']}\n", flush=True)
 
     def submit(self, text, target):
+        if not self.models_ready.is_set():
+            self.emit("Phòng", "LƯU Ý", "Đang đọc cấu hình model. Hãy gửi lại sau khi danh sách đã sẵn sàng.")
+            return
         self.emit("Bạn", "CHAT", text)
-        self.tasks.put((text, target))
+        self.tasks.put((text, target, {agent: value.copy() for agent, value in self.settings.items()}))
+
+    def load_models(self):
+        def cli(command):
+            return subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                                  timeout=12, check=True).stdout
+
+        try:
+            codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+            path = codex_home / "config.toml"
+            config = tomllib.loads(path.read_text()) if path.exists() else {}
+            profile = config.get("profiles", {}).get(config.get("profile"), {})
+            config.update(profile)
+            self.settings["Codex"] = {"model": config.get("model"),
+                                      "effort": config.get("model_reasoning_effort")}
+            models = json.loads(cli(["codex", "debug", "models", "--bundled"]))
+            self.catalog["Codex"] = {
+                model["slug"]: [level["effort"] for level in model.get("supported_reasoning_levels", [])]
+                for model in models.get("models", [])
+            }
+            model = self.settings["Codex"]["model"]
+            if not self.settings["Codex"]["effort"]:
+                self.settings["Codex"]["effort"] = next(
+                    (m.get("default_reasoning_level") for m in models.get("models", []) if m["slug"] == model), None)
+        except (OSError, ValueError, subprocess.SubprocessError, TypeError, KeyError, AttributeError):
+            self.emit("Phòng", "LƯU Ý", "Không đọc đủ cấu hình Codex; các mục chưa biết sẽ ghi CLI mặc định.")
+        try:
+            for line in cli(["agy", "models"]).splitlines():
+                model = line.split("\t", 1)[0]
+                if re.fullmatch(r"[a-zA-Z0-9_.:/-]+", model):
+                    base, _, suffix = model.rpartition("-")
+                    self.catalog["Gemini"][model] = [suffix] if suffix in {"low", "medium", "high", "xhigh", "max"} else []
+            result = json.loads(cli(["agy", "--effort", "low", "--output-format", "json", "-p", "/model"]))
+            data = result.get("command", {}).get("data", {})
+            self.settings["Gemini"] = {"model": data.get("id"), "effort": data.get("effort", "low")}
+        except (OSError, ValueError, subprocess.SubprocessError, TypeError, KeyError, AttributeError):
+            self.emit("Phòng", "LƯU Ý", "Không đọc được model agy; đang dùng CLI mặc định với effort low.")
+        path = LOGS / "terminal-settings.json"
+        try:
+            saved = json.loads(path.read_text()) if path.exists() else {}
+            if not isinstance(saved, dict):
+                raise ValueError("Invalid settings")
+            for agent in TARGETS[1:]:
+                value = saved.get(agent, {})
+                if not isinstance(value, dict):
+                    continue
+                if value.get("model") in self.catalog[agent]:
+                    try:
+                        self.set_model(agent, value["model"], value.get("effort"), save=False)
+                    except ValueError:
+                        self.emit(agent, "LƯU Ý", "Mức đã lưu không còn hợp lệ; giữ mặc định.")
+        except (OSError, ValueError, TypeError):
+            self.emit("Phòng", "LƯU Ý", "Bỏ qua lựa chọn model đã lưu vì không còn hợp lệ.")
+        self.models_ready.set()
+        for agent in TARGETS[1:]:
+            self.emit(agent, "CẤU HÌNH", self.model_label(agent))
+
+    def model_label(self, agent, active=False):
+        value = self.active_settings.get(agent, self.settings[agent]) if active else self.settings[agent]
+        return f"{value['model'] or 'CLI mặc định'} · {value['effort'] or 'mức CLI mặc định'}"
+
+    def set_model(self, agent, model, effort=None, save=True):
+        if model not in self.catalog[agent]:
+            raise ValueError("Model chưa có trong danh sách. Gõ /models " + agent.lower())
+        levels = self.catalog[agent][model]
+        if agent == "Gemini":
+            if effort:
+                base, _, _suffix = model.rpartition("-")
+                candidate = base + "-" + effort
+                if candidate != model and candidate not in self.catalog[agent]:
+                    raise ValueError("Model Gemini này không có mức " + effort)
+                model = candidate
+            levels = self.catalog[agent][model]
+            effort = effort or (levels[0] if levels else None)
+        else:
+            effort = effort or self.settings[agent]["effort"]
+            if effort not in levels:
+                raise ValueError("Mức hỗ trợ: " + ", ".join(levels))
+        self.settings[agent] = {"model": model, "effort": effort}
+        if save:
+            path = LOGS / "terminal-settings.json"
+            temporary = path.with_suffix(".tmp")
+            temporary.write_text(json.dumps(self.settings, indent=2) + "\n")
+            os.replace(temporary, path)
+
+    def configure(self, message):
+        try:
+            parts = shlex.split(message)
+            if not self.models_ready.is_set():
+                raise ValueError("Đang đọc danh sách model, hãy thử lại sau.")
+            if parts[0] == "/models":
+                if len(parts) > 2:
+                    raise ValueError("Cách dùng: /models [codex|gemini]")
+                agents = TARGETS[1:] if len(parts) == 1 else (parts[1].capitalize(),)
+                for agent in agents:
+                    if agent not in self.catalog:
+                        raise ValueError("Chọn codex hoặc gemini.")
+                    listing = "\n".join(f"{model}: {', '.join(levels) or 'CLI mặc định'}" for model, levels in self.catalog[agent].items())
+                    self.emit(agent, "MODELS", listing or "Chưa đọc được danh sách.")
+            elif parts == ["/model"]:
+                for agent in TARGETS[1:]:
+                    self.emit(agent, "CẤU HÌNH", "Lượt tiếp theo: " + self.model_label(agent) +
+                              ("\nLượt đang chạy: " + self.model_label(agent, active=True) if agent in self.active_settings else ""))
+            else:
+                if parts[0] == "/model" and len(parts) in {3, 4}:
+                    agent, model = parts[1].capitalize(), parts[2]
+                    effort = parts[3] if len(parts) == 4 else None
+                elif parts[0] == "/effort" and len(parts) == 3:
+                    agent, effort = parts[1].capitalize(), parts[2]
+                    model = self.settings.get(agent, {}).get("model")
+                else:
+                    raise ValueError("Cách dùng: /model codex MODEL [MỨC] hoặc /effort gemini low")
+                if agent not in self.settings:
+                    raise ValueError("Chọn codex hoặc gemini.")
+                self.set_model(agent, model, effort)
+                self.emit(agent, "CẤU HÌNH", "Đã lưu cho tin nhắn gửi sau: " + self.model_label(agent))
+        except (ValueError, OSError) as error:
+            self.emit("Phòng", "LƯU Ý", str(error))
 
     def stop(self):
         self.cancel.set()
@@ -87,7 +215,7 @@ class Room:
     def work(self):
         while not self.closing.is_set():
             try:
-                text, target = self.tasks.get(timeout=0.2)
+                text, target, settings = self.tasks.get(timeout=0.2)
             except queue.Empty:
                 continue
             self.cancel.clear()
@@ -98,17 +226,19 @@ class Room:
                 if self.cancel.is_set() or self.closing.is_set():
                     break
                 try:
-                    reply = self.run_agent(agent)
+                    reply = self.run_agent(agent, settings[agent])
                     if reply:
                         self.history.append((agent, reply))
                 except Exception as error:
                     self.status[agent] = "Lỗi"
                     self.emit(agent, "LỖI", str(error))
                     break
+                finally:
+                    self.active_settings.pop(agent, None)
             self.busy = False
             self.tasks.task_done()
 
-    def run_agent(self, agent):
+    def run_agent(self, agent, settings):
         transcript = "\n\n".join(f"{who}: {text[:2200]}" for who, text in self.history)
         prompt = RULES + f"\nBạn là {agent}.\n\nHỘI THOẠI GẦN NHẤT:\n" + transcript[-11000:]
         if agent == "Codex":
@@ -116,10 +246,15 @@ class Room:
                        "--no-subagents", "--reasoning-summary", "none", "--verbosity", "low",
                        "--web-search", "disabled", "--json", "-"]
         else:
-            command = ["agy", "--mode", "plan", "--effort", "low", "--print-timeout",
+            command = ["agy", "--mode", "plan", "--print-timeout",
                        "180s", "--output-format", "stream-json", "-p", prompt]
+        for option in ("model", "effort"):
+            if settings[option]:
+                index = 1 if agent == "Gemini" else len(command) - 1
+                command[index:index] = ["--" + option, settings[option]]
+        self.active_settings[agent] = settings
         self.status[agent] = "Đang làm việc"
-        self.emit(agent, "BẮT ĐẦU", "Nhận lượt trao đổi · chỉ đọc/thảo luận.")
+        self.emit(agent, "BẮT ĐẦU", self.model_label(agent, active=True) + "\nNhận lượt trao đổi · chỉ đọc/thảo luận.")
         process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                    text=True, start_new_session=True)
@@ -252,10 +387,12 @@ def screen(window, room):
         height, width = window.getmaxyx()
         window.erase()
         put(0, 1, "VANITAS | CODEX + GEMINI | TOOL CALLS TRỰC TIẾP", curses.A_BOLD)
-        put(1, 1, f"Codex: {room.status['Codex']}    Gemini: {room.status['Gemini']}    Hàng đợi: {room.tasks.qsize()}")
-        put(2, 1, "Tab: chọn AI | Enter: gửi | PgUp/PgDn: cuộn | Ctrl+C: dừng | /quit: thoát", curses.color_pair(4))
-        if height < 12 or width < 50:
-            put(4, 1, "Hãy mở rộng terminal (ít nhất 50 cột, 12 dòng).")
+        put(1, 1, f"Codex: {room.model_label('Codex', active=True)} | {room.status['Codex']}", curses.color_pair(1))
+        put(2, 1, f"Gemini: {room.model_label('Gemini', active=True)} | {room.status['Gemini']}", curses.color_pair(2))
+        put(3, 1, "Tab: chọn AI | /models | /model | /effort | Ctrl+C: dừng | /quit", curses.color_pair(4))
+        put(4, 1, f"Hàng đợi: {room.tasks.qsize()} | " + ("Cấu hình sẵn sàng" if room.models_ready.is_set() else "Đang đọc cấu hình model…"))
+        if height < 14 or width < 50:
+            put(6, 1, "Hãy mở rộng terminal (ít nhất 50 cột, 14 dòng).")
         else:
             lines = []
             with room.lock:
@@ -267,10 +404,10 @@ def screen(window, room):
                     for part in textwrap.wrap(line.expandtabs(2), max(10, width - 5)) or [""]:
                         lines.append(("  " + part, 0, False))
                 lines.append(("", 0, False))
-            available = height - 8
+            available = height - 10
             scroll = min(scroll, max(0, len(lines) - available))
             bottom = len(lines) - scroll
-            for row, (line, color, bold) in enumerate(lines[max(0, bottom - available):bottom], 4):
+            for row, (line, color, bold) in enumerate(lines[max(0, bottom - available):bottom], 6):
                 put(row, 1, line, (curses.color_pair(color) if color else 0) | (curses.A_BOLD if bold else 0))
             put(height - 4, 1, "─" * (width - 3))
             put(height - 3, 1, f"Gửi tới: {TARGETS[target]} | chỉ đọc/thảo luận | /help để xem lệnh", curses.color_pair(4))
@@ -294,8 +431,10 @@ def screen(window, room):
                 room.stop()
             elif message == "/stop":
                 room.stop()
+            elif message.split(" ", 1)[0] in {"/models", "/model", "/effort"}:
+                room.configure(message)
             elif message == "/help":
-                room.emit("Phòng", "HƯỚNG DẪN", "Tab chọn Cả hai/Codex/Gemini. Khi gửi Cả hai, Codex trả lời trước, Gemini đọc câu trả lời đó rồi phản biện. Gửi tin tiếp để trao đổi tiếp. /stop hoặc Ctrl+C dừng và xóa hàng đợi; /quit thoát. Chỉ tool events công khai được ghi, không ghi suy luận. Nhật ký: " + str(room.log))
+                room.emit("Phòng", "HƯỚNG DẪN", "Tab chọn Cả hai/Codex/Gemini. /models [codex|gemini] xem model và mức hỗ trợ; /model xem cấu hình; /model codex MODEL low đổi model/mức; /effort gemini high đổi mức. Lựa chọn được lưu riêng, áp dụng cho tin nhắn gửi sau; không đổi tác vụ đang chạy hoặc đã xếp hàng. /stop hoặc Ctrl+C dừng; /quit thoát. Nhật ký: " + str(room.log))
             elif message:
                 room.submit(message, TARGETS[target])
         elif key in (curses.KEY_BACKSPACE, "\x7f", "\b"):
@@ -318,6 +457,7 @@ def main():
     room = Room(echo=args.headless)
     room.emit("Phòng", "SẴN SÀNG", "Chat trực tiếp với Codex/Gemini. Asset đang chờ duyệt; phiên này không sửa game.")
     if args.demo:
+        room.models_ready.wait()
         room.submit("Dùng tool đọc 18 dòng đầu scripts/enemy.gd. Cho biết quỷ hiện là node gì và đang có cơ chế đuổi/đánh chưa. Nếu AI khác đã trả lời, đối chiếu với file rồi phản biện ngắn. Không sửa file.", "Cả hai")
     try:
         if args.headless:
