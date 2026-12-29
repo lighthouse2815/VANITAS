@@ -3,7 +3,7 @@
 **ĐÃ DUYỆT ngày 30/12/2026** — “Duyệt, ghép idle này vào game”
 
 Đã vẽ 6 frame mỗi hướng, đủ 8 hướng; vòng thở 88 tick/60 Hz (1,467 giây).
-Xem `index.html`: đứng cũ bên trái, idle mới bên phải; có bước từng frame và nền sáng/tối.
+Bản xem HTML trước đây đã được xóa; ảnh và dữ liệu gốc vẫn giữ trong thư mục.
 
 Route: `local:antigravity-cli`, image model `agy-image_gen`, agent `gemini-helium-xhigh`, effort `xhigh`; receipt trong `agy-*/job.json`. Imagegen tích hợp trả 401 token_revoked, tuyến local của Sprite Forge đã vẽ thành công.
 

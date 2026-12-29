@@ -5,7 +5,7 @@ Bộ có 88 clip cho tám hướng: idle, walk, run, draw, armed_idle, sheath, a
 
 - `ronin-motion.aseprite`: 432 vị trí timeline, 88 tag.
 - `complete-set/`: 376 frame nguồn RGBA, canvas 162×120, anchor (77,104).
-- `index.html`, `review/`: bản xem và bảng đối chiếu.
+- `review/`: bảng đối chiếu (bản xem HTML đã xóa).
 - 97 ảnh vẽ nguồn, prompt và body/plan giữ nguyên đường dẫn theo `provenance.json`.
 - `QA_WARNINGS.md`, `qa-report.json`: cảnh báo gốc, không coi duyệt thẩm mỹ là xóa cảnh báo kỹ thuật.
 - Runtime: `assets/characters/ronin/motion/ronin.tres` và 336 PNG được các clip tham chiếu.

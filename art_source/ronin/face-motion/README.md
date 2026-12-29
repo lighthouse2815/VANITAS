@@ -16,8 +16,7 @@ cho bộ chuyển động đã duyệt, giữ hình cơ thể và động tác h
   hoặc kiếm. Chi tiết chuyển nguồn từng frame có trong `face-changes.json`.
 - `ronin-face-motion.aseprite`: nguồn chỉnh sửa đủ 88 tag, 472 vị trí timeline.
 - `frames/`, `clips.json`: ảnh và timing nguồn; `built-clips/`: clip, preview
-  và QA do Sprite Forge đóng gói; `index.html`: bản so sánh cùng nhịp, cùng
-  chiều cao hiển thị, có chọn hướng/động tác và xem từng frame.
+  và QA do Sprite Forge đóng gói (bản xem HTML đã xóa).
 - `generation/`: bốn guide, prompt, tranh nguồn và receipt đã bỏ metadata
   tài khoản. Route `antigravity-cli`, công cụ `agy-image_gen`, agent
   `gemini-helium-xhigh`, effort `xhigh`; quota thuê bao, receipt ghi 0 USD/lượt.
