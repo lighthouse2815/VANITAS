@@ -405,35 +405,35 @@ material = SubResource("grass")
 [node name="NorthAvenue" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.02, -8.75)
 size = Vector3(6.5, 0.04, 40.5)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
 [node name="SouthAvenue" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.02, 27)
 size = Vector3(6.5, 0.04, 21)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
 [node name="MarketStreet" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.025, 5)
 size = Vector3(63, 0.05, 5.5)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
 [node name="CanalPromenadeNorth" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.025, 9.9)
 size = Vector3(63, 0.05, 3.1)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
 [node name="CanalPromenadeSouth" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.025, 18.1)
 size = Vector3(63, 0.05, 3.1)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -442,6 +442,7 @@ position = Vector3(0, 0.04, -1)
 radius = 10.5
 height = 0.08
 sides = 64
+use_collision = true
 material = SubResource("paving")
 
 
@@ -742,7 +743,7 @@ shape = SubResource("Cathedral_shape")
 [node name="CathedralCourt" type="CSGBox3D" parent="."]
 position = Vector3(0, 0.02, -17)
 size = Vector3(22, 0.04, 9)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -839,7 +840,7 @@ shape = SubResource("WestHouse0_shape")
 [node name="WestPath0" type="CSGBox3D" parent="."]
 position = Vector3(-7.5, 0.025, -10)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -862,7 +863,7 @@ shape = SubResource("WestHouse1_shape")
 [node name="WestPath1" type="CSGBox3D" parent="."]
 position = Vector3(-7.5, 0.025, -2)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -885,7 +886,7 @@ shape = SubResource("WestHouse2_shape")
 [node name="WestPath2" type="CSGBox3D" parent="."]
 position = Vector3(-7.5, 0.025, 6)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -908,7 +909,7 @@ shape = SubResource("WestHouse3_shape")
 [node name="WestPath3" type="CSGBox3D" parent="."]
 position = Vector3(-7.5, 0.025, 25)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -931,7 +932,7 @@ shape = SubResource("WestHouse4_shape")
 [node name="WestPath4" type="CSGBox3D" parent="."]
 position = Vector3(-7.5, 0.025, 33)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -1018,7 +1019,7 @@ shape = SubResource("EastHouse0_shape")
 [node name="EastPath0" type="CSGBox3D" parent="."]
 position = Vector3(7.5, 0.025, -10)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -1041,7 +1042,7 @@ shape = SubResource("EastHouse1_shape")
 [node name="EastPath1" type="CSGBox3D" parent="."]
 position = Vector3(7.5, 0.025, -2)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -1064,7 +1065,7 @@ shape = SubResource("EastHouse2_shape")
 [node name="EastPath2" type="CSGBox3D" parent="."]
 position = Vector3(7.5, 0.025, 6)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -1087,7 +1088,7 @@ shape = SubResource("EastHouse3_shape")
 [node name="EastPath3" type="CSGBox3D" parent="."]
 position = Vector3(7.5, 0.025, 25)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -1110,7 +1111,7 @@ shape = SubResource("EastHouse4_shape")
 [node name="EastPath4" type="CSGBox3D" parent="."]
 position = Vector3(7.5, 0.025, 33)
 size = Vector3(12, 0.05, 2)
-use_collision = false
+use_collision = true
 material = SubResource("paving")
 
 
@@ -1846,7 +1847,7 @@ theme_override_styles/panel = SubResource("panel")
 
 [node name="Hint" type="Label" parent="Interface/HUD/Controls"]
 layout_mode = 2
-text = "WASD: đi · Shift: chạy · Space: lăn · Chuột trái: chém\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"
+text = "WASD: đi · Shift: chạy · J: nhảy · Space: lăn · Chuột trái: chém\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"
 horizontal_alignment = 1
 
 

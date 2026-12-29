@@ -19,6 +19,7 @@ godot --path .
   bị vật cản chặn; hãm nhanh hơn khi thả phím hoặc quay đầu.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
 - **Space:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
+- **J:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
 - **E:** vào đền khi đứng trước nhà thờ, trở về thành phố từ lối vào đền;
   khơi lại đài lửa khi đứng gần đài.
 - **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
@@ -53,7 +54,7 @@ Quái hiện lượng máu, lóe sáng và hiện số sát thương khi trúng;
 biến và ngừng cản đường. Quái chưa di chuyển hay đánh lại trong mốc này.
 
 Trạng thái quái và đài lửa được giữ khi còn ở trong đền. R chỉ đưa nhân vật
-về điểm đầu của khu vực, hủy chém/lăn và đặt lại hồi chiêu. Rời đền rồi vào lại
+về điểm đầu của khu vực, hủy chém/lăn/nhảy và đặt lại hồi chiêu. Rời đền rồi vào lại
 sẽ tạo lại quái và đài lửa; chưa có lưu tiến trình giữa các khu vực.
 
 Lăn kéo dài 0,36 giây, đi khoảng 3,5 mét trong vùng trống và hồi chiêu 0,9
@@ -62,6 +63,14 @@ tốc độ. Space có thể ngắt đòn chém nhưng không xóa hồi chiêu 
 lăn không thể chém, không gây sát thương và vẫn bị tường, vật cản, quái chặn.
 Giữ Space không tự lặp lăn. Góc phải hiển thị trạng thái sẵn sàng/hồi chiêu.
 Quái hiện chưa đánh lại, nên mốc này chưa có kiểm tra né sát thương hoặc bất tử.
+
+Nhảy dùng vận tốc bật lên 5,5 m/s và trọng lực 3D của Godot, cao khoảng 1,5 m
+trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; nhân vật dùng pha co chân
+của bộ chạy tám hướng khi ở trên không, cùng AnimationPlayer tạo độ giãn lúc
+bật và độ nhún khi tiếp đất. Chỉ nhảy lại sau khi chạm đất; giữ J không tự lặp
+nhảy. Không bắt đầu nhảy trong lúc chém/lăn và không chém/lăn khi ở trên không.
+Nếu nhảy hụt xuống kênh, nhân vật tự về quảng trường khi rơi xuống dưới bản đồ;
+cũng có thể bấm R để trở về ngay.
 
 ## Làm việc qua CLI
 

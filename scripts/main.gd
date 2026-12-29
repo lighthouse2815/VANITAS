@@ -40,6 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset_player"):
 		player.call("cancel_attack")
 		player.call("cancel_roll")
+		player.call("cancel_jump")
 		player.transform = spawn_transform
 		player.velocity = Vector3.ZERO
 		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)

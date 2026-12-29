@@ -12,6 +12,8 @@ var _changing_scene: bool = false
 
 
 func _process(delta: float) -> void:
+	if player.position.y < -5.0:
+		_reset_player()
 	var destination := Vector3(clampf(player.position.x, -25.0, 25.0), 0.8, clampf(player.position.z, -20.0, 27.0))
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-8.0 * delta))
 	gate_hint.visible = gate.overlaps_body(player)
@@ -28,14 +30,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_enter_temple.call_deferred()
 	elif event.is_action_pressed("reset_player"):
-		player.call("cancel_attack")
-		player.call("cancel_roll")
-		player.position = Vector3(0, 0.05, 7)
-		player.velocity = Vector3.ZERO
-		camera_rig.position = Vector3(0, 0.8, 7)
+		_reset_player()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("quit_game"):
 		get_tree().quit()
+
+
+func _reset_player() -> void:
+	player.call("cancel_attack")
+	player.call("cancel_roll")
+	player.call("cancel_jump")
+	player.position = Vector3(0, 0.05, 7)
+	player.velocity = Vector3.ZERO
+	camera_rig.position = Vector3(0, 0.8, 7)
 
 
 func _enter_temple() -> void:

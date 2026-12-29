@@ -104,12 +104,12 @@ node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 24)\ncurrent
 box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", "grass", collision=True)
 box("SouthGround", "0, -0.3, 27.25", "76, 0.6, 21.5", "grass", collision=True)
 box("DistantGround", "0, -0.7, 0", "180, 0.3, 150", "grass")
-box("NorthAvenue", "0, 0.02, -8.75", "6.5, 0.04, 40.5")
-box("SouthAvenue", "0, 0.02, 27", "6.5, 0.04, 21")
-box("MarketStreet", "0, 0.025, 5", "63, 0.05, 5.5")
-box("CanalPromenadeNorth", "0, 0.025, 9.9", "63, 0.05, 3.1")
-box("CanalPromenadeSouth", "0, 0.025, 18.1", "63, 0.05, 3.1")
-node("Plaza", "CSGCylinder3D", ".", 'position = Vector3(0, 0.04, -1)\nradius = 10.5\nheight = 0.08\nsides = 64\nmaterial = SubResource("paving")\n')
+box("NorthAvenue", "0, 0.02, -8.75", "6.5, 0.04, 40.5", collision=True)
+box("SouthAvenue", "0, 0.02, 27", "6.5, 0.04, 21", collision=True)
+box("MarketStreet", "0, 0.025, 5", "63, 0.05, 5.5", collision=True)
+box("CanalPromenadeNorth", "0, 0.025, 9.9", "63, 0.05, 3.1", collision=True)
+box("CanalPromenadeSouth", "0, 0.025, 18.1", "63, 0.05, 3.1", collision=True)
+node("Plaza", "CSGCylinder3D", ".", 'position = Vector3(0, 0.04, -1)\nradius = 10.5\nheight = 0.08\nsides = 64\nuse_collision = true\nmaterial = SubResource("paving")\n')
 node("Canal", "MeshInstance3D", ".", 'position = Vector3(0, -0.32, 14)\nmesh = SubResource("canal_mesh")\ncast_shadow = 0\n')
 for name, x in [("MainBridge", 0), ("WestBridge", -23)]:
     box(name, f"{x}, -0.12, 14", "7, 0.32, 7", collision=True)
@@ -138,7 +138,7 @@ initial_velocity_min = 0.4
 initial_velocity_max = 1.5
 cast_shadow = 0''')
 model("Cathedral", "cathedral", 0, -24, collision=(15.5, 13.2, 8.8), collision_z=-2.7)
-box("CathedralCourt", "0, 0.02, -17", "22, 0.04, 9")
+box("CathedralCourt", "0, 0.02, -17", "22, 0.04, 9", collision=True)
 for x in [-9, -5, 5, 9]:model("CourtTree" + str(x), "cypress", x, -17.5, collision=(1.2, 2, 1.2))
 node("TempleGate", "Area3D", ".", 'position = Vector3(0, 1, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
@@ -147,7 +147,7 @@ for side, x, rotation in [("West", -15, 90), ("East", 15, -90)]:
     for index, z in enumerate([-10, -2, 6, 25, 33]):
         kind = ["townhouse", "inn", "cottage"][index % 3]
         model(side + "House" + str(index), kind, x, z, rotation, (5.2, 4, 4.4))
-        box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2")
+        box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2", collision=True)
     for index, z in enumerate([-12, 1, 24, 33]):
         model(side + "OuterHouse" + str(index), "cottage" if index % 2 else "townhouse", x * 1.75, z, rotation, (5.2, 4, 4.4))
 for index, (x, z) in enumerate([(-6.5, 4.5), (6.5, 4.5), (-8, -6.5), (8, -6.5)]):
@@ -170,7 +170,7 @@ node("Subtitle", "Label", "Interface/HUD/TitlePanel/Labels", 'layout_mode = 2\nt
 for name, top, text, size in [("Clock", 30, "16:00 · Ngày / đêm", 22), ("RollStatus", 64, "Space · Lăn né sẵn sàng", 15)]:
     node(name, "Label", "Interface/HUD", f'anchor_left = 1.0\nanchor_right = 1.0\noffset_left = -330.0\noffset_right = -28.0\noffset_top = {top}.0\noffset_bottom = {top + 30}.0\nmouse_filter = 2\ntheme_override_colors/font_color = Color(0.95, 0.85, 0.64, 1)\ntheme_override_colors/font_shadow_color = Color(0, 0, 0, 1)\ntheme_override_constants/shadow_offset_y = 2\ntheme_override_font_sizes/font_size = {size}\ntext = "{text}"\nhorizontal_alignment = 2\n')
 node("Controls", "PanelContainer", "Interface/HUD", 'anchor_left = 0.5\nanchor_top = 1.0\nanchor_right = 0.5\nanchor_bottom = 1.0\noffset_left = -365.0\noffset_top = -92.0\noffset_right = 365.0\noffset_bottom = -24.0\nmouse_filter = 2\ntheme_override_styles/panel = SubResource("panel")\n')
-node("Hint", "Label", "Interface/HUD/Controls", 'layout_mode = 2\ntext = "WASD: đi · Shift: chạy · Space: lăn · Chuột trái: chém\\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"\nhorizontal_alignment = 1\n')
+node("Hint", "Label", "Interface/HUD/Controls", 'layout_mode = 2\ntext = "WASD: đi · Shift: chạy · J: nhảy · Space: lăn · Chuột trái: chém\\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"\nhorizontal_alignment = 1\n')
 node("GateHint", "Label", "Interface/HUD", 'visible = false\nanchor_left = 0.5\nanchor_right = 0.5\nanchor_top = 1.0\nanchor_bottom = 1.0\noffset_left = -300.0\noffset_right = 300.0\noffset_top = -138.0\noffset_bottom = -102.0\ntheme_override_font_sizes/font_size = 20\ntheme_override_colors/font_color = Color(1, 0.83, 0.48, 1)\ntext = "E · Vào Đền Tro"\nhorizontal_alignment = 1\nmouse_filter = 2\n')
 
 body = "\n".join(resources) + "\n" + "\n".join(nodes)

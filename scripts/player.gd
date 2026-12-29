@@ -8,6 +8,7 @@ const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", 
 @export_range(0.1, 100.0, 0.1) var acceleration: float = 24.0
 @export_range(1, 1000, 1) var attack_damage: int = 20
 @export_range(1.0, 20.0, 0.5) var roll_speed: float = 10.0
+@export_range(1.0, 10.0, 0.1) var jump_speed: float = 5.5
 
 @onready var model: Node3D = $Model
 @onready var sprite: AnimatedSprite3D = $Model/Sprite
@@ -17,6 +18,9 @@ const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", 
 @onready var attack_cooldown: Timer = $AttackCooldown
 @onready var roll_duration: Timer = $RollDuration
 @onready var roll_cooldown: Timer = $RollCooldown
+@onready var jump_animation: AnimationPlayer = $JumpAnimation
+@onready var ground_probe: RayCast3D = $GroundProbe
+@onready var shadow: MeshInstance3D = $Shadow
 @onready var _model_rest: Transform3D = model.transform
 @onready var _sprite_rest: Transform3D = sprite.transform
 
@@ -24,6 +28,7 @@ var facing: String = "down"
 var attack_active: bool = false
 var attack_direction := Vector3.FORWARD
 var is_rolling: bool = false
+var is_jumping: bool = false
 var roll_direction := Vector3.BACK
 var _last_direction := Vector3.BACK
 var _roll_elapsed: float = 0.0
@@ -34,6 +39,9 @@ var _hit_ids: Array[int] = []
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("dodge"):
 		_start_roll()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("jump"):
+		_start_jump()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("attack"):
 		var mouse_event := event as InputEventMouseButton
@@ -61,17 +69,30 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, direction.z * speed, rate * delta)
 		if not direction.is_zero_approx():
 			_last_direction = direction.normalized()
-	if not is_on_floor():
+	if not is_on_floor() or is_jumping:
 		velocity += get_gravity() * delta
 	else:
 		velocity.y = 0.0
 
 	move_and_slide()
+	if is_jumping and is_on_floor():
+		is_jumping = false
+		jump_animation.play("land")
+	ground_probe.force_raycast_update()
+	shadow.visible = ground_probe.is_colliding()
+	if shadow.visible:
+		shadow.global_position = ground_probe.get_collision_point() + Vector3.UP * 0.025
+		var height := maxf(global_position.y - shadow.global_position.y, 0.0)
+		shadow.scale = Vector3.ONE * (1.0 + minf(height, 3.0) * 0.2)
 	if not attack_animation.is_playing() and not is_rolling:
 		if not input.is_zero_approx():
 			_set_facing(input)
 		var moving_speed := get_real_velocity().slide(Vector3.UP).length()
-		if moving_speed > 0.1:
+		if not is_on_floor():
+			sprite.play("run_" + facing)
+			sprite.pause()
+			sprite.frame = 1
+		elif moving_speed > 0.1:
 			var animation_name := ("run_" if Input.is_action_pressed("sprint") else "walk_") + facing
 			var frame := sprite.frame
 			var progress := sprite.frame_progress
@@ -100,7 +121,7 @@ func cancel_attack(reset_cooldown: bool = true) -> void:
 
 
 func _start_attack(mouse_position: Vector2) -> void:
-	if is_rolling or not is_instance_valid(camera) or not attack_cooldown.is_stopped() or attack_animation.is_playing():
+	if is_rolling or is_jumping or not is_on_floor() or not is_instance_valid(camera) or not attack_cooldown.is_stopped() or attack_animation.is_playing():
 		return
 	var ground := Plane(Vector3.UP, global_position.y)
 	var intersection: Variant = ground.intersects_ray(
@@ -112,6 +133,7 @@ func _start_attack(mouse_position: Vector2) -> void:
 	var direction := (point - global_position).slide(Vector3.UP)
 	if direction.is_zero_approx():
 		return
+	cancel_jump()
 	attack_direction = direction.normalized()
 	_last_direction = attack_direction
 	attack_pivot.rotation.y = atan2(-attack_direction.x, -attack_direction.z)
@@ -133,8 +155,9 @@ func cancel_roll() -> void:
 
 
 func _start_roll() -> void:
-	if is_rolling or not roll_cooldown.is_stopped() or not is_on_floor() or not is_instance_valid(camera):
+	if is_rolling or is_jumping or not roll_cooldown.is_stopped() or not is_on_floor() or not is_instance_valid(camera):
 		return
+	cancel_jump()
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	roll_direction = _camera_direction(input).normalized() if not input.is_zero_approx() else _last_direction
 	if not input.is_zero_approx():
@@ -163,6 +186,21 @@ func _finish_roll() -> void:
 	sprite.transform = _sprite_rest
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.play("idle_" + facing)
+
+
+func _start_jump() -> void:
+	if is_jumping or is_rolling or attack_animation.is_playing() or not is_on_floor():
+		return
+	is_jumping = true
+	velocity.y = jump_speed
+	jump_animation.play("takeoff")
+
+
+func cancel_jump() -> void:
+	is_jumping = false
+	velocity.y = 0.0
+	jump_animation.stop()
+	model.scale = Vector3.ONE
 
 
 func _camera_direction(input: Vector2) -> Vector3:
