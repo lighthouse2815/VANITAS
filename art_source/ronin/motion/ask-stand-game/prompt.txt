@@ -1,0 +1,21 @@
+The FIRST attached picture is a plan sheet for pixel art of a game: one small figure, the same one in all 8 drawings, seen from 8 sides and a little from above, on flat magenta. It is put together from plain solids: every size, every place, every limb and what lies in front of what is right, but the surfaces are still empty.
+
+The figure: The approved adult orange-haired female ronin: pale rounded freckled face, half-lidded gold eyes and cold tired expression, thick segmented orange bangs, a separate dark brown braided headband, curled cheek-length locks and dense long vivid orange hair reaching her lower calves. Black and deep-indigo crossover kimono and split knee-length haori, compact black lamellar armor on her right shoulder, dark forearm guards and fingerless gloves, oxblood obi with two short loose tails, divided dark hakama trousers, wrapped shins and black boots. One black lacquered katana scabbard at her LEFT hip, dark-red cord, black tsuka with ivory diamond wrapping and a small bronze circular guard. Sword fully sheathed for standing, walking and running. From behind: continuous long orange hair with two broad distinct tapered masses, visible dark headband across the crown, lower haori split and two separate boots; do not show a face on rear views. Right shoulder armor and left-hip weapon stay on their anatomical sides in all views; no mirrored costume. Adult compact heroic build around three and a half heads tall; preserve the exact identity of the supplied approved design. Keep both feet and the entire scabbard inside every pose.
+
+The drawings, from left to right and from the upper row to the lower one:
+- drawing 1: seen from the front, it looks at us
+- drawing 2: seen half from the front, it looks to the lower right
+- drawing 3: seen from the side, it looks to the right
+- drawing 4: seen half from behind, it looks to the upper right
+- drawing 5: seen from behind, it looks away from us
+- drawing 6: seen half from behind, it looks to the upper left
+- drawing 7: seen from the side, it looks to the left
+- drawing 8: seen half from the front, it looks to the lower left
+
+The colours of the plan: trousers (#292730), shin wraps (#37323b), boots (#302d32), kimono (#30303e), haori (#24232c), coat tails (#2c2b37), obi (#883e40), obi tails (#883e40), right sleeve (#302d38), left sleeve (#302d38), right shoulder armor (#49434b), right forearm armor (#49434b), gloves (#342e32), saya (#1e1d25), tsuka (#b8ad91), tsuba (#9a8054), neck (#d4b2a2), face (#e9c8b6), long hair (#e97825), hair crown (#ed8428), bangs (#ed8428), cheek locks (#ed8428), headband (#655047), eyes (#6c5726). The limb that is farther away from us is a tone darker there.
+
+Paint the finished sheet over this plan. Every drawing stays exactly at its place, in its size, turned as it is, and follows its outline; the plan's blocky edges may be rounded by a square. It is ONE figure that turns on the spot: the same clothes, the same number of buttons, straps and folds, every thing on the same side of its body from every side, and nothing of the face where only the back of the head is seen. A face is small: clear eyes with their light, no more lines than it needs. Behind a glass, a mask or a veil only that of it shows which the words above name. The hands are small closed shapes, no fingers spread.
+
+The SECOND attached picture shows the finished figure. Take from it the face, the clothes, the colours, the materials and the hand of the artist; sizes, places and sides come from the plan.
+
+Crisp pixel art: three to five clear tones to a material, clear clusters, the light from the upper left, a dark outline one square wide round the figure and thin dark lines between its large parts. No blur, no soft gradients, no grain, no dithering, no single stray pixels. The finished picture is 1536 x 1024 points large, and every square pixel in it is exactly 6 x 6 points: 256 squares across, 170 down, on the same squares as in the plan. The figure is only about 78 squares high: large simple shapes, no detail smaller than a square. The ground stays flat pure magenta (255, 0, 255), also between the legs and under the arms. No magenta on the figure, no shadow on the ground, no text, no numbers, no frames, no lines between the drawings.

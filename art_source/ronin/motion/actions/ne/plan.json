@@ -1,0 +1,132 @@
+{
+  "sprite": "sprite.png",
+  "who": "The same approved female ronin with vivid orange lower-calf-length hair, rounded freckled pale face, cold half-lidded gold eyes, thick segmented bangs, dark brown braided headband, black-indigo kimono and split haori, RIGHT shoulder black lamellar armor, oxblood obi, dark divided trousers, shin wraps, black boots and fingerless gloves. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+  "view": "rear-right three-quarter view facing screen up-right: no front face, camera a little elevated, same view in every drawing",
+  "limbs": "two arms and two legs, anatomical right arm wears the shoulder plates; near limbs are in front and brighter, far limbs darker and partially occluded. Hands and feet stay attached. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+  "keep": "Keep the original approved character identity, colors, three-and-a-half-head adult build, face, braid accessory, orange hair length, shoulder armor side and left-hip katana. Do not lengthen the legs or enlarge the head. Rear views must show the back of her head and hair, no face. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+  "measure": [
+    0,
+    0,
+    43,
+    25
+  ],
+  "moves": {
+    "draw": {
+      "what": "ONE draw action while keeping the same rear-right three-quarter view facing screen up-right: no front face; each drawing follows its sentence; no view change, no camera movement. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+      "keys": [
+        "She stands grounded, torso ready, katana fully sheathed at her left hip. Her right hand reaches across to grip the tsuka; left hand steadies the saya mouth. No bare blade.",
+        "Her knees soften, right hand pulls the hilt forward a short distance and left hand draws the saya backward: only the first quarter of steel is visible. The right wrist and single hilt remain together.",
+        "The katana slides halfway free, right elbow extends, left hand holds the saya at the hip. Half the one blade exposed; tip remains inside the saya.",
+        "The blade tip clears the saya mouth, right arm moves outward to a low guard. Full single blade visible, left hand keeps the EMPTY saya steady, with NO duplicate hilt.",
+        "She lowers the fully drawn single katana to a composed low guard, right hand firmly on tsuka. Left hand rests at empty saya mouth. Hair settles.",
+        "She stands fully in low ready guard, one full drawn katana in her right hand, blade clear of both boots, empty scabbard still at left hip. This is the final reusable armed-idle pose."
+      ],
+      "order": "b1:4 b2:4 b3:4 b4:4 b5:4 b6:4",
+      "room": [
+        148,
+        104
+      ]
+    },
+    "attack": {
+      "what": "ONE attack action while keeping the same rear-right three-quarter view facing screen up-right: no front face; each drawing follows its sentence; no view change, no camera movement. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+      "keys": [
+        "From fully drawn low guard, she flexes both knees and starts rotating shoulders to prepare one cut. Right hand grips katana; left stays by EMPTY saya. Full blade, no extra hilt.",
+        "Deep wind-up: she draws the right sword arm back and across beside her head, blade diagonal upward behind the shoulder, left hand balances by empty saya. Do not cover the face unnecessarily.",
+        "She drives the single katana through the midpoint of ONE diagonal slash toward her facing direction, shoulder turns, front boot planted, rear heel pushes. Right hand and hilt remain joined; no trail.",
+        "Follow-through immediately after the cut: right hand extends across the body, katana tip points down-forward past the facing-side knee, front knee bent, rear heel lifted. Single full continuous blade.",
+        "Recovery: right elbow folds, katana returns toward low ready guard, torso unwinds, weight re-centers over planted feet. Left hand remains by empty saya.",
+        "Settled armed idle: the same stance as the final draw pose, katana in right hand low guard, empty saya at left hip, both boots grounded. No new costume or weapon."
+      ],
+      "order": "d1:4 d2:4 d3:4 d4:4 d5:4 d6:4",
+      "room": [
+        148,
+        104
+      ]
+    },
+    "jump": {
+      "what": "ONE jump action while keeping the same rear-right three-quarter view facing screen up-right: no front face; each drawing follows its sentence; no view change, no camera movement. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+      "keys": [
+        "Crouched anticipation: both knees bend deeply, hips drop, torso leans slightly forward; both hands secure the FULLY SHEATHED katana at left hip, no bare blade.",
+        "Takeoff: knees and ankles extend, heels rise and both boots are just leaving the ground. Hair and haori lag downward; sword remains entirely sheathed and secured.",
+        "Rising: both knees tuck, both boots visibly lifted under the body, torso upright, hair and split haori trail downward. Katana stays fully sheathed. A clearly new airborne pose.",
+        "Apex/fall: one boot starts extending downward to land, opposite knee still bent, body balanced, long hair begins floating upward. Fully sheathed sword, no bare steel.",
+        "Landing compression: both soles reach the ground, knees bend to absorb the landing, hips lower, coat and hair swing past the body; hands keep the sheathed katana safe.",
+        "Recovery to the original standing sheathed pose: both legs straighten softly, shoulders settle, hands return near katana at left hip, hair settles down. Same body height as master."
+      ],
+      "order": "f1:4 f2:4 f3:4 f4:4 f5:4 f6:4",
+      "room": [
+        148,
+        104
+      ]
+    },
+    "dodge": {
+      "what": "ONE dodge action while keeping the same rear-right three-quarter view facing screen up-right: no front face; each drawing follows its sentence; no view change, no camera movement. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+      "keys": [
+        "Anticipation for ONE forward shoulder roll: lower hips, bend knees, torso leans toward the facing direction. Left hand locks the sheathed katana at hip; right arm reaches low to brace.",
+        "Entering roll: leading forearm and shoulder tuck down and forward, chin lowered, back curves, rear boot starts lifting. Katana stays fully sheathed and secured against the hip.",
+        "Mid-roll inverted: compact somersault over one shoulder, rounded upper back toward the floor, boots tucked over the head, long orange hair follows the arc as broad masses. No loose sword.",
+        "Exiting roll: hips rotate over planted lead boot, the other boot swings down; torso remains crouched with head rising toward the facing direction. Same clothing, secured sheathed katana.",
+        "Low recovery: both feet under her again, one knee deeply bent, torso rising; right hand ready near hilt, left steadies saya; hair and haori settle. No bare blade.",
+        "Finish in the original grounded sheathed stance facing the SAME direction as start. The roll is complete, no backward tumble or duplicate limbs."
+      ],
+      "order": "h1:4 h2:4 h3:4 h4:4 h5:4 h6:4",
+      "room": [
+        148,
+        104
+      ]
+    },
+    "reaction": {
+      "what": "ONE reaction action while keeping the same rear-right three-quarter view facing screen up-right: no front face; each drawing follows its sentence; no view change, no camera movement. Exactly one katana: long gently curved slender steel blade, black tsuka with ivory diamond wrap, small round bronze tsuba; black saya at the anatomical LEFT hip and a short red cord. The anatomical RIGHT hand grasps the tsuka; LEFT hand steadies the scabbard mouth. No second sword or extra hilt in an empty saya. No glow, slash trail, blood or airborne effects.",
+      "keys": [
+        "HURT onset: a non-graphic hit makes her shoulders recoil backward, torso twists a little, knees give, eyes wince only if face is visible. One hand protects her torso, other secures sheathed katana.",
+        "HURT held stagger: she leans back a little farther, one boot slides half a step to catch balance, hair reacts forward, jaw clenched. Fully sheathed sword stays secured.",
+        "HURT recovery: she regains balance over both boots, shoulders square, hands return near the sheathed katana. This is the end of a short recoverable hit reaction.",
+        "DEFEAT onset: both knees buckle, torso sinks and head bows, one hand reaches toward the ground. Katana remains sheathed and secured, no dropped separate weapon.",
+        "DEFEAT fall: one knee and one forearm reach the ground, torso folds and begins falling onto her side; orange hair spreads along the direction of the fall, both legs remain attached.",
+        "DEFEAT final: she lies completely on her side on the ground, body horizontal, boots together loosely, one arm resting beside the torso, long orange hair fanned naturally. Katana still in its saya against the hip. Eyes closed if visible. Motionless defeated pose; no blood, gore, disappearance or ghost."
+      ],
+      "order": "j1:4 j2:4 j3:4 j4:4 j5:4 j6:4",
+      "room": [
+        148,
+        104
+      ]
+    }
+  },
+  "sheets": {
+    "a": {
+      "keys": "draw"
+    },
+    "b": {
+      "fit": "a",
+      "cell": 4.3462
+    },
+    "c": {
+      "keys": "attack"
+    },
+    "d": {
+      "fit": "c",
+      "cell": 3.7821
+    },
+    "e": {
+      "keys": "jump"
+    },
+    "f": {
+      "fit": "e",
+      "cell": 4.2692
+    },
+    "g": {
+      "keys": "dodge"
+    },
+    "h": {
+      "fit": "g",
+      "cell": 4.141
+    },
+    "i": {
+      "keys": "reaction"
+    },
+    "j": {
+      "fit": "i",
+      "cell": 5.1923
+    }
+  }
+}

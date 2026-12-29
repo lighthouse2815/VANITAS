@@ -1,0 +1,450 @@
+{
+  "schema": "generate2dsprite.godot_sprite3d_bundle.v1",
+  "default_action": "idle_s",
+  "world_height": 1.6064,
+  "world_height_max_drift": 0.0,
+  "pixel_size": 0.02008,
+  "pixel_size_max_drift": 0.0,
+  "actions": {
+    "idle_s": {
+      "contract": "action-idle_s.json",
+      "loop": true,
+      "clip": "idle_s"
+    },
+    "idle_se": {
+      "contract": "action-idle_se.json",
+      "loop": true,
+      "clip": "idle_se"
+    },
+    "idle_e": {
+      "contract": "action-idle_e.json",
+      "loop": true,
+      "clip": "idle_e"
+    },
+    "idle_ne": {
+      "contract": "action-idle_ne.json",
+      "loop": true,
+      "clip": "idle_ne"
+    },
+    "idle_n": {
+      "contract": "action-idle_n.json",
+      "loop": true,
+      "clip": "idle_n"
+    },
+    "idle_nw": {
+      "contract": "action-idle_nw.json",
+      "loop": true,
+      "clip": "idle_nw"
+    },
+    "idle_w": {
+      "contract": "action-idle_w.json",
+      "loop": true,
+      "clip": "idle_w"
+    },
+    "idle_sw": {
+      "contract": "action-idle_sw.json",
+      "loop": true,
+      "clip": "idle_sw"
+    },
+    "walk_s": {
+      "contract": "action-walk_s.json",
+      "loop": true,
+      "clip": "walk_s"
+    },
+    "walk_se": {
+      "contract": "action-walk_se.json",
+      "loop": true,
+      "clip": "walk_se"
+    },
+    "walk_e": {
+      "contract": "action-walk_e.json",
+      "loop": true,
+      "clip": "walk_e"
+    },
+    "walk_ne": {
+      "contract": "action-walk_ne.json",
+      "loop": true,
+      "clip": "walk_ne"
+    },
+    "walk_n": {
+      "contract": "action-walk_n.json",
+      "loop": true,
+      "clip": "walk_n"
+    },
+    "walk_nw": {
+      "contract": "action-walk_nw.json",
+      "loop": true,
+      "clip": "walk_nw"
+    },
+    "walk_w": {
+      "contract": "action-walk_w.json",
+      "loop": true,
+      "clip": "walk_w"
+    },
+    "walk_sw": {
+      "contract": "action-walk_sw.json",
+      "loop": true,
+      "clip": "walk_sw"
+    },
+    "run_s": {
+      "contract": "action-run_s.json",
+      "loop": true,
+      "clip": "run_s"
+    },
+    "run_se": {
+      "contract": "action-run_se.json",
+      "loop": true,
+      "clip": "run_se"
+    },
+    "run_e": {
+      "contract": "action-run_e.json",
+      "loop": true,
+      "clip": "run_e"
+    },
+    "run_ne": {
+      "contract": "action-run_ne.json",
+      "loop": true,
+      "clip": "run_ne"
+    },
+    "run_n": {
+      "contract": "action-run_n.json",
+      "loop": true,
+      "clip": "run_n"
+    },
+    "run_nw": {
+      "contract": "action-run_nw.json",
+      "loop": true,
+      "clip": "run_nw"
+    },
+    "run_w": {
+      "contract": "action-run_w.json",
+      "loop": true,
+      "clip": "run_w"
+    },
+    "run_sw": {
+      "contract": "action-run_sw.json",
+      "loop": true,
+      "clip": "run_sw"
+    },
+    "draw_s": {
+      "contract": "action-draw_s.json",
+      "loop": false,
+      "clip": "draw_s"
+    },
+    "sheath_s": {
+      "contract": "action-sheath_s.json",
+      "loop": false,
+      "clip": "sheath_s"
+    },
+    "armed_idle_s": {
+      "contract": "action-armed_idle_s.json",
+      "loop": true,
+      "clip": "armed_idle_s"
+    },
+    "attack_s": {
+      "contract": "action-attack_s.json",
+      "loop": false,
+      "clip": "attack_s"
+    },
+    "jump_s": {
+      "contract": "action-jump_s.json",
+      "loop": false,
+      "clip": "jump_s"
+    },
+    "dodge_s": {
+      "contract": "action-dodge_s.json",
+      "loop": false,
+      "clip": "dodge_s"
+    },
+    "hurt_s": {
+      "contract": "action-hurt_s.json",
+      "loop": false,
+      "clip": "hurt_s"
+    },
+    "death_s": {
+      "contract": "action-death_s.json",
+      "loop": false,
+      "clip": "death_s"
+    },
+    "draw_se": {
+      "contract": "action-draw_se.json",
+      "loop": false,
+      "clip": "draw_se"
+    },
+    "sheath_se": {
+      "contract": "action-sheath_se.json",
+      "loop": false,
+      "clip": "sheath_se"
+    },
+    "armed_idle_se": {
+      "contract": "action-armed_idle_se.json",
+      "loop": true,
+      "clip": "armed_idle_se"
+    },
+    "attack_se": {
+      "contract": "action-attack_se.json",
+      "loop": false,
+      "clip": "attack_se"
+    },
+    "jump_se": {
+      "contract": "action-jump_se.json",
+      "loop": false,
+      "clip": "jump_se"
+    },
+    "dodge_se": {
+      "contract": "action-dodge_se.json",
+      "loop": false,
+      "clip": "dodge_se"
+    },
+    "hurt_se": {
+      "contract": "action-hurt_se.json",
+      "loop": false,
+      "clip": "hurt_se"
+    },
+    "death_se": {
+      "contract": "action-death_se.json",
+      "loop": false,
+      "clip": "death_se"
+    },
+    "draw_e": {
+      "contract": "action-draw_e.json",
+      "loop": false,
+      "clip": "draw_e"
+    },
+    "sheath_e": {
+      "contract": "action-sheath_e.json",
+      "loop": false,
+      "clip": "sheath_e"
+    },
+    "armed_idle_e": {
+      "contract": "action-armed_idle_e.json",
+      "loop": true,
+      "clip": "armed_idle_e"
+    },
+    "attack_e": {
+      "contract": "action-attack_e.json",
+      "loop": false,
+      "clip": "attack_e"
+    },
+    "jump_e": {
+      "contract": "action-jump_e.json",
+      "loop": false,
+      "clip": "jump_e"
+    },
+    "dodge_e": {
+      "contract": "action-dodge_e.json",
+      "loop": false,
+      "clip": "dodge_e"
+    },
+    "hurt_e": {
+      "contract": "action-hurt_e.json",
+      "loop": false,
+      "clip": "hurt_e"
+    },
+    "death_e": {
+      "contract": "action-death_e.json",
+      "loop": false,
+      "clip": "death_e"
+    },
+    "draw_ne": {
+      "contract": "action-draw_ne.json",
+      "loop": false,
+      "clip": "draw_ne"
+    },
+    "sheath_ne": {
+      "contract": "action-sheath_ne.json",
+      "loop": false,
+      "clip": "sheath_ne"
+    },
+    "armed_idle_ne": {
+      "contract": "action-armed_idle_ne.json",
+      "loop": true,
+      "clip": "armed_idle_ne"
+    },
+    "attack_ne": {
+      "contract": "action-attack_ne.json",
+      "loop": false,
+      "clip": "attack_ne"
+    },
+    "jump_ne": {
+      "contract": "action-jump_ne.json",
+      "loop": false,
+      "clip": "jump_ne"
+    },
+    "dodge_ne": {
+      "contract": "action-dodge_ne.json",
+      "loop": false,
+      "clip": "dodge_ne"
+    },
+    "hurt_ne": {
+      "contract": "action-hurt_ne.json",
+      "loop": false,
+      "clip": "hurt_ne"
+    },
+    "death_ne": {
+      "contract": "action-death_ne.json",
+      "loop": false,
+      "clip": "death_ne"
+    },
+    "draw_n": {
+      "contract": "action-draw_n.json",
+      "loop": false,
+      "clip": "draw_n"
+    },
+    "sheath_n": {
+      "contract": "action-sheath_n.json",
+      "loop": false,
+      "clip": "sheath_n"
+    },
+    "armed_idle_n": {
+      "contract": "action-armed_idle_n.json",
+      "loop": true,
+      "clip": "armed_idle_n"
+    },
+    "attack_n": {
+      "contract": "action-attack_n.json",
+      "loop": false,
+      "clip": "attack_n"
+    },
+    "jump_n": {
+      "contract": "action-jump_n.json",
+      "loop": false,
+      "clip": "jump_n"
+    },
+    "dodge_n": {
+      "contract": "action-dodge_n.json",
+      "loop": false,
+      "clip": "dodge_n"
+    },
+    "hurt_n": {
+      "contract": "action-hurt_n.json",
+      "loop": false,
+      "clip": "hurt_n"
+    },
+    "death_n": {
+      "contract": "action-death_n.json",
+      "loop": false,
+      "clip": "death_n"
+    },
+    "draw_nw": {
+      "contract": "action-draw_nw.json",
+      "loop": false,
+      "clip": "draw_nw"
+    },
+    "sheath_nw": {
+      "contract": "action-sheath_nw.json",
+      "loop": false,
+      "clip": "sheath_nw"
+    },
+    "armed_idle_nw": {
+      "contract": "action-armed_idle_nw.json",
+      "loop": true,
+      "clip": "armed_idle_nw"
+    },
+    "attack_nw": {
+      "contract": "action-attack_nw.json",
+      "loop": false,
+      "clip": "attack_nw"
+    },
+    "jump_nw": {
+      "contract": "action-jump_nw.json",
+      "loop": false,
+      "clip": "jump_nw"
+    },
+    "dodge_nw": {
+      "contract": "action-dodge_nw.json",
+      "loop": false,
+      "clip": "dodge_nw"
+    },
+    "hurt_nw": {
+      "contract": "action-hurt_nw.json",
+      "loop": false,
+      "clip": "hurt_nw"
+    },
+    "death_nw": {
+      "contract": "action-death_nw.json",
+      "loop": false,
+      "clip": "death_nw"
+    },
+    "draw_w": {
+      "contract": "action-draw_w.json",
+      "loop": false,
+      "clip": "draw_w"
+    },
+    "sheath_w": {
+      "contract": "action-sheath_w.json",
+      "loop": false,
+      "clip": "sheath_w"
+    },
+    "armed_idle_w": {
+      "contract": "action-armed_idle_w.json",
+      "loop": true,
+      "clip": "armed_idle_w"
+    },
+    "attack_w": {
+      "contract": "action-attack_w.json",
+      "loop": false,
+      "clip": "attack_w"
+    },
+    "jump_w": {
+      "contract": "action-jump_w.json",
+      "loop": false,
+      "clip": "jump_w"
+    },
+    "dodge_w": {
+      "contract": "action-dodge_w.json",
+      "loop": false,
+      "clip": "dodge_w"
+    },
+    "hurt_w": {
+      "contract": "action-hurt_w.json",
+      "loop": false,
+      "clip": "hurt_w"
+    },
+    "death_w": {
+      "contract": "action-death_w.json",
+      "loop": false,
+      "clip": "death_w"
+    },
+    "draw_sw": {
+      "contract": "action-draw_sw.json",
+      "loop": false,
+      "clip": "draw_sw"
+    },
+    "sheath_sw": {
+      "contract": "action-sheath_sw.json",
+      "loop": false,
+      "clip": "sheath_sw"
+    },
+    "armed_idle_sw": {
+      "contract": "action-armed_idle_sw.json",
+      "loop": true,
+      "clip": "armed_idle_sw"
+    },
+    "attack_sw": {
+      "contract": "action-attack_sw.json",
+      "loop": false,
+      "clip": "attack_sw"
+    },
+    "jump_sw": {
+      "contract": "action-jump_sw.json",
+      "loop": false,
+      "clip": "jump_sw"
+    },
+    "dodge_sw": {
+      "contract": "action-dodge_sw.json",
+      "loop": false,
+      "clip": "dodge_sw"
+    },
+    "hurt_sw": {
+      "contract": "action-hurt_sw.json",
+      "loop": false,
+      "clip": "hurt_sw"
+    },
+    "death_sw": {
+      "contract": "action-death_sw.json",
+      "loop": false,
+      "clip": "death_sw"
+    }
+  }
+}

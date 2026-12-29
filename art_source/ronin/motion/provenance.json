@@ -1,0 +1,510 @@
+{
+  "art_source": "host_image",
+  "route": "host-image_gen",
+  "model": null,
+  "estimateUsd": null,
+  "model_note": "The host image tool did not return a model identifier or cost.",
+  "identity_reference": "art_source/ronin/master/master.json",
+  "approval": "CHỜ NGƯỜI DÙNG DUYỆT",
+  "paintings": [
+    {
+      "file": "run-e-painting.png",
+      "sha256": "50e8f4a54f0ba8acdfa192a2b7e87588cba17addebae733d861a1ea1ff80de8c",
+      "bytes": 1579225
+    },
+    {
+      "file": "run-n-painting.png",
+      "sha256": "2168c79cad63b44ca96a440cd29bd9bcf65a7fb6424e184fddc4faa9a3536914",
+      "bytes": 1503608
+    },
+    {
+      "file": "run-ne-painting.png",
+      "sha256": "e60150f4eee42f352940e16731012f92d9508482edc6e7e3f366caa62adf255b",
+      "bytes": 1469273
+    },
+    {
+      "file": "run-nw-painting.png",
+      "sha256": "f2e4ab4fc9ef870833ac3c1fa27e06cd9ff00bbe1df949bc096b06d00d6feeed",
+      "bytes": 1489990
+    },
+    {
+      "file": "run-s-painting.png",
+      "sha256": "d31eaab6662ca62bd9a504e28090a95708ce9ce020d7727973f9ba32f0938c2a",
+      "bytes": 1564480
+    },
+    {
+      "file": "run-se-painting.png",
+      "sha256": "6c27ba557f34817bf681d69ca46d5f7341267488a56e2b5e3519d770d1b337ba",
+      "bytes": 1556063
+    },
+    {
+      "file": "run-sw-painting.png",
+      "sha256": "fbf66fa98a027fa1737ea5ed42034f38a5a6bc904c70795ac602ce09e34307d8",
+      "bytes": 1578252
+    },
+    {
+      "file": "run-w-painting.png",
+      "sha256": "59f6796ce548a5d2c76cb681c558db583077cfea289efacd2df3eede5aac427f",
+      "bytes": 1512522
+    },
+    {
+      "file": "stand-painting.png",
+      "sha256": "6a490da88c5026d961d1d5902423c43c78b8e339c5f2aa66824d537b5dcfa48a",
+      "bytes": 1592249
+    },
+    {
+      "file": "walk-e-painting.png",
+      "sha256": "c87183aef1e3e75863d379b24786d822fafc4fcd9553f6dad9129c4cfbac62e5",
+      "bytes": 1525526
+    },
+    {
+      "file": "walk-n-painting.png",
+      "sha256": "f13f19985f697dac4b3dc640096d75d01e90cbafde7d5d6cc4c7358cfedc716b",
+      "bytes": 1400281
+    },
+    {
+      "file": "walk-ne-painting.png",
+      "sha256": "aaf148e849aadbf2018fecc824c633e9713af6dfc64bfbca7f5e58886339706f",
+      "bytes": 1477926
+    },
+    {
+      "file": "walk-nw-painting.png",
+      "sha256": "2afecffbdb1e478f41e5dbb19562ece4bee60dabd95b6cde7355d5e9830cefc1",
+      "bytes": 1501282
+    },
+    {
+      "file": "walk-s-painting.png",
+      "sha256": "aeff37b9d73a85132efe0f445ac1886e5d91e98f50a0770caf03ffbe4ca5ba8f",
+      "bytes": 1509210
+    },
+    {
+      "file": "walk-se-painting.png",
+      "sha256": "40bb4baac449bf4fbdb8fa063245a3ff246ee023da18768dd537d586da0e32ca",
+      "bytes": 1525141
+    },
+    {
+      "file": "walk-sw-painting.png",
+      "sha256": "c573bdedb3cd5657858fa2a5cde3990460ac8361cea953e5d4bcda4ba542d923",
+      "bytes": 1451764
+    },
+    {
+      "file": "walk-w-painting.png",
+      "sha256": "53b0630186a458cce42624b7203b86d8bb3379eae1fbffd8e1668a44b3bb231b",
+      "bytes": 1418908
+    },
+    {
+      "file": "actions/e/attack-fit-painting.png",
+      "sha256": "72a44aa5d38840c001e4a92f4f0b005af758e96bfce3989c03efff132c75e7f7",
+      "bytes": 1489887
+    },
+    {
+      "file": "actions/e/attack-keys-painting.png",
+      "sha256": "9b9d2f3a5eaf385a76596f756a1cac43321fed9f9891bb0ed804e71208a0f451",
+      "bytes": 1530784
+    },
+    {
+      "file": "actions/e/dodge-fit-painting.png",
+      "sha256": "43635390ed60272525ed5365a621dae438b5a75c370117aeec66e630fe2fea2b",
+      "bytes": 1303679
+    },
+    {
+      "file": "actions/e/dodge-keys-painting.png",
+      "sha256": "ae37f358f0f90a1a1121f5272f9eda989c6d2c7c8337a059200a8bbb5bffd536",
+      "bytes": 1420135
+    },
+    {
+      "file": "actions/e/draw-fit-painting.png",
+      "sha256": "d35ecbeff8317ceeb071456357d0bc6d7d30d4f9827300012e32db682a0921a7",
+      "bytes": 1445185
+    },
+    {
+      "file": "actions/e/draw-keys-painting.png",
+      "sha256": "bc64c8df9c1b3272ffc80ddbb34049ba84bf7405d71e5d4aafa1f7f38ad32b98",
+      "bytes": 1453263
+    },
+    {
+      "file": "actions/e/jump-fit-painting.png",
+      "sha256": "ea1064db8cb93a1c4592c4e832a659e9aaf77b8c701bb92b9dd93ea8f8549e94",
+      "bytes": 1402966
+    },
+    {
+      "file": "actions/e/jump-keys-painting.png",
+      "sha256": "09d8c212484c6d45ed52b974dd399af4aa94fc9cff7f48a8c9a2027f150d8507",
+      "bytes": 1381007
+    },
+    {
+      "file": "actions/e/reaction-fit-painting.png",
+      "sha256": "52fb4faadbb306bdf8cda4da6918d5dd29a55d9d255ed46630af98c72f7d92f0",
+      "bytes": 1433922
+    },
+    {
+      "file": "actions/e/reaction-keys-painting.png",
+      "sha256": "afd83e02e3da140ed67130282091c4942f11ac89a0dcfeabe98f56ac63076e57",
+      "bytes": 1432837
+    },
+    {
+      "file": "actions/n/attack-fit-painting.png",
+      "sha256": "7bf5f8e8701d382a4cc6758cca722ae54cf16d4d1d1daaa81785c39bb9c7abd5",
+      "bytes": 1458277
+    },
+    {
+      "file": "actions/n/attack-keys-painting.png",
+      "sha256": "871d4e2b5541bb2f9ca6a97e74eebfbd3ea99b53f29be92c597e1eb34b73963f",
+      "bytes": 1473106
+    },
+    {
+      "file": "actions/n/dodge-fit-painting.png",
+      "sha256": "6c5a65a794d31fb7cd93dd3f68aa80fe52ca845ea333c8c7f914fe3e0fa47ff0",
+      "bytes": 1219261
+    },
+    {
+      "file": "actions/n/dodge-keys-painting.png",
+      "sha256": "5dfaf4886797320d49b09544657d7f56814c1ea7a73fec36db64b56b43dca7a6",
+      "bytes": 1278194
+    },
+    {
+      "file": "actions/n/draw-fit-painting.png",
+      "sha256": "3d485a1940f7fa8d39499523eba21120678d11efb9b2f6518008964f65392d66",
+      "bytes": 1345707
+    },
+    {
+      "file": "actions/n/draw-keys-painting.png",
+      "sha256": "9a3c968494db1ab4cd1215d0903b005bdb6664186b8d350c242931b6622870f2",
+      "bytes": 1371798
+    },
+    {
+      "file": "actions/n/jump-fit-painting.png",
+      "sha256": "95788d69b11cef48d60306ce1cace0c6dc6a8872b35af1f1853a4054784dc021",
+      "bytes": 1358351
+    },
+    {
+      "file": "actions/n/jump-keys-painting.png",
+      "sha256": "fa2a5db34841757b58d1b08f028329eb14f4b2b0efad5a45f406f59f1538fb2f",
+      "bytes": 1220162
+    },
+    {
+      "file": "actions/n/reaction-fit-painting.png",
+      "sha256": "7503ff469102716fccdd9cff7864e7f366a85f366ddb43c203b75ac6551a2f48",
+      "bytes": 1344510
+    },
+    {
+      "file": "actions/n/reaction-keys-painting.png",
+      "sha256": "327ad4a793212fde751a22e9a96b43d840f52b9de38e2dfe365cfb0079bff578",
+      "bytes": 1093533
+    },
+    {
+      "file": "actions/ne/attack-fit-painting.png",
+      "sha256": "7ee3fd996c77b048cd9434ff911e7f2878803881913ced24608ed57f0e322fe1",
+      "bytes": 1445256
+    },
+    {
+      "file": "actions/ne/attack-keys-painting.png",
+      "sha256": "97516821f12d7407525b582c3539e4a0cb103620ae7cbdddcbce0cce521b3bd1",
+      "bytes": 1431131
+    },
+    {
+      "file": "actions/ne/dodge-fit-painting.png",
+      "sha256": "89eb7224a978622c49ad2e08ef361bd232dc3769da0c564d8dd52de43778fd62",
+      "bytes": 1371331
+    },
+    {
+      "file": "actions/ne/dodge-keys-painting.png",
+      "sha256": "1eb74d86af4357f2934e47b3f4b09d44dae9856d6598f0aea4712dfc1d9cbd62",
+      "bytes": 1329895
+    },
+    {
+      "file": "actions/ne/draw-fit-painting.png",
+      "sha256": "4c4237a1ecd873b3ff2b4efe6ff970f191a5f2dab241189c0bfa5e81d8d7d8e6",
+      "bytes": 1395145
+    },
+    {
+      "file": "actions/ne/draw-keys-painting.png",
+      "sha256": "0658a01cdca97cc7009b924f72f1277c9e998c468dcdd16f5e33c3f832c2ef1e",
+      "bytes": 1333935
+    },
+    {
+      "file": "actions/ne/jump-fit-painting.png",
+      "sha256": "f991a4c84d7f9ad47ad8f88d6bd18c2f4c709fb3f6f0f990474cfd3133810d72",
+      "bytes": 1378465
+    },
+    {
+      "file": "actions/ne/jump-keys-painting.png",
+      "sha256": "0bf408ca1830b29a013a5f65000f36cdc759930fe467d13f66f7d14bc901bbf0",
+      "bytes": 1312570
+    },
+    {
+      "file": "actions/ne/reaction-fit-painting.png",
+      "sha256": "0dc06a028c3ed8ec07294b744ea529e88058e0587604ad69d5bc6ca21c698835",
+      "bytes": 1338975
+    },
+    {
+      "file": "actions/ne/reaction-keys-painting.png",
+      "sha256": "2b5d83f3545134bed7a12b2185c4c1dbe7aef673e6e5f2e5adb0e5a284656bbc",
+      "bytes": 1274711
+    },
+    {
+      "file": "actions/nw/attack-fit-painting.png",
+      "sha256": "be1892d7963c5594e2d88ac14ca3aa11521fa9855df5dc048982c7af25c255fc",
+      "bytes": 1456198
+    },
+    {
+      "file": "actions/nw/attack-keys-painting.png",
+      "sha256": "502e24dc20c6725ae6f42dc43bd7c13b1d850bc343c36108053e6f2d7de5b47a",
+      "bytes": 1427130
+    },
+    {
+      "file": "actions/nw/dodge-fit-painting.png",
+      "sha256": "33a3377b9a7afdf5b6008af7b8a8b49aed6c20d2c1120f22a99a7b9a5763d46a",
+      "bytes": 1428780
+    },
+    {
+      "file": "actions/nw/dodge-keys-painting.png",
+      "sha256": "9ea631834ba423f4cb7ef2b9961c4b77efbc45bcfee58e6baacee52a22f57da5",
+      "bytes": 1395511
+    },
+    {
+      "file": "actions/nw/draw-fit-painting.png",
+      "sha256": "1547ad6d0b7fc556c50cd707b80808872b20d6ffa752246e2abcce3d9cf4a48a",
+      "bytes": 1385643
+    },
+    {
+      "file": "actions/nw/draw-keys-painting.png",
+      "sha256": "2292a7903031399cf4b451e744cb9139d28c47bd424571d78ca6482372c98698",
+      "bytes": 1399807
+    },
+    {
+      "file": "actions/nw/jump-fit-painting.png",
+      "sha256": "a470184bdc68e59162303902f4569e0d8dc8d1bbfed46a8b334cb132bbed611c",
+      "bytes": 1259891
+    },
+    {
+      "file": "actions/nw/jump-keys-painting.png",
+      "sha256": "67ae16838233d1281239fe24d18f8307866892b5e6dc211f3aa9183623d4b44c",
+      "bytes": 1372763
+    },
+    {
+      "file": "actions/nw/reaction-fit-painting.png",
+      "sha256": "f4aa7f2c31d5add2c6b5c7dddc882bb2e14cf55041d36a5a9bcbfa4e12386c81",
+      "bytes": 1324999
+    },
+    {
+      "file": "actions/nw/reaction-keys-painting.png",
+      "sha256": "0da46b5ca35ea3b998bef951acbe9cb1552c0275089e100a43ffd866e111b47f",
+      "bytes": 1400703
+    },
+    {
+      "file": "actions/s/attack-fit-painting.png",
+      "sha256": "6036772032f78225b1c1a08f7f3269fd6dc17e50563699148c0a98688d953d3f",
+      "bytes": 1509378
+    },
+    {
+      "file": "actions/s/attack-keys-painting.png",
+      "sha256": "7e65b54d2c8769836b9366f04e276bd0d908050c421923159281ec4c0045d240",
+      "bytes": 1549396
+    },
+    {
+      "file": "actions/s/dodge-fit-painting.png",
+      "sha256": "feac9eb15dc22abb0f60484f41a35bc3d524e1cb9585defee5a5fbf8e90ddb4e",
+      "bytes": 1403933
+    },
+    {
+      "file": "actions/s/dodge-keys-painting.png",
+      "sha256": "a83ec8eb4342e45fbe1c7f338453f51161d6f83f02a9f8d009167b93ffe38ea8",
+      "bytes": 1409185
+    },
+    {
+      "file": "actions/s/draw-fit-painting.png",
+      "sha256": "d2ff84040a1254562521c531665d16a1d6085257a72c6f1a34a9e71789e0cf8a",
+      "bytes": 1480082
+    },
+    {
+      "file": "actions/s/draw-keys-painting.png",
+      "sha256": "ed398c38679a9a34a9b5e60d785df4e650ed5f079d780e43928962d67de8a0a1",
+      "bytes": 1583188
+    },
+    {
+      "file": "actions/s/jump-fit-painting.png",
+      "sha256": "5dcf4ba5b0772d798ea10185ec1fa2135651989f89ff3014ac4affe46a22ed4e",
+      "bytes": 1443864
+    },
+    {
+      "file": "actions/s/jump-keys-painting.png",
+      "sha256": "bfd529a7062efbd56d1f8f6bc60f5f0c27504fde2dc57a3037d20332899b3e78",
+      "bytes": 1465270
+    },
+    {
+      "file": "actions/s/reaction-fit-painting.png",
+      "sha256": "f332a6559b00a2d3b738bc3b953ce5f058c71f86b16b4b484ab61a9a1398853b",
+      "bytes": 1454379
+    },
+    {
+      "file": "actions/s/reaction-keys-painting.png",
+      "sha256": "14f8afe8ecba7bda0fce617141b9a9a0187f52f66c1f43c5d821fb2b4bbe3ae3",
+      "bytes": 1464395
+    },
+    {
+      "file": "actions/se/attack-fit-painting.png",
+      "sha256": "fa9980bdc328a8011d293dec5b1b92da9b6bb956a6c6de53729818be01fbd585",
+      "bytes": 1510080
+    },
+    {
+      "file": "actions/se/attack-keys-painting.png",
+      "sha256": "06361f18dcbb757f9f9c0687470dff1f555873c495c35b4b2fade97eb34b1e44",
+      "bytes": 1592248
+    },
+    {
+      "file": "actions/se/dodge-fit-painting.png",
+      "sha256": "cc25f16349ac433aaf3c69880a3214c379d29b48b62fd23e6e41dddf83e3c799",
+      "bytes": 1417212
+    },
+    {
+      "file": "actions/se/dodge-keys-painting.png",
+      "sha256": "d3a7804bc098a0ce2e12b79447379c34026dcefd27aeb3799490497cd466a21a",
+      "bytes": 1341825
+    },
+    {
+      "file": "actions/se/draw-fit-painting.png",
+      "sha256": "dd786263fe094d11b2b74a763c36dad37e54c84e1fce1a4af91f4663b19daa6d",
+      "bytes": 1434562
+    },
+    {
+      "file": "actions/se/draw-keys-painting.png",
+      "sha256": "f12ec258405d7a1f56c12890340ee56485f606f5d2d9dc48b5b90e4cff842272",
+      "bytes": 1470933
+    },
+    {
+      "file": "actions/se/jump-fit-painting.png",
+      "sha256": "6085f92233615aa28e4130f129d2a04cd8bf0499147354aca62e6176a5eebb20",
+      "bytes": 1440595
+    },
+    {
+      "file": "actions/se/jump-keys-painting.png",
+      "sha256": "3076bec3189084c3f7b054456f364e6b8fcdad76dcc711655a3a36a54da4a938",
+      "bytes": 1429989
+    },
+    {
+      "file": "actions/se/reaction-fit-painting.png",
+      "sha256": "13025a74488586ca6bb07477eef1a590e166fa588eeeac1fc23bb76ad2a463e3",
+      "bytes": 1446422
+    },
+    {
+      "file": "actions/se/reaction-keys-painting.png",
+      "sha256": "e646c7e2905201d57e675749d30f51774f922148362105d94ba17bad49a6739b",
+      "bytes": 1450017
+    },
+    {
+      "file": "actions/sw/attack-fit-painting.png",
+      "sha256": "e1175983cbda5eb31717fc431b86424409867a58ef087819e38b04987be7f52b",
+      "bytes": 1504927
+    },
+    {
+      "file": "actions/sw/attack-keys-painting.png",
+      "sha256": "7c54e7511b0c8af4762b53d93344e14ce17660c5a16a28734bacb4ef57174874",
+      "bytes": 1519037
+    },
+    {
+      "file": "actions/sw/dodge-fit-painting.png",
+      "sha256": "44a765401a9b3436be9245de9623283ae8f6093481132fdf5d418f79b51de1aa",
+      "bytes": 1404633
+    },
+    {
+      "file": "actions/sw/dodge-keys-painting.png",
+      "sha256": "2e042e9606fb0a89dd125addea997e0070ec70540e358137f3c6de9105ebd083",
+      "bytes": 1429776
+    },
+    {
+      "file": "actions/sw/draw-fit-painting.png",
+      "sha256": "219c0b64defcd839a4acf35491d53ad51a0d2bd5c196799e1383ed54e97f272b",
+      "bytes": 1441478
+    },
+    {
+      "file": "actions/sw/draw-keys-painting.png",
+      "sha256": "95e4e0e1b653c49377ae55ce4eccab9477d2cb8c2a7c94764e3fceaa6b2364fe",
+      "bytes": 1494983
+    },
+    {
+      "file": "actions/sw/jump-fit-painting.png",
+      "sha256": "ea142477eb273e946ec67d4582d8febf26dfc8edec66afd21102175fef338e7e",
+      "bytes": 1396277
+    },
+    {
+      "file": "actions/sw/jump-keys-painting.png",
+      "sha256": "92523ddb8bc573cd8b7b89ad39cb27d1300fe28d500e2cfa4c5b5a45f9ca55da",
+      "bytes": 1283570
+    },
+    {
+      "file": "actions/sw/reaction-fit-painting.png",
+      "sha256": "b2063b082b4fb652a662400b4c840180fea576a4e5ce405ea09b8313b5a9277b",
+      "bytes": 1465116
+    },
+    {
+      "file": "actions/sw/reaction-keys-painting.png",
+      "sha256": "4fa1e66f5f1e991bd41a4a5d10d9b4b22f3a41a3ce6a4a6f8dcc83a5a9de37ec",
+      "bytes": 1454871
+    },
+    {
+      "file": "actions/w/attack-fit-painting.png",
+      "sha256": "0beb6659f70208d35cac4e3715605858c7e9dad53c05d9cfbab384c4a10adf0d",
+      "bytes": 1543794
+    },
+    {
+      "file": "actions/w/attack-keys-painting.png",
+      "sha256": "6b694c41b11500be1dab6db2f85bd6023abbeaaf0a4d8d54ba9408844e246f4b",
+      "bytes": 1399800
+    },
+    {
+      "file": "actions/w/dodge-fit-painting.png",
+      "sha256": "4bd7045448278f84a9ca7e26c8fd00e0794a595385b7f2c3e17654c09661f546",
+      "bytes": 1450674
+    },
+    {
+      "file": "actions/w/dodge-keys-painting.png",
+      "sha256": "96014790eb2819ec71ef85ad5e9854e9349026a19bc96d4f2924e74b204858f7",
+      "bytes": 1350437
+    },
+    {
+      "file": "actions/w/draw-fit-painting.png",
+      "sha256": "9fd21da910931920f06ecb4ec41c10c2228dc5eb570911a936858fce35e0763c",
+      "bytes": 1394672
+    },
+    {
+      "file": "actions/w/draw-keys-painting.png",
+      "sha256": "a5f73a27e8605a595d41b95fd991ef8337ca8636b3c3bca33241aaa83d07d365",
+      "bytes": 1453089
+    },
+    {
+      "file": "actions/w/jump-fit-painting.png",
+      "sha256": "95ca0f8e705c328115b8433bbf7892d28e285cbb8bfb4c0b2471dd6a58d4c680",
+      "bytes": 1397947
+    },
+    {
+      "file": "actions/w/jump-keys-painting.png",
+      "sha256": "9d75a11e9d30821271dbc0397b1cc634897f94e01a9145cac35b876d06b2d6ca",
+      "bytes": 1420643
+    },
+    {
+      "file": "actions/w/reaction-fit-painting.png",
+      "sha256": "070a58a248b464862ccc48d8d826ac7e81c4fe6b64b79f3e6ad303ac220ff9a6",
+      "bytes": 1379350
+    },
+    {
+      "file": "actions/w/reaction-keys-painting.png",
+      "sha256": "ace51ce1383c29597b7602ee4a04c744a895348f13888e107ee83514576aab7d",
+      "bytes": 1340817
+    }
+  ],
+  "processing": [
+    "eight_ways.py",
+    "painted_motion.py",
+    "build_animation_clips.py",
+    "export_engine.py",
+    "Aseprite Lua"
+  ],
+  "manual_processing": [
+    "Register key-pose guides using the upright closing pose instead of the hair-occluded head measurement.",
+    "Pad every finished drawing to 162x120 with shared anchor (77,104), without scaling.",
+    "Add authored timing and jump air offsets.",
+    "Reverse draw frames for sheath; split reaction frames into hurt and death.",
+    "Use canonical directional idle for returned sheathed states and the drawn-ready pose at each end of attacks."
+  ]
+}

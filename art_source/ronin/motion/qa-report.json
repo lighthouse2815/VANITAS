@@ -1,0 +1,454 @@
+{
+  "approval": "CHỜ NGƯỜI DÙNG DUYỆT",
+  "qa_envelopes": 295,
+  "warnings": [
+    {
+      "file": "actions/e/a/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/e/a/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +10% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/c/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/e/c/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +16% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/e/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/e/e/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +11% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/f/drawings.json",
+      "stage": "final",
+      "id": "actions/e/f/drawings.json#1",
+      "value": "the painter used squares of about 5.2 x 5.0 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet f --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/g/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/e/g/drawings.json#1",
+      "value": "the part named by \"measure\" was hardly found in any drawing; look at the size in the rough of the fit sheet, or name \"cell\" there",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/g/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/e/g/drawings.json#2",
+      "value": "with its head as large as in the sprite the figure is +18% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/h/drawings.json",
+      "stage": "final",
+      "id": "actions/e/h/drawings.json#1",
+      "value": "the painter used squares of about 4.7 x 4.6 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet h --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/i/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/e/i/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +18% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/j/drawings.json",
+      "stage": "final",
+      "id": "actions/e/j/drawings.json#1",
+      "value": "j3: its squares are not calm (26.6); the painter left the 4 x 4 squares, look whether small things survived",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/j/drawings.json",
+      "stage": "final",
+      "id": "actions/e/j/drawings.json#2",
+      "value": "j4: its squares are not calm (26.1); the painter left the 4 x 4 squares, look whether small things survived",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/j/drawings.json",
+      "stage": "final",
+      "id": "actions/e/j/drawings.json#3",
+      "value": "j6: its squares are not calm (26.3); the painter left the 4 x 4 squares, look whether small things survived",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/e/j/drawings.json",
+      "stage": "final",
+      "id": "actions/e/j/drawings.json#4",
+      "value": "the painter used squares of about 4.7 x 4.4 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet j --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/n/a/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/n/a/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +10% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/n/c/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/n/c/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +15% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/n/i/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/n/i/drawings.json#1",
+      "value": "row 1 is drawn +19% against row 2; if it looks so, give it its own size on the fit sheet: \"each\": {\"i1\": 4.6, \"i2\": 4.15, \"i3\": 3.71}",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/n/qc-dodge/check.json",
+      "stage": "final",
+      "id": "actions/n/qc-dodge/check.json#1",
+      "value": "h3: the head goes 12 dots away and comes back in the next drawing: a drawing at the wrong place, or trembling",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/ne/a/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/ne/a/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +13% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/ne/c/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/ne/c/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +12% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/ne/e/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/ne/e/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +10% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/ne/g/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/ne/g/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +10% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/ne/i/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/ne/i/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +76% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/b/drawings.json",
+      "stage": "final",
+      "id": "actions/nw/b/drawings.json#1",
+      "value": "the painter used squares of about 4.3 x 4.2 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet b --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/c/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/nw/c/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +13% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/e/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/nw/e/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +13% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/g/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/nw/g/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +56% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/i/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/nw/i/drawings.json#1",
+      "value": "the part named by \"measure\" was hardly found in any drawing; look at the size in the rough of the fit sheet, or name \"cell\" there",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/i/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/nw/i/drawings.json#2",
+      "value": "with its head as large as in the sprite the figure is +27% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/qc-dodge/check.json",
+      "stage": "final",
+      "id": "actions/nw/qc-dodge/check.json#1",
+      "value": "h3: the head goes 37 dots away and comes back in the next drawing: a drawing at the wrong place, or trembling",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/qc-reaction/check.json",
+      "stage": "final",
+      "id": "actions/nw/qc-reaction/check.json#1",
+      "value": "j4 > j5: the standing foot slides by +3 dots (\"put\": {\"j5\": -3}, with j6 that hangs on it, would hold it)",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/nw/qc-reaction/check.json",
+      "stage": "final",
+      "id": "actions/nw/qc-reaction/check.json#2",
+      "value": "j5 > j6: the standing foot slides by +8 dots (\"put\": {\"j6\": -8} would hold it)",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/s/h/drawings.json",
+      "stage": "final",
+      "id": "actions/s/h/drawings.json#1",
+      "value": "the painter used squares of about 5.7 x 5.3 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet h --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/b/drawings.json",
+      "stage": "final",
+      "id": "actions/se/b/drawings.json#1",
+      "value": "b5: its squares are not calm (27.0); the painter left the 4 x 4 squares, look whether small things survived",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/b/drawings.json",
+      "stage": "final",
+      "id": "actions/se/b/drawings.json#2",
+      "value": "b6: its squares are not calm (26.5); the painter left the 4 x 4 squares, look whether small things survived",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/b/drawings.json",
+      "stage": "final",
+      "id": "actions/se/b/drawings.json#3",
+      "value": "the painter used squares of about 5.0 x 4.7 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet b --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/e/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/se/e/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +11% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/h/drawings.json",
+      "stage": "final",
+      "id": "actions/se/h/drawings.json#1",
+      "value": "h1: its squares are not calm (26.1); the painter left the 4 x 4 squares, look whether small things survived",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/h/drawings.json",
+      "stage": "final",
+      "id": "actions/se/h/drawings.json#2",
+      "value": "h4: its squares are not calm (26.2); the painter left the 4 x 4 squares, look whether small things survived",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/h/drawings.json",
+      "stage": "final",
+      "id": "actions/se/h/drawings.json#3",
+      "value": "the painter used squares of about 5.4 x 5.6 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet h --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/qc-reaction/check.json",
+      "stage": "final",
+      "id": "actions/se/qc-reaction/check.json#1",
+      "value": "j4 > j5: the standing foot slides by -6 dots (\"put\": {\"j5\": 6}, with j6 that hangs on it, would hold it)",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/se/qc-reaction/check.json",
+      "stage": "final",
+      "id": "actions/se/qc-reaction/check.json#2",
+      "value": "j5 > j6: the standing foot slides by -8 dots (\"put\": {\"j6\": 8} would hold it)",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/sw/b/drawings.json",
+      "stage": "final",
+      "id": "actions/sw/b/drawings.json#1",
+      "value": "the painter used squares of about 4.9 x 5.8 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet b --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/sw/f/drawings.json",
+      "stage": "final",
+      "id": "actions/sw/f/drawings.json#1",
+      "value": "the painter used squares of about 4.6 x 4.7 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet f --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/sw/h/drawings.json",
+      "stage": "final",
+      "id": "actions/sw/h/drawings.json#1",
+      "value": "the painter used squares of about 5.0 x 4.6 points instead of 4: thin lines are uneven then. Look at faces, hands and edges enlarged; if it shows, ask --sheet h --again has it painted once more over these drawings; two drawings a sheet (\"only\") get larger squares, which painters keep to better",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/w/a/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/w/a/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +13% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/w/c/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/w/c/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +16% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/w/e/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/w/e/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +16% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/w/g/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/w/g/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +43% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/w/i/drawings.json",
+      "stage": "intermediate",
+      "id": "actions/w/i/drawings.json#1",
+      "value": "with its head as large as in the sprite the figure is +10% in height and width: the painter changed its proportions, and it would grow or shrink when the move begins. Unless something large opens or folds here, say in \"keep\" how many heads tall it is and how long its legs are against the head, and have the sheet painted once more",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "actions/w/qc-attack/check.json",
+      "stage": "final",
+      "id": "actions/w/qc-attack/check.json#1",
+      "value": "d3: the head goes 5 dots away and comes back in the next drawing: a drawing at the wrong place, or trembling",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "built-clips/animation-clips.json",
+      "stage": "final",
+      "id": "loop_seam",
+      "value": 1.290304,
+      "threshold": null,
+      "status": "needs-visual-review"
+    },
+    {
+      "file": "run-e/drawings.json",
+      "stage": "final",
+      "id": "run-e/drawings.json#1",
+      "value": "run_e_6: only 78% of the painted outline lies on the plan; look whether the painter changed the pose",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-e/drawings.json",
+      "stage": "final",
+      "id": "run-e/drawings.json#2",
+      "value": "run_e_6: left leg foot is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-n/drawings.json",
+      "stage": "final",
+      "id": "run-n/drawings.json#1",
+      "value": "run_n_0: right leg foot is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-n/drawings.json",
+      "stage": "final",
+      "id": "run-n/drawings.json#2",
+      "value": "run_n_2: right hand is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-n/drawings.json",
+      "stage": "final",
+      "id": "run-n/drawings.json#3",
+      "value": "run_n_3: right hand is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-n/drawings.json",
+      "stage": "final",
+      "id": "run-n/drawings.json#4",
+      "value": "run_n_4: right hand is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-n/drawings.json",
+      "stage": "final",
+      "id": "run-n/drawings.json#5",
+      "value": "run_n_6: right hand is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-ne/drawings.json",
+      "stage": "final",
+      "id": "run-ne/drawings.json#1",
+      "value": "run_ne_0: right hand is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-ne/drawings.json",
+      "stage": "final",
+      "id": "run-ne/drawings.json#2",
+      "value": "run_ne_7: right hand is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-s/drawings.json",
+      "stage": "final",
+      "id": "run-s/drawings.json#1",
+      "value": "run_s_2: right hand is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-se/drawings.json",
+      "stage": "final",
+      "id": "run-se/drawings.json#1",
+      "value": "run_se_7: left leg foot is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    },
+    {
+      "file": "run-w/drawings.json",
+      "stage": "final",
+      "id": "run-w/drawings.json#1",
+      "value": "run_w_2: right leg foot is missing in the painting",
+      "threshold": "As stated in the original warning; otherwise not supplied by tool"
+    }
+  ],
+  "editor_import": {
+    "godot_version": "4.7.2.stable.official.ed1daf0bf",
+    "import_exit": 0,
+    "animated_sprite_2d_load_exit": 0,
+    "animated_sprite_3d_load_exit": 0,
+    "automated_tests": "not run, per AGENTS.md"
+  },
+  "interpretation": {
+    "roll_head_displacement": "The inverted mid-roll deliberately lowers the head; these measurements are advisory, not a standing-pose tremor.",
+    "death_foot_displacement": "The body changes from kneeling to lying on its side. Ground contacts change and should not be locked as a walking foot.",
+    "attack_head_displacement": "The strike leans forward before returning to guard.",
+    "pixel_lattice": "Some painted sheets did not follow the requested 4x4 grid exactly. Read-back snaps to one-pixel RGBA with the sprite palette; small line-weight differences remain for visual approval."
+  }
+}

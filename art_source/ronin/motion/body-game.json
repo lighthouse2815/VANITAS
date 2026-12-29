@@ -1,0 +1,567 @@
+{
+  "name": "ronin",
+  "size": [
+    73,
+    61,
+    76
+  ],
+  "look": "The approved adult orange-haired female ronin: pale rounded freckled face, half-lidded gold eyes and cold tired expression, thick segmented orange bangs, a separate dark brown braided headband, curled cheek-length locks and dense long vivid orange hair reaching her lower calves. Black and deep-indigo crossover kimono and split knee-length haori, compact black lamellar armor on her right shoulder, dark forearm guards and fingerless gloves, oxblood obi with two short loose tails, divided dark hakama trousers, wrapped shins and black boots. One black lacquered katana scabbard at her LEFT hip, dark-red cord, black tsuka with ivory diamond wrapping and a small bronze circular guard. Sword fully sheathed for standing, walking and running. From behind: continuous long orange hair with two broad distinct tapered masses, visible dark headband across the crown, lower haori split and two separate boots; do not show a face on rear views. Right shoulder armor and left-hip weapon stay on their anatomical sides in all views; no mirrored costume. Adult compact heroic build around three and a half heads tall; preserve the exact identity of the supplied approved design. Keep both feet and the entire scabbard inside every pose.",
+  "joints": {
+    "body": {
+      "at": [
+        36.48,
+        28.88,
+        28.12
+      ]
+    },
+    "head": {
+      "at": [
+        36.48,
+        28.88,
+        54.72
+      ]
+    },
+    "hair": {
+      "at": [
+        36.48,
+        34.96,
+        57.76
+      ],
+      "on": "body",
+      "hangs": 5
+    },
+    "right arm": {
+      "at": [
+        25.08,
+        28.88,
+        46.36
+      ],
+      "swings": 24
+    },
+    "right hand": {
+      "at": [
+        22.04,
+        25.84,
+        32.68
+      ],
+      "on": "right arm",
+      "swings": 8
+    },
+    "left arm": {
+      "at": [
+        47.88,
+        28.88,
+        46.36
+      ],
+      "swings": 4
+    },
+    "left hand": {
+      "at": [
+        49.4,
+        23.56,
+        33.44
+      ],
+      "on": "left arm",
+      "swings": 0
+    },
+    "leg": {
+      "hip": [
+        41.8,
+        28.88,
+        27.36
+      ],
+      "knee": [
+        41.8,
+        28.88,
+        15.2
+      ],
+      "ankle": [
+        41.8,
+        28.88,
+        3.8
+      ],
+      "pair": true
+    }
+  },
+  "parts": [
+    {
+      "name": "trousers",
+      "color": "#292730",
+      "rod": [
+        [
+          41.8,
+          28.88,
+          27.36
+        ],
+        [
+          41.8,
+          28.88,
+          15.2
+        ]
+      ],
+      "radius": [
+        4.56,
+        3.8
+      ],
+      "of": "leg thigh"
+    },
+    {
+      "name": "shin wraps",
+      "color": "#37323b",
+      "rod": [
+        [
+          41.8,
+          28.88,
+          15.2
+        ],
+        [
+          41.8,
+          28.88,
+          3.8
+        ]
+      ],
+      "radius": [
+        3.04,
+        2.66
+      ],
+      "of": "leg shin"
+    },
+    {
+      "name": "boots",
+      "color": "#302d32",
+      "box": [
+        38.76,
+        22.04,
+        0.0,
+        44.84,
+        31.92,
+        6.08
+      ],
+      "of": "leg foot"
+    },
+    {
+      "name": "kimono",
+      "color": "#30303e",
+      "ball": [
+        36.48,
+        28.88,
+        38.76
+      ],
+      "radius": [
+        9.88,
+        5.32,
+        12.16
+      ],
+      "of": "body"
+    },
+    {
+      "name": "haori",
+      "color": "#24232c",
+      "box": [
+        26.6,
+        24.32,
+        25.08,
+        46.36,
+        34.96,
+        44.84
+      ],
+      "of": "body"
+    },
+    {
+      "name": "coat tails",
+      "color": "#2c2b37",
+      "prism": [
+        [
+          24.32,
+          33.44
+        ],
+        [
+          35.72,
+          34.96
+        ],
+        [
+          33.44,
+          16.72
+        ],
+        [
+          26.6,
+          20.52
+        ]
+      ],
+      "along": "y",
+      "from": 25.84,
+      "to": 34.2,
+      "of": "body"
+    },
+    {
+      "name": "coat tails",
+      "color": "#2c2b37",
+      "prism": [
+        [
+          37.24,
+          34.96
+        ],
+        [
+          48.64,
+          33.44
+        ],
+        [
+          46.36,
+          19.76
+        ],
+        [
+          39.52,
+          16.72
+        ]
+      ],
+      "along": "y",
+      "from": 25.84,
+      "to": 34.2,
+      "of": "body"
+    },
+    {
+      "name": "obi",
+      "color": "#883e40",
+      "box": [
+        25.84,
+        22.8,
+        30.4,
+        47.12,
+        35.72,
+        34.96
+      ],
+      "of": "body"
+    },
+    {
+      "name": "obi tails",
+      "color": "#883e40",
+      "box": [
+        38.76,
+        21.28,
+        19.0,
+        41.8,
+        23.56,
+        31.92
+      ],
+      "of": "body"
+    },
+    {
+      "name": "right sleeve",
+      "color": "#302d38",
+      "rod": [
+        [
+          25.08,
+          28.88,
+          46.36
+        ],
+        [
+          22.04,
+          25.84,
+          32.68
+        ]
+      ],
+      "radius": [
+        4.56,
+        3.04
+      ],
+      "of": "right arm"
+    },
+    {
+      "name": "left sleeve",
+      "color": "#302d38",
+      "rod": [
+        [
+          47.88,
+          28.88,
+          46.36
+        ],
+        [
+          49.4,
+          23.56,
+          33.44
+        ]
+      ],
+      "radius": [
+        4.56,
+        3.04
+      ],
+      "of": "left arm"
+    },
+    {
+      "name": "right shoulder armor",
+      "color": "#49434b",
+      "ball": [
+        24.32,
+        28.88,
+        46.36
+      ],
+      "radius": [
+        5.32,
+        5.32,
+        3.8
+      ],
+      "of": "right arm"
+    },
+    {
+      "name": "right forearm armor",
+      "color": "#49434b",
+      "rod": [
+        [
+          22.04,
+          25.84,
+          37.24
+        ],
+        [
+          22.04,
+          25.84,
+          32.68
+        ]
+      ],
+      "radius": 3.19,
+      "of": "right arm"
+    },
+    {
+      "name": "gloves",
+      "color": "#342e32",
+      "ball": [
+        22.04,
+        25.84,
+        31.92
+      ],
+      "radius": [
+        3.04,
+        2.28,
+        3.04
+      ],
+      "of": "right hand"
+    },
+    {
+      "name": "gloves",
+      "color": "#342e32",
+      "ball": [
+        49.4,
+        23.56,
+        32.68
+      ],
+      "radius": [
+        3.04,
+        2.28,
+        3.04
+      ],
+      "of": "left hand"
+    },
+    {
+      "name": "saya",
+      "color": "#1e1d25",
+      "rod": [
+        [
+          49.4,
+          17.48,
+          34.96
+        ],
+        [
+          49.4,
+          50.16,
+          19.76
+        ]
+      ],
+      "radius": 1.37,
+      "of": "body"
+    },
+    {
+      "name": "tsuka",
+      "color": "#b8ad91",
+      "rod": [
+        [
+          49.4,
+          9.12,
+          38.76
+        ],
+        [
+          49.4,
+          17.48,
+          34.96
+        ]
+      ],
+      "radius": 1.44,
+      "of": "body"
+    },
+    {
+      "name": "tsuba",
+      "color": "#9a8054",
+      "ball": [
+        49.4,
+        17.48,
+        34.96
+      ],
+      "radius": [
+        2.28,
+        0.76,
+        2.28
+      ],
+      "of": "body"
+    },
+    {
+      "name": "neck",
+      "color": "#d4b2a2",
+      "rod": [
+        [
+          36.48,
+          28.88,
+          47.88
+        ],
+        [
+          36.48,
+          28.88,
+          54.72
+        ]
+      ],
+      "radius": 3.04,
+      "of": "head"
+    },
+    {
+      "name": "face",
+      "color": "#e9c8b6",
+      "ball": [
+        36.48,
+        26.6,
+        58.52
+      ],
+      "radius": [
+        7.6,
+        6.08,
+        8.36
+      ],
+      "of": "head"
+    },
+    {
+      "name": "long hair",
+      "color": "#e97825",
+      "ball": [
+        36.48,
+        34.96,
+        41.04
+      ],
+      "radius": [
+        11.4,
+        5.32,
+        24.32
+      ],
+      "of": "hair"
+    },
+    {
+      "name": "hair crown",
+      "color": "#ed8428",
+      "ball": [
+        36.48,
+        29.64,
+        63.08
+      ],
+      "radius": [
+        9.12,
+        7.6,
+        6.84
+      ],
+      "of": "head"
+    },
+    {
+      "name": "bangs",
+      "color": "#ed8428",
+      "box": [
+        28.88,
+        19.76,
+        60.04,
+        44.08,
+        22.8,
+        65.36
+      ],
+      "of": "head"
+    },
+    {
+      "name": "cheek locks",
+      "color": "#ed8428",
+      "ball": [
+        28.88,
+        23.56,
+        57.76
+      ],
+      "radius": [
+        2.28,
+        3.04,
+        6.08
+      ],
+      "of": "head"
+    },
+    {
+      "name": "cheek locks",
+      "color": "#ed8428",
+      "ball": [
+        44.08,
+        23.56,
+        57.76
+      ],
+      "radius": [
+        2.28,
+        3.04,
+        6.08
+      ],
+      "of": "head"
+    },
+    {
+      "name": "headband",
+      "color": "#655047",
+      "box": [
+        27.36,
+        22.8,
+        66.12,
+        45.6,
+        35.72,
+        67.64
+      ],
+      "of": "head",
+      "mark": true
+    },
+    {
+      "name": "eyes",
+      "color": "#6c5726",
+      "box": [
+        31.16,
+        19.76,
+        57.76,
+        33.44,
+        22.8,
+        59.28
+      ],
+      "of": "head",
+      "mark": true
+    },
+    {
+      "name": "eyes",
+      "color": "#6c5726",
+      "box": [
+        39.52,
+        19.76,
+        57.76,
+        41.8,
+        22.8,
+        59.28
+      ],
+      "of": "head",
+      "mark": true
+    }
+  ],
+  "mirror": false,
+  "moves": {
+    "stand": {
+      "breath": false
+    },
+    "walk": {
+      "step": 4,
+      "beat": 6,
+      "drawings": 8,
+      "lift": 0.18,
+      "bounce": 1,
+      "lean": 3
+    }
+  }
+}

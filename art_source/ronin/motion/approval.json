@@ -1,0 +1,19 @@
+{
+  "status": "approved",
+  "date": "2026-12-30",
+  "user_reply": "on day",
+  "scope": "88 clips in ronin-motion-v1, including single-frame idle and armed_idle; animated breathing idle is a later request and remains blocked by imagegen authentication.",
+  "proposal": "art_source/proposals/ronin-motion-v1",
+  "source_frames": 376,
+  "clips": 88,
+  "canvas": [
+    162,
+    120
+  ],
+  "anchor": [
+    77,
+    104
+  ],
+  "pixel_size": 0.02008,
+  "route": "host-image_gen"
+}

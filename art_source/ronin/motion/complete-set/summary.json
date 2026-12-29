@@ -1,0 +1,23 @@
+{
+  "frames": 376,
+  "clips": 88,
+  "directions": [
+    "s",
+    "se",
+    "e",
+    "ne",
+    "n",
+    "nw",
+    "w",
+    "sw"
+  ],
+  "frame_size": [
+    162,
+    120
+  ],
+  "anchor": [
+    77,
+    104
+  ],
+  "approval": "CHỜ NGƯỜI DÙNG DUYỆT"
+}
