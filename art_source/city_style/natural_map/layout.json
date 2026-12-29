@@ -1,0 +1,225 @@
+{
+  "status": "ĐÃ CHO PHÉP TÍCH HỢP TRỰC TIẾP ngày 30/12/2026",
+  "scene_mode": "authored 3D town and surrounding natural terrain",
+  "coordinates": "Godot metres: X east, Y up, Z south",
+  "viewport": [
+    1280,
+    800
+  ],
+  "camera": {
+    "pitch": -25,
+    "yaw": 0,
+    "fov": 18,
+    "zoom_range": [
+      16,
+      38
+    ]
+  },
+  "actor": {
+    "height": 1.6064,
+    "radius": 0.35,
+    "source": "existing ronin sprite; preserve sharp-focus post pass"
+  },
+  "terrain_extent": [
+    -150,
+    -150,
+    150,
+    150
+  ],
+  "playable_extent": [
+    -62,
+    -58,
+    62,
+    54
+  ],
+  "spawn": [
+    0,
+    0.08,
+    7
+  ],
+  "landmarks": [
+    {
+      "name": "Quảng trường đài phun",
+      "position": [
+        0,
+        0.08,
+        -1
+      ],
+      "role": "central junction; existing town gameplay"
+    },
+    {
+      "name": "Sân nhà thờ",
+      "position": [
+        0,
+        13.08,
+        -23.3
+      ],
+      "role": "upper terrace; existing E entrance to temple"
+    },
+    {
+      "name": "Rừng bờ tây",
+      "position": [
+        -47,
+        0,
+        -8
+      ],
+      "role": "loop trail and viewpoint"
+    },
+    {
+      "name": "Vườn bờ đông",
+      "position": [
+        43,
+        0,
+        3
+      ],
+      "role": "river bank, pool and waterfall sightline"
+    },
+    {
+      "name": "Cổng nam",
+      "position": [
+        0,
+        0,
+        36
+      ],
+      "role": "road naturally narrows into wooded foothills"
+    }
+  ],
+  "trails": [
+    [
+      [
+        -23,
+        19
+      ],
+      [
+        -33,
+        21
+      ],
+      [
+        -44,
+        16
+      ],
+      [
+        -53,
+        6
+      ],
+      [
+        -52,
+        -8
+      ],
+      [
+        -46,
+        -18
+      ],
+      [
+        -37,
+        -19
+      ],
+      [
+        -28,
+        -12
+      ]
+    ],
+    [
+      [
+        -44,
+        16
+      ],
+      [
+        -49,
+        29
+      ],
+      [
+        -38,
+        38
+      ],
+      [
+        -23,
+        33
+      ]
+    ],
+    [
+      [
+        24,
+        8
+      ],
+      [
+        34,
+        5
+      ],
+      [
+        43,
+        2
+      ],
+      [
+        50,
+        -6
+      ],
+      [
+        47,
+        -17
+      ],
+      [
+        38,
+        -23
+      ],
+      [
+        29,
+        -20
+      ]
+    ],
+    [
+      [
+        0,
+        34
+      ],
+      [
+        0,
+        44
+      ],
+      [
+        8,
+        51
+      ]
+    ],
+    [
+      [
+        -33,
+        21
+      ],
+      [
+        -28,
+        28
+      ],
+      [
+        -23,
+        33
+      ]
+    ]
+  ],
+  "water": {
+    "town_canal_z": 14,
+    "town_bridges_x": [
+      0,
+      -23
+    ],
+    "source": "northern watershed east of cathedral",
+    "mouth": "southeast lowland"
+  },
+  "render_layers": [
+    "far mountains and fog",
+    "continuous terrain and stream",
+    "town and terrace",
+    "forest and ground cover",
+    "pixel actor",
+    "post pass with sharp actor area",
+    "HUD"
+  ],
+  "design_rules": [
+    "House facades face +Z toward camera",
+    "Preserve existing town spawn, bridges, temple and stairs",
+    "Remove rectangular perimeter walls and visible slab edge only in proposal",
+    "Boundaries use slopes, cliffs, river or dense forest",
+    "No new gameplay system or dependency",
+    "No automatic tests without request"
+  ]
+}
