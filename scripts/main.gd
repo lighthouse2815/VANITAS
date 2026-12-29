@@ -30,11 +30,11 @@ func _process(delta: float) -> void:
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-camera_follow_speed * delta))
 	city_hint.visible = city_exit.overlaps_body(player)
 	if player.get("is_rolling"):
-		roll_status.text = "Space · Đang lăn"
+		roll_status.text = "Ctrl · Đang lăn"
 	elif not roll_cooldown.is_stopped():
-		roll_status.text = "Space · Hồi %.1f s" % roll_cooldown.time_left
+		roll_status.text = "Ctrl · Hồi %.1f s" % roll_cooldown.time_left
 	else:
-		roll_status.text = "Space · Lăn né sẵn sàng"
+		roll_status.text = "Ctrl · Lăn né sẵn sàng"
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -34,8 +34,8 @@ godot --path .
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
 - **F khi đứng yên:** rút hoặc tra kiếm; sau khi rút có thể giữ thế cầm kiếm.
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
-- **Space:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
-- **J:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
+- **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
+- **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
 - **E:** vào đền khi đứng trước nhà thờ, trở về thành phố từ lối vào đền;
   khơi lại đài lửa khi đứng gần đài.
 - **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
@@ -97,9 +97,9 @@ Rời đền rồi vào lại sẽ tạo lại quái và đài lửa; chưa có 
 
 Lăn kéo dài 0,36 giây, đi khoảng 3,5 mét trong vùng trống và hồi chiêu 0,9
 giây tính từ lúc bắt đầu. Hướng được giữ trong suốt cú lăn; lăn chéo có cùng
-tốc độ. Space có thể ngắt đòn chém nhưng không xóa hồi chiêu kiếm. Trong lúc
+tốc độ. Ctrl có thể ngắt đòn chém nhưng không xóa hồi chiêu kiếm. Trong lúc
 lăn không thể chém, không gây sát thương và vẫn bị tường, vật cản, quái chặn.
-Giữ Space không tự lặp lăn. Góc phải hiển thị trạng thái sẵn sàng/hồi chiêu.
+Giữ Ctrl không tự lặp lăn. Góc phải hiển thị trạng thái sẵn sàng/hồi chiêu.
 Trong 0,24 giây đầu của cú lăn, người chơi miễn sát thương; phần còn lại vẫn
 có thể trúng đòn và bị ngắt lăn, nhưng vẫn giữ hồi chiêu lăn.
 
@@ -115,7 +115,7 @@ Nhảy dùng vận tốc bật lên 5,5 m/s và trọng lực 3D của Godot, ca
 trên mặt đất phẳng. Bóng chân bám bề mặt bên dưới; ronin dùng các tư thế
 bật, lên, xuống và tiếp đất của bộ nhảy. Độ cao do vật lý quyết định;
 offset bay có sẵn trong tranh được bù để không nâng hình hai lần.
-Chỉ nhảy lại sau khi chạm đất; giữ J không tự lặp
+Chỉ nhảy lại sau khi chạm đất; giữ Space không tự lặp
 nhảy. Không bắt đầu nhảy trong lúc chém/lăn và không chém/lăn khi ở trên không.
 Nếu nhảy hụt xuống kênh, nhân vật tự về quảng trường khi rơi xuống dưới bản đồ;
 cũng có thể bấm R để trở về ngay.
@@ -412,6 +412,6 @@ Cầu có collider chia theo độ cong, cầu thang dùng ramp. Camera nhìn ch
 - `tests/smoke_test.gd`: kiểm tra di chuyển, animation, camera, va chạm và thao tác đặt lại.
 - `tests/combat_test.gd`: kiểm tra chuột trái, tầm đánh, hướng chém, vật cản, hồi đòn và quái chết.
 - `tests/architecture_test.gd`: kiểm tra tỷ lệ model, vật liệu và va chạm kiến trúc.
-- `tests/dodge_test.gd`: kiểm tra Space, hướng/tầm lăn, hồi chiêu, va chạm và ngắt chém.
+- `tests/dodge_test.gd`: kiểm tra Ctrl, hướng/tầm lăn, hồi chiêu, va chạm và ngắt chém.
 
 Giữ các file `.uid` trong Git; thư mục cache `.godot/` được bỏ qua.

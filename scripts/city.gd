@@ -22,8 +22,8 @@ func _process(delta: float) -> void:
 	gate_hint.visible = gate.overlaps_body(player)
 	var minute := int(WorldClock.hour * 60.0)
 	clock_label.text = "%02d:%02d · %s" % [minute / 60, minute % 60, "Dừng giờ" if WorldClock.paused else "Ngày / đêm"]
-	roll_status.text = "Space · Đang lăn" if player.get("is_rolling") else (
-		"Space · Hồi %.1f s" % roll_cooldown.time_left if not roll_cooldown.is_stopped() else "Space · Lăn né sẵn sàng"
+	roll_status.text = "Ctrl · Đang lăn" if player.get("is_rolling") else (
+		"Ctrl · Hồi %.1f s" % roll_cooldown.time_left if not roll_cooldown.is_stopped() else "Ctrl · Lăn né sẵn sàng"
 	)
 
 

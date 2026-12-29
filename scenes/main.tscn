@@ -497,7 +497,7 @@ grow_horizontal = 0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.85, 0.78, 0.61, 1)
 theme_override_font_sizes/font_size = 15
-text = "Space · Lăn né sẵn sàng"
+text = "Ctrl · Lăn né sẵn sàng"
 horizontal_alignment = 2
 
 [node name="Controls" type="PanelContainer" parent="Interface/HUD"]
@@ -519,7 +519,7 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.83, 1)
 theme_override_font_sizes/font_size = 15
-text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · J: nhảy · Space: lăn\nLăn chuột: zoom · Chuột trái: chém · E: tương tác · R: về đầu · Esc: thoát"
+text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn\nLăn chuột: zoom · Chuột trái: chém · E: tương tác · R: về đầu · Esc: thoát"
 horizontal_alignment = 1
 
 [node name="InteractionHint" type="Label" parent="Interface/HUD"]
