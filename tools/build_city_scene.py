@@ -269,7 +269,7 @@ node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.4, -10.3)
 node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
 
-for side, x, rotation in [("West", -15, 90), ("East", 15, -90)]:
+for side, x, rotation in [("West", -15, 0), ("East", 15, 0)]:
     for index, z in enumerate([-10, -2, 6, 25, 33]):
         kind = ["townhouse", "inn", "cottage"][index % 3]
         if index in (2, 3):

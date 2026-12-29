@@ -4438,7 +4438,7 @@ shape = SubResource("gate_range")
 
 [node name="WestHouse0" type="Node3D" parent="."]
 position = Vector3(-19.5, 0, -10)
-rotation_degrees = Vector3(0, 90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="WestHouse0" instance=ExtResource("townhouse")]
@@ -4461,7 +4461,7 @@ material = ExtResource("road_material")
 
 [node name="WestHouse1" type="Node3D" parent="."]
 position = Vector3(-15.0, 0, -2)
-rotation_degrees = Vector3(0, 90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="WestHouse1" instance=ExtResource("inn")]
@@ -4546,7 +4546,7 @@ material = ExtResource("road_material")
 
 [node name="WestHouse4" type="Node3D" parent="."]
 position = Vector3(-15.0, 0, 33)
-rotation_degrees = Vector3(0, 90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="WestHouse4" instance=ExtResource("inn")]
@@ -4569,7 +4569,7 @@ material = ExtResource("road_material")
 
 [node name="WestOuterHouse0" type="Node3D" parent="."]
 position = Vector3(-26.25, 0, -12)
-rotation_degrees = Vector3(0, 90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="WestOuterHouse0" instance=ExtResource("townhouse")]
@@ -4585,7 +4585,7 @@ shape = SubResource("WestOuterHouse0_shape")
 
 [node name="WestOuterHouse1" type="Node3D" parent="."]
 position = Vector3(-26.25, 0, 1)
-rotation_degrees = Vector3(0, 90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="WestOuterHouse1" instance=ExtResource("cottage")]
@@ -4601,7 +4601,7 @@ shape = SubResource("WestOuterHouse1_shape")
 
 [node name="WestOuterHouse2" type="Node3D" parent="."]
 position = Vector3(-26.25, 0, 24)
-rotation_degrees = Vector3(0, 90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="WestOuterHouse2" instance=ExtResource("townhouse")]
@@ -4617,7 +4617,7 @@ shape = SubResource("WestOuterHouse2_shape")
 
 [node name="WestOuterHouse3" type="Node3D" parent="."]
 position = Vector3(-26.25, 0, 33)
-rotation_degrees = Vector3(0, 90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="WestOuterHouse3" instance=ExtResource("cottage")]
@@ -4633,7 +4633,7 @@ shape = SubResource("WestOuterHouse3_shape")
 
 [node name="EastHouse0" type="Node3D" parent="."]
 position = Vector3(19.5, 0, -10)
-rotation_degrees = Vector3(0, -90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="EastHouse0" instance=ExtResource("townhouse")]
@@ -4656,7 +4656,7 @@ material = ExtResource("road_material")
 
 [node name="EastHouse1" type="Node3D" parent="."]
 position = Vector3(15.0, 0, -2)
-rotation_degrees = Vector3(0, -90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="EastHouse1" instance=ExtResource("inn")]
@@ -4741,7 +4741,7 @@ material = ExtResource("road_material")
 
 [node name="EastHouse4" type="Node3D" parent="."]
 position = Vector3(15.0, 0, 33)
-rotation_degrees = Vector3(0, -90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="EastHouse4" instance=ExtResource("inn")]
@@ -4764,7 +4764,7 @@ material = ExtResource("road_material")
 
 [node name="EastOuterHouse0" type="Node3D" parent="."]
 position = Vector3(26.25, 0, -12)
-rotation_degrees = Vector3(0, -90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="EastOuterHouse0" instance=ExtResource("townhouse")]
@@ -4780,7 +4780,7 @@ shape = SubResource("EastOuterHouse0_shape")
 
 [node name="EastOuterHouse1" type="Node3D" parent="."]
 position = Vector3(26.25, 0, 1)
-rotation_degrees = Vector3(0, -90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="EastOuterHouse1" instance=ExtResource("cottage")]
@@ -4796,7 +4796,7 @@ shape = SubResource("EastOuterHouse1_shape")
 
 [node name="EastOuterHouse2" type="Node3D" parent="."]
 position = Vector3(26.25, 0, 24)
-rotation_degrees = Vector3(0, -90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="EastOuterHouse2" instance=ExtResource("townhouse")]
@@ -4812,7 +4812,7 @@ shape = SubResource("EastOuterHouse2_shape")
 
 [node name="EastOuterHouse3" type="Node3D" parent="."]
 position = Vector3(26.25, 0, 33)
-rotation_degrees = Vector3(0, -90, 0)
+rotation_degrees = Vector3(0, 0, 0)
 
 
 [node name="Model" parent="EastOuterHouse3" instance=ExtResource("cottage")]
