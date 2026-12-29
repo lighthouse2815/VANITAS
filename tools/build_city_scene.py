@@ -152,7 +152,7 @@ node("Lighting", "Node3D", ".", 'script = ExtResource("lighting")\n')
 node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResource("environment")\n')
 node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.78, 0.52, 1)\nlight_energy = 0.86\nshadow_enabled = true\nshadow_opacity = 0.68\nshadow_blur = 1.8\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
-node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-35, -35, 0)\n')
+node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-25, 0, 0)\n')
 node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 32.5)\ncurrent = true\nfov = 22.0\nfar = 160.0\nscript = ExtResource("game_camera")\n')
 
 box("NorthGround", "0, -0.3, -11.25", "76, 0.6, 45.5", collision=True)

@@ -25,8 +25,9 @@ godot --path .
 ```
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
-- **Cuộn chuột:** phóng/thu góc nhìn. Camera mặc định gần hơn để nhìn rõ
-  nhân vật; cả thành phố và đền dùng cùng cách điều chỉnh.
+- **Cuộn chuột:** phóng/thu góc nhìn. Camera nhìn chính diện theo trục đường,
+  chếch xuống 25° để thấy mặt đứng công trình và sàn; cả thành phố và đền
+  dùng cùng góc nghiêng và cách điều chỉnh zoom.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
   nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;
   đi/chạy dùng hai chu kỳ riêng với kiếm trong vỏ, tiến frame theo quãng

@@ -113,7 +113,7 @@ directional_shadow_max_distance = 55.0
 
 [node name="CameraRig" type="Node3D" parent="."]
 position = Vector3(0, 0.8, 10.8)
-rotation_degrees = Vector3(-38, 0, 0)
+rotation_degrees = Vector3(-25, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
 position = Vector3(0, 0, 21)
