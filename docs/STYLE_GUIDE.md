@@ -53,12 +53,16 @@ chuyển động theo bước, camera giữ góc nhìn và bám theo. 00:32–00
 vật di chuyển khỏi vùng cảnh báo của boss; chưa xác nhận động tác lăn hoặc
 bất tử từ các mẫu đó, cũng chưa xác định phím điều khiển hay thông số vật lý.
 
-VANITAS dùng bộ sprite chạy riêng bốn hướng cho cùng hiệp sĩ, với sải chân rộng,
-pha co chân, thân nghiêng và áo choàng bay. Bộ đi bộ được giữ nguyên. Giữ Shift
-chuyển sang chạy; đổi hướng hoặc chuyển đi/chạy giữ pha bước. Nhịp animation
+VANITAS dùng bộ sprite đi bộ và chạy tám hướng cho cùng hiệp sĩ. Bốn hướng
+chéo có hình nhìn trước/sau riêng; bộ chạy có sải chân rộng, pha co chân,
+thân nghiêng và áo choàng bay. Bộ hình bốn hướng cũ được giữ lại và bổ sung
+hai sheet đi/chạy chéo. Giữ Shift chuyển sang chạy; đổi hướng hoặc chuyển
+đi/chạy giữ pha bước. Thả phím giữ hướng cuối; ngắm chém và bắt đầu lăn cũng
+chọn hình từ tám hướng theo góc trên màn hình. Nhịp animation
 bám chuyển động thực sau va chạm và ngừng khi bị chặn; nhân vật hãm nhanh hơn
 khi thả phím hoặc quay đầu. Đây là lựa chọn của dự án, không phải thông số
-đo từ clip. Bộ chạy được tạo mới bằng imagegen với sprite VANITAS làm tham chiếu.
+đo từ clip. Các bộ hình bổ sung được tạo bằng imagegen với sprite VANITAS làm
+tham chiếu; chưa xác nhận số hướng sprite hay bộ phím của game tham khảo.
 
 ## Thành phố và ánh sáng ngày đêm
 

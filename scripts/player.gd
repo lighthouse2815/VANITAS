@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
+
 @export var camera: Camera3D
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 4.5
 @export_range(0.1, 20.0, 0.1) var run_speed: float = 7.5
@@ -195,7 +197,6 @@ func _apply_attack_hits() -> void:
 
 
 func _set_facing(input: Vector2) -> void:
-	if absf(input.x) > absf(input.y):
-		facing = "right" if input.x > 0.0 else "left"
-	else:
-		facing = "down" if input.y > 0.0 else "up"
+	if not input.is_zero_approx():
+		var sector := posmod(roundi(input.angle() / (PI / 4.0)), FACING_DIRECTIONS.size())
+		facing = FACING_DIRECTIONS[sector]
