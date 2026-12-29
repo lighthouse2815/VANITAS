@@ -171,17 +171,21 @@ def leaf_blade(name, start, direction, length, width, mat, droop=0.0):
     side_mag = max(1e-5, hypot(side[0], side[1]))
     side = (side[0] / side_mag, side[1] / side_mag, 0.0)
     sx, sy, sz = start
-    points = [
-        (sx, sy, sz),
-        (sx + dx * length * 0.48 + side[0] * width * 0.55,
-         sy + dy * length * 0.48 + side[1] * width * 0.55,
-         sz + dz * length * 0.48 - droop * length * 0.12),
-        (sx + dx * length * 0.48 - side[0] * width * 0.55,
-         sy + dy * length * 0.48 - side[1] * width * 0.55,
-         sz + dz * length * 0.48 - droop * length * 0.12),
-        (sx + dx * length, sy + dy * length, sz + dz * length - droop * length),
-    ]
-    return geometry(name, points, [(0, 1, 3), (0, 3, 2)], mat)
+    mid = (sx + dx * length * 0.5, sy + dy * length * 0.5, sz + dz * length * 0.5 - droop * length * 0.18)
+    tip = (sx + dx * length, sy + dy * length, sz + dz * length - droop * length)
+    half = width * 0.5
+    left = (mid[0] + side[0] * half, mid[1] + side[1] * half, mid[2] - half * 0.12)
+    right = (mid[0] - side[0] * half, mid[1] - side[1] * half, mid[2] - half * 0.12)
+    # Raised center vein and folded sides make each blade catch light as a small 3D form.
+    ridge = (mid[0], mid[1], mid[2] + half * 0.18)
+    normal = (side[0] * 0.018, side[1] * 0.018, 0.018)
+    front = [(sx, sy, sz), left, ridge, right, tip]
+    back = [(x - normal[0], y - normal[1], z - normal[2]) for x, y, z in front]
+    vertices = front + back
+    faces = [(0, 1, 2), (0, 2, 3), (1, 4, 2), (2, 4, 3),
+             (5, 7, 6), (5, 8, 7), (6, 9, 7), (7, 9, 8),
+             (0, 5, 6, 1), (1, 6, 7, 2), (2, 7, 8, 3), (3, 8, 9, 4)]
+    return geometry(name, vertices, faces, mat)
 
 
 def brace_xz(name, p0, p1, y, thickness, depth, mat):
@@ -592,6 +596,14 @@ cypress_clusters = [
 ]
 for idx, (loc, scale, mat, phase) in enumerate(cypress_clusters):
     foliage_puff(f"Cypress foliage {idx}", loc, scale, mat, phase=phase, subdivisions=2, jitter=0.17, taper=0.22)
+    cx, cy, cz = loc
+    sx, sy, sz = scale
+    for sprig in range(12):
+        angle = sprig * 2.399 + phase
+        horizontal = 0.55 + (sprig % 3) * 0.12
+        start = (cx + cos(angle) * sx * 0.7, cy + sin(angle) * sy * 0.7, cz + (sprig % 3 - 1) * sz * 0.22)
+        direction = (cos(angle) * horizontal, sin(angle) * horizontal, 0.48 + (sprig % 4) * 0.12)
+        leaf_blade(f"Cypress pointed leaf {idx}-{sprig}", start, direction, 0.38 + (sprig % 2) * 0.06, 0.13, mat, droop=0.04)
 save_asset("cypress")
 
 new_scene("street_lamp")
