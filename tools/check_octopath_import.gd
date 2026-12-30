@@ -34,6 +34,19 @@ func check_directory(path: String) -> void:
 		checked += 1
 		if resource == null:
 			failures.append(resource_path)
+		elif resource is AudioStream:
+			if resource.get_length() <= 0.0:
+				failures.append(resource_path + ": empty audio")
+		elif resource is SpriteFrames:
+			for animation in resource.get_animation_names():
+				if resource.get_animation_speed(animation) <= 0.0 or resource.get_frame_count(animation) == 0:
+					failures.append(resource_path + ": empty animation or invalid FPS")
+				for index in range(resource.get_frame_count(animation)):
+					var texture: Texture2D = resource.get_frame_texture(animation, index)
+					if texture is AtlasTexture:
+						var atlas := texture as AtlasTexture
+						if atlas.atlas == null or not Rect2(Vector2.ZERO, atlas.atlas.get_size()).encloses(atlas.region):
+							failures.append(resource_path + ": frame outside atlas")
 		elif resource is PackedScene:
 			var instance: Node = resource.instantiate()
 			if instance == null:

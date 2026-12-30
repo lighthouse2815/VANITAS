@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import sys
 from collections import Counter, defaultdict
 
@@ -166,6 +167,10 @@ for clip in clips:
             texture = reference(sprite, int(data["BakedSourceTexture"])) + ".png"
             if not (OUTPUT / texture).is_file():
                 raise ValueError("Sprite atlas missing: " + texture)
+            with (OUTPUT / texture).open("rb") as image:
+                width, height = struct.unpack(">II", image.read(24)[16:24])
+            if float(uv["X"]) < 0 or float(uv["Y"]) < 0 or float(uv["X"]) + float(size["X"]) > width or float(uv["Y"]) + float(size["Y"]) > height:
+                raise ValueError(f"Sprite atlas is {width}x{height}, smaller than source frame: {texture}")
             scale = float(data.get("PixelsPerUnrealUnit", 1))
             points = [vector(point) for point in data["BakedRenderData"]]
             left = min(float(point["X"]) for point in points) * scale
