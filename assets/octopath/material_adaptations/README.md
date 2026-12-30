@@ -36,8 +36,8 @@ thư mục đó để biết nguồn liên kết, tham số và các phần chư
 
 ## Bộ FX mở rộng và phần còn lại
 
-`fx_library/`: 37 scene biến thể, 27 material trên 14 mesh nguồn (11 mesh
+`fx_library/`: 48 scene biến thể, 36 material trên 15 mesh nguồn (12 mesh
 thêm ngoài ba mesh sét). Xem manifest để chọn đúng biến thể theo particle.
-`remaining-work.json` liệt kê cụ thể 24 mesh chưa có bản thích ứng và 93 cặp
+`remaining-work.json` liệt kê cụ thể 23 mesh chưa có bản thích ứng và 82 cặp
 FX/material chưa hỗ trợ, cùng các nhóm dữ liệu Unreal chưa port.
 Đây là thư viện tài nguyên chuyển đổi, chưa phải toàn bộ game được port.

@@ -1,7 +1,91 @@
 {
   "bindings_checked": true,
-  "material_count": 27,
+  "material_count": 36,
   "models": [
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_Crack_A_da63d0b107",
+          "name": "FxMD_Btl_Locus_A",
+          "path": "Model/FxMD_Btl_Locus_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Editor/Effect/Resource/Model/FxMD_Btl_Locus_A/FxMii_Crack_A_da63d0b107.tscn",
+      "source": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A/FxMii_Crack_A_da63d0b107.gltf",
+      "unresolved": [],
+      "original_mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KyomuNoHadou_B.uasset",
+          "lod_export": 42,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KyomuNoHadou_B.uasset",
+          "lod_export": 43,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KyomuNoHadou_B.uasset",
+          "lod_export": 44,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinenNoHadou_B.uasset",
+          "lod_export": 23,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Barrier_Sin_C.uasset",
+          "lod_export": 37,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_A.uasset",
+          "lod_export": 17,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_Fear_A.uasset",
+          "lod_export": 17,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_Silence_A.uasset",
+          "lod_export": 17,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_Sleep_A.uasset",
+          "lod_export": 17,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_Houkou_A.uasset",
+          "lod_export": 17,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_MagicWall_A.uasset",
+          "lod_export": 39,
+          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        }
+      ]
+    },
     {
       "bindings": [
         {
@@ -931,6 +1015,48 @@
         {
           "expected_surfaces": 1,
           "index": 0,
+          "material": "FxMii_Ring_A_d56460f2d4",
+          "name": "FxMD_Btl_Plane_A",
+          "path": "Model/FxMD_Btl_Plane_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Ring_A_d56460f2d4.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Ring_A_d56460f2d4.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_StunUpper_A.uasset",
+          "lod_export": 35,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_BodyBlow_Sin_A.uasset",
+          "lod_export": 31,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Merchant/FxPS_Btl_MerSP_C.uasset",
+          "lod_export": 38,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarKaishinnoYari_A.uasset",
+          "lod_export": 41,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
           "material": "FxMii_Bite_A_e60018e2aa",
           "name": "FxMD_Btl_Plane_A",
           "path": "Model/FxMD_Btl_Plane_A",
@@ -1081,6 +1207,156 @@
         {
           "expected_surfaces": 1,
           "index": 0,
+          "material": "FxMii_Crack_A_da63d0b107",
+          "name": "FxMD_Btl_Plane_A",
+          "path": "Model/FxMD_Btl_Plane_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Crack_A_da63d0b107.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Crack_A_da63d0b107.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Explosion_All_A.uasset",
+          "lod_export": 13,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        },
+        {
+          "particle": "Btl/Ability/STAR/FxPS_Btl_StSP_R_2A.uasset",
+          "lod_export": 17,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_A.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_Crack_B_978082af16",
+          "name": "FxMD_Btl_Plane_A",
+          "path": "Model/FxMD_Btl_Plane_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Crack_B_978082af16.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Crack_B_978082af16.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_A.uasset",
+          "lod_export": 86,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_A.uasset",
+          "lod_export": 87,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_A.uasset",
+          "lod_export": 88,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchIceMagicTokudai_B.uasset",
+          "lod_export": 53,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Dark_All_B.uasset",
+          "lod_export": 42,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Ice_All_C.uasset",
+          "lod_export": 56,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_B.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_Crack_C_dd82ee2f74",
+          "name": "FxMD_Btl_Plane_A",
+          "path": "Model/FxMD_Btl_Plane_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Crack_C_dd82ee2f74.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Crack_C_dd82ee2f74.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_HashaNoKyouken_A.uasset",
+          "lod_export": 40,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KokkestukenAttack_A.uasset",
+          "lod_export": 80,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Meteor_B.uasset",
+          "lod_export": 78,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_B.uasset",
+          "lod_export": 83,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoIkazuchi_A.uasset",
+          "lod_export": 112,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoKiba_A.uasset",
+          "lod_export": 74,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_TaikyuTest_A.uasset",
+          "lod_export": 61,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_MagicAttack_All_A.uasset",
+          "lod_export": 19,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
           "material": "FxMii_LIghtningMdl_A_0eb16070b5",
           "name": "FxMD_Btl_Plane_A",
           "path": "Model/FxMD_Btl_Plane_A",
@@ -1103,6 +1379,1122 @@
           "lod_export": 19,
           "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
           "material": "Effect/Material/Mii/FxMii_LIghtningMdl_A.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_Lightning_A_9e0c3ca220",
+          "name": "FxMD_Btl_Plane_A",
+          "path": "Model/FxMD_Btl_Plane_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Lightning_A_9e0c3ca220.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Lightning_A_9e0c3ca220.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSP_B.uasset",
+          "lod_export": 34,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_A.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_Lightning_B_7d4572d73c",
+          "name": "FxMD_Btl_Plane_A",
+          "path": "Model/FxMD_Btl_Plane_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Lightning_B_7d4572d73c.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_Lightning_B_7d4572d73c.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Apothecary/FxPS_Btl_ApoJotaiijoTokkoDan_A.uasset",
+          "lod_export": 41,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Apothecary/FxPS_Btl_ApoJotaiijoTokkoDan_A.uasset",
+          "lod_export": 58,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_DarkAuraCaldina_D.uasset",
+          "lod_export": 80,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AnkokuNoGouka_A.uasset",
+          "lod_export": 41,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AnkokuNoGouka_A.uasset",
+          "lod_export": 45,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AnkokuNoGouka_A.uasset",
+          "lod_export": 53,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ArekuruuMuchi_B.uasset",
+          "lod_export": 30,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ArekuruuMuchi_B.uasset",
+          "lod_export": 31,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_BlindShock_A.uasset",
+          "lod_export": 39,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_BlindShock_A.uasset",
+          "lod_export": 41,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ChichiKaraNoOkurimono_C.uasset",
+          "lod_export": 27,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ChichiKaraNoOkurimono_C.uasset",
+          "lod_export": 28,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Chiretsuzan_A.uasset",
+          "lod_export": 31,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Chiretsuzan_A.uasset",
+          "lod_export": 40,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_FukakiYoruNoSaiyaku_B.uasset",
+          "lod_export": 81,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_FukakiYoruNoSaiyaku_B.uasset",
+          "lod_export": 82,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_FukakiYoruNoSaiyaku_B.uasset",
+          "lod_export": 83,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_HashaNoKyouken_A.uasset",
+          "lod_export": 32,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_HashaNoKyouken_A.uasset",
+          "lod_export": 44,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Hougeki_C.uasset",
+          "lod_export": 27,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Hougeki_C.uasset",
+          "lod_export": 28,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KokkestukenAttack_A.uasset",
+          "lod_export": 63,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KokkestukenAttack_A.uasset",
+          "lod_export": 84,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KurokiKoori_A.uasset",
+          "lod_export": 52,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Madan_A.uasset",
+          "lod_export": 127,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Madan_A.uasset",
+          "lod_export": 128,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MoudokuNoHiken_A.uasset",
+          "lod_export": 29,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MoudokuNoHiken_A.uasset",
+          "lod_export": 30,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_A.uasset",
+          "lod_export": 48,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_A.uasset",
+          "lod_export": 53,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_A.uasset",
+          "lod_export": 54,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_B.uasset",
+          "lod_export": 65,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_B.uasset",
+          "lod_export": 87,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nagiharai_B.uasset",
+          "lod_export": 31,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nagiharai_B.uasset",
+          "lod_export": 40,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nessen_B.uasset",
+          "lod_export": 18,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nessen_B.uasset",
+          "lod_export": 20,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoIkazuchi_A.uasset",
+          "lod_export": 113,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoIkazuchi_A.uasset",
+          "lod_export": 115,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoKiba_A.uasset",
+          "lod_export": 75,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoKiba_A.uasset",
+          "lod_export": 76,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinaruMuchi_A.uasset",
+          "lod_export": 30,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinaruMuchi_A.uasset",
+          "lod_export": 31,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinenNoHadou_A.uasset",
+          "lod_export": 80,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinkuNoJyounetsu_C.uasset",
+          "lod_export": 69,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinkuNoJyounetsu_C.uasset",
+          "lod_export": 75,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_SoulVanish_B.uasset",
+          "lod_export": 60,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_SoulVanish_B.uasset",
+          "lod_export": 61,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_SoulVanish_B.uasset",
+          "lod_export": 62,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_TaikyuTest_A.uasset",
+          "lod_export": 62,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_TaikyuTest_A.uasset",
+          "lod_export": 63,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YamiNoHonryuu_A.uasset",
+          "lod_export": 42,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YamiNoHonryuu_A.uasset",
+          "lod_export": 47,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YamiNoHonryuu_A.uasset",
+          "lod_export": 49,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YoruNoSaiyaku_B.uasset",
+          "lod_export": 81,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YoruNoSaiyaku_B.uasset",
+          "lod_export": 82,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YoruNoSaiyaku_B.uasset",
+          "lod_export": 83,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ZyashinNoGankou_B.uasset",
+          "lod_export": 18,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ZyashinNoGankou_B.uasset",
+          "lod_export": 20,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_AsuWoTozasu_A.uasset",
+          "lod_export": 74,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_AsuWoTozasu_A.uasset",
+          "lod_export": 78,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_AsuWoTozasu_A.uasset",
+          "lod_export": 85,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_B.uasset",
+          "lod_export": 79,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_B.uasset",
+          "lod_export": 80,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_B.uasset",
+          "lod_export": 81,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 72,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 73,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 74,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 84,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 85,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 86,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 87,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 88,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset",
+          "lod_export": 89,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 72,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 73,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 74,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 84,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 85,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 86,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 87,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 88,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset",
+          "lod_export": 89,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 72,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 73,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 74,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 84,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 85,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 86,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 87,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 88,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset",
+          "lod_export": 89,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 72,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 73,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 74,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 84,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 85,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 86,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 87,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 88,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset",
+          "lod_export": 89,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_AnaWoHoru_A.uasset",
+          "lod_export": 11,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Magan_All_A.uasset",
+          "lod_export": 39,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Magan_All_A.uasset",
+          "lod_export": 42,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_MuzihiNoKen_A.uasset",
+          "lod_export": 29,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_MuzihiNoKen_A.uasset",
+          "lod_export": 30,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_NonAttribute_All_A.uasset",
+          "lod_export": 124,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_NonAttribute_All_A.uasset",
+          "lod_export": 125,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Press_All_A.uasset",
+          "lod_export": 18,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Press_All_A.uasset",
+          "lod_export": 19,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Zennou_All_A.uasset",
+          "lod_export": 124,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Zennou_All_A.uasset",
+          "lod_export": 125,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunKaitai_A.uasset",
+          "lod_export": 20,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunKaitai_A.uasset",
+          "lod_export": 22,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Inventor/FxPS_Btl_InvRecyclehammer_A.uasset",
+          "lod_export": 22,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Inventor/FxPS_Btl_InvRecyclehammer_A.uasset",
+          "lod_export": 26,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagic_A.uasset",
+          "lod_export": 37,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagic_A.uasset",
+          "lod_export": 42,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicDai_A.uasset",
+          "lod_export": 35,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicDai_A.uasset",
+          "lod_export": 40,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicTokudai_A.uasset",
+          "lod_export": 59,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicTokudai_A.uasset",
+          "lod_export": 75,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarJyumonjiGiri_B.uasset",
+          "lod_export": 28,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarJyumonjiGiri_B.uasset",
+          "lod_export": 37,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarMusounoKamae_A.uasset",
+          "lod_export": 33,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarMusounoKamae_A.uasset",
+          "lod_export": 34,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B_Light.uasset",
+          "lod_export": 29,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B_Light.uasset",
+          "lod_export": 30,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B.uasset",
+          "lod_export": 29,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B.uasset",
+          "lod_export": 38,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmKaisendan_B.uasset",
+          "lod_export": 56,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmKaisendan_B.uasset",
+          "lod_export": 57,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmZenshinZenreiGiri_Attack_A.uasset",
+          "lod_export": 28,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmZenshinZenreiGiri_Attack_A.uasset",
+          "lod_export": 37,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_A.uasset",
+          "lod_export": 33,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_A.uasset",
+          "lod_export": 38,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_B.uasset",
+          "lod_export": 36,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_B.uasset",
+          "lod_export": 41,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_C.uasset",
+          "lod_export": 80,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_C.uasset",
+          "lod_export": 81,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_Sin_B.uasset",
+          "lod_export": 9,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_Sin_B.uasset",
+          "lod_export": 10,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_Sin_C.uasset",
+          "lod_export": 8,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/weapon/Ax/FxPS_Btl_Tar_Axe_Sin_C.uasset",
+          "lod_export": 21,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "Btl/weapon/Ax/FxPS_Btl_Tar_Axe_Sin_C.uasset",
+          "lod_export": 22,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_FireMagic_A.uasset",
+          "lod_export": 37,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_FireMagic_A.uasset",
+          "lod_export": 42,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset",
+          "lod_export": 113,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset",
+          "lod_export": 114,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset",
+          "lod_export": 115,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset",
+          "lod_export": 131,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset",
+          "lod_export": 132,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset",
+          "lod_export": 133,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_MagicExplosion_A.uasset",
+          "lod_export": 65,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_MagicExplosion_A.uasset",
+          "lod_export": 66,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        },
+        {
+          "particle": "MjEvent/FxPS_Eve_MagicExplosion_A.uasset",
+          "lod_export": 67,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_godRay_B_8624c14c4a",
+          "name": "FxMD_Btl_Plane_A",
+          "path": "Model/FxMD_Btl_Plane_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_godRay_B_8624c14c4a.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A/FxMii_godRay_B_8624c14c4a.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AgehaChouNoMai_A.uasset",
+          "lod_export": 55,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_DulcineaRecital_B.uasset",
+          "lod_export": 50,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_UnmeiNoNagareBoshi_A.uasset",
+          "lod_export": 34,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Ryusei_A.uasset",
+          "lod_export": 34,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CleFukkatsuMagic_A.uasset",
+          "lod_export": 58,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CleFukkatsuMagicDai_A.uasset",
+          "lod_export": 60,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CleFukkatsuMagicTokudai_A.uasset",
+          "lod_export": 69,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CreTaiyonoOncho_A.uasset",
+          "lod_export": 11,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Dancer/FxPS_Btl_DanTaiyonoUta_B.uasset",
+          "lod_export": 37,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Merchant/FxPS_Btl_MerOsusoWake_A.uasset",
+          "lod_export": 38,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Thief/FxPS_Btl_ThiGekkonoKago_A.uasset",
+          "lod_export": 11,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_godRay_B.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_Locus_A_4357c64178",
+          "name": "FxMD_Btl_Ring_A",
+          "path": "Model/FxMD_Btl_Ring_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Ring_A/FxMii_Locus_A_4357c64178.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_A/FxMii_Locus_A_4357c64178.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunSP_A.uasset",
+          "lod_export": 7,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Locus_A.mat"
+        },
+        {
+          "particle": "Btl/weapon/Bow/FxPS_Btl_Enf_Bow_Atk_A.uasset",
+          "lod_export": 6,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Locus_A.mat"
+        },
+        {
+          "particle": "Btl/weapon/Bow/FxPS_Btl_Enf_Bow_Atk_B.uasset",
+          "lod_export": 5,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Locus_A.mat"
+        },
+        {
+          "particle": "Btl/weapon/Bow/FxPS_Btl_PcBow_A.uasset",
+          "lod_export": 6,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Locus_A.mat"
+        },
+        {
+          "particle": "Btl/weapon/Bow/FxPS_Btl_Tar_Bow_All_B.uasset",
+          "lod_export": 18,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Locus_A.mat"
+        },
+        {
+          "particle": "MjEvent/Btl/Enemy/FxPS_Btl_EneBowSleep_A.uasset",
+          "lod_export": 3,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Locus_A.mat"
         }
       ]
     },
@@ -1427,6 +2819,144 @@
           "lod_export": 17,
           "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
           "material": "Effect/Material/Mii/FxMii_Spiral_J.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_Bite_C_da7d18debf",
+          "name": "FxMD_Btl_Ring_B",
+          "path": "Model/FxMD_Btl_Ring_B",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Ring_B/FxMii_Bite_C_da7d18debf.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_B/FxMii_Bite_C_da7d18debf.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ArekuruuMuchi_B.uasset",
+          "lod_export": 28,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinaruMuchi_A.uasset",
+          "lod_export": 28,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_StunUpper_A.uasset",
+          "lod_export": 37,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_HornAttack_All_A.uasset",
+          "lod_export": 19,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_HornAttack_Sin_A.uasset",
+          "lod_export": 11,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_BodyBlow_Sin_A.uasset",
+          "lod_export": 33,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_NonAttribute_All_A.uasset",
+          "lod_export": 122,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Press_All_A.uasset",
+          "lod_export": 22,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Splash_Sin_A.uasset",
+          "lod_export": 21,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Splash_Sin_A.uasset",
+          "lod_export": 24,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_SplashPoison_Sin_A.uasset",
+          "lod_export": 21,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_SplashPoison_Sin_A.uasset",
+          "lod_export": 24,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_A.uasset",
+          "lod_export": 8,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_B.uasset",
+          "lod_export": 8,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_C.uasset",
+          "lod_export": 8,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_Confuse_A.uasset",
+          "lod_export": 8,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_Silence_A.uasset",
+          "lod_export": 8,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunSP_A.uasset",
+          "lod_export": 9,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/Ability_Re/Merchant/FxPS_Btl_MerSP_C.uasset",
+          "lod_export": 32,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
+        },
+        {
+          "particle": "Btl/weapon/Bow/FxPS_Btl_Tar_Bow_All_B.uasset",
+          "lod_export": 26,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+          "material": "Effect/Material/Mii/FxMii_Bite_C.mat"
         }
       ]
     },
@@ -3205,6 +4735,30 @@
         {
           "expected_surfaces": 1,
           "index": 0,
+          "material": "FxMii_Crack_C_dd82ee2f74",
+          "name": "FxMD_Btl_arrow_A",
+          "path": "Model/FxMD_Btl_arrow_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_arrow_A/FxMii_Crack_C_dd82ee2f74.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_arrow_A/FxMii_Crack_C_dd82ee2f74.gltf",
+      "unresolved": [],
+      "original_mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+      "source_links": [
+        {
+          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchZokuseiKogekiMidareUchi_A2.uasset",
+          "lod_export": 14,
+          "mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+          "material": "Effect/Material/Mii/FxMii_Crack_C.mat"
+        }
+      ]
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
           "material": "FxMii_LIghtningMdl_C_70d5223d9a",
           "name": "FxMD_Btl_arrow_A",
           "path": "Model/FxMD_Btl_arrow_A",
@@ -3923,82 +5477,9 @@
   ],
   "pending": [
     {
-      "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-      "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 42.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KyomuNoHadou_B.uasset"
-        },
-        {
-          "lod_export": 43.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KyomuNoHadou_B.uasset"
-        },
-        {
-          "lod_export": 44.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KyomuNoHadou_B.uasset"
-        },
-        {
-          "lod_export": 23.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinenNoHadou_B.uasset"
-        },
-        {
-          "lod_export": 37.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Barrier_Sin_C.uasset"
-        },
-        {
-          "lod_export": 17.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_A.uasset"
-        },
-        {
-          "lod_export": 17.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_Fear_A.uasset"
-        },
-        {
-          "lod_export": 17.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_Silence_A.uasset"
-        },
-        {
-          "lod_export": 17.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Voice_All_Sleep_A.uasset"
-        },
-        {
-          "lod_export": 17.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_Houkou_A.uasset"
-        },
-        {
-          "lod_export": 39.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_MagicWall_A.uasset"
-        }
-      ]
-    },
-    {
       "material": "Effect/Material/Mii/FxMii_Wind_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 20.0,
@@ -4096,7 +5577,7 @@
     {
       "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Flare_D_Mdl.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 27.0,
@@ -4482,7 +5963,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_FireParticle_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 15.0,
@@ -4495,7 +5976,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Gradation_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 78.0,
@@ -4652,7 +6133,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Gradation_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 69.0,
@@ -4755,7 +6236,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Gradation_D.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 39.0,
@@ -4780,7 +6261,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Gradation_E.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 46.0,
@@ -4805,7 +6286,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_DistSlash_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 8.0,
@@ -4954,7 +6435,7 @@
     {
       "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Flare_D.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 36.0,
@@ -4967,7 +6448,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Hexagon_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 37.0,
@@ -4993,7 +6474,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_WingDOF_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 56.0,
@@ -5030,7 +6511,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Wing_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 55.0,
@@ -5079,37 +6560,6 @@
           "material": "Effect/Material/Mii/FxMii_Wing_A.mat",
           "mesh": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
           "particle": "Btl/CommonMagic/FxPS_Btl_Resurrection_A.uasset"
-        }
-      ]
-    },
-    {
-      "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 35.0,
-          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_StunUpper_A.uasset"
-        },
-        {
-          "lod_export": 31.0,
-          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_BodyBlow_Sin_A.uasset"
-        },
-        {
-          "lod_export": 38.0,
-          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Merchant/FxPS_Btl_MerSP_C.uasset"
-        },
-        {
-          "lod_export": 41.0,
-          "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarKaishinnoYari_A.uasset"
         }
       ]
     },
@@ -5306,7 +6756,7 @@
     {
       "material": "Effect/Material/Mi/FxMi_Ofset_Crack_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 65.0,
@@ -5331,7 +6781,7 @@
     {
       "material": "Effect/Material/Mi/FxMi_Ofset_Crack_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 71.0,
@@ -5398,123 +6848,6 @@
       ]
     },
     {
-      "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 13.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Explosion_All_A.uasset"
-        },
-        {
-          "lod_export": 17.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability/STAR/FxPS_Btl_StSP_R_2A.uasset"
-        }
-      ]
-    },
-    {
-      "material": "Effect/Material/Mii/FxMii_Crack_B.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 86.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_A.uasset"
-        },
-        {
-          "lod_export": 87.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_A.uasset"
-        },
-        {
-          "lod_export": 88.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_A.uasset"
-        },
-        {
-          "lod_export": 53.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchIceMagicTokudai_B.uasset"
-        },
-        {
-          "lod_export": 42.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Dark_All_B.uasset"
-        },
-        {
-          "lod_export": 56.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Ice_All_C.uasset"
-        }
-      ]
-    },
-    {
-      "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 40.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_HashaNoKyouken_A.uasset"
-        },
-        {
-          "lod_export": 80.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KokkestukenAttack_A.uasset"
-        },
-        {
-          "lod_export": 78.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Meteor_B.uasset"
-        },
-        {
-          "lod_export": 83.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_B.uasset"
-        },
-        {
-          "lod_export": 112.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoIkazuchi_A.uasset"
-        },
-        {
-          "lod_export": 74.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoKiba_A.uasset"
-        },
-        {
-          "lod_export": 61.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_TaikyuTest_A.uasset"
-        },
-        {
-          "lod_export": 19.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_MagicAttack_All_A.uasset"
-        }
-      ]
-    },
-    {
       "material": "Effect/Material/Mii/FxMii_DaggerDissolve_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
       "reason": "Master family requires its own shader adaptation",
@@ -5530,7 +6863,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_DistotionCircle_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 24.0,
@@ -5561,7 +6894,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_DistotionCircle_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 30.0,
@@ -5574,7 +6907,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_DistotionCircle_C.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 40.0,
@@ -5629,7 +6962,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_DistotionCircle_D.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 27.0,
@@ -5648,7 +6981,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_DistotionCircle_G.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 24.0,
@@ -5661,7 +6994,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_GpuFlare_G.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 28.0,
@@ -5749,962 +7082,6 @@
       ]
     },
     {
-      "material": "Effect/Material/Mii/FxMii_Lightning_A.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 34.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSP_B.uasset"
-        }
-      ]
-    },
-    {
-      "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 41.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Apothecary/FxPS_Btl_ApoJotaiijoTokkoDan_A.uasset"
-        },
-        {
-          "lod_export": 58.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Apothecary/FxPS_Btl_ApoJotaiijoTokkoDan_A.uasset"
-        },
-        {
-          "lod_export": 80.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_DarkAuraCaldina_D.uasset"
-        },
-        {
-          "lod_export": 41.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AnkokuNoGouka_A.uasset"
-        },
-        {
-          "lod_export": 45.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AnkokuNoGouka_A.uasset"
-        },
-        {
-          "lod_export": 53.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AnkokuNoGouka_A.uasset"
-        },
-        {
-          "lod_export": 30.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ArekuruuMuchi_B.uasset"
-        },
-        {
-          "lod_export": 31.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ArekuruuMuchi_B.uasset"
-        },
-        {
-          "lod_export": 39.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_BlindShock_A.uasset"
-        },
-        {
-          "lod_export": 41.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_BlindShock_A.uasset"
-        },
-        {
-          "lod_export": 27.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ChichiKaraNoOkurimono_C.uasset"
-        },
-        {
-          "lod_export": 28.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ChichiKaraNoOkurimono_C.uasset"
-        },
-        {
-          "lod_export": 31.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Chiretsuzan_A.uasset"
-        },
-        {
-          "lod_export": 40.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Chiretsuzan_A.uasset"
-        },
-        {
-          "lod_export": 81.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_FukakiYoruNoSaiyaku_B.uasset"
-        },
-        {
-          "lod_export": 82.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_FukakiYoruNoSaiyaku_B.uasset"
-        },
-        {
-          "lod_export": 83.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_FukakiYoruNoSaiyaku_B.uasset"
-        },
-        {
-          "lod_export": 32.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_HashaNoKyouken_A.uasset"
-        },
-        {
-          "lod_export": 44.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_HashaNoKyouken_A.uasset"
-        },
-        {
-          "lod_export": 27.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Hougeki_C.uasset"
-        },
-        {
-          "lod_export": 28.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Hougeki_C.uasset"
-        },
-        {
-          "lod_export": 63.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KokkestukenAttack_A.uasset"
-        },
-        {
-          "lod_export": 84.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KokkestukenAttack_A.uasset"
-        },
-        {
-          "lod_export": 52.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_KurokiKoori_A.uasset"
-        },
-        {
-          "lod_export": 127.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Madan_A.uasset"
-        },
-        {
-          "lod_export": 128.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Madan_A.uasset"
-        },
-        {
-          "lod_export": 29.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MoudokuNoHiken_A.uasset"
-        },
-        {
-          "lod_export": 30.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MoudokuNoHiken_A.uasset"
-        },
-        {
-          "lod_export": 48.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_A.uasset"
-        },
-        {
-          "lod_export": 53.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_A.uasset"
-        },
-        {
-          "lod_export": 54.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_A.uasset"
-        },
-        {
-          "lod_export": 65.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_B.uasset"
-        },
-        {
-          "lod_export": 87.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_MujihinaruTettui_B.uasset"
-        },
-        {
-          "lod_export": 31.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nagiharai_B.uasset"
-        },
-        {
-          "lod_export": 40.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nagiharai_B.uasset"
-        },
-        {
-          "lod_export": 18.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nessen_B.uasset"
-        },
-        {
-          "lod_export": 20.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_Nessen_B.uasset"
-        },
-        {
-          "lod_export": 113.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoIkazuchi_A.uasset"
-        },
-        {
-          "lod_export": 115.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoIkazuchi_A.uasset"
-        },
-        {
-          "lod_export": 75.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoKiba_A.uasset"
-        },
-        {
-          "lod_export": 76.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_OnsaNoKiba_A.uasset"
-        },
-        {
-          "lod_export": 30.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinaruMuchi_A.uasset"
-        },
-        {
-          "lod_export": 31.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinaruMuchi_A.uasset"
-        },
-        {
-          "lod_export": 80.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinenNoHadou_A.uasset"
-        },
-        {
-          "lod_export": 69.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinkuNoJyounetsu_C.uasset"
-        },
-        {
-          "lod_export": 75.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinkuNoJyounetsu_C.uasset"
-        },
-        {
-          "lod_export": 60.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_SoulVanish_B.uasset"
-        },
-        {
-          "lod_export": 61.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_SoulVanish_B.uasset"
-        },
-        {
-          "lod_export": 62.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_SoulVanish_B.uasset"
-        },
-        {
-          "lod_export": 62.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_TaikyuTest_A.uasset"
-        },
-        {
-          "lod_export": 63.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_TaikyuTest_A.uasset"
-        },
-        {
-          "lod_export": 42.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YamiNoHonryuu_A.uasset"
-        },
-        {
-          "lod_export": 47.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YamiNoHonryuu_A.uasset"
-        },
-        {
-          "lod_export": 49.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YamiNoHonryuu_A.uasset"
-        },
-        {
-          "lod_export": 81.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YoruNoSaiyaku_B.uasset"
-        },
-        {
-          "lod_export": 82.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YoruNoSaiyaku_B.uasset"
-        },
-        {
-          "lod_export": 83.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_YoruNoSaiyaku_B.uasset"
-        },
-        {
-          "lod_export": 18.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ZyashinNoGankou_B.uasset"
-        },
-        {
-          "lod_export": 20.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ZyashinNoGankou_B.uasset"
-        },
-        {
-          "lod_export": 74.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_AsuWoTozasu_A.uasset"
-        },
-        {
-          "lod_export": 78.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_AsuWoTozasu_A.uasset"
-        },
-        {
-          "lod_export": 85.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_AsuWoTozasu_A.uasset"
-        },
-        {
-          "lod_export": 79.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_B.uasset"
-        },
-        {
-          "lod_export": 80.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_B.uasset"
-        },
-        {
-          "lod_export": 81.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Getsuei_B.uasset"
-        },
-        {
-          "lod_export": 72.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 73.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 74.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 84.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 85.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 86.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 87.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 88.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 89.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Attack_C.uasset"
-        },
-        {
-          "lod_export": 72.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 73.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 74.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 84.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 85.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 86.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 87.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 88.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 89.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Dai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 72.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 73.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 74.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 84.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 85.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 86.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 87.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 88.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 89.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Shukyoku_Attack_C.uasset"
-        },
-        {
-          "lod_export": 72.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 73.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 74.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 84.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 85.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 86.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 87.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 88.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 89.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_UltimateMagic_Tokudai_Attack_C.uasset"
-        },
-        {
-          "lod_export": 11.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_AnaWoHoru_A.uasset"
-        },
-        {
-          "lod_export": 39.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Magan_All_A.uasset"
-        },
-        {
-          "lod_export": 42.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_Magan_All_A.uasset"
-        },
-        {
-          "lod_export": 29.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_MuzihiNoKen_A.uasset"
-        },
-        {
-          "lod_export": 30.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_MuzihiNoKen_A.uasset"
-        },
-        {
-          "lod_export": 124.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_NonAttribute_All_A.uasset"
-        },
-        {
-          "lod_export": 125.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_NonAttribute_All_A.uasset"
-        },
-        {
-          "lod_export": 18.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Press_All_A.uasset"
-        },
-        {
-          "lod_export": 19.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Press_All_A.uasset"
-        },
-        {
-          "lod_export": 124.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Zennou_All_A.uasset"
-        },
-        {
-          "lod_export": 125.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Zennou_All_A.uasset"
-        },
-        {
-          "lod_export": 20.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunKaitai_A.uasset"
-        },
-        {
-          "lod_export": 22.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunKaitai_A.uasset"
-        },
-        {
-          "lod_export": 22.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Inventor/FxPS_Btl_InvRecyclehammer_A.uasset"
-        },
-        {
-          "lod_export": 26.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Inventor/FxPS_Btl_InvRecyclehammer_A.uasset"
-        },
-        {
-          "lod_export": 37.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagic_A.uasset"
-        },
-        {
-          "lod_export": 42.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagic_A.uasset"
-        },
-        {
-          "lod_export": 35.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicDai_A.uasset"
-        },
-        {
-          "lod_export": 40.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicDai_A.uasset"
-        },
-        {
-          "lod_export": 59.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicTokudai_A.uasset"
-        },
-        {
-          "lod_export": 75.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchFireMagicTokudai_A.uasset"
-        },
-        {
-          "lod_export": 28.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarJyumonjiGiri_B.uasset"
-        },
-        {
-          "lod_export": 37.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarJyumonjiGiri_B.uasset"
-        },
-        {
-          "lod_export": 33.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarMusounoKamae_A.uasset"
-        },
-        {
-          "lod_export": 34.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarMusounoKamae_A.uasset"
-        },
-        {
-          "lod_export": 29.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B_Light.uasset"
-        },
-        {
-          "lod_export": 30.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B_Light.uasset"
-        },
-        {
-          "lod_export": 29.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B.uasset"
-        },
-        {
-          "lod_export": 38.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Warrior/FxPS_Btl_WarSougetsuSen_B.uasset"
-        },
-        {
-          "lod_export": 56.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmKaisendan_B.uasset"
-        },
-        {
-          "lod_export": 57.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmKaisendan_B.uasset"
-        },
-        {
-          "lod_export": 28.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmZenshinZenreiGiri_Attack_A.uasset"
-        },
-        {
-          "lod_export": 37.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/WeaponMaster/FxPS_Btl_WpmZenshinZenreiGiri_Attack_A.uasset"
-        },
-        {
-          "lod_export": 33.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_A.uasset"
-        },
-        {
-          "lod_export": 38.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_A.uasset"
-        },
-        {
-          "lod_export": 36.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_B.uasset"
-        },
-        {
-          "lod_export": 41.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_B.uasset"
-        },
-        {
-          "lod_export": 80.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_C.uasset"
-        },
-        {
-          "lod_export": 81.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_All_C.uasset"
-        },
-        {
-          "lod_export": 9.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_Sin_B.uasset"
-        },
-        {
-          "lod_export": 10.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_Sin_B.uasset"
-        },
-        {
-          "lod_export": 8.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/CommonMagic/FxPS_Btl_Tar_Fire_Sin_C.uasset"
-        },
-        {
-          "lod_export": 21.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/weapon/Ax/FxPS_Btl_Tar_Axe_Sin_C.uasset"
-        },
-        {
-          "lod_export": 22.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/weapon/Ax/FxPS_Btl_Tar_Axe_Sin_C.uasset"
-        },
-        {
-          "lod_export": 37.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_FireMagic_A.uasset"
-        },
-        {
-          "lod_export": 42.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_FireMagic_A.uasset"
-        },
-        {
-          "lod_export": 113.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset"
-        },
-        {
-          "lod_export": 114.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset"
-        },
-        {
-          "lod_export": 115.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset"
-        },
-        {
-          "lod_export": 131.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset"
-        },
-        {
-          "lod_export": 132.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset"
-        },
-        {
-          "lod_export": 133.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_GroundDestruction_A.uasset"
-        },
-        {
-          "lod_export": 65.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_MagicExplosion_A.uasset"
-        },
-        {
-          "lod_export": 66.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_MagicExplosion_A.uasset"
-        },
-        {
-          "lod_export": 67.0,
-          "material": "Effect/Material/Mii/FxMii_Lightning_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "MjEvent/FxPS_Eve_MagicExplosion_A.uasset"
-        }
-      ]
-    },
-    {
       "material": "Effect/Material/Mii/FxMii_Lightning_K.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
       "reason": "Master family requires its own shader adaptation",
@@ -6744,7 +7121,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_MerChantEyesDissolve_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 43.0,
@@ -6757,7 +7134,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_MerChantEyes_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 31.0,
@@ -6770,7 +7147,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Ring_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 40.0,
@@ -6839,7 +7216,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Spark_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 16.0,
@@ -6912,7 +7289,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Spark_A_Mdl.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 46.0,
@@ -7099,7 +7476,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Spark_D.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 5.0,
@@ -7138,7 +7515,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_UltimateMark_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 22.0,
@@ -7157,7 +7534,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_UltimateMark_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 21.0,
@@ -7170,79 +7547,6 @@
           "material": "Effect/Material/Mii/FxMii_UltimateMark_B.mat",
           "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
           "particle": "MjEvent/FxPS_Eve_UltimateMagicScholarAura_B.uasset"
-        }
-      ]
-    },
-    {
-      "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
-      "source_links": [
-        {
-          "lod_export": 55.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_AgehaChouNoMai_A.uasset"
-        },
-        {
-          "lod_export": 50.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_DulcineaRecital_B.uasset"
-        },
-        {
-          "lod_export": 34.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_UnmeiNoNagareBoshi_A.uasset"
-        },
-        {
-          "lod_export": 34.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Tar_Ryusei_A.uasset"
-        },
-        {
-          "lod_export": 58.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CleFukkatsuMagic_A.uasset"
-        },
-        {
-          "lod_export": 60.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CleFukkatsuMagicDai_A.uasset"
-        },
-        {
-          "lod_export": 69.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CleFukkatsuMagicTokudai_A.uasset"
-        },
-        {
-          "lod_export": 11.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Cleric/FxPS_Btl_CreTaiyonoOncho_A.uasset"
-        },
-        {
-          "lod_export": 37.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Dancer/FxPS_Btl_DanTaiyonoUta_B.uasset"
-        },
-        {
-          "lod_export": 38.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Merchant/FxPS_Btl_MerOsusoWake_A.uasset"
-        },
-        {
-          "lod_export": 11.0,
-          "material": "Effect/Material/Mii/FxMii_godRay_B.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-          "particle": "Btl/Ability_Re/Thief/FxPS_Btl_ThiGekkonoKago_A.uasset"
         }
       ]
     },
@@ -7335,49 +7639,6 @@
       ]
     },
     {
-      "material": "Effect/Material/Mii/FxMii_Locus_A.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 7.0,
-          "material": "Effect/Material/Mii/FxMii_Locus_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunSP_A.uasset"
-        },
-        {
-          "lod_export": 6.0,
-          "material": "Effect/Material/Mii/FxMii_Locus_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-          "particle": "Btl/weapon/Bow/FxPS_Btl_Enf_Bow_Atk_A.uasset"
-        },
-        {
-          "lod_export": 5.0,
-          "material": "Effect/Material/Mii/FxMii_Locus_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-          "particle": "Btl/weapon/Bow/FxPS_Btl_Enf_Bow_Atk_B.uasset"
-        },
-        {
-          "lod_export": 6.0,
-          "material": "Effect/Material/Mii/FxMii_Locus_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-          "particle": "Btl/weapon/Bow/FxPS_Btl_PcBow_A.uasset"
-        },
-        {
-          "lod_export": 18.0,
-          "material": "Effect/Material/Mii/FxMii_Locus_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-          "particle": "Btl/weapon/Bow/FxPS_Btl_Tar_Bow_All_B.uasset"
-        },
-        {
-          "lod_export": 3.0,
-          "material": "Effect/Material/Mii/FxMii_Locus_A.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-          "particle": "MjEvent/Btl/Enemy/FxPS_Btl_EneBowSleep_A.uasset"
-        }
-      ]
-    },
-    {
       "material": "Effect/Material/Mii/FxMii_Noisescroll_K.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
       "reason": "Master family requires its own shader adaptation",
@@ -7405,7 +7666,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_SandStorm_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 36.0,
@@ -7424,133 +7685,6 @@
           "material": "Effect/Material/Mii/FxMii_SandStorm_A.mat",
           "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
           "particle": "MjEvent/FxPS_Eve_Sandstorm_B.uasset"
-        }
-      ]
-    },
-    {
-      "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 28.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ArekuruuMuchi_B.uasset"
-        },
-        {
-          "lod_export": 28.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_ShinaruMuchi_A.uasset"
-        },
-        {
-          "lod_export": 37.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/Boss/FxPS_Btl_Enf_StunUpper_A.uasset"
-        },
-        {
-          "lod_export": 19.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_HornAttack_All_A.uasset"
-        },
-        {
-          "lod_export": 11.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Enf_HornAttack_Sin_A.uasset"
-        },
-        {
-          "lod_export": 33.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_BodyBlow_Sin_A.uasset"
-        },
-        {
-          "lod_export": 122.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_NonAttribute_All_A.uasset"
-        },
-        {
-          "lod_export": 22.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Press_All_A.uasset"
-        },
-        {
-          "lod_export": 21.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Splash_Sin_A.uasset"
-        },
-        {
-          "lod_export": 24.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Splash_Sin_A.uasset"
-        },
-        {
-          "lod_export": 21.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_SplashPoison_Sin_A.uasset"
-        },
-        {
-          "lod_export": 24.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_SplashPoison_Sin_A.uasset"
-        },
-        {
-          "lod_export": 8.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_A.uasset"
-        },
-        {
-          "lod_export": 8.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_B.uasset"
-        },
-        {
-          "lod_export": 8.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_C.uasset"
-        },
-        {
-          "lod_export": 8.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_Confuse_A.uasset"
-        },
-        {
-          "lod_export": 8.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/FxPS_Btl_Tar_Tackle_Sin_Silence_A.uasset"
-        },
-        {
-          "lod_export": 9.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/Hunter/FxPS_Btl_HunSP_A.uasset"
-        },
-        {
-          "lod_export": 32.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/Ability_Re/Merchant/FxPS_Btl_MerSP_C.uasset"
-        },
-        {
-          "lod_export": 26.0,
-          "material": "Effect/Material/Mii/FxMii_Bite_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-          "particle": "Btl/weapon/Bow/FxPS_Btl_Tar_Bow_All_B.uasset"
         }
       ]
     },
@@ -7997,7 +8131,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_StaffnotationRibon_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 24.0,
@@ -8064,7 +8198,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_StaffnotationRibon_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 56.0,
@@ -8109,7 +8243,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Box_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 44.0,
@@ -8403,7 +8537,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Arrow_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 37.0,
@@ -8570,19 +8704,6 @@
       ]
     },
     {
-      "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-      "mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
-      "reason": "Master family requires its own shader adaptation",
-      "source_links": [
-        {
-          "lod_export": 14.0,
-          "material": "Effect/Material/Mii/FxMii_Crack_C.mat",
-          "mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
-          "particle": "Btl/Ability_Re/Scholar/FxPS_Btl_SchZokuseiKogekiMidareUchi_A2.uasset"
-        }
-      ]
-    },
-    {
       "material": "Effect/Material/Mii/FxMii_LineDissolve_C.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
       "reason": "Master family requires its own shader adaptation",
@@ -8604,7 +8725,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_RadiusDepthFadeAdd_B.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
-      "reason": "Blend mode requires separate adaptation",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 48.0,
@@ -8671,7 +8792,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Spark_A_Mdl.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 27.0,
@@ -8690,7 +8811,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_DistotionCircle_C.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 12.0,
@@ -8722,7 +8843,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Gradation_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Missing explicit opacity switch",
       "source_links": [
         {
           "lod_export": 63.0,
@@ -8809,7 +8930,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_GpuFlare_G.mat",
       "mesh": "Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 45.0,
@@ -8901,7 +9022,7 @@
     {
       "material": "Effect/Material/Mii/FxMii_Distotion_A.mat",
       "mesh": "Effect/Resource/Model/FxMD_Env_plane_B.gltf",
-      "reason": "No explicit enabled separate-opacity switch",
+      "reason": "Master family requires its own shader adaptation",
       "source_links": [
         {
           "lod_export": 15.0,
@@ -8912,8 +9033,8 @@
       ]
     }
   ],
-  "scenes_built": 37,
-  "status": "ĐÃ TÍCH HỢP THEO QUYỀN TỰ DUYỆT",
+  "scenes_built": 48,
+  "status": "ĐÃ CHUYỂN VÀO THƯ VIỆN — CHƯA GHÉP MÀN CHƠI",
   "audit": {
     "particle_sources_scanned": 1103,
     "scan_failures": [],
@@ -8981,7 +9102,7 @@
       "Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf",
       "Geometry/Meshes/1M_Cube.gltf"
     ],
-    "unique_adapted_meshes": 14
+    "unique_adapted_meshes": 15
   },
   "limitations": [
     "Godot mesh material variants, not recovered Unreal graphs",

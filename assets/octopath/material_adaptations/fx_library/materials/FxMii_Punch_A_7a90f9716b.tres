@@ -1,15 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_oudvl"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_D.png" id="2_itumb"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png" id="3_bf2i4"]
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_tjqco"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_D.png" id="2_p56ja"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png" id="3_6a3bm"]
 
 [resource]
 resource_name = "FxMii_Punch_A_7a90f9716b"
 render_priority = 0
-shader = ExtResource("1_oudvl")
-shader_parameter/base_texture = ExtResource("2_itumb")
-shader_parameter/opacity_texture = ExtResource("3_bf2i4")
+shader = ExtResource("1_tjqco")
+shader_parameter/base_texture = ExtResource("2_p56ja")
+shader_parameter/opacity_texture = ExtResource("3_6a3bm")
 shader_parameter/tile = Vector2(0.25, 0.5)
 shader_parameter/scroll = Vector2(0, 0)
 shader_parameter/mask_tile = Vector2(1, 1)
@@ -18,3 +18,4 @@ shader_parameter/mask_turns = 0.5
 shader_parameter/opacity_power = 0.5
 shader_parameter/base_turns = 0.0
 shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

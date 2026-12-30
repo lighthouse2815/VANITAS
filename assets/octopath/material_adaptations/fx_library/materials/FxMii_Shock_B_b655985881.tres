@@ -1,15 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_r2lq2"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_D.png" id="2_sfehh"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png" id="3_cyc1r"]
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_3gjhi"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_D.png" id="2_fe11g"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png" id="3_yj3xm"]
 
 [resource]
 resource_name = "FxMii_Shock_B_b655985881"
 render_priority = 0
-shader = ExtResource("1_r2lq2")
-shader_parameter/base_texture = ExtResource("2_sfehh")
-shader_parameter/opacity_texture = ExtResource("3_cyc1r")
+shader = ExtResource("1_3gjhi")
+shader_parameter/base_texture = ExtResource("2_fe11g")
+shader_parameter/opacity_texture = ExtResource("3_yj3xm")
 shader_parameter/tile = Vector2(0.5, 0.5)
 shader_parameter/scroll = Vector2(0, 0)
 shader_parameter/mask_tile = Vector2(1, 1)
@@ -18,3 +18,4 @@ shader_parameter/mask_turns = 0.5
 shader_parameter/opacity_power = 0.0
 shader_parameter/base_turns = 0.0
 shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

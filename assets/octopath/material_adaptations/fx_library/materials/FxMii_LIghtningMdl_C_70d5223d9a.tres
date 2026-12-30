@@ -1,15 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_eqr76"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_G.png" id="2_rdi7f"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png" id="3_5h04y"]
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_6v0ir"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_G.png" id="2_m76vt"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png" id="3_dluvp"]
 
 [resource]
 resource_name = "FxMii_LIghtningMdl_C_70d5223d9a"
 render_priority = 0
-shader = ExtResource("1_eqr76")
-shader_parameter/base_texture = ExtResource("2_rdi7f")
-shader_parameter/opacity_texture = ExtResource("3_5h04y")
+shader = ExtResource("1_6v0ir")
+shader_parameter/base_texture = ExtResource("2_m76vt")
+shader_parameter/opacity_texture = ExtResource("3_dluvp")
 shader_parameter/tile = Vector2(0.5, 0.5)
 shader_parameter/scroll = Vector2(0, 1)
 shader_parameter/mask_tile = Vector2(1, 1)
@@ -18,3 +18,4 @@ shader_parameter/mask_turns = 0.0
 shader_parameter/opacity_power = 0.5
 shader_parameter/base_turns = 0.0
 shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

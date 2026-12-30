@@ -1,15 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_210cb"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_G.png" id="2_bwnrc"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_ky_noise4.png" id="3_qftks"]
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_ltjxk"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_G.png" id="2_suxp5"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_ky_noise4.png" id="3_tg41i"]
 
 [resource]
 resource_name = "FxMii_Spiral_I_53384d6eec"
 render_priority = 0
-shader = ExtResource("1_210cb")
-shader_parameter/base_texture = ExtResource("2_bwnrc")
-shader_parameter/opacity_texture = ExtResource("3_qftks")
+shader = ExtResource("1_ltjxk")
+shader_parameter/base_texture = ExtResource("2_suxp5")
+shader_parameter/opacity_texture = ExtResource("3_tg41i")
 shader_parameter/tile = Vector2(6, 5)
 shader_parameter/scroll = Vector2(-0.304762, -0.5)
 shader_parameter/mask_tile = Vector2(4, 4)
@@ -18,3 +18,4 @@ shader_parameter/mask_turns = 0.0
 shader_parameter/opacity_power = 1.0
 shader_parameter/base_turns = 0.0
 shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

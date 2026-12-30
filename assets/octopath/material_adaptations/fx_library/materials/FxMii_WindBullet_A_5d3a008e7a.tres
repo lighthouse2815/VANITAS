@@ -1,15 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_t24qx"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_B.png" id="2_f3huu"]
-[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_B.png" id="3_ovp6i"]
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_ro2pp"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_B.png" id="2_lg4h4"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_B.png" id="3_6lw7l"]
 
 [resource]
 resource_name = "FxMii_WindBullet_A_5d3a008e7a"
 render_priority = 0
-shader = ExtResource("1_t24qx")
-shader_parameter/base_texture = ExtResource("2_f3huu")
-shader_parameter/opacity_texture = ExtResource("3_ovp6i")
+shader = ExtResource("1_ro2pp")
+shader_parameter/base_texture = ExtResource("2_lg4h4")
+shader_parameter/opacity_texture = ExtResource("3_6lw7l")
 shader_parameter/tile = Vector2(1, 1)
 shader_parameter/scroll = Vector2(0, -1)
 shader_parameter/mask_tile = Vector2(1, 1)
@@ -18,3 +18,4 @@ shader_parameter/mask_turns = 0.5
 shader_parameter/opacity_power = 2.0
 shader_parameter/base_turns = 0.0
 shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

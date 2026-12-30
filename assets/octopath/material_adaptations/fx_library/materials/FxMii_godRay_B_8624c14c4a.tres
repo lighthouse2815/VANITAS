@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx_add.gdshader" id="1_tyf0y"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Ref_A.png" id="2_y008y"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_radius_A.png" id="3_4myo1"]
+
+[resource]
+resource_name = "FxMii_godRay_B_8624c14c4a"
+render_priority = 0
+shader = ExtResource("1_tyf0y")
+shader_parameter/base_texture = ExtResource("2_y008y")
+shader_parameter/opacity_texture = ExtResource("3_4myo1")
+shader_parameter/tile = Vector2(0.1, 1)
+shader_parameter/scroll = Vector2(-0.02, 0)
+shader_parameter/mask_tile = Vector2(1, 1)
+shader_parameter/mask_scroll = Vector2(0, 0)
+shader_parameter/mask_turns = 0.0
+shader_parameter/opacity_power = 2.0
+shader_parameter/base_turns = 0.0
+shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true
