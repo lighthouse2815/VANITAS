@@ -122,6 +122,17 @@ def properties(path, seen=None):
             texture = re.fullmatch(r"Texture2D'([^']+)'", value[1].strip())
             parameters[name[1].strip('"')] = texture[1] if texture else None
         inherited["TextureParameters"] = parameters
+        scalars = dict(inherited.get("ScalarParameters", {}))
+        for block in parameter_blocks(text, "CollectedScalarParameters"):
+            value = re.search(r"Value=([^,}\s]+), Name=(\w+)", block)
+            if value:
+                scalars[value[2]] = float(value[1])
+        for block in parameter_blocks(text, "ScalarParameterValues"):
+            name = re.search(r"ParameterInfo = \{ Name=(\w+) \}", block)
+            value = re.search(r"ParameterValue = ([^\n]+)", block)
+            if name and value:
+                scalars[name[1]] = float(value[1])
+        inherited["ScalarParameters"] = scalars
         switches = dict(inherited.get("StaticSwitches", {}))
         for enabled, name in re.findall(r"StaticSwitchParameters\[\d+\] =\s*\{\s*Value = (true|false)\s+ParameterInfo = \{ Name=(\w+)[^}]*\}\s+bOverride = true", text):
             switches[name] = enabled == "true"
