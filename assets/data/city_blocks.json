@@ -2,7 +2,7 @@
   "buildings": [
     [
       "WestInn",
-      "house_tall",
+      "merchant_house",
       -26,
       -9,
       0
@@ -16,7 +16,7 @@
     ],
     [
       "WestWorkshop",
-      "house_small",
+      "house_gable",
       -26,
       8,
       0
@@ -37,7 +37,7 @@
     ],
     [
       "Block0Home0",
-      "house_small",
+      "house_gable",
       -32,
       24,
       0
@@ -51,7 +51,7 @@
     ],
     [
       "Block0Home2",
-      "house_small",
+      "house_corner",
       -9,
       24,
       0
@@ -65,7 +65,7 @@
     ],
     [
       "Block0Home4",
-      "shop",
+      "house_gable",
       22,
       24,
       0
@@ -79,14 +79,14 @@
     ],
     [
       "Block1Home0",
-      "house_small",
+      "house_corner",
       -32,
       35,
       0
     ],
     [
       "Block1Home1",
-      "house_small",
+      "house_gable",
       -22,
       35,
       0
@@ -114,7 +114,7 @@
     ],
     [
       "Block1Home5",
-      "house_small",
+      "house_corner",
       32,
       35,
       0
@@ -128,14 +128,14 @@
     ],
     [
       "HillHome1",
-      "house_small",
+      "house_gable",
       -9,
       46,
       180
     ],
     [
       "HillHome2",
-      "house_small",
+      "house_corner",
       9,
       46,
       180
@@ -146,6 +146,13 @@
       22,
       46,
       180
+    ],
+    [
+      "Clocktower",
+      "clocktower",
+      -17,
+      57,
+      0
     ]
   ],
   "roads": [
@@ -158,7 +165,7 @@
         ],
         [
           0,
-          52
+          65
         ]
       ],
       "width": 6.5
@@ -554,6 +561,92 @@
         ]
       ],
       "width": 1.6
+    },
+    {
+      "name": "CivicSquare",
+      "points": [
+        [
+          -26,
+          62
+        ],
+        [
+          12,
+          62
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "name": "ClockEntry",
+      "points": [
+        [
+          -17,
+          59
+        ],
+        [
+          -17,
+          62
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "MemorialGarden",
+      "points": [
+        [
+          8,
+          53
+        ],
+        [
+          8,
+          60
+        ]
+      ],
+      "width": 5
     }
+  ],
+  "decorations": [
+    [
+      "CivicWell",
+      "well",
+      -24,
+      59,
+      0
+    ],
+    [
+      "MemorialStatue",
+      "statue",
+      8,
+      56,
+      90
+    ],
+    [
+      "ClockBenchWest",
+      "bench",
+      -21,
+      60,
+      180
+    ],
+    [
+      "ClockBenchEast",
+      "bench",
+      -12,
+      60,
+      180
+    ],
+    [
+      "MemorialBench",
+      "bench",
+      11,
+      57,
+      90
+    ],
+    [
+      "SouthWagon",
+      "wagon",
+      -32,
+      44,
+      90
+    ]
   ]
 }

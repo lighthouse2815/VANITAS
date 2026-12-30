@@ -108,4 +108,4 @@ func _process(_delta: float) -> void:
 		lamp.light_energy = night * 4.6 * (1.0 + 0.025 * sin(seconds * 1.7 + phase))
 	for window_light in get_tree().get_nodes_in_group("city_window_lights"):
 		window_light.visible = night > 0.02
-		window_light.light_energy = night * 1.2
+		window_light.light_energy = night * 1.2 * float(window_light.get_meta("night_energy_scale", 1.0))

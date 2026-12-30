@@ -135,8 +135,11 @@ for asset in ["canal_bridge", "terrace_stairs", "ornate_lamp", "terrace_rail"]:
     external("PackedScene", f"assets/models/city/terraced/{asset}.glb", asset)
 
 # Fitted imported Octopath assets; prefab owns its static collider.
-for asset in ["house_small", "house_tall", "shop", "guild", "fountain", "stall", "wagon", "bench", "flowers", "planter", "barrel", "box", "tree", "produce", "vegetables"]:
-    external("PackedScene", f"assets/models/octopath_town/{asset}.tscn", "ot_" + asset)
+town_sources = json.loads((ROOT / "assets/models/octopath_town/sources.json").read_text())
+for asset in town_sources:
+    external("PackedScene", f"assets/models/octopath_town/{asset['key']}.tscn", "ot_" + asset["key"])
+town_dimensions = {entry["key"]: entry["size_metres"] for entry in json.loads((ROOT / "assets/models/octopath_town/dimensions.json").read_text())}
+
 
 resource("TorusMesh", "plaza_border", 'inner_radius = 3.15\nouter_radius = 3.28\nrings = 64\nring_segments = 8\nmaterial = ExtResource("stone_material")\n')
 resource("StandardMaterial3D", "droplet", 'shading_mode = 0\nalbedo_color = Color(0.46, 0.7, 0.72, 1)\n')
@@ -283,20 +286,44 @@ node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range
 # New three-district plan: market west, civic garden east, canal homes south.
 for name, kind, x, z, yaw in city_blocks["buildings"]:
     model(name, "ot_" + kind, x, z, yaw, y=ground_height(x, z))
+    porch_z = town_dimensions[kind][2] / 2 + 0.2
     node("PorchLight", "OmniLight3D", name,
-         'position = Vector3(0, 1.8, 2.65)\nlight_color = Color(1, 0.56, 0.25, 1)\nlight_energy = 0.0\nomni_range = 4.0\nomni_attenuation = 1.4\ndistance_fade_enabled = true\ndistance_fade_begin = 28.0\ndistance_fade_length = 8.0\n')
+         f'position = Vector3(0, 1.8, {porch_z})\nlight_color = Color(1, 0.56, 0.25, 1)\nlight_energy = 0.0\nomni_range = 4.0\nomni_attenuation = 1.4\ndistance_fade_enabled = true\ndistance_fade_begin = 28.0\ndistance_fade_length = 8.0\n')
     nodes[-1] = nodes[-1].replace(']\n', ' groups=["city_window_lights"]]\n', 1)
+node("ClockFaceLight", "OmniLight3D", "Clocktower", 'position = Vector3(0, 7.5, 2.8)\nlight_color = Color(1, 0.65, 0.3, 1)\nmetadata/night_energy_scale = 5.0\nlight_energy = 0.0\nomni_range = 5.6\nomni_attenuation = 1.3\ndistance_fade_enabled = true\ndistance_fade_begin = 32.0\ndistance_fade_length = 8.0\n')
+nodes[-1] = nodes[-1].replace(']\n', ' groups=["city_window_lights"]]\n', 1)
+node("ClockSquareLight", "OmniLight3D", "Clocktower", 'position = Vector3(0, 3.0, 5)\nlight_color = Color(1, 0.62, 0.32, 1)\nmetadata/night_energy_scale = 3.0\nlight_energy = 0.0\nomni_range = 7.5\nomni_attenuation = 1.2\n')
+nodes[-1] = nodes[-1].replace(']\n', ' groups=["city_window_lights"]]\n', 1)
+# Shop signs are attached at facade height and never create floating colliders.
+for name, kind, x, z, yaw in city_blocks["buildings"]:
+    sign = "sign_inn" if name == "WestInn" else ("sign_weapon" if name == "WestWorkshop" else ("sign_bar" if name == "EastHouse" or kind == "merchant_house" else "sign_item"))
+    if name not in ["WestInn", "WestWorkshop", "WestBakery", "EastHouse"] and kind not in ["shop", "merchant_house"]:
+        continue
+    depth = town_dimensions[kind][2]
+    node("ShopSign", None, name, f'position = Vector3(1.5, 2.2, {depth / 2 + 0.1})\n', "ot_" + sign)
+for name, kind, x, z, yaw in city_blocks.get("decorations", []):
+    model(name, "ot_" + kind, x, z, yaw, y=ground_height(x, z))
+# Two small cafe tables sit inside the garden rather than on a through street.
+for index, x in enumerate((14.5, 19.0)):
+    model("CafeTable" + str(index), "ot_table", x, 0)
+    for side in (-1, 1):
+        model("CafeChair" + str(index) + str(side), "ot_chair", x + side * 1.5, 0, 90 if side < 0 else -90)
+    model("CafeBasket" + str(index), "ot_basket", x, 0, y=town_dimensions["table"][1])
+# Door-side color varies between streets instead of repeating a single red pot.
+for index, (name, _, x, z, yaw) in enumerate(city_blocks["buildings"]):
+    front = z + (2.8 if yaw == 0 else -2.8)
+    model(name + "WhitePot", "ot_white_flowers" if index % 2 else "ot_yellow_flowers", x + 1.6, front, y=ground_height(x + 1.6, front))
 for index, (x, z) in enumerate([(-15, -4), (-20, -4), (-15, 3), (-20, 3)]):
     model("Market" + str(index), "ot_stall", x, z)
     for shelf in (-0.6, 0.6):
         model("DisplayBox" + str(index) + str(shelf), "ot_box", x + shelf, z + 0.65)
-        model("Produce" + str(index) + str(shelf), "ot_produce" if index % 2 else "ot_vegetables", x + shelf, z + 0.65, y=1.0)
+        model("Produce" + str(index) + str(shelf), "ot_" + ("produce" if index == 3 and shelf > 0 else ["bread", "fish", "grapes", "vegetables"][index]), x + shelf, z + 0.65, y=1.0)
     model("MarketBarrel" + str(index), "ot_barrel", x - 1.6, z + 1.2)
     model("MarketFlowers" + str(index), "ot_flowers", x + 1.65, z + 0.3)
 model("MarketWagon", "ot_wagon", -21, 6, 90)
 for index, (x, z, yaw) in enumerate([(14, -4, 0), (19, -4, 0), (14, 5, 180), (19, 5, 180), (-7, 19, 0), (7, 19, 0)]):
     model("GardenBench" + str(index), "ot_bench", x, z, yaw)
-for index, (x, z) in enumerate([(13, -8), (19, -12), (13, 8), (20, 10), (-7, 22), (7, 22), (-20, -8), (-20, 8)]):
+for index, (x, z) in enumerate([(13, -8), (19, -12), (22, 9), (20, 10), (-7, 22), (7, 22), (-20, -8), (-20, 8)]):
     model("TownTree" + str(index), "ot_tree", x, z, rotation=index * 57, y=ground_height(x, z))
 for index, (x, z) in enumerate([(14, -3), (19, -3), (14, 4), (19, 4), (-6, 9), (6, 9), (-7, 23), (7, 23)]):
     model("TownFlowers" + str(index), "ot_planter", x, z, y=0.1)
@@ -309,7 +336,7 @@ for index, (x, z, yaw) in enumerate([(-5.2, 33, 90), (5.2, 33, -90), (-24, 19, 0
 # Outer trees frame the settlement, leaving central views and walking lanes open.
 for index, (x, z) in enumerate([(-29,-15),(29,-15),(-32,3),(32,7),(-25,33),(25,37)]):
     model("Broadleaf" + str(index), "broadleaf_tree", x, z, rotation=index * 73, collision=(1.55, 2, 1.55), y=ground_height(x, z))
-for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-15, -8), (-14, 7), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (19, 7), (-22, 20), (22, 20), (-2.75, 14), (2.75, 14), (-15.5, 29), (15.5, 29), (-27.5, 40), (27.5, 40), (-5, 41), (5, 41)]):
+for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-15, -8), (-14, 7), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (19, 7), (-22, 20), (22, 20), (-2.75, 14), (2.75, 14), (-15.5, 29), (15.5, 29), (-27.5, 40), (27.5, 40), (-5, 41), (5, 41), (-25, 65.3), (-8, 65.3), (8, 61.8)]):
     lamp_y = 1.09 if z == 14 else (court_height if z <= -15.6 and abs(x) < 11 else ground_height(x, z))
     model("Lamp" + str(index), "ornate_lamp", x, z, collision=(0.65, 2.8, 0.65), y=lamp_y)
     # Emit below the opaque lantern housing so it does not occlude its own shadow light.

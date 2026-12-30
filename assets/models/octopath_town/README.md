@@ -1,7 +1,8 @@
 # Bộ prefab thị trấn Octopath cho VANITAS
 
-15 prefab dựng từ thư viện đã chuyển: bốn kiểu nhà đá mái ngói, đài phun,
-quầy hàng, xe hàng, ghế, cây, thùng/hộp, hoa và giỏ hàng hóa. sources.json
+33 prefab dựng từ thư viện đã chuyển: bảy kiểu nhà đá mái ngói, đài phun,
+quầy hàng, xe hàng, bàn/ghế, cây, thùng/hộp, hoa, giỏ hàng hóa,
+biển tiệm, tháp đồng hồ, giếng và tượng 3D. sources.json
 lưu scene nguồn, góc quay và kích thước đích; dimensions.json ghi kích thước
 thực sau chuẩn hóa. Mesh, UV và texture nguồn không bị sửa.
 
@@ -14,3 +15,6 @@ Các nhà là cảnh quan đóng, chưa có nội thất hoặc cửa tương t�
 Dựng lại: chép sources.json vào một proposal mới thành kit-plan.json rồi chạy
 `godot --headless --path . --script tools/build_octopath_townkit.gd -- res://art_source/proposals/NEW_NAME/kit-plan.json`.
 Xem bản render trước khi đưa các prefab đã xuất vào thư mục runtime này.
+
+Biển treo và một số hoa/giỏ trang trí dùng collision=none để tránh collider
+không cần thiết. Xem [bản phát triển thành phố](../../../docs/CITY_LIFE.md).

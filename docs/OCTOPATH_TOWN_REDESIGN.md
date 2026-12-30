@@ -14,7 +14,7 @@ khu dân cư và tổ chức lại trung tâm thành ba vùng dễ đọc.
 
 ## Tài nguyên và gameplay
 
-15 loại prefab tại assets/models/octopath_town/, tổng 98 instance nhập từ
+33 loại prefab tại assets/models/octopath_town/, tổng 142 instance nhập từ
 thư viện Octopath trong map. Dùng normal map đã chuyển khi có và shader nước
 Godot cho đài phun. Giữ tài nguyên nguồn/UV; không ghi đè các GLB thành phố
 đang có thay đổi riêng của người dùng. Bản kit có collider thân/box đơn giản,
@@ -45,3 +45,5 @@ cảnh dùng camera riêng để đọc bố cục. Không chạy test tự đ�
 mép va chạm bằng chạy/lăn/nhảy hay đo FPS trên nhiều thiết bị.
 
 Mạng ô phố, vỉa hè và đường bám địa hình đã được bổ sung; xem [CITY_BLOCKS.md](CITY_BLOCKS.md) và ảnh mới tại đó.
+
+Đã thêm cửa hiệu, bàn ghế và sân tháp đồng hồ; xem [CITY_LIFE.md](CITY_LIFE.md).

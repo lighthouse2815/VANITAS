@@ -4,6 +4,9 @@
 Bố cục mới lưu ở `assets/data/city_blocks.json`, dùng chung cho generator,
 mesh đường và việc lọc cây. Tiếp tục dùng bộ asset Octopath đã chuẩn hóa.
 
+Bản phát triển mới thêm cửa hiệu, bàn ghế và sân tháp đồng hồ:
+[CITY_LIFE.md](CITY_LIFE.md). Các số liệu dưới đây mô tả lượt ô phố ban đầu.
+
 ## Bố cục
 
 - 21 công trình: năm nhà/cửa hàng/hội quán quanh chợ-vườn, hai dãy mỗi dãy
