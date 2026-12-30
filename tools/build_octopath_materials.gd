@@ -19,6 +19,23 @@ func build() -> void:
 		return
 	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
 	output = args[0].get_base_dir()
+	# Native ImageTexture resources load from ignored proposal directories and
+	# remain ordinary export dependencies, independent of editor import caches.
+	for entry: Dictionary in plan.get("normal_imports", []):
+		var imported := load(entry.imported) as Texture2D
+		if imported == null:
+			quit(1)
+			return
+		var image := imported.get_image()
+		if image == null or image.is_empty():
+			push_error("Cannot decode imported normal: " + str(entry.imported))
+			quit(1)
+			return
+		var texture := ImageTexture.create_from_image(image)
+		if ResourceSaver.save(texture, entry.texture, ResourceSaver.FLAG_COMPRESS) != OK:
+			push_error("Cannot save native normal texture: " + str(entry.texture))
+			quit(1)
+			return
 	DirAccess.make_dir_recursive_absolute(output.path_join("materials"))
 	DirAccess.make_dir_recursive_absolute(output.path_join("shaders"))
 	for filename in ["ground.gdshader", "foliage.gdshader"]:
@@ -46,27 +63,21 @@ func build() -> void:
 			quit(1)
 			return
 		var instance := packed.instantiate()
-		var meshes: Array[MeshInstance3D] = []
-		if instance is MeshInstance3D:
-			meshes.append(instance as MeshInstance3D)
-		for child in instance.find_children("*", "MeshInstance3D", true, false):
-			meshes.append(child as MeshInstance3D)
 		var mapped: Array[Dictionary] = []
 		for binding: Dictionary in model.bindings:
-			var matches: Array[MeshInstance3D] = []
-			for mesh in meshes:
-				if str(mesh.name) == binding.mesh or mesh.mesh.resource_name == binding.mesh:
-					matches.append(mesh)
-			if matches.is_empty() and meshes.size() == 1:
-				matches.append(meshes[0])
-			if matches.size() != 1 or matches[0].mesh.get_surface_count() != int(binding.expected_surfaces):
+			var mesh := find_mesh(instance, binding)
+			if mesh == null:
 				push_error("Ambiguous mesh/surface mapping: " + model.source)
 				instance.free()
 				quit(1)
 				return
-			var mesh := matches[0]
 			var existing := mesh.mesh.surface_get_material(int(binding.surface))
-			if mesh.material_override != null or mesh.get_surface_override_material(int(binding.surface)) != null or (existing != null and existing.resource_name not in ["", "DefaultMaterial"]):
+			var is_normal_upgrade: bool = plan.materials[binding.material].kind == "normal"
+			var allowed_existing := false
+			if is_normal_upgrade and existing is StandardMaterial3D:
+				var spec: Dictionary = plan.materials[binding.material]
+				allowed_existing = existing.resource_name == binding.get("imported_material", binding.source_material) and existing.albedo_texture != null and existing.albedo_texture.resource_path == spec.albedo and not existing.normal_enabled
+			if mesh.material_override != null or mesh.get_surface_override_material(int(binding.surface)) != null or (is_normal_upgrade and not allowed_existing) or (not is_normal_upgrade and existing != null and existing.resource_name not in ["", "DefaultMaterial"]):
 				push_error("Refusing to overwrite an existing source material: " + model.source)
 				instance.free()
 				quit(1)
@@ -89,20 +100,50 @@ func build() -> void:
 				reloaded.free()
 				quit(1)
 				return
+			if str(plan.materials[binding.material].kind) == "normal":
+				var material := mesh.get_surface_override_material(binding.surface) as StandardMaterial3D
+				var spec: Dictionary = plan.materials[binding.material]
+				if material == null or not material.normal_enabled or material.normal_texture == null or material.normal_texture.resource_path != spec.normal or not is_equal_approx(material.normal_scale, float(spec.normal_scale)):
+					push_error("Normal parameters did not survive scene reload: " + path)
+					reloaded.free()
+					quit(1)
+					return
 		reloaded.free()
 		built.append({"source": model.source, "scene": path, "bindings": mapped, "unresolved": model.unresolved})
-	if not build_gallery(built, "gallery.tscn", 7):
+	var gallery_models: Array[Dictionary] = []
+	for index in range(mini(built.size(), int(plan.get("gallery_limit", built.size())))):
+		gallery_models.append(built[index])
+	if not build_gallery(gallery_models, "gallery.tscn", 7):
 		quit(1)
 		return
 	var examples: Array[Dictionary] = []
-	for filename in ["EnvObjMD_Fountain_A.gltf", "EnvObjMD_Pail_A_Barrel.gltf", "EnvMdrMD_Mansion_C_Window_500W.gltf", "EnvObjMD_Invention_Showcase_A_200W300H.gltf", "EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf", "EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf", "EnvLscMD_Rock_C.gltf", "FxMD_Bush_A.gltf", "FxMD_Env_waterfall_A.gltf"]:
+	for filename in plan.get("examples", ["EnvObjMD_Fountain_A.gltf", "EnvObjMD_Pail_A_Barrel.gltf", "EnvMdrMD_Mansion_C_Window_500W.gltf", "EnvObjMD_Invention_Showcase_A_200W300H.gltf", "EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf", "EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf", "EnvLscMD_Rock_C.gltf", "FxMD_Bush_A.gltf", "FxMD_Env_waterfall_A.gltf"]):
 		for model in built:
 			if str(model.source).get_file() == filename:
 				examples.append(model)
 				break
+	if examples.is_empty():
+		examples.assign(gallery_models.slice(0, 9))
 	if not build_gallery(examples, "closeup.tscn", 3):
 		quit(1)
 		return
+	if plan.get("compare_original", false):
+		var comparison: Array[Dictionary] = []
+		for model in examples:
+			var original := model.duplicate()
+			for entry: Dictionary in plan.models:
+				if entry.source == model.source:
+					original.scene = entry.model
+					break
+			original.bindings = []
+			original.label = "Màu cơ bản"
+			comparison.append(original)
+			var upgraded := model.duplicate()
+			upgraded.label = "Thêm normal"
+			comparison.append(upgraded)
+		if not build_gallery(comparison, "comparison.tscn", 6):
+			quit(1)
+			return
 	var report := {"status": "CHỜ NGƯỜI DÙNG DUYỆT", "scenes_built": built.size(), "material_count": material_paths.size(), "bindings_checked": true, "models": built, "pending": plan.pending}
 	var file := FileAccess.open(output.path_join("build-report.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "\t") + "\n")
@@ -112,6 +153,28 @@ func build() -> void:
 
 func make_material(spec: Dictionary) -> Material:
 	match str(spec.kind):
+		"normal":
+			var scene := load(spec.base_scene) as PackedScene
+			if scene == null:
+				return null
+			var instance := scene.instantiate()
+			var mesh := find_mesh(instance, spec.binding)
+			if mesh == null:
+				instance.free()
+				return null
+			var base := mesh.mesh.surface_get_material(int(spec.binding.surface)) as StandardMaterial3D
+			if base == null or base.resource_name != spec.binding.get("imported_material", spec.binding.source_material) or base.albedo_texture == null or base.albedo_texture.resource_path != spec.albedo or base.normal_enabled:
+				push_error("Normal upgrade requires the expected unmodified source material: " + str(spec.base_scene))
+				instance.free()
+				return null
+			var material := base.duplicate() as StandardMaterial3D
+			instance.free()
+			material.normal_texture = load(spec.normal) as Texture2D
+			if material.normal_texture == null:
+				return null
+			material.normal_enabled = true
+			material.normal_scale = float(spec.normal_scale)
+			return material
 		"water":
 			var water := ShaderMaterial.new()
 			water.shader = load("res://assets/shaders/natural_stream.gdshader")
@@ -147,6 +210,23 @@ func make_material(spec: Dictionary) -> Material:
 			material.set_shader_parameter("opacity_texture", load(spec.mask))
 			return material
 	push_error("Unsupported material family: " + str(spec.kind))
+	return null
+
+
+func find_mesh(instance: Node, binding: Dictionary) -> MeshInstance3D:
+	var meshes: Array[MeshInstance3D] = []
+	if instance is MeshInstance3D:
+		meshes.append(instance as MeshInstance3D)
+	for child in instance.find_children("*", "MeshInstance3D", true, false):
+		meshes.append(child as MeshInstance3D)
+	var matches: Array[MeshInstance3D] = []
+	for mesh in meshes:
+		if mesh.mesh != null and (str(mesh.name) == binding.mesh or mesh.mesh.resource_name == binding.mesh):
+			matches.append(mesh)
+	if matches.is_empty() and meshes.size() == 1:
+		matches.append(meshes[0])
+	if matches.size() == 1 and matches[0].mesh != null and matches[0].mesh.get_surface_count() == int(binding.expected_surfaces) and int(binding.surface) >= 0 and int(binding.surface) < matches[0].mesh.get_surface_count():
+		return matches[0]
 	return null
 
 
@@ -287,7 +367,7 @@ func build_gallery(models: Array[Dictionary], filename: String, columns: int) ->
 			var kind: String = material_kinds[binding.material]
 			if not kinds.has(kind):
 				kinds.append(kind)
-		label.text = "%02d · %s" % [index + 1, ", ".join(kinds)]
+		label.text = "%02d · %s" % [index + 1, str(models[index].get("label", ", ".join(kinds)))]
 		label.font_size = 32
 		label.pixel_size = 0.014
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED

@@ -50,3 +50,46 @@ surface giữ trong bindings của từng model.
 Đặt `REVIEW.md` ghi **CHỜ NGƯỜI DÙNG DUYỆT**, kèm ảnh PNG chụp Godot trong
 proposal. Chỉ áp bộ material/scene này vào thư viện runtime sau khi được
 duyệt trong chat chính theo `AGENTS.md`; không commit asset chờ duyệt.
+
+## Bổ sung normal map
+
+```bash
+python3 tools/prepare_octopath_normals.py EXPORT_DIRECTORY art_source/proposals/octopath-normals-v2
+godot --headless --path . --script tools/build_octopath_materials.gd -- res://art_source/proposals/octopath-normals-v2/plan.json
+godot --path . res://art_source/proposals/octopath-normals-v2/comparison.tscn
+```
+
+Công cụ chỉ nhận thư mục proposal mới. Nó dùng lại parser tham chiếu/kế thừa
+vật liệu, chọn các master có `NormalMap` trên UV0, kiểm tra ColorMap đang dùng,
+normal/tangent/UV của mesh và đọc `NormalIntensity` từ nguồn. Vật liệu nhiều
+lớp, world projection, snow, spline, foliage và FX được ghi vào `pending`.
+Danh sách này đếm **surface chưa nâng cấp**, không phải số model bị lỗi import.
+
+Bộ dữ liệu hiện tại có 3.252 model được bổ sung normal map, 635 material và
+387 texture normal riêng. Trong đó 337 model vẫn có surface dùng master khác,
+được giữ nguyên và ghi trong `unresolved`. Đây không phải bản phục hồi đầy đủ
+shader Unreal của các model đó.
+
+Do `art_source/.gdignore` chặn import tự động, script dùng Godot trong một
+project tạm để nhập PNG bằng chế độ lossless, tạo mipmap và bật
+`process/normal_map_invert_y`. Giữ `.ctex` làm trung gian trong proposal rồi
+lưu `ImageTexture` `.res` có nén lossless bằng Godot. Material chỉ tham chiếu
+`.res`, dùng được độc lập với cache import và có dependency rõ khi export.
+Không sửa PNG hoặc `.import` của thư viện đang dùng. `normal_imports` lưu nguồn,
+SHA-256 và thiết lập nhập. Godot dùng normal map kiểu OpenGL, cần đổi hướng
+Y cho normal map DirectX từ nguồn Unreal; xem [tài liệu Godot](https://docs.godotengine.org/en/latest/tutorials/3d/standard_material_3d.html#normal-map).
+
+Builder sao chép `StandardMaterial3D` của model đã chuyển, chỉ bổ sung normal
+texture và cường độ; giữ albedo, alpha, culling và các thiết lập còn lại. Nó
+từ chối nâng cấp nếu tên material, ColorMap hoặc số surface khác kế hoạch,
+hay nguồn đã có normal map. File glTF/BIN và báo cáo recovery không thay đổi.
+Tên đối chiếu tính đến việc importer Godot bỏ hậu tố `_Alpha`; thiết lập
+alpha được sao chép từ material đã import, không suy lại từ tên.
+
+`gallery.tscn` hiển thị tối đa 49 mẫu; `closeup.tscn` chọn các đạo cụ tiêu biểu.
+`comparison.tscn` đặt từng cặp màu cơ bản / thêm normal dưới cùng ánh sáng.
+Toàn bộ wrapper vẫn được dựng và tải lại, không giới hạn ở các mẫu xem trước.
+
+Chưa gán `MaskMap` thành ORM hoặc phát sáng: metadata hiện không xác định
+chắc thứ tự kênh và cách graph/giờ ngày đêm sử dụng chúng. Những phần đó cần
+bản dựng riêng; không suy ra kênh chỉ từ tên texture.
