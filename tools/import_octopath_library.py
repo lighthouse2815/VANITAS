@@ -1,6 +1,6 @@
 """Import UE Viewer's existing export and UAssetAPI sprite metadata into Godot.
 
-python3 tools/import_octopath_library.py EXPORT_DIRECTORY SPRITES_JSONL [UNPACKED_DIRECTORY]
+python3 tools/import_octopath_library.py EXPORT_DIRECTORY SPRITES_JSONL [UNPACKED_DIRECTORY] [LOCAL_GAME_DIRECTORY]
 Only portable data is converted. Unsupported assets are recorded, not fabricated.
 """
 
@@ -17,14 +17,15 @@ SOURCE = Path(sys.argv[1]).resolve()
 OUTPUT = ROOT / "assets/octopath"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 report = {"models": [], "animations": [], "textures": [], "issues": []}
-if len(sys.argv) > 3:
-    native_root = Path(sys.argv[3]).resolve()
-    for path in native_root.rglob("*"):
-        if path.suffix.lower() in {".ttf", ".otf", ".png", ".jpg", ".jpeg", ".wav", ".ogg"}:
-            target = OUTPUT / "native" / path.relative_to(native_root)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
-report["native"] = [path.relative_to(OUTPUT).as_posix() for path in sorted((OUTPUT / "native").rglob("*")) if path.is_file() and path.suffix != ".import"]
+for argument, folder in [(3, "native"), (4, "native-local")]:
+    if len(sys.argv) > argument:
+        native_root = Path(sys.argv[argument]).resolve()
+        for path in native_root.rglob("*"):
+            if path.suffix.lower() in {".ttf", ".otf", ".png", ".jpg", ".jpeg", ".wav", ".ogg"}:
+                target = OUTPUT / folder / path.relative_to(native_root)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, target)
+report["native"] = [path.relative_to(OUTPUT).as_posix() for folder in ["native", "native-local"] for path in sorted((OUTPUT / folder).rglob("*")) if path.is_file() and path.suffix != ".import"]
 files = list(SOURCE.rglob("*"))
 textures = defaultdict(list)
 materials = defaultdict(list)
