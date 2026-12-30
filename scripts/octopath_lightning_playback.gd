@@ -18,6 +18,10 @@ func _ready() -> void:
 func play() -> void:
 	stop()
 	var generation := _generation
+	var animation := get_node_or_null("RotationPlayer") as AnimationPlayer
+	if animation != null:
+		animation.play("rotation")
+		animation.advance(0.0)
 	var index := 0
 	for child in get_children():
 		if child is CPUParticles3D:
@@ -28,6 +32,9 @@ func play() -> void:
 
 func stop() -> void:
 	_generation += 1
+	var animation := get_node_or_null("RotationPlayer") as AnimationPlayer
+	if animation != null:
+		animation.stop()
 	for child in get_children():
 		if child is CPUParticles3D:
 			child.emitting = false

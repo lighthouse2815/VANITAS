@@ -23,6 +23,7 @@ func build() -> void:
 	var delays := PackedFloat32Array()
 	var duration := 0.0
 	var particles_total := 0
+	var rotations := Animation.new()
 	for spec: Dictionary in recipe.emitters:
 		var instance: Node3D = load(spec.scene).instantiate()
 		var meshes := instance.find_children("*", "MeshInstance3D", true, false)
@@ -121,6 +122,25 @@ func build() -> void:
 					particles.position = Vector3(center.x, center.z, center.y) * 0.01
 					particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 					particles.emission_box_extents = Vector3(extents.x, extents.z, extents.y) * 0.01
+			if recipe.get("source_rotation", false):
+				# Keep particle pivots fixed when node rotation animates the mesh.
+				var extents := particles.emission_box_extents
+				if particles.emission_shape == CPUParticles3D.EMISSION_SHAPE_BOX:
+					particles.position += Vector3(rng.randf_range(-extents.x, extents.x), rng.randf_range(-extents.y, extents.y), rng.randf_range(-extents.z, extents.z))
+				particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_POINT
+				var turns := sample_vector(spec.initial_rotation, rng)
+				particles.rotation_order = EULER_ORDER_YZX
+				particles.rotation = Vector3(turns.x, -turns.z, turns.y) * TAU
+				if spec.has("rotation_rate"):
+					var rate := sample_vector(spec.rotation_rate, rng)
+					var track := rotations.add_track(Animation.TYPE_VALUE)
+					rotations.track_set_path(track, NodePath(str(particles.name) + ":rotation:y"))
+					rotations.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR)
+					var start := float(event.time)
+					var finish := start + float(spec.lifetime_max)
+					rotations.track_insert_key(track, 0.0, particles.rotation.y)
+					rotations.track_insert_key(track, start, particles.rotation.y)
+					rotations.track_insert_key(track, finish, particles.rotation.y - rate.z * TAU * float(spec.lifetime_max))
 			effect.add_child(particles)
 			particles.owner = effect
 			delays.append(float(event.time))
@@ -129,6 +149,15 @@ func build() -> void:
 		instance.free()
 	effect.set("start_times", delays)
 	effect.set("duration", duration)
+	if rotations.get_track_count() > 0:
+		rotations.length = duration
+		var library := AnimationLibrary.new()
+		library.add_animation("rotation", rotations)
+		var player := AnimationPlayer.new()
+		player.name = "RotationPlayer"
+		player.add_animation_library("", library)
+		effect.add_child(player)
+		player.owner = effect
 	var packed := PackedScene.new()
 	var path := args[0].get_base_dir().path_join("playback.tscn")
 	if packed.pack(effect) != OK or ResourceSaver.save(packed, path) != OK:
@@ -136,7 +165,7 @@ func build() -> void:
 		return
 	effect.free()
 	var reloaded := (load(path) as PackedScene).instantiate()
-	print("Playback built/reloaded: ", reloaded.get_child_count(), " batches, ", particles_total, " particles, duration ", duration)
+	print("Playback built/reloaded: ", delays.size(), " particle batches, ", particles_total, " particles, duration ", duration)
 	reloaded.free()
 	quit()
 

@@ -31,3 +31,7 @@ particle khác ở trên vẫn còn.
 Đã bổ sung [source_layout.tscn](source_layout.tscn) dùng kích thước theo nguồn,
 đường cong từng trục và hai thành phần vị trí local; xem [LAYOUT.md](LAYOUT.md).
 Bản playback nhỏ gọn trước đó tiếp tục có sẵn.
+
+[rotation_layout.tscn](rotation_layout.tscn) bổ sung góc xoay ban đầu và xoay
+liên tục vào bản source_layout. Xem [ROTATION.md](ROTATION.md) để đọc quy đổi,
+seed và giới hạn chưa đối chiếu với renderer Unreal.

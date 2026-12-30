@@ -144,3 +144,12 @@ StartSize và uniform size multiplier lấy mẫu lúc build với seed trong re
 Scene `fx_lightning/source_layout.tscn` là lựa chọn riêng, không thay nội dung
 playback.tscn trước đó. Xem LAYOUT.md cạnh scene để đọc quy đổi trục/đơn vị,
 local location đã chuyển và các module phân bố/xoay chưa được chuyển.
+
+## Xoay ban đầu và xoay theo thời gian
+
+Dùng `--source-rotation` thay `--source-layout` để giữ kích thước/local location
+và đọc thêm StartRotation/StartRotationRate. Builder tạo AnimationPlayer với
+track Euler tuyến tính, chỉ hỗ trợ rate trục Z nguồn; mẫu ba trục được từ chối.
+Scene mới `fx_lightning/rotation_layout.tscn` dùng cùng script play/stop, tự
+khởi động lại animation khi replay và dừng animation khi hủy lượt phát.
+Xem ROTATION.md cạnh scene về quy đổi Euler, sampling lúc build và giới hạn.

@@ -7,9 +7,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 particle = json.loads(Path(sys.argv[1]).read_text())
 output = Path(sys.argv[2]).resolve()
-source_layout = sys.argv[3:] == ["--source-layout"]
+source_rotation = sys.argv[3:] == ["--source-rotation"]
+source_layout = sys.argv[3:] == ["--source-layout"] or source_rotation
 if sys.argv[3:] and not source_layout:
-    raise ValueError("Only --source-layout is supported")
+    raise ValueError("Use --source-layout or --source-rotation")
 if output.exists() or not output.is_relative_to(ROOT / "art_source/proposals"):
     raise ValueError("Choose a new proposal directory")
 parser = ROOT / "tools/prepare_octopath_lightning.py"
@@ -99,6 +100,18 @@ for link in manifest["source_links"]:
         growth = modules.get("ParticleModuleSizeMultiplyLife")
         spec["size_over_life"] = vector_distribution(growth["LifeMultiplier"]) if growth else {"kind": "curve", "values": [[1, 1, 1]], "scale": 0, "bias": 0}
         converted = {"ParticleModuleSize", "ParticleModuleSizeMultiplyLife"}
+        if source_rotation:
+            for module, field, target in [("ParticleModuleMeshRotation", "StartRotation", "initial_rotation"), ("ParticleModuleMeshRotationRate", "StartRotationRate", "rotation_rate")]:
+                if module in modules:
+                    distribution = vector_distribution(modules[module][field])
+                    if distribution["kind"] == "curve" and len(distribution["values"]) != 1:
+                        raise ValueError("Rotation must be constant or uniform")
+                    if target == "rotation_rate":
+                        vectors = distribution["values"] if distribution["kind"] == "curve" else [distribution["from"], distribution["to"]]
+                        if any(v[0] != 0 or v[1] != 0 for v in vectors):
+                            raise ValueError("Only source Z/yaw rotation rate is supported")
+                    spec[target] = distribution
+                    converted.add(module)
         if "ParticleModuleLocation" in modules and "ParticleModuleLocationEmitterDirect" not in modules:
             location = vector_distribution(modules["ParticleModuleLocation"]["StartLocation"])
             if location["kind"] == "curve" and len(location["values"]) != 1:
@@ -107,5 +120,5 @@ for link in manifest["source_links"]:
             converted.add("ParticleModuleLocation")
         spec["unconverted_modules"] = [k for k in spec["unconverted_modules"] if k not in converted]
 output.mkdir(parents=True)
-(output / "recipe.json").write_text(json.dumps({"source": manifest["source_particle"], "emitters": emitters, "presentation_size_metres": 3.2, "source_transform_not_converted": True, "source_layout": source_layout, "sample_seed": 20261231, "uniform_size_sampled_at_build": source_layout}, ensure_ascii=False, indent=2) + "\n")
+(output / "recipe.json").write_text(json.dumps({"source": manifest["source_particle"], "emitters": emitters, "presentation_size_metres": 3.2, "source_transform_not_converted": True, "source_layout": source_layout, "source_rotation": source_rotation, "sample_seed": 20261231, "uniform_size_sampled_at_build": source_layout}, ensure_ascii=False, indent=2) + "\n")
 print("Playback recipe:", len(emitters), "emitters")
