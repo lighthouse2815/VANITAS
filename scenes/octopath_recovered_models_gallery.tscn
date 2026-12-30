@@ -1,0 +1,1687 @@
+[gd_scene load_steps=114 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf" id="m0"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/EnvMdrMD_ClockTower_Wall_Break_Debris.gltf" id="m1"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Branch_A.gltf" id="m2"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Circle_A.gltf" id="m3"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf" id="m4"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf" id="m5"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf" id="m6"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf" id="m7"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Net_A.gltf" id="m8"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Paper_A.gltf" id="m9"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf" id="m10"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf" id="m11"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf" id="m12"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf" id="m13"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Shot_A.gltf" id="m14"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Spike_E.gltf" id="m15"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf" id="m16"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf" id="m17"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf" id="m18"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf" id="m19"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_B.gltf" id="m20"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf" id="m21"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Btl_twist_E.gltf" id="m22"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Bush_A.gltf" id="m23"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Env_plane_B.gltf" id="m24"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Env_waterfall_A.gltf" id="m25"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf" id="m26"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Effect/Resource/Model/FxMD_Triangle.gltf" id="m27"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf" id="m28"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A.gltf" id="m29"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A_S.gltf" id="m30"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_B.gltf" id="m31"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_C.gltf" id="m32"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf" id="m33"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf" id="m34"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf" id="m35"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf" id="m36"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf" id="m37"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf" id="m38"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf" id="m39"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf" id="m40"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Level/Combine/Co_DeepDive_A.gltf" id="m41"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf" id="m42"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf" id="m43"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf" id="m44"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf" id="m45"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf" id="m46"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_City_B/StaticMesh/EnvMdrMD_City_B_Sidewalk_A_TreePot.gltf" id="m47"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf" id="m48"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass.gltf" id="m49"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass_Broken.gltf" id="m50"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_BK.gltf" id="m51"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_LF.gltf" id="m52"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_RF.gltf" id="m53"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_FR.gltf" id="m54"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_LS.gltf" id="m55"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_RS.gltf" id="m56"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_Slant_A.gltf" id="m57"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf" id="m58"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf" id="m59"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_GrdLine_Floor.gltf" id="m60"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_Stairs_B_A_Carpet.gltf" id="m61"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Gate_A.gltf" id="m62"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_End_A.gltf" id="m63"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Junction.gltf" id="m64"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop.gltf" id="m65"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop_End_L.gltf" id="m66"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Unique_A.gltf" id="m67"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Watchtower_B.gltf" id="m68"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf" id="m69"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf" id="m70"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf" id="m71"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Fence_Deco_A.gltf" id="m72"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Stairs_B_Start.gltf" id="m73"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf" id="m74"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf" id="m75"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf" id="m76"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf" id="m77"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf" id="m78"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf" id="m79"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf" id="m80"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf" id="m81"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf" id="m82"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf" id="m83"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf" id="m84"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf" id="m85"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf" id="m86"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf" id="m87"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf" id="m88"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf" id="m89"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf" id="m90"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf" id="m91"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf" id="m92"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf" id="m93"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf" id="m94"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf" id="m95"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf" id="m96"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf" id="m97"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf" id="m98"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf" id="m99"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf" id="m100"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf" id="m101"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf" id="m102"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf" id="m103"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf" id="m104"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf" id="m105"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf" id="m106"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf" id="m107"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf" id="m108"]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Geometry/Meshes/1M_Cube.gltf" id="m109"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.035, 0.05, 0.07, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.85, 1, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="floor_material"]
+albedo_color = Color(0.1, 0.13, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="floor"]
+size = Vector2(59, 54)
+material = SubResource("floor_material")
+
+[node name="RecoveredModelsGallery" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.02, 0)
+mesh = SubResource("floor")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 41, 57)
+rotation_degrees = Vector3(-35.7, 0, 0)
+projection = 1
+size = 61
+current = true
+
+[node name="Model0" parent="." instance=ExtResource("m0")]
+position = Vector3(-25.5, 8.266363677003085e-17, -22.95)
+scale = Vector3(2.011652684438749, 2.011652684438749, 2.011652684438749)
+
+[node name="Label0" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, -21.0)
+text = "001 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model1" parent="." instance=ExtResource("m1")]
+position = Vector3(-20.857515353838515, 0.6980456163282409, -23.201049810880786)
+scale = Vector3(3.0741834627147093, 3.0741834627147093, 3.0741834627147093)
+
+[node name="Label1" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, -21.0)
+text = "002 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model2" parent="." instance=ExtResource("m2")]
+position = Vector3(-15.44924144093992, 0.21512664625481612, -24.08975907179795)
+scale = Vector3(7.910812909274697, 7.910812909274697, 7.910812909274697)
+
+[node name="Label2" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, -21.0)
+text = "003 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model3" parent="." instance=ExtResource("m3")]
+position = Vector3(-10.2, 2.170971092954033e-16, -22.95)
+scale = Vector3(1.3484627524621933, 1.3484627524621933, 1.3484627524621933)
+
+[node name="Label3" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, -21.0)
+text = "004 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model4" parent="." instance=ExtResource("m4")]
+position = Vector3(-5.1, 0.08032702500000001, -22.4497035)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Label4" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, -21.0)
+text = "005 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model5" parent="." instance=ExtResource("m5")]
+position = Vector3(0.0, 0.005618921800105814, -22.95)
+scale = Vector3(1.066039151274904, 1.066039151274904, 1.066039151274904)
+
+[node name="Label5" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, -21.0)
+text = "006 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model6" parent="." instance=ExtResource("m6")]
+position = Vector3(5.1, 7.158870000000001e-17, -22.95)
+scale = Vector3(4.500000000000001, 4.500000000000001, 4.500000000000001)
+
+[node name="Label6" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, -21.0)
+text = "007 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model7" parent="." instance=ExtResource("m7")]
+position = Vector3(10.2, 8.266363677003085e-17, -22.95)
+scale = Vector3(2.011652684438749, 2.011652684438749, 2.011652684438749)
+
+[node name="Label7" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, -21.0)
+text = "008 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model8" parent="." instance=ExtResource("m8")]
+position = Vector3(13.95446415304579, 0.647276049573014, -22.95)
+scale = Vector3(1.5198875940672505, 1.5198875940672505, 1.5198875940672505)
+
+[node name="Label8" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, -21.0)
+text = "009 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model9" parent="." instance=ExtResource("m9")]
+position = Vector3(20.397861324162978, 0.03785273661637141, -22.95)
+scale = Vector3(1.3040706323293603, 1.3040706323293603, 1.3040706323293603)
+
+[node name="Label9" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, -21.0)
+text = "010 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model10" parent="." instance=ExtResource("m10")]
+position = Vector3(25.5, 2.1709647e-16, -22.95)
+scale = Vector3(2.7, 2.7, 2.7)
+
+[node name="Label10" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, -21.0)
+text = "011 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model11" parent="." instance=ExtResource("m11")]
+position = Vector3(-25.500000675000337, 0.12883272441636223, -17.850000675000334)
+scale = Vector3(1.3500006750003377, 1.3500006750003377, 1.3500006750003377)
+
+[node name="Label11" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, -15.899999999999999)
+text = "012 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model12" parent="." instance=ExtResource("m12")]
+position = Vector3(-20.4, -0.27897345, -17.850000674999997)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Label12" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, -15.899999999999999)
+text = "013 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model13" parent="." instance=ExtResource("m13")]
+position = Vector3(-15.239864610844222, 1.1822374038067485, -17.849323801284093)
+scale = Vector3(3.8420381585538, 3.8420381585538, 3.8420381585538)
+
+[node name="Label13" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, -15.899999999999999)
+text = "014 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model14" parent="." instance=ExtResource("m14")]
+position = Vector3(-10.2, 0.7709453535005056, -16.607830677997764)
+scale = Vector3(8.89670041152182, 8.89670041152182, 8.89670041152182)
+
+[node name="Label14" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, -15.899999999999999)
+text = "015 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model15" parent="." instance=ExtResource("m15")]
+position = Vector3(-5.057930367035282, 1.1847474579096517, -17.85649550005907)
+scale = Vector3(1.4565534385180703, 1.4565534385180703, 1.4565534385180703)
+
+[node name="Label15" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, -15.899999999999999)
+text = "016 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model16" parent="." instance=ExtResource("m16")]
+position = Vector3(-1.3499998860636406, 0.811188784733101, -17.849999999999998)
+scale = Vector3(3.752584955835743, 3.752584955835743, 3.752584955835743)
+
+[node name="Label16" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, -15.899999999999999)
+text = "017 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model17" parent="." instance=ExtResource("m17")]
+position = Vector3(6.450000177025511, 0.6750000442563779, -17.849999999999998)
+scale = Vector3(13.500000885127557, 13.500000885127557, 13.500000885127557)
+
+[node name="Label17" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, -15.899999999999999)
+text = "018 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model18" parent="." instance=ExtResource("m18")]
+position = Vector3(11.499494308577287, 1.2065664315061673, -17.849999999999998)
+scale = Vector3(3.7610821329793276, 3.7610821329793276, 3.7610821329793276)
+
+[node name="Label18" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, -15.899999999999999)
+text = "019 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model19" parent="." instance=ExtResource("m19")]
+position = Vector3(15.301583302122674, 0.0010028500097388946, -17.849247588108685)
+scale = Vector3(1.2897015620697658, 1.2897015620697658, 1.2897015620697658)
+
+[node name="Label19" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, -15.899999999999999)
+text = "020 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model20" parent="." instance=ExtResource("m20")]
+position = Vector3(20.291553809275804, 0.00434578601955083, -17.9140814979488)
+scale = Vector3(1.2540901395123725, 1.2540901395123725, 1.2540901395123725)
+
+[node name="Label20" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, -15.899999999999999)
+text = "021 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model21" parent="." instance=ExtResource("m21")]
+position = Vector3(25.49336496863308, 0.1358985795220217, -17.82837925960354)
+scale = Vector3(1.563943751778262, 1.563943751778262, 1.563943751778262)
+
+[node name="Label21" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, -15.899999999999999)
+text = "022 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model22" parent="." instance=ExtResource("m22")]
+position = Vector3(-25.51747848576751, 0.1499884539002725, -12.734609049063227)
+scale = Vector3(4.618439891004819, 4.618439891004819, 4.618439891004819)
+
+[node name="Label22" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, -10.8)
+text = "023 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model23" parent="." instance=ExtResource("m23")]
+position = Vector3(-20.14313081411937, 0.009253787450569168, -12.531718507082113)
+scale = Vector3(0.787295063814493, 0.787295063814493, 0.787295063814493)
+
+[node name="Label23" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, -10.8)
+text = "024 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model24" parent="." instance=ExtResource("m24")]
+position = Vector3(-15.299999999999999, 8.266374e-17, -12.75)
+scale = Vector3(2.7, 2.7, 2.7)
+
+[node name="Label24" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, -10.8)
+text = "025 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model25" parent="." instance=ExtResource("m25")]
+position = Vector3(-10.554453839727099, 2.69583886124103, -12.75)
+scale = Vector3(0.23999277675073707, 0.23999277675073707, 0.23999277675073707)
+
+[node name="Label25" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, -10.8)
+text = "026 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model26" parent="." instance=ExtResource("m26")]
+position = Vector3(-5.1, -0.0011461330746268656, -12.75)
+scale = Vector3(0.16119402985074627, 0.16119402985074627, 0.16119402985074627)
+
+[node name="Label26" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, -10.8)
+text = "027 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model27" parent="." instance=ExtResource("m27")]
+position = Vector3(0.0, 0.0, -12.950312131440889)
+scale = Vector3(27.451299361503114, 27.451299361503114, 27.451299361503114)
+
+[node name="Label27" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, -10.8)
+text = "028 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model28" parent="." instance=ExtResource("m28")]
+position = Vector3(5.059330749197504, 0.25870721034461874, -12.58981065653201)
+scale = Vector3(0.040881836351523225, 0.040881836351523225, 0.040881836351523225)
+
+[node name="Label28" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, -10.8)
+text = "029 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model29" parent="." instance=ExtResource("m29")]
+position = Vector3(10.2, 2.6816126582278482e-17, -12.75)
+scale = Vector3(0.2278481012658228, 0.2278481012658228, 0.2278481012658228)
+
+[node name="Label29" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, -10.8)
+text = "030 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model30" parent="." instance=ExtResource("m30")]
+position = Vector3(15.299999999999999, 3.947467080745341e-17, -12.75)
+scale = Vector3(0.3354037267080745, 0.3354037267080745, 0.3354037267080745)
+
+[node name="Label30" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, -10.8)
+text = "031 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model31" parent="." instance=ExtResource("m31")]
+position = Vector3(20.4, 4.1675596638655465e-17, -12.75)
+scale = Vector3(0.15126050420168066, 0.15126050420168066, 0.15126050420168066)
+
+[node name="Label31" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, -10.8)
+text = "032 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model32" parent="." instance=ExtResource("m32")]
+position = Vector3(25.5, 2.6778117349111417e-17, -12.75)
+scale = Vector3(0.30336703703662093, 0.30336703703662093, 0.30336703703662093)
+
+[node name="Label32" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, -10.8)
+text = "033 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model33" parent="." instance=ExtResource("m33")]
+position = Vector3(-26.22294514168374, 2.0911792610178013e-08, -7.6499999999999995)
+scale = Vector3(0.12996521264474878, 0.12996521264474878, 0.12996521264474878)
+
+[node name="Label33" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, -5.699999999999999)
+text = "034 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model34" parent="." instance=ExtResource("m34")]
+position = Vector3(-21.283645753634275, 7.320821729150727e-17, -7.6499999999999995)
+scale = Vector3(0.10328997704667177, 0.10328997704667177, 0.10328997704667177)
+
+[node name="Label34" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, -5.699999999999999)
+text = "035 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model35" parent="." instance=ExtResource("m35")]
+position = Vector3(-15.299999999999999, 1.35, -7.6499999999999995)
+scale = Vector3(270.0, 270.0, 270.0)
+
+[node name="Label35" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, -5.699999999999999)
+text = "036 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model36" parent="." instance=ExtResource("m36")]
+position = Vector3(-10.2, 0.048259088819159315, -7.6474409337667675)
+scale = Vector3(1.0889643545667937, 1.0889643545667937, 1.0889643545667937)
+
+[node name="Label36" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, -5.699999999999999)
+text = "037 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model37" parent="." instance=ExtResource("m37")]
+position = Vector3(-6.1960721949787985, 0.05186183277003087, -7.688990090656404)
+scale = Vector3(0.3001315576661103, 0.3001315576661103, 0.3001315576661103)
+
+[node name="Label37" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, -5.699999999999999)
+text = "038 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model38" parent="." instance=ExtResource("m38")]
+position = Vector3(-0.7863763510716769, 0.6120369996767538, -8.668471798015096)
+scale = Vector3(0.6120369996767538, 0.6120369996767538, 0.6120369996767538)
+
+[node name="Label38" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, -5.699999999999999)
+text = "039 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model39" parent="." instance=ExtResource("m39")]
+position = Vector3(5.167029819502981, 0.6320774200275098, -7.646952082673328)
+scale = Vector3(0.27068537537043796, 0.27068537537043796, 0.27068537537043796)
+
+[node name="Label39" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, -5.699999999999999)
+text = "040 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model40" parent="." instance=ExtResource("m40")]
+position = Vector3(10.4546361131621, 1.7614797033128673e-16, -7.4935194447374425)
+scale = Vector3(3.12961110525114, 3.12961110525114, 3.12961110525114)
+
+[node name="Label40" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, -5.699999999999999)
+text = "041 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model41" parent="." instance=ExtResource("m41")]
+position = Vector3(15.683396133584534, 0.05400021600086401, -7.647299989199956)
+scale = Vector3(0.05400021600086401, 0.05400021600086401, 0.05400021600086401)
+
+[node name="Label41" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, -5.699999999999999)
+text = "042 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model42" parent="." instance=ExtResource("m42")]
+position = Vector3(20.384807639806088, 0.12594916511101112, -7.804820626148294)
+scale = Vector3(0.16601857932367722, 0.16601857932367722, 0.16601857932367722)
+
+[node name="Label42" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, -5.699999999999999)
+text = "043 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model43" parent="." instance=ExtResource("m43")]
+position = Vector3(25.907545804916214, 0.030565960840350088, -8.269813157702748)
+scale = Vector3(0.0679243574230002, 0.0679243574230002, 0.0679243574230002)
+
+[node name="Label43" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, -5.699999999999999)
+text = "044 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model44" parent="." instance=ExtResource("m44")]
+position = Vector3(-25.510067159137176, 1.6107454619483759, -2.519798522588468)
+scale = Vector3(0.40268636548709397, 0.40268636548709397, 0.40268636548709397)
+
+[node name="Label44" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, -0.5999999999999999)
+text = "045 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model45" parent="." instance=ExtResource("m45")]
+position = Vector3(-19.890709282459365, 0.04504739650882272, -2.261852376323677)
+scale = Vector3(0.0731051549964666, 0.0731051549964666, 0.0731051549964666)
+
+[node name="Label45" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, -0.5999999999999999)
+text = "046 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model46" parent="." instance=ExtResource("m46")]
+position = Vector3(-15.402697946563453, -0.001999635238189362, -2.894610056816921)
+scale = Vector3(0.02722855650328861, 0.02722855650328861, 0.02722855650328861)
+
+[node name="Label46" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, -0.5999999999999999)
+text = "047 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model47" parent="." instance=ExtResource("m47")]
+position = Vector3(-11.549999999999999, -3.5235405e-17, -3.9)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Label47" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, -0.5999999999999999)
+text = "048 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model48" parent="." instance=ExtResource("m48")]
+position = Vector3(-5.179411764705882, 1.111764705882353, -2.55)
+scale = Vector3(0.15882352941176472, 0.15882352941176472, 0.15882352941176472)
+
+[node name="Label48" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, -0.5999999999999999)
+text = "049 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model49" parent="." instance=ExtResource("m49")]
+position = Vector3(-5.224027541083384e-08, 1.35, -2.55)
+scale = Vector3(0.2738892270237371, 0.2738892270237371, 0.2738892270237371)
+
+[node name="Label49" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, -0.5999999999999999)
+text = "050 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model50" parent="." instance=ExtResource("m50")]
+position = Vector3(5.099999916979005, 2.1510643346854974, -1.9785487423844053)
+scale = Vector3(0.4642868811442781, 0.4642868811442781, 0.4642868811442781)
+
+[node name="Label50" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, -0.5999999999999999)
+text = "051 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model51" parent="." instance=ExtResource("m51")]
+position = Vector3(10.988613861386138, 1.0693069306930694, -3.6193068032215248)
+scale = Vector3(1.0693069306930694, 1.0693069306930694, 1.0693069306930694)
+
+[node name="Label51" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, -0.5999999999999999)
+text = "052 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model52" parent="." instance=ExtResource("m52")]
+position = Vector3(16.649998980230166, 1.0693065268238287, -3.3386135635325735)
+scale = Vector3(1.0693065268238287, 1.0693065268238287, 1.0693065268238287)
+
+[node name="Label52" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, -0.5999999999999999)
+text = "053 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model53" parent="." instance=ExtResource("m53")]
+position = Vector3(21.749999872528466, 1.0693068297255188, -3.8999997450569346)
+scale = Vector3(1.0693068297255188, 1.0693068297255188, 1.0693068297255188)
+
+[node name="Label53" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, -0.5999999999999999)
+text = "054 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model54" parent="." instance=ExtResource("m54")]
+position = Vector3(26.85, 1.0693069306930694, -3.6193068032215248)
+scale = Vector3(1.0693069306930694, 1.0693069306930694, 1.0693069306930694)
+
+[node name="Label54" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, -0.5999999999999999)
+text = "055 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model55" parent="." instance=ExtResource("m55")]
+position = Vector3(-24.430693196778474, 1.0693069306930694, 1.7613861386138612)
+scale = Vector3(1.0693069306930694, 1.0693069306930694, 1.0693069306930694)
+
+[node name="Label55" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, 4.5)
+text = "056 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model56" parent="." instance=ExtResource("m56")]
+position = Vector3(-19.33069319645982, 1.0693069306930694, 1.1999999999999997)
+scale = Vector3(1.0693069306930694, 1.0693069306930694, 1.0693069306930694)
+
+[node name="Label56" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, 4.5)
+text = "057 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model57" parent="." instance=ExtResource("m57")]
+position = Vector3(-13.950000116512447, 0.48868776171720407, 3.899999941743776)
+scale = Vector3(0.48868776171720407, 0.48868776171720407, 0.48868776171720407)
+
+[node name="Label57" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, 4.5)
+text = "058 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model58" parent="." instance=ExtResource("m58")]
+position = Vector3(-10.210471574400247, -0.011570788871461265, 2.565302383584891)
+scale = Vector3(1.1570800442261706, 1.1570800442261706, 1.1570800442261706)
+
+[node name="Label58" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, 4.5)
+text = "059 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model59" parent="." instance=ExtResource("m59")]
+position = Vector3(-5.014736931855861, -0.0028421022714712934, 2.4789460221620816)
+scale = Vector3(0.28421022714712935, 0.28421022714712935, 0.28421022714712935)
+
+[node name="Label59" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, 4.5)
+text = "060 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model60" parent="." instance=ExtResource("m60")]
+position = Vector3(0.6485192389138994, 0.10588069206757542, 2.55)
+scale = Vector3(0.10588069206757542, 0.10588069206757542, 0.10588069206757542)
+
+[node name="Label60" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, 4.5)
+text = "061 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model61" parent="." instance=ExtResource("m61")]
+position = Vector3(5.425579425497898, 6.321164250849683e-17, 2.55)
+scale = Vector3(0.1588192319501943, 0.1588192319501943, 0.1588192319501943)
+
+[node name="Label61" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, 4.5)
+text = "062 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model62" parent="." instance=ExtResource("m62")]
+position = Vector3(9.150105, 3.2416909090909087e-16, 2.55)
+scale = Vector3(0.2727272727272727, 0.2727272727272727, 0.2727272727272727)
+
+[node name="Label62" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, 4.5)
+text = "063 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model63" parent="." instance=ExtResource("m63")]
+position = Vector3(15.516477272727272, 1.6497300000000002e-16, 2.0045454545454544)
+scale = Vector3(0.27272727272727276, 0.27272727272727276, 0.27272727272727276)
+
+[node name="Label63" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, 4.5)
+text = "064 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model64" parent="." instance=ExtResource("m64")]
+position = Vector3(20.025, 2.5736972727272723e-16, 1.4590909094160258)
+scale = Vector3(0.2727272727272727, 0.2727272727272727, 0.2727272727272727)
+
+[node name="Label64" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, 4.5)
+text = "065 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model65" parent="." instance=ExtResource("m65")]
+position = Vector3(24.954545454545453, 2.5737e-16, 1.459090911691841)
+scale = Vector3(0.2727272727272727, 0.2727272727272727, 0.2727272727272727)
+
+[node name="Label65" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, 4.5)
+text = "066 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model66" parent="." instance=ExtResource("m66")]
+position = Vector3(-26.045454545454547, 2.832e-16, 8.150367272727273)
+scale = Vector3(0.2727272727272727, 0.2727272727272727, 0.2727272727272727)
+
+[node name="Label66" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, 9.6)
+text = "067 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model67" parent="." instance=ExtResource("m67")]
+position = Vector3(-21.15315789473684, 0.1273263157894737, 7.112842105263157)
+scale = Vector3(0.11368421052631579, 0.11368421052631579, 0.11368421052631579)
+
+[node name="Label67" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, 9.6)
+text = "068 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model68" parent="." instance=ExtResource("m68")]
+position = Vector3(-15.11973320514361, 1.4973987501502225e-17, 7.379599807715418)
+scale = Vector3(0.18026679485638747, 0.18026679485638747, 0.18026679485638747)
+
+[node name="Label68" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, 9.6)
+text = "069 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model69" parent="." instance=ExtResource("m69")]
+position = Vector3(-10.194496718911003, 0.019042898204891807, 7.6499999999999995)
+scale = Vector3(0.81349313954119, 0.81349313954119, 0.81349313954119)
+
+[node name="Label69" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, 9.6)
+text = "070 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model70" parent="." instance=ExtResource("m70")]
+position = Vector3(-6.4259167492566895, 0.0, 6.9475718533201185)
+scale = Vector3(0.1337958374628345, 0.1337958374628345, 0.1337958374628345)
+
+[node name="Label70" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, 9.6)
+text = "071 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model71" parent="." instance=ExtResource("m71")]
+position = Vector3(0.42503664424450127, -2.195518215482794, 6.081773644162952)
+scale = Vector3(0.6272909187093698, 0.6272909187093698, 0.6272909187093698)
+
+[node name="Label71" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, 9.6)
+text = "072 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model72" parent="." instance=ExtResource("m72")]
+position = Vector3(5.660354040506487, 0.38414618530642874, 6.552440019333325)
+scale = Vector3(1.0975605294469393, 1.0975605294469393, 1.0975605294469393)
+
+[node name="Label72" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, 9.6)
+text = "073 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model73" parent="." instance=ExtResource("m73")]
+position = Vector3(9.886046511627907, 0.6279069767441862, 7.6499999999999995)
+scale = Vector3(0.6279069767441862, 0.6279069767441862, 0.6279069767441862)
+
+[node name="Label73" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, 9.6)
+text = "074 · TEXTURE"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.55, 1, 0.75, 1)
+
+[node name="Model74" parent="." instance=ExtResource("m74")]
+position = Vector3(15.258665812499999, -2.0422665000000002e-17, 6.75)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label74" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, 9.6)
+text = "075 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model75" parent="." instance=ExtResource("m75")]
+position = Vector3(20.201324865, 2.4798915e-17, 7.6499999999999995)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label75" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, 9.6)
+text = "076 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model76" parent="." instance=ExtResource("m76")]
+position = Vector3(25.301324865, 3.8576205e-17, 7.6499999999999995)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label76" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, 9.6)
+text = "077 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model77" parent="." instance=ExtResource("m77")]
+position = Vector3(-25.698675135, 5.2353450000000004e-17, 12.75)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label77" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, 14.7)
+text = "078 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model78" parent="." instance=ExtResource("m78")]
+position = Vector3(-20.598675134999997, 6.613065e-17, 12.75)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label78" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, 14.7)
+text = "079 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model79" parent="." instance=ExtResource("m79")]
+position = Vector3(-15.498690434999999, 8.266365e-17, 12.75)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label79" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, 14.7)
+text = "080 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model80" parent="." instance=ExtResource("m80")]
+position = Vector3(-10.398675135, 2.120328e-17, 12.525)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label80" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, 14.7)
+text = "081 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model81" parent="." instance=ExtResource("m81")]
+position = Vector3(-5.298675135, 0.0, 12.51566025)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label81" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, 14.7)
+text = "082 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model82" parent="." instance=ExtResource("m82")]
+position = Vector3(-0.19867513499999997, 2.120328e-17, 12.51566025)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Label82" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, 14.7)
+text = "083 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model83" parent="." instance=ExtResource("m83")]
+position = Vector3(5.486735266818687, 8.26671243251014e-17, 12.750057658712507)
+scale = Vector3(0.28126201223177244, 0.28126201223177244, 0.28126201223177244)
+
+[node name="Label83" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, 14.7)
+text = "084 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model84" parent="." instance=ExtResource("m84")]
+position = Vector3(11.550000028663302, 0.32963374378797256, 12.75)
+scale = Vector3(0.02996670398072478, 0.02996670398072478, 0.02996670398072478)
+
+[node name="Label84" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, 14.7)
+text = "085 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model85" parent="." instance=ExtResource("m85")]
+position = Vector3(15.308538268197722, 0.14411487851756935, 12.622206889754079)
+scale = Vector3(0.03696219999014341, 0.03696219999014341, 0.03696219999014341)
+
+[node name="Label85" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, 14.7)
+text = "086 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model86" parent="." instance=ExtResource("m86")]
+position = Vector3(21.75, 3.5203818705061614e-17, 12.65976825823926)
+scale = Vector3(0.08018746046312714, 0.08018746046312714, 0.08018746046312714)
+
+[node name="Label86" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, 14.7)
+text = "087 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model87" parent="." instance=ExtResource("m87")]
+position = Vector3(26.85, 0.07597721785151064, 12.65976825823926)
+scale = Vector3(0.08018746046312714, 0.08018746046312714, 0.08018746046312714)
+
+[node name="Label87" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, 14.7)
+text = "088 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model88" parent="." instance=ExtResource("m88")]
+position = Vector3(-24.15, 0.07597842066341759, 17.75976825823926)
+scale = Vector3(0.08018746046312714, 0.08018746046312714, 0.08018746046312714)
+
+[node name="Label88" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, 19.799999999999997)
+text = "089 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model89" parent="." instance=ExtResource("m89")]
+position = Vector3(-20.4, 0.759375, 17.849999999999998)
+scale = Vector3(0.16875, 0.16875, 0.16875)
+
+[node name="Label89" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, 19.799999999999997)
+text = "090 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model90" parent="." instance=ExtResource("m90")]
+position = Vector3(-15.307123909384238, 0.07958073088739587, 17.850158437712516)
+scale = Vector3(0.1446919749007654, 0.1446919749007654, 0.1446919749007654)
+
+[node name="Label90" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, 19.799999999999997)
+text = "091 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model91" parent="." instance=ExtResource("m91")]
+position = Vector3(-8.863432835820895, 0.04029850746268657, 17.849999999999998)
+scale = Vector3(0.26865671641791045, 0.26865671641791045, 0.26865671641791045)
+
+[node name="Label91" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, 19.799999999999997)
+text = "092 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model92" parent="." instance=ExtResource("m92")]
+position = Vector3(-3.759926470588235, 0.02977941176470588, 18.39595588235294)
+scale = Vector3(0.19852941176470587, 0.19852941176470587, 0.19852941176470587)
+
+[node name="Label92" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, 19.799999999999997)
+text = "093 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model93" parent="." instance=ExtResource("m93")]
+position = Vector3(0.17928199972515357, 0.02261241944466545, 17.849999999999998)
+scale = Vector3(0.4882141488076726, 0.4882141488076726, 0.4882141488076726)
+
+[node name="Label93" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, 19.799999999999997)
+text = "094 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model94" parent="." instance=ExtResource("m94")]
+position = Vector3(5.279281999725153, 0.022613932908526754, 17.849999999999998)
+scale = Vector3(0.4882141488076726, 0.4882141488076726, 0.4882141488076726)
+
+[node name="Label94" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, 19.799999999999997)
+text = "095 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model95" parent="." instance=ExtResource("m95")]
+position = Vector3(10.2, 6.659900689655174e-17, 17.849999999999998)
+scale = Vector3(1.2413793103448278, 1.2413793103448278, 1.2413793103448278)
+
+[node name="Label95" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, 19.799999999999997)
+text = "096 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model96" parent="." instance=ExtResource("m96")]
+position = Vector3(15.299999999999999, 8.180143448275864e-17, 17.849999999999998)
+scale = Vector3(1.2413793103448278, 1.2413793103448278, 1.2413793103448278)
+
+[node name="Label96" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, 19.799999999999997)
+text = "097 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model97" parent="." instance=ExtResource("m97")]
+position = Vector3(20.4, 5.980441008403362e-17, 17.849999999999998)
+scale = Vector3(0.907563025210084, 0.907563025210084, 0.907563025210084)
+
+[node name="Label97" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, 19.799999999999997)
+text = "098 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model98" parent="." instance=ExtResource("m98")]
+position = Vector3(25.5, 8.628108171654809e-17, 17.849999999999998)
+scale = Vector3(1.023921848216859, 1.023921848216859, 1.023921848216859)
+
+[node name="Label98" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, 19.799999999999997)
+text = "099 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model99" parent="." instance=ExtResource("m99")]
+position = Vector3(-25.5, 8.502660444100948e-17, 22.95)
+scale = Vector3(0.6688267292886656, 0.6688267292886656, 0.6688267292886656)
+
+[node name="Label99" type="Label3D" parent="."]
+position = Vector3(-25.5, 0.1, 24.9)
+text = "100 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model100" parent="." instance=ExtResource("m100")]
+position = Vector3(-20.4, 7.829967429021522e-17, 22.95)
+scale = Vector3(0.47898497761188735, 0.47898497761188735, 0.47898497761188735)
+
+[node name="Label100" type="Label3D" parent="."]
+position = Vector3(-20.4, 0.1, 24.9)
+text = "101 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model101" parent="." instance=ExtResource("m101")]
+position = Vector3(-15.299999999999999, -9.400251869486155e-11, 22.95)
+scale = Vector3(1.2616822430345807, 1.2616822430345807, 1.2616822430345807)
+
+[node name="Label101" type="Label3D" parent="."]
+position = Vector3(-15.299999999999999, 0.1, 24.9)
+text = "102 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model102" parent="." instance=ExtResource("m102")]
+position = Vector3(-10.2, 5.270290884017908e-17, 22.95)
+scale = Vector3(2.125194415933606, 2.125194415933606, 2.125194415933606)
+
+[node name="Label102" type="Label3D" parent="."]
+position = Vector3(-10.2, 0.1, 24.9)
+text = "103 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model103" parent="." instance=ExtResource("m103")]
+position = Vector3(-5.103451894483993, 8.040734623884875e-17, 22.91315132091361)
+scale = Vector3(0.5890604921491327, 0.5890604921491327, 0.5890604921491327)
+
+[node name="Label103" type="Label3D" parent="."]
+position = Vector3(-5.1, 0.1, 24.9)
+text = "104 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model104" parent="." instance=ExtResource("m104")]
+position = Vector3(0.0, 5.3717459677943414e-17, 22.536903941879054)
+scale = Vector3(0.5848485242322239, 0.5848485242322239, 0.5848485242322239)
+
+[node name="Label104" type="Label3D" parent="."]
+position = Vector3(0.0, 0.1, 24.9)
+text = "105 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model105" parent="." instance=ExtResource("m105")]
+position = Vector3(5.1, 7.740235399136058e-17, 22.95)
+scale = Vector3(0.8427176708532048, 0.8427176708532048, 0.8427176708532048)
+
+[node name="Label105" type="Label3D" parent="."]
+position = Vector3(5.1, 0.1, 24.9)
+text = "106 · MATERIAL THIEU"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(1, 0.8, 0.35, 1)
+
+[node name="Model106" parent="." instance=ExtResource("m106")]
+position = Vector3(11.244849172471794, 1.292742268204827, 22.950000892587948)
+scale = Vector3(0.17851758993319475, 0.17851758993319475, 0.17851758993319475)
+
+[node name="Label106" type="Label3D" parent="."]
+position = Vector3(10.2, 0.1, 24.9)
+text = "107 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model107" parent="." instance=ExtResource("m107")]
+position = Vector3(15.43489486914424, 2.4440038349856192, 22.950005062481015)
+scale = Vector3(0.33749873437974615, 0.33749873437974615, 0.33749873437974615)
+
+[node name="Label107" type="Label3D" parent="."]
+position = Vector3(15.299999999999999, 0.1, 24.9)
+text = "108 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model108" parent="." instance=ExtResource("m108")]
+position = Vector3(21.749999963416688, 0.3323721048715657, 22.95)
+scale = Vector3(2.1093749714192875, 2.1093749714192875, 2.1093749714192875)
+
+[node name="Label108" type="Label3D" parent="."]
+position = Vector3(20.4, 0.1, 24.9)
+text = "109 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Model109" parent="." instance=ExtResource("m109")]
+position = Vector3(25.5, 1.35, 22.95)
+scale = Vector3(2.7, 2.7, 2.7)
+
+[node name="Label109" type="Label3D" parent="."]
+position = Vector3(25.5, 0.1, 24.9)
+text = "110 · MESH"
+billboard = 1
+font_size = 32
+pixel_size = 0.013
+no_depth_test = true
+modulate = Color(0.85, 0.87, 0.9, 1)

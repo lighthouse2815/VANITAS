@@ -3985,7 +3985,34 @@
     "Environment/Resource/Water/StaticMesh/EnvWtrMD_SeaPlane_A_Wide_LOD.gltf",
     "Environment/Resource/Water/StaticMesh/SM_River_Plane.gltf",
     "UltimateRiverTool/ParticleEffects/Epic/Birds/Meshes/SM_Bird.gltf",
-    "UserInterface/MainMenu/3DWorldMap/StaticMesh/WorldMapPlane.gltf"
+    "UserInterface/MainMenu/3DWorldMap/StaticMesh/WorldMapPlane.gltf",
+    "recovered_models/Effect/Resource/Model/EnvMdrMD_ClockTower_Wall_Break_Debris.gltf",
+    "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A.gltf",
+    "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A_S.gltf",
+    "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_B.gltf",
+    "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_C.gltf",
+    "recovered_models/Environment/Resource/Level/Combine/Co_DeepDive_A.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_City_B/StaticMesh/EnvMdrMD_City_B_Sidewalk_A_TreePot.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass_Broken.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_BK.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_LF.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_RF.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_FR.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_LS.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_RS.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_Slant_A.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_GrdLine_Floor.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_Stairs_B_A_Carpet.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Gate_A.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_End_A.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Junction.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop_End_L.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Unique_A.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Watchtower_B.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Fence_Deco_A.gltf",
+    "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Stairs_B_Start.gltf"
   ],
   "animations": [
     "PROTOTYPE/Character/PlyKen_J000/ChrTX_PlyKen_J001_Bidl_sword_Flipbook.tres",
@@ -61915,556 +61942,6 @@
   ],
   "issues": [
     {
-      "source": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/EnvMdrMD_ClockTower_Wall_Break_Debris.gltf",
-      "reason": "Material FxMii_Brick_Debris has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Net_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Spike_E.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Bush_A.gltf",
-      "reason": "Material FxMii_EnvBranchBroke_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Env_plane_B.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
-      "reason": "Material FxMii_EnvWaterFall_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Effect/Resource/Model/FxMD_Triangle.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf",
-      "reason": "[Errno 2] No such file or directory: '/home/lighthouse2815/.cache/vanitas-octopath-tools/export/Environment/Lighting/StaticMesh/ShadowModel_VtxSwing.mat'",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A_S.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_B.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_C.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf",
-      "reason": "Material EnvMdrMi_Mansion_B_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf",
-      "reason": "Material EnvFldMi_Tree_K_Ground has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Level/Combine/Co_DeepDive_A.gltf",
-      "reason": "Reference EnvMdrTX_Daiseidou_A_Glass_cl: 2 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf",
-      "reason": "Reference BasicShapeMaterial: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf",
-      "reason": "Material EnvMdrMi_Mansion_B_Grd_A_HalfDither has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf",
-      "reason": "Material EnvWtrMi_River_City_TRS_Combine has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_City_B/StaticMesh/EnvMdrMD_City_B_Sidewalk_A_TreePot.gltf",
-      "reason": "Material EnvMdrMi_Grd_Soil has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf",
-      "reason": "[Errno 2] No such file or directory: '/home/lighthouse2815/.cache/vanitas-octopath-tools/export/Environment/Material/Black.mat'",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass.gltf",
-      "reason": "Reference EnvMdrTX_Daiseidou_A_Glass_cl: 2 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass_Broken.gltf",
-      "reason": "Reference EnvMdrTX_Daiseidou_A_Glass_cl: 2 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_BK.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_LF.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_RF.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_FR.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_LS.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_RS.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_Slant_A.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf",
-      "reason": "[Errno 2] No such file or directory: '/home/lighthouse2815/.cache/vanitas-octopath-tools/export/Environment/Material/Black.mat'",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf",
-      "reason": "[Errno 2] No such file or directory: '/home/lighthouse2815/.cache/vanitas-octopath-tools/export/Environment/Material/Black.mat'",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_GrdLine_Floor.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_B has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_Stairs_B_A_Carpet.gltf",
-      "reason": "Material EnvMdrMi_Daiseidou_A_Grd_B has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Gate_A.gltf",
-      "reason": "Material EnvMdrMi_Desert_Gate_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_End_A.gltf",
-      "reason": "Material EnvMdrMi_Desert_Gate_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Junction.gltf",
-      "reason": "Material EnvMdrMi_Desert_Gate_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop.gltf",
-      "reason": "Material EnvMdrMi_Desert_Gate_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop_End_L.gltf",
-      "reason": "Material EnvMdrMi_Desert_Gate_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Unique_A.gltf",
-      "reason": "Material EnvMdrMi_Desert_Gate_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Watchtower_B.gltf",
-      "reason": "Material EnvMdrMi_Desert_Gate_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf",
-      "reason": "Material EnvWtrMM_River_Translucent has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf",
-      "reason": "Material EnvMdrMi_Mansion_B_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf",
-      "reason": "Material EnvMdrMi_Mansion_B_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Fence_Deco_A.gltf",
-      "reason": "Material EnvMdrMi_Mansion_C_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Stairs_B_Start.gltf",
-      "reason": "Material EnvMdrMi_Mansion_C_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf",
-      "reason": "Material EnvMdrMM_Mansion_C_Window has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf",
-      "reason": "Material EnvMdrMi_Mansion_B_Grd_A has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf",
-      "reason": "Material EnvMdrMi_Ruin_A_Grd_B has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf",
-      "reason": "Reference BasicShapeMaterial: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf",
-      "reason": "Material EnvMdrMi_Sea_A_Grd_C has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf",
-      "reason": "Material EnvObjMi_Invention_Showcase_A_Glass has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf",
-      "reason": "Material EnvObjMi_Invention_Showcase_A_Glass has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf",
-      "reason": "Material EnvObjMi_Invention_Showcase_A_Glass has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf",
-      "reason": "Material EnvObjMi_Invention_Showcase_A_Glass has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf",
-      "reason": "Material EnvObjMi_Invention_Showcase_A_Glass has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf",
-      "reason": "Material EnvObjMi_Invention_Showcase_A_Glass has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_H has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_H has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf",
-      "reason": "Material FxMii_EnvWaterSctoll_G has no exported diffuse texture",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf",
-      "reason": "Reference dummy_material_0: 0 candidates",
-      "kind": "model"
-    },
-    {
-      "source": "Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf",
-      "reason": "[Errno 2] No such file or directory: '/home/lighthouse2815/.cache/vanitas-octopath-tools/export/UltimateRiverTool/Materials/M_Gray.mat'",
-      "kind": "model"
-    },
-    {
-      "source": "Geometry/Meshes/1M_Cube.gltf",
-      "reason": "[Errno 2] No such file or directory: '/home/lighthouse2815/.cache/vanitas-octopath-tools/export/Geometry/Meshes/CubeMaterial.mat'",
-      "kind": "model"
-    },
-    {
       "source": "Character/Resource/Common/0000_AnimBase_Fml/ChrCmnTX_AnimBase_Fml_Badd_LS.uasset",
       "reason": "Sprite atlas is 4x4, smaller than source frame: Character/Resource/Common/0000_AnimBase_Fml/Textures/ChrCmnTX_AnimBase_Fml_trim.png",
       "kind": "animation"
@@ -63028,6 +62505,504 @@
       "source": "Character/Resource/Common/0001_AnimBase_Mle/ChrCmnTX_AnimBase_Mle_Nwlk_TRC_LS.uasset",
       "reason": "Sprite atlas is 4x4, smaller than source frame: Character/Resource/Common/0001_AnimBase_Mle/Textures/ChrCmnTX_AnimBase_Mle_trim.png",
       "kind": "animation"
+    },
+    {
+      "source": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Branch_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Circle_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Net_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Net_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Paper_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Shot_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Spike_E.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Spike_E.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_B.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_E.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Bush_A.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvBranchBroke_A: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Bush_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Env_plane_B.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterFall_A: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Env_waterfall_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf"
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Triangle.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Effect/Resource/Model/FxMD_Triangle.gltf"
+    },
+    {
+      "source": "Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf",
+      "kind": "model",
+      "reason": "ShadowModel_VtxSwing: [Errno 2] No such file or directory: 'Environment/Lighting/StaticMesh/ShadowModel_VtxSwing.props.txt'",
+      "recovered_geometry": "recovered_models/Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf"
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMi_Mansion_B_Grd_A: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf"
+    },
+    {
+      "source": "Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf",
+      "kind": "model",
+      "reason": "EnvFldMi_Tree_K_Ground: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf"
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf"
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf"
+    },
+    {
+      "source": "Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf",
+      "kind": "model",
+      "reason": "BasicShapeMaterial: Reference BasicShapeMaterial: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMi_Mansion_B_Grd_A_HalfDither: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf"
+    },
+    {
+      "source": "Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf"
+    },
+    {
+      "source": "Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf"
+    },
+    {
+      "source": "Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf",
+      "kind": "model",
+      "reason": "EnvWtrMi_River_City_TRS_Combine: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf",
+      "kind": "model",
+      "reason": "Black: [Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf",
+      "kind": "model",
+      "reason": "Black: [Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf",
+      "kind": "model",
+      "reason": "Black: [Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf",
+      "kind": "model",
+      "reason": "EnvWtrMM_River_Translucent: No source diffuse/color texture; shader-only material cannot be inferred; EnvWtrMi_River_City_TRS: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMi_Mansion_B_Grd_A: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMi_Mansion_B_Grd_A: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMM_Mansion_C_Window: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMi_Mansion_B_Grd_A: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMi_Ruin_A_Grd_B: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf",
+      "kind": "model",
+      "reason": "BasicShapeMaterial: Reference BasicShapeMaterial: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf",
+      "kind": "model",
+      "reason": "EnvMdrMi_Sea_A_Grd_C: Different ground color layers require the original blend/weight data",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion; FxMii_EnvWaterSctoll_F: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion; FxMii_EnvWaterSctoll_F: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf",
+      "kind": "model",
+      "reason": "EnvObjMi_Invention_Showcase_A_Glass: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf",
+      "kind": "model",
+      "reason": "EnvObjMi_Invention_Showcase_A_Glass: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf",
+      "kind": "model",
+      "reason": "EnvObjMi_Invention_Showcase_A_Glass: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf",
+      "kind": "model",
+      "reason": "EnvObjMi_Invention_Showcase_A_Glass: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf",
+      "kind": "model",
+      "reason": "EnvObjMi_Invention_Showcase_A_Glass: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf",
+      "kind": "model",
+      "reason": "EnvObjMi_Invention_Showcase_A_Glass: No source diffuse/color texture; shader-only material cannot be inferred",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_H: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_H: Separate opacity texture requires a material graph conversion; FxMii_EnvWaterSctoll_F: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf"
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf",
+      "kind": "model",
+      "reason": "FxMii_EnvWaterSctoll_G: Separate opacity texture requires a material graph conversion",
+      "recovered_geometry": "recovered_models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf"
+    },
+    {
+      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf"
+    },
+    {
+      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf",
+      "kind": "model",
+      "reason": "dummy_material_0: Reference dummy_material_0: 0 candidates",
+      "recovered_geometry": "recovered_models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf"
+    },
+    {
+      "source": "Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf",
+      "kind": "model",
+      "reason": "M_Gray: [Errno 2] No such file or directory: 'UltimateRiverTool/Materials/M_Gray.props.txt'",
+      "recovered_geometry": "recovered_models/Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf"
+    },
+    {
+      "source": "Geometry/Meshes/1M_Cube.gltf",
+      "kind": "model",
+      "reason": "CubeMaterial: [Errno 2] No such file or directory: 'Geometry/Meshes/CubeMaterial.props.txt'",
+      "recovered_geometry": "recovered_models/Geometry/Meshes/1M_Cube.gltf"
     }
   ],
   "native": [
@@ -63394,5 +63369,1368 @@
     "native-local/Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/efb0944371d614b2f175fe564ef8dfa748ede7f0.jpg",
     "native-local/Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/f0aefe3c1aecc4d3e69213728f58daa65420a313.jpg",
     "native-local/Engine/Content/SlateDebug/Fonts/LastResort.ttf"
+  ],
+  "model_recovery": [
+    {
+      "source": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "file": "recovered_models/Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/EnvMdrMD_ClockTower_Wall_Break_Debris.gltf",
+      "file": "recovered_models/Effect/Resource/Model/EnvMdrMD_ClockTower_Wall_Break_Debris.gltf",
+      "coverage": "textured",
+      "materials_recovered": 1,
+      "missing_materials": [],
+      "limitations": [
+        "Static BaseTexture only; particle UV tiling, animation, distortion and refraction are not transferred"
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Net_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Net_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Spike_E.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Spike_E.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Bush_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Bush_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvBranchBroke_A",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterFall_A",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Triangle.gltf",
+      "file": "recovered_models/Effect/Resource/Model/FxMD_Triangle.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf",
+      "file": "recovered_models/Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "ShadowModel_VtxSwing",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Lighting/StaticMesh/ShadowModel_VtxSwing.props.txt'"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A.gltf",
+      "file": "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A_S.gltf",
+      "file": "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A_S.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_B.gltf",
+      "file": "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_B.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_C.gltf",
+      "file": "recovered_models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_C.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf",
+      "file": "recovered_models/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 3,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf",
+      "file": "recovered_models/Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 2,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf",
+      "file": "recovered_models/Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf",
+      "file": "recovered_models/Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 2,
+      "missing_materials": [
+        {
+          "material": "EnvFldMi_Tree_K_Ground",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf",
+      "file": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf",
+      "file": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf",
+      "file": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf",
+      "file": "recovered_models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Level/Combine/Co_DeepDive_A.gltf",
+      "file": "recovered_models/Environment/Resource/Level/Combine/Co_DeepDive_A.gltf",
+      "coverage": "textured",
+      "materials_recovered": 11,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf",
+      "file": "recovered_models/Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 6,
+      "missing_materials": [
+        {
+          "material": "BasicShapeMaterial",
+          "reason": "Reference BasicShapeMaterial: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf",
+      "file": "recovered_models/Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMi_Mansion_B_Grd_A_HalfDither",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf",
+      "file": "recovered_models/Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf",
+      "file": "recovered_models/Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 23,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf",
+      "file": "recovered_models/Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "EnvWtrMi_River_City_TRS_Combine",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_City_B/StaticMesh/EnvMdrMD_City_B_Sidewalk_A_TreePot.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_City_B/StaticMesh/EnvMdrMD_City_B_Sidewalk_A_TreePot.gltf",
+      "coverage": "textured",
+      "materials_recovered": 3,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "Black",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass.gltf",
+      "coverage": "textured",
+      "materials_recovered": 1,
+      "missing_materials": [],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass_Broken.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass_Broken.gltf",
+      "coverage": "textured",
+      "materials_recovered": 1,
+      "missing_materials": [],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_BK.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_BK.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_LF.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_LF.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_RF.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_RF.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_FR.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_FR.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_LS.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_LS.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_RS.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_RS.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_Slant_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_Slant_A.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "Black",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "Black",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_GrdLine_Floor.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_GrdLine_Floor.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_Stairs_B_A_Carpet.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_Stairs_B_A_Carpet.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Gate_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Gate_A.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_End_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_End_A.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Junction.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Junction.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop_End_L.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop_End_L.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Unique_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Unique_A.gltf",
+      "coverage": "textured",
+      "materials_recovered": 3,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Watchtower_B.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Watchtower_B.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "EnvWtrMM_River_Translucent",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        },
+        {
+          "material": "EnvWtrMi_River_City_TRS",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Fence_Deco_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Fence_Deco_A.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Stairs_B_Start.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Stairs_B_Start.gltf",
+      "coverage": "textured",
+      "materials_recovered": 2,
+      "missing_materials": [],
+      "limitations": [
+        "Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred"
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMM_Mansion_C_Window",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf",
+      "file": "recovered_models/Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 2,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMi_Ruin_A_Grd_B",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf",
+      "file": "recovered_models/Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 9,
+      "missing_materials": [
+        {
+          "material": "BasicShapeMaterial",
+          "reason": "Reference BasicShapeMaterial: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvMdrMi_Sea_A_Grd_C",
+          "reason": "Different ground color layers require the original blend/weight data"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 2,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 2,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 2,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        },
+        {
+          "material": "FxMii_EnvWaterSctoll_F",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        },
+        {
+          "material": "FxMii_EnvWaterSctoll_F",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvObjMi_Invention_Showcase_A_Glass",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvObjMi_Invention_Showcase_A_Glass",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvObjMi_Invention_Showcase_A_Glass",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvObjMi_Invention_Showcase_A_Glass",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvObjMi_Invention_Showcase_A_Glass",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "EnvObjMi_Invention_Showcase_A_Glass",
+          "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_H",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_H",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        },
+        {
+          "material": "FxMii_EnvWaterSctoll_F",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf",
+      "file": "recovered_models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf",
+      "coverage": "partial_materials",
+      "materials_recovered": 1,
+      "missing_materials": [
+        {
+          "material": "FxMii_EnvWaterSctoll_G",
+          "reason": "Separate opacity texture requires a material graph conversion"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf",
+      "file": "recovered_models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf",
+      "file": "recovered_models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf",
+      "file": "recovered_models/Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "M_Gray",
+          "reason": "[Errno 2] No such file or directory: 'UltimateRiverTool/Materials/M_Gray.props.txt'"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source": "Geometry/Meshes/1M_Cube.gltf",
+      "file": "recovered_models/Geometry/Meshes/1M_Cube.gltf",
+      "coverage": "geometry_only",
+      "materials_recovered": 0,
+      "missing_materials": [
+        {
+          "material": "CubeMaterial",
+          "reason": "[Errno 2] No such file or directory: 'Geometry/Meshes/CubeMaterial.props.txt'"
+        }
+      ],
+      "limitations": []
+    }
   ]
 }

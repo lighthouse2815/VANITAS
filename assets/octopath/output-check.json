@@ -14,8 +14,13 @@
     "all_exist": true
   },
   "largest_file_bytes": 67583985,
-  "models": 3986,
+  "models": 4013,
   "animations": 18626,
-  "unsupported_models": 110,
-  "incomplete_template_clips": 113
+  "unsupported_models": 83,
+  "incomplete_template_clips": 113,
+  "model_files": 4096,
+  "recovered_textured_models": 27,
+  "recovered_partial_materials": 38,
+  "recovered_geometry_only": 45,
+  "model_recovery_files_exist": true
 }

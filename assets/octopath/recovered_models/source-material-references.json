@@ -1,0 +1,376 @@
+{
+  "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf": {},
+  "Effect/Resource/Model/EnvMdrMD_ClockTower_Wall_Break_Debris.gltf": {
+    "FxMii_Brick_Debris": "Effect/Material/Mii/FxMii_Brick_Debris.mat"
+  },
+  "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Locus_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Net_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Spike_E.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_bow_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_twist_D.gltf": {},
+  "Effect/Resource/Model/FxMD_Btl_twist_E.gltf": {},
+  "Effect/Resource/Model/FxMD_Bush_A.gltf": {
+    "FxMii_EnvBranchBroke_A": "Effect/MaterialEnv/Mii/FxMii_EnvBranchBroke_A.mat"
+  },
+  "Effect/Resource/Model/FxMD_Env_plane_B.gltf": {},
+  "Effect/Resource/Model/FxMD_Env_waterfall_A.gltf": {
+    "FxMii_EnvWaterFall_A": "Effect/MaterialEnv/Mii/FxMii_EnvWaterFall_A.mat"
+  },
+  "Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf": {},
+  "Effect/Resource/Model/FxMD_Triangle.gltf": {},
+  "Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf": {
+    "ShadowModel_VtxSwing": "Environment/Lighting/StaticMesh/ShadowModel_VtxSwing.mat"
+  },
+  "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A.gltf": {
+    "EnvBdgMi_Castle_Rain_A": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/Material/EnvBdgMi_Castle_Rain_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_A_S.gltf": {
+    "EnvBdgMi_Castle_Rain_A": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/Material/EnvBdgMi_Castle_Rain_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_B.gltf": {
+    "EnvBdgMi_Castle_Rain_A": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/Material/EnvBdgMi_Castle_Rain_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_C.gltf": {
+    "EnvBdgMi_Castle_Rain_A": "Environment/Resource/Building/EnvBdg_Castle_Rain_A/Material/EnvBdgMi_Castle_Rain_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf": {
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvBdgMi_Snow_HerbGarden_Indoor": "Environment/Resource/Building/EnvBdg_Snow_HerbGarden/Material/EnvBdgMi_Snow_HerbGarden_Indoor.mat",
+    "EnvBdgMi_Snow_HerbGarden_Indoor_Grd_A": "Environment/Resource/Building/EnvBdg_Snow_HerbGarden/Material/EnvBdgMi_Snow_HerbGarden_Indoor_Grd_A.mat"
+  },
+  "Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf": {
+    "EnvBdgMi_Wilderness_A_Outdoor_Mansion_A": "Environment/Resource/Building/EnvBdg_Wilderness_A/Material/EnvBdgMi_Wilderness_A_Outdoor_Mansion_A.mat",
+    "EnvBdgMi_Wilderness_A_Outdoor_Mansion_A_Window": "Environment/Resource/Building/EnvBdg_Wilderness_A/Material/EnvBdgMi_Wilderness_A_Outdoor_Mansion_A_Window.mat",
+    "EnvMdrMi_Mansion_B_Grd_A": "Environment/Resource/Modular/EnvMdr_Mansion_B/Material/EnvMdrMi_Mansion_B_Grd_A.mat"
+  },
+  "Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf": {},
+  "Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf": {
+    "EnvFldMi_Tree_K_Ground": "Environment/Resource/Field/EnvFld_Tree_K/Material/EnvFldMi_Tree_K_Ground.mat",
+    "EnvFldMi_Tree_K_Leaf": "Environment/Resource/Field/EnvFld_Tree_K/Material/EnvFldMi_Tree_K_Leaf.mat",
+    "EnvFldMi_Tree_K_Stem": "Environment/Resource/Field/EnvFld_Tree_K/Material/EnvFldMi_Tree_K_Stem.mat"
+  },
+  "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf": {},
+  "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf": {},
+  "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf": {},
+  "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf": {},
+  "Environment/Resource/Level/Combine/Co_DeepDive_A.gltf": {
+    "Mi_CandleFire_Dither_B_NoNoonFire": "Environment/Resource/EnvFX/Material/Mi_CandleFire_Dither_B_NoNoonFire.mat",
+    "EnvMdrMi_Daiseido_Seiso_DeepDive_Dissolve_003": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseido_Seiso_DeepDive_Dissolve_003.mat",
+    "EnvMdrMi_Daiseidou_A_DeepDive": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_DeepDive.mat",
+    "EnvMdrMi_Daiseidou_A_Glass_DeepDiveDissolve_2nd": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Glass_DeepDiveDissolve_2nd.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_B_DeepDive": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_B_DeepDive.mat",
+    "EnvMdrMi_Mount_B_Grd_Tile_A_Indoor_DeepDive": "Environment/Resource/Modular/EnvMdr_Mount_B/Material/EnvMdrMi_Mount_B_Grd_Tile_A_Indoor_DeepDive.mat",
+    "EnvObjMi_Candle_A": "Environment/Resource/Object/EnvObj_Candle/Material/EnvObjMi_Candle_A.mat",
+    "EnvObjMi_Candle_A_DeepDive_004": "Environment/Resource/Object/EnvObj_Candle/Material/EnvObjMi_Candle_A_DeepDive_004.mat",
+    "EnvObjMi_Chandelier_D_DeepDive": "Environment/Resource/Object/EnvObj_Chandelier/Material/EnvObjMi_Chandelier_D_DeepDive.mat",
+    "EnvObjMi_Lamp_Stand_A_DeepDive_004": "Environment/Resource/Object/EnvObj_Lamp/Material/EnvObjMi_Lamp_Stand_A_DeepDive_004.mat"
+  },
+  "Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf": {
+    "EnvBdgMi_City_B_Outdoor_Bright": "Environment/Resource/Building/EnvBdg_City_B/Material/EnvBdgMi_City_B_Outdoor_Bright.mat",
+    "EnvBdgMi_Mansion_A_Outdoor": "Environment/Resource/Building/EnvBdg_Mansion_A/Material/EnvBdgMi_Mansion_A_Outdoor.mat",
+    "EnvBdgMi_Theater_A_Outdoor_A": "Environment/Resource/Building/EnvBdg_Theater_A/Material/EnvBdgMi_Theater_A_Outdoor_A.mat",
+    "EnvMdrMi_City_A_GrdWall_A": "Environment/Resource/Modular/EnvMdr_City_A/Material/EnvMdrMi_City_A_GrdWall_A.mat",
+    "EnvObjMi_Statue_E": "Environment/Resource/Object/EnvObj_Statue/Material/EnvObjMi_Statue_E.mat"
+  },
+  "Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf": {
+    "EnvMdrMi_Mansion_B_Grd_A_HalfDither": "Environment/Resource/Modular/EnvMdr_Mansion_B/Material/EnvMdrMi_Mansion_B_Grd_A_HalfDither.mat",
+    "EnvMdrMi_Ruins_D_HalfDither": "Environment/Resource/Modular/EnvMdr_Ruins_D/Material/EnvMdrMi_Ruins_D_HalfDither.mat"
+  },
+  "Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf": {
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvObjMi_Pail_A": "Environment/Resource/Object/EnvObj_Pail/Material/EnvObjMi_Pail_A.mat"
+  },
+  "Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf": {
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvBdgMi_Wilderness_A_Door_A": "Environment/Resource/Building/EnvBdg_Wilderness_A/Material/EnvBdgMi_Wilderness_A_Door_A.mat",
+    "EnvBdgMi_Wilderness_A_Door_B_Broken": "Environment/Resource/Building/EnvBdg_Wilderness_A/Material/EnvBdgMi_Wilderness_A_Door_B_Broken.mat",
+    "EnvBdgMi_Wilderness_A_Outdoor_A_Broken": "Environment/Resource/Building/EnvBdg_Wilderness_A/Material/EnvBdgMi_Wilderness_A_Outdoor_A_Broken.mat",
+    "EnvBdgMi_Wilderness_A_Outdoor_Shop_A_Broken": "Environment/Resource/Building/EnvBdg_Wilderness_A/Material/EnvBdgMi_Wilderness_A_Outdoor_Shop_A_Broken.mat",
+    "EnvMdrMi_ClockTower": "Environment/Resource/Modular/EnvMdr_ClockTower/Material/EnvMdrMi_ClockTower.mat",
+    "EnvMdrMi_Wilderness_A_Broken": "Environment/Resource/Modular/EnvMdr_Wilderness_A/Material/EnvMdrMi_Wilderness_A_Broken.mat",
+    "EnvObjMi_Bag_A": "Environment/Resource/Object/EnvObj_Bag/Material/EnvObjMi_Bag_A.mat",
+    "EnvObjMi_Barrel_A": "Environment/Resource/Object/EnvObj_Barrel/Material/EnvObjMi_Barrel_A.mat",
+    "EnvObjMi_Batlefield_A": "Environment/Resource/Object/EnvObj_Batlefield/Material/EnvObjMi_Batlefield_A.mat",
+    "EnvObjMi_Bottle_A": "Environment/Resource/Object/EnvObj_Bottle/Material/EnvObjMi_Bottle_A.mat",
+    "EnvObjMi_Box_B": "Environment/Resource/Object/EnvObj_Box/Material/EnvObjMi_Box_B.mat",
+    "EnvObjMi_Bulletinboard_A": "Environment/Resource/Object/EnvObj_Bulletinboard/Material/EnvObjMi_Bulletinboard_A.mat",
+    "EnvObjMi_Carriage_Wagon_Broken_A": "Environment/Resource/Object/EnvObj_Carriagge/Material/EnvObjMi_Carriage_Wagon_Broken_A.mat",
+    "EnvObjMi_Chair_A": "Environment/Resource/Object/EnvObj_Chair/Material/EnvObjMi_Chair_A.mat",
+    "EnvObjMi_FoliagePlant_A": "Environment/Resource/Object/EnvObj_FoliagePlant/Material/EnvObjMi_FoliagePlant_A.mat",
+    "EnvObjMi_Lamp_A": "Environment/Resource/Object/EnvObj_Lamp/Material/EnvObjMi_Lamp_A.mat",
+    "EnvObjMi_Pail_A": "Environment/Resource/Object/EnvObj_Pail/Material/EnvObjMi_Pail_A.mat",
+    "EnvObjMi_Picture_C": "Environment/Resource/Object/EnvObj_Picture/Material/EnvObjMi_Picture_C.mat",
+    "EnvObjMi_Rope_A": "Environment/Resource/Object/EnvObj_Rope/Material/EnvObjMi_Rope_A.mat",
+    "EnvObjMi_Signboard_A": "Environment/Resource/Object/EnvObj_Signboard/Material/EnvObjMi_Signboard_A.mat",
+    "EnvObjMi_Table_C": "Environment/Resource/Object/EnvObj_Table/Material/EnvObjMi_Table_C.mat",
+    "EnvObjMi_Wagon_A": "Environment/Resource/Object/EnvObj_Wagon/Material/EnvObjMi_Wagon_A.mat",
+    "EnvObjMi_Windmill_B": "Environment/Resource/Object/EnvObj_Windmill/Material/EnvObjMi_Windmill_B.mat"
+  },
+  "Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf": {
+    "EnvWtrMi_River_City_TRS_Combine": "Environment/Resource/Water/Material/EnvWtrMi_River_City_TRS_Combine.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_City_B/StaticMesh/EnvMdrMD_City_B_Sidewalk_A_TreePot.gltf": {
+    "EnvMdrMi_Grd_Soil": "Environment/Resource/Landscape/EnvLsc_Forest/Material/EnvMdrMi_Grd_Soil.mat",
+    "EnvMdrMi_City_B_Exterior_Post_A": "Environment/Resource/Modular/EnvMdr_City_B/Material/EnvMdrMi_City_B_Exterior_Post_A.mat",
+    "EnvMdrMi_City_B_Grd_A": "Environment/Resource/Modular/EnvMdr_City_B/Material/EnvMdrMi_City_B_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf": {
+    "Black": "Environment/Material/Black.mat",
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass.gltf": {
+    "EnvMdrMi_Daiseidou_A_Glass": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Glass.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Glass_Broken.gltf": {
+    "EnvMdrMi_Daiseidou_A_Glass_DeepDiveDissolve": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Glass_DeepDiveDissolve.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_BK.gltf": {
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_LF.gltf": {
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_CoOut_RF.gltf": {
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_FR.gltf": {
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_LS.gltf": {
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_RS.gltf": {
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_GrdWall_A_Slant_A.gltf": {
+    "EnvMdrMi_Daiseidou_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A.mat",
+    "EnvMdrMi_Daiseidou_A_Grd_A": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf": {
+    "Black": "Environment/Material/Black.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf": {
+    "Black": "Environment/Material/Black.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_GrdLine_Floor.gltf": {
+    "EnvMdrMi_Daiseidou_A_Grd_B": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_B.mat",
+    "EnvMdrMi_Daiseidou_B_B": "Environment/Resource/Modular/EnvMdr_Daiseidou_B/Material/EnvMdrMi_Daiseidou_B_B.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Daiseidou_B/StaticMesh/EnvMdrMD_Daiseidou_B_Stairs_B_A_Carpet.gltf": {
+    "EnvMdrMi_Daiseidou_A_Grd_B": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/Material/EnvMdrMi_Daiseidou_A_Grd_B.mat",
+    "EnvMdrMi_Mansion_Carpet_B_Stairs_A_RainCastle": "Environment/Resource/Modular/EnvMdr_Mansion_Carpet_B/Material/EnvMdrMi_Mansion_Carpet_B_Stairs_A_RainCastle.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Gate_A.gltf": {
+    "EnvMdrMi_Desert_Gate_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_A.mat",
+    "EnvMdrMi_Desert_Gate_Grd_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_End_A.gltf": {
+    "EnvMdrMi_Desert_Gate_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_A.mat",
+    "EnvMdrMi_Desert_Gate_Grd_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Junction.gltf": {
+    "EnvMdrMi_Desert_Gate_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_A.mat",
+    "EnvMdrMi_Desert_Gate_Grd_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop.gltf": {
+    "EnvMdrMi_Desert_Gate_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_A.mat",
+    "EnvMdrMi_Desert_Gate_Grd_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Loop_End_L.gltf": {
+    "EnvMdrMi_Desert_Gate_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_A.mat",
+    "EnvMdrMi_Desert_Gate_Grd_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Wall_Unique_A.gltf": {
+    "EnvMdrMi_Desert_Exterior_A": "Environment/Resource/Modular/EnvMdr_Desert_A/Material/EnvMdrMi_Desert_Exterior_A.mat",
+    "EnvMdrMi_Desert_Gate_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_A.mat",
+    "EnvMdrMi_Desert_Gate_Grd_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/StaticMesh/EnvMdrMD_Desert_Gate_A_Watchtower_B.gltf": {
+    "EnvMdrMi_Desert_Gate_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_A.mat",
+    "EnvMdrMi_Desert_Gate_Grd_A": "Environment/Resource/Modular/EnvMdr_Desert_Gate_A/Material/EnvMdrMi_Desert_Gate_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf": {
+    "EnvWtrMM_River_Translucent": "Environment/Resource/Water/Material/EnvWtrMM_River_Translucent.mat",
+    "EnvWtrMi_River_City_TRS": "Environment/Resource/Water/Material/EnvWtrMi_River_City_TRS.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf": {
+    "EnvMdrMi_Mansion_B_Exterior": "Environment/Resource/Modular/EnvMdr_Mansion_B/Material/EnvMdrMi_Mansion_B_Exterior.mat",
+    "EnvMdrMi_Mansion_B_Grd_A": "Environment/Resource/Modular/EnvMdr_Mansion_B/Material/EnvMdrMi_Mansion_B_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf": {
+    "EnvMdrMi_Mansion_B_Exterior": "Environment/Resource/Modular/EnvMdr_Mansion_B/Material/EnvMdrMi_Mansion_B_Exterior.mat",
+    "EnvMdrMi_Mansion_B_Grd_A": "Environment/Resource/Modular/EnvMdr_Mansion_B/Material/EnvMdrMi_Mansion_B_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Fence_Deco_A.gltf": {
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat",
+    "EnvMdrMi_Mansion_C_Grd_A": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Stairs_B_Start.gltf": {
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat",
+    "EnvMdrMi_Mansion_C_Grd_A": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C_Grd_A.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C_HarfDither_B": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C_HarfDither_B.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf": {
+    "EnvMdrMM_Mansion_C_Window": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMM_Mansion_C_Window.mat",
+    "EnvMdrMi_Mansion_C": "Environment/Resource/Modular/EnvMdr_Mansion_C/Material/EnvMdrMi_Mansion_C.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf": {
+    "EnvMdrMi_Mansion_B_Grd_A": "Environment/Resource/Modular/EnvMdr_Mansion_B/Material/EnvMdrMi_Mansion_B_Grd_A.mat",
+    "EnvMdrMi_MothersGarden_A_Wood": "Environment/Resource/Modular/EnvMdr_MothersGarden_A/Material/EnvMdrMi_MothersGarden_A_Wood.mat"
+  },
+  "Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf": {
+    "EnvLndMii_Fld_Mount_A_Parts_FootStep_Road": "Environment/Resource/Landscape/EnvLsc_Mount/Material/EnvLndMii_Fld_Mount_A_Parts_FootStep_Road.mat",
+    "EnvMdrMi_Mount_C_Stone": "Environment/Resource/Modular/EnvMdr_Mount_C/Material/EnvMdrMi_Mount_C_Stone.mat",
+    "EnvMdrMi_Ruin_A_Grd_B": "Environment/Resource/Modular/EnvMdr_Ruins_A/Material/EnvMdrMi_Ruin_A_Grd_B.mat"
+  },
+  "Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf": {
+    "EnvFldMi_Tree_C_Leaf": "Environment/Resource/Field/EnvFld_Tree_C/Material/EnvFldMi_Tree_C_Leaf.mat",
+    "EnvFldMi_Tree_C_Stem": "Environment/Resource/Field/EnvFld_Tree_C/Material/EnvFldMi_Tree_C_Stem.mat",
+    "EnvFldMi_Tree_E_LOD0_Leaf_Yellow": "Environment/Resource/Field/EnvFld_Tree_E/Material/EnvFldMi_Tree_E_LOD0_Leaf_Yellow.mat",
+    "EnvFldMi_Tree_E_LOD0_Stem_Dark": "Environment/Resource/Field/EnvFld_Tree_E/Material/EnvFldMi_Tree_E_LOD0_Stem_Dark.mat",
+    "EnvFldMi_Tree_G_Leaf_Red": "Environment/Resource/Field/EnvFld_Tree_G/Material/EnvFldMi_Tree_G_Leaf_Red.mat",
+    "EnvFldMi_Tree_G_Stem": "Environment/Resource/Field/EnvFld_Tree_G/Material/EnvFldMi_Tree_G_Stem.mat",
+    "EnvFldMi_Tree_I_Leaf_Brown": "Environment/Resource/Field/EnvFld_Tree_I/Material/EnvFldMi_Tree_I_Leaf_Brown.mat",
+    "EnvFldMi_Tree_I_Stem": "Environment/Resource/Field/EnvFld_Tree_I/Material/EnvFldMi_Tree_I_Stem.mat",
+    "EnvLndMii_Fld_Mount_A_Parts": "Environment/Resource/Landscape/EnvLsc_Mount/Material/EnvLndMii_Fld_Mount_A_Parts.mat"
+  },
+  "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf": {},
+  "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf": {},
+  "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf": {},
+  "Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf": {
+    "EnvMdrMi_Sea_A_Grd_C": "Environment/Resource/Modular/EnvMdr_Sea_A/Material/EnvMdrMi_Sea_A_Grd_C.mat",
+    "EnvObjMi_Bridge_C": "Environment/Resource/Object/EnvObj_Bridge/Material/EnvObjMi_Bridge_C.mat"
+  },
+  "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf": {
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvMdrMi_Mount_B_Grd_Tile_A": "Environment/Resource/Modular/EnvMdr_Mount_B/Material/EnvMdrMi_Mount_B_Grd_Tile_A.mat",
+    "EnvObjMi_ChurchSquare_A": "Environment/Resource/Object/EnvObj_ChurchSquare/Material/EnvObjMi_ChurchSquare_A.mat"
+  },
+  "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf": {
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvMdrMi_Mount_B_Grd_Tile_A": "Environment/Resource/Modular/EnvMdr_Mount_B/Material/EnvMdrMi_Mount_B_Grd_Tile_A.mat",
+    "EnvObjMi_ChurchSquare_A": "Environment/Resource/Object/EnvObj_ChurchSquare/Material/EnvObjMi_ChurchSquare_A.mat"
+  },
+  "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf": {
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvMdrMi_Mount_B_Grd_Tile_A": "Environment/Resource/Modular/EnvMdr_Mount_B/Material/EnvMdrMi_Mount_B_Grd_Tile_A.mat",
+    "EnvObjMi_ChurchSquare_A": "Environment/Resource/Object/EnvObj_ChurchSquare/Material/EnvObjMi_ChurchSquare_A.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf": {
+    "FxMii_EnvWaterSctoll_F": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_F.mat",
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvObjMi_Fountain_A": "Environment/Resource/Object/EnvObj_Fountain/Material/EnvObjMi_Fountain_A.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf": {
+    "FxMii_EnvWaterSctoll_F": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_F.mat",
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvObjMi_Fountain_A": "Environment/Resource/Object/EnvObj_Fountain/Material/EnvObjMi_Fountain_A.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf": {
+    "EnvObjMi_Invention_Showcase_A": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A.mat",
+    "EnvObjMi_Invention_Showcase_A_Glass": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A_Glass.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf": {
+    "EnvObjMi_Invention_Showcase_A": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A.mat",
+    "EnvObjMi_Invention_Showcase_A_Glass": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A_Glass.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf": {
+    "EnvObjMi_Invention_Showcase_A": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A.mat",
+    "EnvObjMi_Invention_Showcase_A_Glass": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A_Glass.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf": {
+    "EnvObjMi_Invention_Showcase_A": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A.mat",
+    "EnvObjMi_Invention_Showcase_A_Glass": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A_Glass.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf": {
+    "EnvObjMi_Invention_Showcase_A": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A.mat",
+    "EnvObjMi_Invention_Showcase_A_Glass": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A_Glass.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf": {
+    "EnvObjMi_Invention_Showcase_A": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A.mat",
+    "EnvObjMi_Invention_Showcase_A_Glass": "Environment/Resource/Object/EnvObj_Invention/Material/EnvObjMi_Invention_Showcase_A_Glass.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf": {
+    "FxMii_EnvWaterSctoll_H": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_H.mat",
+    "EnvObjMi_Pail_A": "Environment/Resource/Object/EnvObj_Pail/Material/EnvObjMi_Pail_A.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf": {
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvObjMi_Smith_A": "Environment/Resource/Object/EnvObj_Smith/Material/EnvObjMi_Smith_A.mat"
+  },
+  "Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf": {},
+  "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf": {
+    "FxMii_EnvWaterSctoll_F": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_F.mat",
+    "FxMii_EnvWaterSctoll_H": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_H.mat",
+    "EnvObjMi_Windmill_B": "Environment/Resource/Object/EnvObj_Windmill/Material/EnvObjMi_Windmill_B.mat"
+  },
+  "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf": {
+    "FxMii_EnvWaterSctoll_F": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_F.mat",
+    "FxMii_EnvWaterSctoll_G": "Effect/MaterialEnv/Mii/FxMii_EnvWaterSctoll_G.mat",
+    "EnvObjMi_Windmill_B": "Environment/Resource/Object/EnvObj_Windmill/Material/EnvObjMi_Windmill_B.mat"
+  },
+  "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf": {},
+  "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf": {},
+  "Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf": {
+    "M_Gray": "UltimateRiverTool/Materials/M_Gray.mat"
+  },
+  "Geometry/Meshes/1M_Cube.gltf": {
+    "CubeMaterial": "Geometry/Meshes/CubeMaterial.mat"
+  }
+}

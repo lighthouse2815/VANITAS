@@ -7,14 +7,22 @@ map hoặc logic chơi hiện tại của VANITAS.
 | Nhóm | Số tài nguyên đã chuyển |
 | --- | ---: |
 | Texture PNG/HDR | 39.296 |
-| Mô hình glTF | 3.986 |
+| Mô hình glTF có vật liệu màu cơ bản | 4.013 |
+| Mesh được giữ lại, còn thiếu một phần/toàn bộ vật liệu | 83 |
 | Clip SpriteFrames kèm scene 3D | 18.626 |
 | Ảnh/font dùng trực tiếp | 363 |
 | Luồng âm thanh OGG | 38.342 |
 | Video nền Theora | 4 |
 
-110 mô hình và 113 clip mẫu chưa chuyển được được liệt kê với lý do trong
-báo cáo; chúng không nằm trong danh sách dùng được ở trên. Các clip mẫu này
+Trong 110 mô hình từng bị chặn, đã khôi phục thêm 27 mô hình có đủ tham chiếu
+texture màu cơ bản; 38 mô hình giữ được một phần vật liệu và 45 mô hình chỉ
+có hình học. Cả 110 file đều import và instantiate được trong Godot. Xem
+[`recovered_models/`](recovered_models/README.md) và mở
+`scenes/octopath_recovered_models_gallery.tscn` để xem đúng tình trạng từng mẫu.
+83 mô hình thiếu vật liệu vẫn nằm trong danh sách giới hạn; không tính chúng
+là mô hình đã khôi phục đầy đủ.
+
+113 clip mẫu thiếu dữ liệu được liệt kê với lý do trong báo cáo. Các clip này
 trỏ vào texture 4×4 gốc không đủ vùng cắt, không có hình đầy đủ để khôi phục.
 
 - Texture PNG/HDR: kéo vào Godot để dùng với sprite, material hoặc môi trường.
@@ -38,6 +46,8 @@ trỏ vào texture 4×4 gốc không đủ vùng cắt, không có hình đầy 
 
 `conversion-report.json` là danh sách đầu ra và lỗi chuyển đổi cụ thể;
 `import-check.json` ghi kết quả tải resource và instantiate scene trong Godot.
+`model-recovery-import-check.json` là lượt kiểm tra bổ sung 110 model được cứu;
+lượt kiểm tra toàn thư viện trước đó trong `import-check.json` được giữ nguyên.
 Import thành công không đồng nghĩa shader giống hệt game gốc hoặc mọi góc nhìn
 đã được duyệt bằng mắt. Mô hình chưa tự có collision/gameplay; khi ghép map cần
 thêm va chạm theo cách dùng, như scene khu chợ đã có.
@@ -89,6 +99,19 @@ và FFmpeg.
    godot --headless --editor --path . --import
    godot --headless --path . --script tools/check_octopath_import.gd
    ```
+
+4. Khi có báo cáo lỗi model từ lần nhập đầu, đọc lại tham số vật liệu kế thừa
+   và giữ hình học cho các slot chưa xác định:
+
+   ```bash
+   python3 tools/import_octopath_library.py EXPORT_DIRECTORY /dev/null --recover-models
+   godot --headless --editor --path . --import
+   godot --headless --path . --script tools/check_octopath_import.gd -- --directory=res://assets/octopath/recovered_models
+   ```
+
+   Metadata không được dùng trong chế độ này. `source-material-references.json`
+   lưu tham chiếu material đã đọc từ source bằng UAssetAPI, giúp tránh nhầm
+   tên trùng khi chạy lại.
 
 Không đưa thư mục giải nén, JSONL thô, log hoặc công cụ tải về vào Git.
 WannaCRI cài trong môi trường công cụ riêng theo `tools/octopath_movies_requirements.txt`.

@@ -1,0 +1,12 @@
+{
+  "models_compared": 110,
+  "failures": [],
+  "scope": [
+    "nodes",
+    "scenes",
+    "accessors",
+    "bufferViews",
+    "primitive geometry attributes and indices",
+    "binary vertex/index buffers"
+  ]
+}
