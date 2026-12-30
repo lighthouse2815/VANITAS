@@ -13,6 +13,56 @@ static JsonNode? Value(JsonNode? n) {
  }
  return n?.DeepClone();
 }
+if(args.Length==4 && args[3]=="--particle-links") {
+ var links=new JsonArray();var failures=new JsonArray();int scanned=0;
+ foreach(var path in Directory.EnumerateFiles(args[0],"*.uasset",SearchOption.AllDirectories).Order()) {
+  try {
+   var asset=new UAsset(path,EngineVersion.VER_UE4_27);scanned++;
+   if(!asset.Imports.Any(i=>i.ClassName.ToString()=="StaticMesh"))continue;
+   var document=JsonNode.Parse(asset.SerializeJson())!;
+   var exports=document["Exports"]!.AsArray();var imports=document["Imports"]!.AsArray();
+   JsonObject Props(int index) {
+    if(index<=0 || index>exports.Count)throw new Exception("Invalid local export index");
+    var result=new JsonObject();foreach(var property in exports[index-1]!["Data"]!.AsArray())result[(string)property!["Name"]!]=Value(property);
+    return result;
+   }
+   string Reference(int index) {
+    if(index>=0 || -index>imports.Count)throw new Exception("Expected external import");
+    var entry=imports[-index-1]!;var outer=entry;
+    while((int)outer["OuterIndex"]!<0)outer=imports[-(int)outer["OuterIndex"]!-1]!;
+    string package=(string)outer["ObjectName"]!;
+    if(!package.StartsWith("/Game/"))throw new Exception("Non-game import");
+    return package.Substring(6);
+   }
+   IEnumerable<int> Indices(JsonNode? node) {
+    if(node is JsonObject obj)return obj.Select(p=>(int)p.Value!);
+    if(node is JsonArray arr)return arr.Select(p=>(int)p!);
+    throw new Exception("Expected object reference array");
+   }
+   var reachableLods=new HashSet<int>();
+   for(int system=1;system<=exports.Count;system++) {
+    int cls=(int)exports[system-1]!["ClassIndex"]!;
+    if(cls>=0 || (string?)imports[-cls-1]!["ObjectName"]!="ParticleSystem")continue;
+    foreach(int emitter in Indices(Props(system)["Emitters"]))
+     foreach(int lodIndex in Indices(Props(emitter)["LODLevels"]))reachableLods.Add(lodIndex);
+   }
+   foreach(int index in reachableLods.Order()) {
+    int cls=(int)exports[index-1]!["ClassIndex"]!;
+    if(cls>=0 || (string?)imports[-cls-1]!["ObjectName"]!="ParticleLODLevel")continue;
+    var lod=Props(index);
+    if((bool?)lod["bEnabled"]==false || lod["TypeDataModule"]==null || lod["RequiredModule"]==null)continue;
+    var typed=Props((int)lod["TypeDataModule"]!);
+    if(typed["Mesh"]==null || (bool?)typed["bOverrideMaterial"]!=true)continue;
+    var required=Props((int)lod["RequiredModule"]!);
+    if(required["Material"]==null)continue;
+    links.Add(new JsonObject{{"particle",Path.GetRelativePath(args[0],path).Replace('\\','/')},{"lod_export",index},{"mesh",Reference((int)typed["Mesh"]!)+".gltf"},{"material",Reference((int)required["Material"]!)+".mat"}});
+   }
+  }catch(Exception error){failures.Add(new JsonObject{{"source",Path.GetRelativePath(args[0],path).Replace('\\','/')},{"reason",error.Message}});}
+ }
+ var report=new JsonObject{{"scanned",scanned},{"links",links},{"failures",failures}};
+ File.WriteAllText(args[1],report.ToJsonString());File.WriteAllText(args[2],failures.ToJsonString());
+ Console.WriteLine($"Particle sources: {scanned}; links: {links.Count}; failures: {failures.Count}");return;
+}
 if(args.Length==4 && args[3]=="--mesh-references") {
  var result=new JsonObject();var sources=System.Text.Json.JsonSerializer.Deserialize<string[]>(File.ReadAllText(args[1]))!;
  foreach(var relative in sources) {
