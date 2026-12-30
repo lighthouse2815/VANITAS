@@ -110,6 +110,7 @@ external("Material", "assets/materials/court/cobbles.tres", "road_material")
 external("Material", "assets/materials/court/flagstones.tres", "plaza_material")
 external("PackedScene", "assets/models/city/cathedral_court.glb", "cathedral_court")
 external("PackedScene", "assets/models/city/natural_city_terrain.glb", "natural_terrain")
+external("PackedScene", "scenes/octopath_market_props.tscn", "octopath_props")
 external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
 external("Shader", "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
 for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
@@ -293,6 +294,7 @@ for side, x, rotation in [("West", -15, 0), ("East", 15, 0)]:
         model(side + "OuterHouse" + str(index), "cottage" if index % 2 else "townhouse", house_x, house_z, rotation, (5.2, 4, 4.4))
 for index, (x, z) in enumerate([(-6.5, 1.4), (6.5, 1.4), (-6.5, -6.5), (6.5, -6.5)]):
     model("Market" + str(index), "market_stall", x, z, collision=(2.6, 1.8, 1.6))
+node("OctopathMarketProps", None, ".", instance="octopath_props")
 for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-14, 21), (14, 21), (-23, 8), (23, 8), (-23, 20), (23, 20),(-23,-20),(23,-20)]):
     model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2), y=ground_height(x, z))
 for index, (x, z) in enumerate([(-19, -5), (19, -5), (-17, 8), (17, 8), (-23, -23), (23, -23)]):
