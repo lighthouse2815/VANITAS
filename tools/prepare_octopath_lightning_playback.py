@@ -7,6 +7,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 particle = json.loads(Path(sys.argv[1]).read_text())
 output = Path(sys.argv[2]).resolve()
+source_layout = sys.argv[3:] == ["--source-layout"]
+if sys.argv[3:] and not source_layout:
+    raise ValueError("Only --source-layout is supported")
 if output.exists() or not output.is_relative_to(ROOT / "art_source/proposals"):
     raise ValueError("Choose a new proposal directory")
 parser = ROOT / "tools/prepare_octopath_lightning.py"
@@ -37,6 +40,17 @@ def sample(t, age):
     a = int(x)
     b = min(a + 1, len(t["values"]) - 1)
     return [v + (w - v) * (x - a) for v, w in zip(t["values"][a], t["values"][b])]
+
+
+def vector_distribution(raw):
+    t = raw["Table"]
+    if t["Op"] == 1:
+        return {"kind": "curve", **table(raw, 3)}
+    if t["Op"] == 2 and t["EntryCount"] == 1 and t["EntryStride"] == 6 and t["SubEntryStride"] == 3:
+        values = [float(v) for v in t["Values"].values()]
+        if len(values) == 6:
+            return {"kind": "uniform", "from": values[:3], "to": values[3:]}
+    raise ValueError("Vector distribution requires separate conversion")
 
 
 emitters = []
@@ -75,6 +89,23 @@ for link in manifest["source_links"]:
             knots.update(t["bias"] + i / t["scale"] for i in range(len(t["values"])) if 0 < t["bias"] + i / t["scale"] < 1)
     ramp = [{"time": t, "color": sample(color, t) + sample(alpha, t)} for t in sorted(knots)]
     emitters.append({"name": link["emitter"], "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/" + str(Path(link["mesh"]).with_suffix(".tscn")), "delay": float(required.get("EmitterDelay", 0)), "duration": float(required["EmitterDuration"]), "lifetime_min": float(lifetime["MinValue"]), "lifetime_max": float(lifetime["MaxValue"]), "bursts": [{"time": float(b["Time"]), "count": b["Count"]} for b in bursts], "rate": rate["values"][0][0] * rate_scale["values"][0][0], "ramp": ramp, "lod_export": link["lod_export"], "unconverted_modules": sorted(k for k in modules if k not in ["ParticleModuleLifetime", "ParticleModuleColorOverLife"])})
+    if source_layout:
+        spec = emitters[-1]
+        if not required.get("bUseLocalSpace", False):
+            raise ValueError("World-space emitter needs separate conversion")
+        spec["initial_size"] = vector_distribution(modules["ParticleModuleSize"]["StartSize"])
+        if spec["initial_size"]["kind"] == "curve" and len(spec["initial_size"]["values"]) != 1:
+            raise ValueError("Changing initial size needs emitter-time sampling")
+        growth = modules.get("ParticleModuleSizeMultiplyLife")
+        spec["size_over_life"] = vector_distribution(growth["LifeMultiplier"]) if growth else {"kind": "curve", "values": [[1, 1, 1]], "scale": 0, "bias": 0}
+        converted = {"ParticleModuleSize", "ParticleModuleSizeMultiplyLife"}
+        if "ParticleModuleLocation" in modules and "ParticleModuleLocationEmitterDirect" not in modules:
+            location = vector_distribution(modules["ParticleModuleLocation"]["StartLocation"])
+            if location["kind"] == "curve" and len(location["values"]) != 1:
+                raise ValueError("Changing initial location needs emitter-time sampling")
+            spec["local_location"] = location
+            converted.add("ParticleModuleLocation")
+        spec["unconverted_modules"] = [k for k in spec["unconverted_modules"] if k not in converted]
 output.mkdir(parents=True)
-(output / "recipe.json").write_text(json.dumps({"source": manifest["source_particle"], "emitters": emitters, "presentation_size_metres": 3.2, "source_transform_not_converted": True}, ensure_ascii=False, indent=2) + "\n")
+(output / "recipe.json").write_text(json.dumps({"source": manifest["source_particle"], "emitters": emitters, "presentation_size_metres": 3.2, "source_transform_not_converted": True, "source_layout": source_layout, "sample_seed": 20261231, "uniform_size_sampled_at_build": source_layout}, ensure_ascii=False, indent=2) + "\n")
 print("Playback recipe:", len(emitters), "emitters")

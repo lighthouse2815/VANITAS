@@ -132,3 +132,15 @@ có play/stop, autoplay và finished; không thêm dependency. Shader chỉ nhâ
 particle COLOR khi được bật tường minh, các mẫu tĩnh giữ mặc định cũ.
 Xem `PLAYBACK.md` cạnh scene để biết công thức lịch phát, kích thước trình bày
 và các module chưa chuyển. Đây vẫn là bản chuyển một phần hiệu ứng.
+
+## StartSize, SizeMultiplyLife và local location
+
+Thêm `--source-layout` sau hai đối số của prepare_octopath_lightning_playback.py
+để đọc vector constant/uniform và các bảng kích thước theo tuổi hạt. Builder
+hiện có nhận recipe này và dùng CPUParticles3D split_scale/Curve X,Y,Z.
+StartSize và uniform size multiplier lấy mẫu lúc build với seed trong recipe;
+29 hạt được tách thành 29 node native, không viết bộ mô phỏng particle riêng.
+
+Scene `fx_lightning/source_layout.tscn` là lựa chọn riêng, không thay nội dung
+playback.tscn trước đó. Xem LAYOUT.md cạnh scene để đọc quy đổi trục/đơn vị,
+local location đã chuyển và các module phân bố/xoay chưa được chuyển.

@@ -27,3 +27,7 @@ Không đổi glTF/BIN hay báo cáo recovery nguồn. `closeup.tscn` xem ba m�
 Đã bổ sung [playback.tscn](playback.tscn) và [hướng dẫn phát lại/dừng](PLAYBACK.md).
 Phần này chuyển lịch phát, lifetime, màu/alpha cho lớp mesh; các giới hạn
 particle khác ở trên vẫn còn.
+
+Đã bổ sung [source_layout.tscn](source_layout.tscn) dùng kích thước theo nguồn,
+đường cong từng trục và hai thành phần vị trí local; xem [LAYOUT.md](LAYOUT.md).
+Bản playback nhỏ gọn trước đó tiếp tục có sẵn.

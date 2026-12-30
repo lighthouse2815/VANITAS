@@ -12,6 +12,9 @@ func build() -> void:
 		quit(1)
 		return
 	var recipe: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	var source_layout: bool = recipe.get("source_layout", false)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(recipe.get("sample_seed", 20261231))
 	var effect := Node3D.new()
 	effect.name = "LightningMeshPlayback"
 	effect.set_script(load("res://scripts/octopath_lightning_playback.gd"))
@@ -54,6 +57,12 @@ func build() -> void:
 				time += 1.0 / float(spec.rate)
 		var bounds := mesh.get_aabb()
 		var factor := float(recipe.presentation_size_metres) / bounds.size[bounds.size.max_axis_index()]
+		if source_layout:
+			var individual_events: Array[Dictionary] = []
+			for event in events:
+				for index in range(int(event.count)):
+					individual_events.append({"time": event.time, "count": 1})
+			events = individual_events
 		for event in events:
 			var particles := CPUParticles3D.new()
 			particles.name = "%s_%d" % [spec.name, delays.size()]
@@ -71,6 +80,47 @@ func build() -> void:
 			particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			particles.scale = Vector3.ONE * factor
 			particles.position = -bounds.get_center() * factor + Vector3.UP * 1.6
+			if source_layout:
+				particles.scale = Vector3.ONE
+				particles.position = Vector3.ZERO
+				particles.local_coords = true
+				particles.split_scale = true
+				particles.scale_amount_min = 1.0
+				particles.scale_amount_max = 1.0
+				var initial := sample_vector(spec.initial_size, rng)
+				var growth: Dictionary = spec.size_over_life
+				var growth_sample := sample_vector(growth, rng)
+				# Match UE Viewer's glTF export: swap Y/Z; sizes are unitless.
+				for axis in range(3):
+					var source_axis: int = [0, 2, 1][axis]
+					var curve := Curve.new()
+					var knots: Array[float] = [0.0, 1.0]
+					if growth.kind == "curve" and float(growth.scale) > 0.0:
+						for index in range(growth.values.size()):
+							var time := float(growth.bias) + index / float(growth.scale)
+							if time > 0.0 and time < 1.0:
+								knots.append(time)
+					knots.sort()
+					for time in knots:
+						var multiplier := growth_sample[source_axis]
+						if growth.kind == "curve":
+							multiplier = curve_vector(growth, time)[source_axis]
+						var value := initial[source_axis] * multiplier
+						curve.max_value = maxf(curve.max_value, value)
+						curve.min_value = minf(curve.min_value, value)
+						curve.add_point(Vector2(time, value), 0.0, 0.0, Curve.TANGENT_LINEAR, Curve.TANGENT_LINEAR)
+					particles.set(["scale_curve_x", "scale_curve_y", "scale_curve_z"][axis], curve)
+				if spec.has("local_location"):
+					var location: Dictionary = spec.local_location
+					var low := sample_vector(location, null)
+					var high := low
+					if location.kind == "uniform":
+						high = Vector3(location.to[0], location.to[1], location.to[2])
+					var center := (low + high) * 0.5
+					var extents := (high - low).abs() * 0.5
+					particles.position = Vector3(center.x, center.z, center.y) * 0.01
+					particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+					particles.emission_box_extents = Vector3(extents.x, extents.z, extents.y) * 0.01
 			effect.add_child(particles)
 			particles.owner = effect
 			delays.append(float(event.time))
@@ -89,3 +139,24 @@ func build() -> void:
 	print("Playback built/reloaded: ", reloaded.get_child_count(), " batches, ", particles_total, " particles, duration ", duration)
 	reloaded.free()
 	quit()
+
+
+func sample_vector(distribution: Dictionary, rng: RandomNumberGenerator) -> Vector3:
+	if distribution.kind == "curve":
+		return curve_vector(distribution, 0.0)
+	var result := Vector3.ZERO
+	for axis in range(3):
+		var low := float(distribution.from[axis])
+		var high := float(distribution.to[axis])
+		result[axis] = low if rng == null else rng.randf_range(minf(low, high), maxf(low, high))
+	return result
+
+
+func curve_vector(distribution: Dictionary, time: float) -> Vector3:
+	var x := clampf((time - float(distribution.bias)) * float(distribution.scale), 0.0, distribution.values.size() - 1)
+	var first := int(x)
+	var second := mini(first + 1, distribution.values.size() - 1)
+	var result := Vector3.ZERO
+	for axis in range(3):
+		result[axis] = lerpf(float(distribution.values[first][axis]), float(distribution.values[second][axis]), x - first)
+	return result
