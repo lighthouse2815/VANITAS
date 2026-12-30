@@ -9,12 +9,12 @@ khu dân cư và tổ chức lại trung tâm thành ba vùng dễ đọc.
 | Quảng trường | Đài phun tượng và mặt nước động ở giữa; bỏ bốn quầy chắn vòng quanh, chừa đường đi từ cầu lên hai tuyến thang |
 | Chợ phía tây | Bốn quầy mái gỗ quay về camera, giỏ cam/rau trên hòm, thùng và xe hàng; mặt lát rộng nối nhà phía tây và đường kênh |
 | Vườn phía đông | Ghế quay vào khoảng nghỉ, cây và bồn hoa; nối công trình hội quán, cầu vườn và quảng trường |
-| Phố ven kênh/phía nam | 15 công trình mái ngói đá chia cụm; thêm phố ngang và nhánh đường nối nhà, giảm cách xếp hai dãy đối xứng cũ |
+| Phố ven kênh/phía nam | 21 công trình mái ngói đá chia ô phố; thêm phố ngang và nhánh đường nối nhà, giảm cách xếp hai dãy đối xứng cũ |
 | Đêm | Đèn đường chuyển vị trí theo lối đi, đèn hiên ấm và ánh xanh nhẹ quanh đài phun, dùng đồng hồ ngày/đêm hiện có |
 
 ## Tài nguyên và gameplay
 
-15 loại prefab tại assets/models/octopath_town/, tổng 67 instance nhập từ
+15 loại prefab tại assets/models/octopath_town/, tổng 98 instance nhập từ
 thư viện Octopath trong map. Dùng normal map đã chuyển khi có và shader nước
 Godot cho đài phun. Giữ tài nguyên nguồn/UV; không ghi đè các GLB thành phố
 đang có thay đổi riêng của người dùng. Bản kit có collider thân/box đơn giản,
@@ -43,3 +43,5 @@ trích xuất Octopath hoặc dữ liệu ngoài repo khi chơi.
 import project và render các vùng với camera chơi ở 15:36/22:00; hình toàn
 cảnh dùng camera riêng để đọc bố cục. Không chạy test tự động; chưa rà từng
 mép va chạm bằng chạy/lăn/nhảy hay đo FPS trên nhiều thiết bị.
+
+Mạng ô phố, vỉa hè và đường bám địa hình đã được bổ sung; xem [CITY_BLOCKS.md](CITY_BLOCKS.md) và ảnh mới tại đó.

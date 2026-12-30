@@ -1,0 +1,559 @@
+{
+  "buildings": [
+    [
+      "WestInn",
+      "house_tall",
+      -26,
+      -9,
+      0
+    ],
+    [
+      "WestBakery",
+      "shop",
+      -26,
+      1,
+      0
+    ],
+    [
+      "WestWorkshop",
+      "house_small",
+      -26,
+      8,
+      0
+    ],
+    [
+      "EastGuild",
+      "guild",
+      23,
+      -7,
+      0
+    ],
+    [
+      "EastHouse",
+      "house_tall",
+      25,
+      5,
+      0
+    ],
+    [
+      "Block0Home0",
+      "house_small",
+      -32,
+      24,
+      0
+    ],
+    [
+      "Block0Home1",
+      "shop",
+      -22,
+      24,
+      0
+    ],
+    [
+      "Block0Home2",
+      "house_small",
+      -9,
+      24,
+      0
+    ],
+    [
+      "Block0Home3",
+      "house_tall",
+      9,
+      24,
+      0
+    ],
+    [
+      "Block0Home4",
+      "shop",
+      22,
+      24,
+      0
+    ],
+    [
+      "Block0Home5",
+      "house_small",
+      32,
+      24,
+      0
+    ],
+    [
+      "Block1Home0",
+      "house_small",
+      -32,
+      35,
+      0
+    ],
+    [
+      "Block1Home1",
+      "house_small",
+      -22,
+      35,
+      0
+    ],
+    [
+      "Block1Home2",
+      "house_tall",
+      -9,
+      35,
+      0
+    ],
+    [
+      "Block1Home3",
+      "shop",
+      9,
+      35,
+      0
+    ],
+    [
+      "Block1Home4",
+      "house_small",
+      22,
+      35,
+      0
+    ],
+    [
+      "Block1Home5",
+      "house_small",
+      32,
+      35,
+      0
+    ],
+    [
+      "HillHome0",
+      "house_small",
+      -22,
+      46,
+      180
+    ],
+    [
+      "HillHome1",
+      "house_small",
+      -9,
+      46,
+      180
+    ],
+    [
+      "HillHome2",
+      "house_small",
+      9,
+      46,
+      180
+    ],
+    [
+      "HillHome3",
+      "house_small",
+      22,
+      46,
+      180
+    ]
+  ],
+  "roads": [
+    {
+      "name": "SouthMain",
+      "points": [
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          52
+        ]
+      ],
+      "width": 6.5
+    },
+    {
+      "name": "CanalStreet",
+      "points": [
+        [
+          -36,
+          19
+        ],
+        [
+          36,
+          19
+        ]
+      ],
+      "width": 4
+    },
+    {
+      "name": "LowerStreet",
+      "points": [
+        [
+          -36,
+          29
+        ],
+        [
+          36,
+          29
+        ]
+      ],
+      "width": 4.5
+    },
+    {
+      "name": "UpperStreet",
+      "points": [
+        [
+          -36,
+          40
+        ],
+        [
+          36,
+          40
+        ]
+      ],
+      "width": 4.5
+    },
+    {
+      "name": "HillStreet",
+      "points": [
+        [
+          -29,
+          50
+        ],
+        [
+          29,
+          50
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "name": "Lane-36",
+      "points": [
+        [
+          -36,
+          19
+        ],
+        [
+          -36,
+          50
+        ]
+      ],
+      "width": 3.5
+    },
+    {
+      "name": "Lane-27.5",
+      "points": [
+        [
+          -27.5,
+          19
+        ],
+        [
+          -27.5,
+          50
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "name": "Lane-15.5",
+      "points": [
+        [
+          -15.5,
+          19
+        ],
+        [
+          -15.5,
+          50
+        ]
+      ],
+      "width": 3.5
+    },
+    {
+      "name": "Lane15.5",
+      "points": [
+        [
+          15.5,
+          19
+        ],
+        [
+          15.5,
+          50
+        ]
+      ],
+      "width": 3.5
+    },
+    {
+      "name": "Lane27.5",
+      "points": [
+        [
+          27.5,
+          19
+        ],
+        [
+          27.5,
+          50
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "name": "Lane36",
+      "points": [
+        [
+          36,
+          19
+        ],
+        [
+          36,
+          50
+        ]
+      ],
+      "width": 3.5
+    },
+    {
+      "name": "WestMarket",
+      "points": [
+        [
+          -17.5,
+          -7.5
+        ],
+        [
+          -17.5,
+          7.5
+        ]
+      ],
+      "width": 13
+    },
+    {
+      "name": "EastGarden",
+      "points": [
+        [
+          16,
+          -5.0
+        ],
+        [
+          16,
+          7.0
+        ]
+      ],
+      "width": 12
+    },
+    {
+      "name": "Block0Home0Entry",
+      "points": [
+        [
+          -32,
+          26.3
+        ],
+        [
+          -32,
+          29
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block0Home1Entry",
+      "points": [
+        [
+          -22,
+          26.3
+        ],
+        [
+          -22,
+          29
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block0Home2Entry",
+      "points": [
+        [
+          -9,
+          26.3
+        ],
+        [
+          -9,
+          29
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block0Home3Entry",
+      "points": [
+        [
+          9,
+          26.3
+        ],
+        [
+          9,
+          29
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block0Home4Entry",
+      "points": [
+        [
+          22,
+          26.3
+        ],
+        [
+          22,
+          29
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block0Home5Entry",
+      "points": [
+        [
+          32,
+          26.3
+        ],
+        [
+          32,
+          29
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block1Home0Entry",
+      "points": [
+        [
+          -32,
+          37.3
+        ],
+        [
+          -32,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block1Home1Entry",
+      "points": [
+        [
+          -22,
+          37.3
+        ],
+        [
+          -22,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block1Home2Entry",
+      "points": [
+        [
+          -9,
+          37.3
+        ],
+        [
+          -9,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block1Home3Entry",
+      "points": [
+        [
+          9,
+          37.3
+        ],
+        [
+          9,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block1Home4Entry",
+      "points": [
+        [
+          22,
+          37.3
+        ],
+        [
+          22,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "Block1Home5Entry",
+      "points": [
+        [
+          32,
+          37.3
+        ],
+        [
+          32,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "HillHome0Entry",
+      "points": [
+        [
+          -22,
+          43.7
+        ],
+        [
+          -22,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "HillHome1Entry",
+      "points": [
+        [
+          -9,
+          43.7
+        ],
+        [
+          -9,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "HillHome2Entry",
+      "points": [
+        [
+          9,
+          43.7
+        ],
+        [
+          9,
+          40
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "name": "HillHome3Entry",
+      "points": [
+        [
+          22,
+          43.7
+        ],
+        [
+          22,
+          40
+        ]
+      ],
+      "width": 1.6
+    }
+  ]
+}
