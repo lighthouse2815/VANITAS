@@ -1,5 +1,7 @@
 extends Node3D
 
+const City = preload("res://scripts/city.gd")
+
 @export var camera_bounds := Rect2(-5.5, -5.5, 11.0, 17.5)
 @export_range(1.0, 20.0, 0.5) var camera_follow_speed: float = 8.0
 
@@ -86,6 +88,8 @@ func _update_objective() -> void:
 
 func _return_to_city() -> void:
 	var error := get_tree().change_scene_to_file("res://scenes/city.tscn")
-	if error != OK:
+	if error == OK:
+		City.returning_from_temple = true
+	else:
 		_changing_scene = false
 		push_error("Không thể về thành phố: %s" % error_string(error))

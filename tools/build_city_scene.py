@@ -265,6 +265,7 @@ for x in [-3.9, 3.9]:
     node("CourtFire" + str(x), None, ".", f'position = Vector3({x}, {court_height}, -23.0)\n', "brazier")
 # The continuous landscape supplies the stream and waterfall geometry.
 node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.2, -9.6)\namount = 36\nlifetime = 1.8\npreprocess = 1.8\nemission_shape = 1\nemission_box_extents = Vector3(1.4, 0.15, 0.55)\nmesh = SubResource("drop")\ndirection = Vector3(0, 1, 0)\nspread = 55.0\ngravity = Vector3(0, -0.5, 0)\ninitial_velocity_min = 0.35\ninitial_velocity_max = 0.85\ncast_shadow = 0\n')
+node("TempleReturn", "Marker3D", ".", f'position = Vector3(0, {court_height + 0.05:.2f}, -18)\n')
 node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
 

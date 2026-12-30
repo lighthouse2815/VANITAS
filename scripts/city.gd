@@ -8,8 +8,18 @@ extends Node3D
 @onready var roll_status: Label = $Interface/HUD/RollStatus
 @onready var roll_cooldown: Timer = $Player/RollCooldown
 
+static var returning_from_temple: bool = false
+
 var _changing_scene: bool = false
 var _camera_floor_height: float = 0.0
+
+
+func _ready() -> void:
+	if returning_from_temple:
+		returning_from_temple = false
+		player.global_position = $TempleReturn.global_position
+		_camera_floor_height = player.position.y
+		camera_rig.position = player.position + Vector3.UP * 0.8
 
 
 func _process(delta: float) -> void:

@@ -39,8 +39,8 @@ godot --path .
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
-- **E:** vào đền khi đứng trước nhà thờ, trở về thành phố từ lối vào đền;
-  khơi lại đài lửa khi đứng gần đài.
+- **E:** qua cửa nhà thờ để vào đền hoặc từ lối vào đền trở ra sân nhà thờ.
+  Khi đứng gần đài lửa, nhấn E để khơi lại lửa.
 - **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm.
 - **V:** đổi kiểu hiển thị toàn cảnh thành phố (HD-2D Diorama nét HD → tắt hậu kỳ → HD-2D Pixel 2×).

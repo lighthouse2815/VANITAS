@@ -4616,6 +4616,10 @@ initial_velocity_max = 0.85
 cast_shadow = 0
 
 
+[node name="TempleReturn" type="Marker3D" parent="."]
+position = Vector3(0, 13.13, -18)
+
+
 [node name="TempleGate" type="Area3D" parent="."]
 position = Vector3(0, 14.08, -21)
 collision_layer = 0
