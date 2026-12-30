@@ -62,12 +62,12 @@ func _process(_delta: float) -> void:
 	sun.light_color = Color(1.0, 0.50, 0.24).lerp(Color(1.0, 0.80, 0.58), high_sun)
 	sun.visible = elevation > -0.1
 	moon.rotation = Vector3(-angle - PI, PI - 0.55, 0.0)
-	moon.light_energy = (1.0 - daylight) * 0.085
+	moon.light_energy = (1.0 - daylight) * 0.16
 	moon.visible = daylight < 1.0
-	environment.ambient_light_color = Color(0.26, 0.34, 0.56).lerp(
+	environment.ambient_light_color = Color(0.42, 0.48, 0.65).lerp(
 		Color(0.50, 0.56, 0.78) if post_active else Color(0.58, 0.68, 0.83), daylight
 	)
-	environment.ambient_light_energy = lerpf(0.14, 0.28 if post_active else 0.22, daylight)
+	environment.ambient_light_energy = lerpf(0.32, 0.28 if post_active else 0.22, daylight)
 	environment.tonemap_exposure = lerpf(0.84, 0.85 if post_active else 0.92, daylight)
 	environment.glow_bloom = lerpf(0.10, 0.05, daylight) if post_active else 0.0
 	environment.glow_hdr_threshold = lerpf(0.85, 1.05, daylight) if post_active else 0.9

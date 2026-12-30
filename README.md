@@ -56,7 +56,7 @@ godot --path .
 
 Game bắt đầu tại **thành phố Bình Minh**: quảng trường có đài phun nước,
 nhà đá mái ngói theo bộ Octopath, chợ phía tây có quầy hàng/xe hàng, vườn nghỉ
-phía đông, kênh nước và hai cây cầu đi qua được. Xem [cửa hiệu, ô phố và ảnh mới](docs/CITY_LIFE.md).
+phía đông, kênh nước và hai cây cầu đi qua được. Xem [phố ven kênh, sân giếng và ảnh mới](docs/OCTOPATH_STREET_COMPOSITION.md).
 Đi lên một trong hai tuyến cầu thang ở hai bên quảng trường để tới sân
 nhà thờ trên cao, rồi bấm E trước cửa để vào Đền Tro. Sân bán nguyệt có
 lan can đá, móng/trụ và vòm rỗng; bên phải có thác nước. Đường phố,

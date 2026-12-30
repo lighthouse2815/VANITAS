@@ -5,6 +5,9 @@ Bộ prefab tăng từ 15 lên 33 loại; cả 33 loại được dùng trong sc
 142 instance nhập từ thư viện Octopath. Giữ mạng ô phố, tuyến cầu/kênh,
 đường lên nhà thờ và hệ di chuyển hiện có.
 
+Bản phát triển tiếp theo: [phố ven kênh và sân giếng](OCTOPATH_STREET_COMPOSITION.md).
+Các số liệu ở trang này mô tả lượt cửa hiệu/vườn ban đầu.
+
 ## Những phần bổ sung
 
 - Ba biến thể nhà mái/ngõ và nhà buôn thay một số nhà lặp trong các ô phố;

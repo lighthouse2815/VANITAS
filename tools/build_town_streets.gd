@@ -51,10 +51,14 @@ func build() -> void:
 	var paving := load("res://assets/materials/court/flagstones.tres") as Material
 	var cobbles := load("res://assets/materials/court/cobbles.tres") as Material
 	for road: Dictionary in layout.roads:
+		var sidewalk_width := float(road.get("sidewalk_width", 1.1))
+		var road_material := paving if road.get("surface", "cobbles") == "flagstones" else cobbles
+		# Stone entries stay below the through road at intersections.
+		var road_lift := 0.045 if road_material == paving else 0.065
 		for sidewalk in [true, false]:
 			var mesh := MeshInstance3D.new()
 			mesh.name = str(road.name) + ("Sidewalk" if sidewalk else "Road")
-			mesh.mesh = ribbon(road.points, float(road.width) + (2.2 if sidewalk else 0.0), 0.035 if sidewalk else 0.055, paving if sidewalk else cobbles)
+			mesh.mesh = ribbon(road.points, float(road.width) + (sidewalk_width * 2.0 if sidewalk else 0.0), 0.025 if sidewalk else road_lift, paving if sidewalk else road_material)
 			root.add_child(mesh)
 			mesh.owner = root
 	var packed := PackedScene.new()
