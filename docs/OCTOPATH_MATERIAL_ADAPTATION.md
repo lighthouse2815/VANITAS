@@ -179,3 +179,30 @@ Bộ runtime cuối tại `assets/octopath/material_adaptations/fx_library/`: 37
 thể, 27 material, 14 mesh nguồn; giữ wrapper riêng cho mỗi cặp mesh/material.
 `remaining-work.json` liệt kê 24 mesh chưa có bản thích ứng, 93 cặp material
 chưa hỗ trợ và các nhóm dữ liệu chưa port. Không tính chúng là đã hoàn thành.
+
+## Bản chuẩn bị vật liệu cho đạo cụ GLB
+
+`tools/build_octopath_gameplay_materials.gd` kế thừa builder có sẵn, dựng bốn
+wrapper của GLB đạo cụ hiện tại, đối chiếu material theo manifest normal và
+chỉ thêm normal texture/scale vào bản sao material. Giữ albedo/mesh/UV/transform
+GLB, không đổi file nguồn. Chỉ xuất vào thư mục proposal mới:
+`godot --headless --path . --script tools/build_octopath_gameplay_materials.gd -- res://art_source/proposals/NEW_NAME`.
+
+Người dùng đã chỉ thị **chưa đưa vào game**. Các thay đổi scene chợ và player
+được gỡ trước khi commit; file chuẩn bị giữ trong proposal, không tích hợp
+vào runtime của màn chơi. Đã kiểm tra build/lưu/tải lại bốn wrapper. Không chạy
+bộ test tự động. Thư viện chuyển đổi trước đó giữ nguyên.
+
+## Mở rộng họ FX đơn giản, chỉ cập nhật thư viện
+
+Bộ fx_library hiện có 48 biến thể/36 material trên 15 mesh, còn 23 mesh chưa
+có bản thích ứng và 82 cặp material chưa hỗ trợ. Thêm các họ BaseTexture đơn
+và BaseTexture/Opacity không distortion/refraction; chấp nhận translucent và
+additive, chỉ khi OpacityTexture_Switch được xác định tường minh.
+Không bỏ qua một switch thiếu bằng cách đoán giá trị mặc định.
+Shader use_opacity_texture mặc định true giữ cấu hình cũ; false bỏ mask riêng.
+Additive dùng shader sinh từ cùng template với render_mode đổi thành blend_add.
+
+Theo chỉ thị mới, chưa tích hợp vào màn chơi. Các thay đổi thử nghiệm vào
+scene chợ/player đã gỡ, không commit. Thư viện runtime sẵn sàng để chọn dùng
+không đồng nghĩa asset đã được đặt vào game.

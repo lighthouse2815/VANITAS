@@ -37,10 +37,9 @@ for (mesh_source, mat_source), references in sorted(links.items()):
     try:
         native = properties(SOURCE / mat_source)
         params, scalars = native['TextureParameters'], native['ScalarParameters']
-        if 'Translucent' not in native.get('BlendMode', ''):
+        blend = native.get('BlendMode', '')
+        if not any(mode in blend for mode in ['Translucent', 'Additive']):
             raise ValueError('Blend mode requires separate adaptation')
-        if not native.get('StaticSwitches', {}).get('OpacityTexture_Switch', False):
-            raise ValueError('No explicit enabled separate-opacity switch')
         def texture(role):
             path = ROOT / 'assets/octopath' / ns['native_path'](params[role], '.png').relative_to(SOURCE)
             if not path.is_file():
@@ -48,11 +47,21 @@ for (mesh_source, mat_source), references in sorted(links.items()):
             return 'res://' + path.relative_to(ROOT).as_posix()
         # Only the shared material family whose controls match mesh_fx.
         parent = (SOURCE / mat_source).with_suffix('.props.txt').read_text()
-        if 'FxMi_DpBasetexOpaDepfadeMdl_A.' not in parent:
+        parent_match = re.search(r"^Parent = \w+'([^']+)'", parent, re.M)
+        family = parent_match[1].rsplit('.', 1)[-1] if parent_match else ''
+        supported = {'FxMi_DpBasetexOpaDepfadeMdl_A', 'FxMi_DpBasetexMdl_A', 'FxMi_DpBasetex_A', 'FxMi_DpBasetex_B', 'FxMi_DpBasetexOpa_A', 'FxMi_DpBadetexOpaMdl_A', 'FxMi_DpBasetexDepfade_A', 'FxMi_DpBasetexDepfadeAdd_A', 'FxMi_DpBasetexDepfadeMdlAdd_A', 'FxMi_DpBasetexOpaDepfade_A'}
+        if family not in supported:
             raise ValueError('Master family requires its own shader adaptation')
         key = Path(mat_source).stem + '_' + hashlib.sha256(mat_source.encode()).hexdigest()[:10]
         spec = {'kind': 'mesh_fx', 'base': texture('BaseTexture'), 'opacity': texture('OpacityTexture'), 'tile': [scalars['BaseTexTill_U'], scalars['BaseTexTill_V']], 'scroll': [scalars['BaseTexSpd_X'], scalars['BaseTexSpd_Y']], 'mask_tile': [scalars['OpacityTexTile_U'], scalars['OpacityTexTile_V']], 'mask_scroll': [scalars['OpacityTexSpd_X'], scalars['OpacityTexSpd_Y']], 'mask_turns': scalars['OpacityTexRotAngle'], 'opacity_power': scalars['OpacityPower'], 'source': mat_source}
         spec['base_turns'] = scalars.get('BaseTexRotAngle', 0)
+        switch = native.get('StaticSwitches', {}).get('OpacityTexture_Switch')
+        if switch is None:
+            raise ValueError('Missing explicit opacity switch')
+        spec['use_opacity_texture'] = switch
+        spec['blend'] = 'add' if 'Additive' in blend else 'mix'
+        if not switch:
+            spec['opacity'] = spec['base']
         doc = json.loads((SOURCE / mesh_source).read_text())
         bindings = []
         for mesh in doc['meshes']:

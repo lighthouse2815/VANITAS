@@ -11,6 +11,7 @@ uniform float mask_turns = 0.0;
 uniform float opacity_power = 1.0;
 uniform float base_turns = 0.0;
 uniform bool use_particle_color = false;
+uniform bool use_opacity_texture = true;
 
 void fragment() {
 	vec2 base_uv = UV * tile - vec2(0.5);
@@ -23,6 +24,9 @@ void fragment() {
 	vec2 rotated = vec2(cos(angle) * centered.x - sin(angle) * centered.y,
 		sin(angle) * centered.x + cos(angle) * centered.y);
 	float mask = texture(opacity_texture, rotated + vec2(0.5) + TIME * mask_scroll).r;
+	if (!use_opacity_texture) {
+		mask = 1.0;
+	}
 	ALBEDO = base;
 	ALPHA = pow(clamp(mask, 0.0, 1.0), opacity_power) * max(base.r, max(base.g, base.b));
 	if (use_particle_color) {

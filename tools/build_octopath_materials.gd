@@ -155,7 +155,15 @@ func make_material(spec: Dictionary) -> Material:
 	match str(spec.kind):
 		"mesh_fx":
 			var material := ShaderMaterial.new()
-			material.shader = load(output.path_join("shaders/mesh_fx.gdshader"))
+			if spec.get("blend", "mix") == "add":
+				var path := output.path_join("shaders/mesh_fx_add.gdshader")
+				var code := FileAccess.get_file_as_string(output.path_join("shaders/mesh_fx.gdshader"))
+				var file := FileAccess.open(path, FileAccess.WRITE)
+				file.store_string(code.replace("blend_mix", "blend_add"))
+				file.close()
+				material.shader = load(path)
+			else:
+				material.shader = load(output.path_join("shaders/mesh_fx.gdshader"))
 			material.set_shader_parameter("base_texture", load(spec.base))
 			material.set_shader_parameter("opacity_texture", load(spec.opacity))
 			for key in ["tile", "scroll", "mask_tile", "mask_scroll"]:
@@ -163,6 +171,7 @@ func make_material(spec: Dictionary) -> Material:
 			material.set_shader_parameter("mask_turns", float(spec.mask_turns))
 			material.set_shader_parameter("opacity_power", float(spec.opacity_power))
 			material.set_shader_parameter("base_turns", float(spec.get("base_turns", 0.0)))
+			material.set_shader_parameter("use_opacity_texture", bool(spec.get("use_opacity_texture", true)))
 			return material
 		"normal":
 			var scene := load(spec.base_scene) as PackedScene
