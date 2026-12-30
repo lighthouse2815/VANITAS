@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/NPC/2905_NonBKuNbl001_Fml/Textures/ChrNpcTX_NonBKuNbl001_Fml_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(104.0, 410.0, 56.0, 76.0)
+margin = Rect2(0.0, 1.9999938856472, 1.9999995205619143, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(120.0, 324.0, 44.0, 76.0)
+margin = Rect2(3.9999995205619143, 3.999994485161551, 13.999999520561914, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(434.0, 324.0, 50.0, 78.0)
+margin = Rect2(3.9999995205619143, 0.0, 7.999999520561914, 1.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(50.0, 410.0, 54.0, 78.0)
+margin = Rect2(3.9999995205619143, 1.9999938856472, 3.9999995205619143, 1.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(290.0, 324.0, 48.0, 76.0)
+margin = Rect2(3.9999995205619143, 3.999994485161551, 9.999999520561914, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(244.0, 324.0, 46.0, 77.0)
+margin = Rect2(3.9999995205619143, 0.0, 11.999999520561914, 2.999994485161551)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

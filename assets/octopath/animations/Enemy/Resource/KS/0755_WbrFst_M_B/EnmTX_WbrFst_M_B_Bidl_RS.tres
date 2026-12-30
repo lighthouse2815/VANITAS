@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0755_WbrFst_M_B/Textures/EnmTX_WbrFst_M_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(526.0, 268.0, 174.0, 138.0)
+margin = Rect2(0.0, 0.0, 0.0, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(430.0, 132.0, 174.0, 136.0)
+margin = Rect2(0.0, 1.9999938856472, 0.0, 2.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(604.0, 132.0, 174.0, 136.0)
+margin = Rect2(0.0, 1.9999938856472, 0.0, 2.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(778.0, 132.0, 174.0, 136.0)
+margin = Rect2(0.0, 1.9999938856472, 0.0, 2.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 268.0, 174.0, 136.0)
+margin = Rect2(0.0, 1.9999938856472, 0.0, 2.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")}]}]

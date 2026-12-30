@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Enemy/Resource/MJ/8005_Ken1_BosRitsu_L_A/EnmTX_BosRitsu_L_A_Batk_RS.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.01841620684371113
+offset = Vector2(71.9999979956192, 201.99999494723306)

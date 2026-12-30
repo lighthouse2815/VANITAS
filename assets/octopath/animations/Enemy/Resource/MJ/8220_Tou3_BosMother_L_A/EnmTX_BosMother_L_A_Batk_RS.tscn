@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Enemy/Resource/MJ/8220_Tou3_BosMother_L_A/EnmTX_BosMother_L_A_Batk_RS.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.02347417845630686
+offset = Vector2(124.9999963643786, 236.99998389275424)

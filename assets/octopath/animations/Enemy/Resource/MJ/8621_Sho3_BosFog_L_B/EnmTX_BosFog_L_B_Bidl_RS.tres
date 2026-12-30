@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8621_Sho3_BosFog_L_B/Textures/EnmTX_Sho3_BosFog_L_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(732.0, 492.0, 246.0, 260.0)
+margin = Rect2(0.0, 0.0, 0.0, 4.018835170427337e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(244.0, 492.0, 244.0, 258.0)
+margin = Rect2(0.0, 1.999994105364749, 2.0, 2.0000040188351704)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 492.0, 244.0, 256.0)
+margin = Rect2(0.0, 4.00000401883517, 2.0, 4.00000401883517)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(488.0, 492.0, 244.0, 258.0)
+margin = Rect2(0.0, 1.999994105364749, 2.0, 2.0000040188351704)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 752.0, 246.0, 260.0)
+margin = Rect2(0.0, 0.0, 0.0, 4.018835170427337e-06)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 4.0, "texture": SubResource("f0")},
+{"duration": 4.0, "texture": SubResource("f1")},
+{"duration": 4.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 4.0, "texture": SubResource("f4")}]}]

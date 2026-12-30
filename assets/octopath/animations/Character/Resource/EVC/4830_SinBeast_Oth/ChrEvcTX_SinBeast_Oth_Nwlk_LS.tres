@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4830_SinBeast_Oth/Textures/ChrEvcTX_SinBeast_Oth_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(244.0, 148.0, 244.0, 130.0)
+margin = Rect2(5.999995084675902, 3.9999877712944, 14.000007313381502, 4.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(340.0, 0.0, 242.0, 134.0)
+margin = Rect2(4.000001199028702, 0.0, 16.000007313381502, 0.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(488.0, 148.0, 252.0, 132.0)
+margin = Rect2(0.0, 1.9999938856472, 6.000007313381502, 2.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(740.0, 148.0, 256.0, 132.0)
+margin = Rect2(2.000007313381502, 1.9999938856472, 2.000007313381502, 2.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 2.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")}]}]

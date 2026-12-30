@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8592_KarE_BosDarkDog_L_C/Textures/EnmTX_KarE_BosDarkDog_L_C.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(944.0, 1148.0, 398.0, 368.0)
+margin = Rect2(16.00000479611481, 0.0, 26.000008393200915, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(1342.0, 1148.0, 408.0, 368.0)
+margin = Rect2(8.000002398057404, 0.0, 16.000008393200915, 0.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 1536.0, 424.0, 368.0)
+margin = Rect2(0.0, 0.0, 8.39320091472473e-06, 0.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(424.0, 1536.0, 396.0, 366.0)
+margin = Rect2(28.000008393200915, 1.9999804579128977, 28.000008393200915, 2.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(820.0, 1536.0, 392.0, 368.0)
+margin = Rect2(28.000008393200915, 0.0, 32.000008393200915, 0.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(1212.0, 1536.0, 394.0, 368.0)
+margin = Rect2(24.000007194172213, 0.0, 30.000008393200915, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 140.0, "frames": [{"duration": 39.0, "texture": SubResource("f0")},
+{"duration": 39.0, "texture": SubResource("f1")},
+{"duration": 39.0, "texture": SubResource("f2")},
+{"duration": 39.0, "texture": SubResource("f3")},
+{"duration": 39.0, "texture": SubResource("f4")},
+{"duration": 39.0, "texture": SubResource("f5")}]}]

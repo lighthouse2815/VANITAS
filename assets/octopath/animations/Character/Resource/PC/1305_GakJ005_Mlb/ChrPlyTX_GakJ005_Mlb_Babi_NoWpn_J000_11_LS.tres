@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/PC/1305_GakJ005_Mlb/Textures/ChrPlyTX_GakJ005_Mlb_trimBtl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(943.0, 146.0, 48.0, 80.0)
+margin = Rect2(24.00000048030506, 2.000000599514351, 24.000000959743147, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(456.0, 70.0, 68.0, 74.0)
+margin = Rect2(0.0, 7.999995684190253, 4.000000959743147, 8.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(556.0, 0.0, 72.0, 68.0)
+margin = Rect2(0.0, 13.999997482733306, 9.597431471775053e-07, 14.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(492.0, 0.0, 64.0, 66.0)
+margin = Rect2(4.000001199028702, 15.999998082247657, 8.000000959743147, 16.00000059951435)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(434.0, 0.0, 58.0, 66.0)
+margin = Rect2(4.000001199028702, 15.999998082247657, 14.000000959743147, 16.00000059951435)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(770.0, 226.0, 52.0, 82.0)
+margin = Rect2(20.000000959743147, 0.0, 20.000000959743147, 5.995143510517664e-07)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 15.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 4.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

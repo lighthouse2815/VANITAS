@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5430_OdoDulcinea_Fml/Textures/ChrEvcTX_OdoDulcinea_Fml_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(386.0, 340.0, 44.0, 88.0)
+margin = Rect2(19.99999928127636, 0.0, 34.0, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(378.0, 166.0, 48.0, 86.0)
+margin = Rect2(17.99999868176201, 2.000000599514351, 30.0, 2.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(100.0, 80.0, 42.0, 84.0)
+margin = Rect2(25.999999401352625, 4.000001199028702, 36.0, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(142.0, 80.0, 40.0, 84.0)
+margin = Rect2(23.999998801838274, 4.000001199028702, 38.0, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(426.0, 166.0, 44.0, 86.0)
+margin = Rect2(23.999998801838274, 2.000000599514351, 34.0, 2.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(430.0, 340.0, 64.0, 88.0)
+margin = Rect2(7.999999041123829, 0.0, 14.0, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 428.0, 78.0, 88.0)
+margin = Rect2(0.0, 0.0, 0.0, 1.1990287021035329e-06)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")},
+{"duration": 3.0, "texture": SubResource("f5")},
+{"duration": 20.0, "texture": SubResource("f6")}]}]

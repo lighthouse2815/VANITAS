@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/5511_MnkDst_S_E/Textures/EnmTX_MnkDst_S_E.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(342.0, 504.0, 114.0, 152.0)
+margin = Rect2(2.000000599514351, 0.0, 2.000000599514351, 8.512410204275511e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 656.0, 114.0, 152.0)
+margin = Rect2(2.000000599514351, 0.0, 2.000000599514351, 8.512410204275511e-06)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(378.0, 354.0, 116.0, 150.0)
+margin = Rect2(0.0, 2.000007313381502, 5.995143510517664e-07, 2.0000085124102043)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(126.0, 354.0, 116.0, 146.0)
+margin = Rect2(0.0, 6.000008512410204, 5.995143510517664e-07, 6.000008512410204)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 504.0, 114.0, 150.0)
+margin = Rect2(2.000000599514351, 2.000007313381502, 2.000000599514351, 2.0000085124102043)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(114.0, 656.0, 114.0, 152.0)
+margin = Rect2(2.000000599514351, 0.0, 2.000000599514351, 8.512410204275511e-06)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(228.0, 656.0, 114.0, 152.0)
+margin = Rect2(2.000000599514351, 0.0, 2.000000599514351, 8.512410204275511e-06)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")},
+{"duration": 3.0, "texture": SubResource("f5")},
+{"duration": 3.0, "texture": SubResource("f6")}]}]

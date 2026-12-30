@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Character/Resource/PC/1401_SinJ001_Mle/ChrPlyTX_SinJ001_Mle_Babi_J001_08_LS_adds.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.022727272850422822
+offset = Vector2(1.9142844394082204e-06, 62.00000420006836)

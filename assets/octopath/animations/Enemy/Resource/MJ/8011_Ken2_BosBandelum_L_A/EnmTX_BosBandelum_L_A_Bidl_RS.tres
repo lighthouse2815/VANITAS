@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8011_Ken2_BosBandelum_L_A/Textures/EnmTX_Ken2_BosBandelum_L_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 290.0, 292.0)
+margin = Rect2(0.0, 0.0, 2.000008178999451, 2.310209492861759e-05)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(290.0, 0.0, 290.0, 290.0)
+margin = Rect2(2.000008178999451, 2.0000231020949286, 2.000008178999451, 2.0000231020949286)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(580.0, 0.0, 290.0, 290.0)
+margin = Rect2(2.000008178999451, 2.0000231020949286, 2.000008178999451, 2.0000231020949286)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(870.0, 0.0, 290.0, 290.0)
+margin = Rect2(0.0, 2.0000231020949286, 2.000008178999451, 2.0000231020949286)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(1160.0, 0.0, 290.0, 292.0)
+margin = Rect2(0.0, 0.0, 2.000008178999451, 2.310209492861759e-05)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")}]}]

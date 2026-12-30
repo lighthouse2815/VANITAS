@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Character/Resource/_V200/NPC/PlyGil_J0/ChrTX_PlyGil_J0_Nrnb_LS.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.045454545700845644
+offset = Vector2(1.5000003593618203, 16.999999821186066)

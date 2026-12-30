@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8510_Kar2_BosTitan_L_A/Textures/EnmTX_Kar2_BosTitan_L_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(466.0, 396.0, 466.0, 398.0)
+margin = Rect2(0.0, 9.999982855970302, 2.0, 10.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(958.0, 0.0, 466.0, 396.0)
+margin = Rect2(0.0, 11.999990169351804, 2.0, 12.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(1424.0, 0.0, 466.0, 396.0)
+margin = Rect2(0.0, 11.999990169351804, 2.0, 12.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(490.0, 0.0, 468.0, 394.0)
+margin = Rect2(0.0, 13.999997482733306, 0.0, 14.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(932.0, 396.0, 468.0, 398.0)
+margin = Rect2(0.0, 9.999982855970302, 0.0, 10.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(1400.0, 396.0, 468.0, 408.0)
+margin = Rect2(0.0, 0.0, 0.0, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 25.0, "frames": [{"duration": 12.0, "texture": SubResource("f0")},
+{"duration": 12.0, "texture": SubResource("f1")},
+{"duration": 12.0, "texture": SubResource("f2")},
+{"duration": 12.0, "texture": SubResource("f3")},
+{"duration": 12.0, "texture": SubResource("f4")},
+{"duration": 12.0, "texture": SubResource("f5")}]}]

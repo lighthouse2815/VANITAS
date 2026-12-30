@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8295_TouE_BosMarietta_M_A/Textures/EnmTX_TouE_BosMarietta_M_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(264.0, 0.0, 92.0, 116.0)
+margin = Rect2(2.000000599514351, 0.0, 2.000001798543053, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(356.0, 0.0, 92.0, 116.0)
+margin = Rect2(0.0, 0.0, 2.000001798543053, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(174.0, 0.0, 90.0, 112.0)
+margin = Rect2(2.000000599514351, 4.000001199028702, 4.000001798543053, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(86.0, 0.0, 88.0, 112.0)
+margin = Rect2(6.000001798543053, 4.000001199028702, 6.000001798543053, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 86.0, 114.0)
+margin = Rect2(7.999999041123829, 2.000000599514351, 8.000001798543053, 2.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")}]}]

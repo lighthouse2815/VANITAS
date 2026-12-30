@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8691_ShoE_RocEvt_M_B/Textures/EnmTX_ShoE_RocEvt_M_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(90.0, 234.0, 88.0, 128.0)
+margin = Rect2(0.0, 0.0, 154.00000024058602, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 108.0, 100.0, 118.0)
+margin = Rect2(43.99999976158142, 9.999996283704604, 142.00000024058602, 10.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(178.0, 234.0, 216.0, 128.0)
+margin = Rect2(26.00000024058602, 0.0, 26.00000024058602, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 164.0, 106.0)
+margin = Rect2(26.00000024058602, 21.99999988079071, 78.00000024058602, 22.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(164.0, 0.0, 164.0, 106.0)
+margin = Rect2(26.00000024058602, 21.99999988079071, 78.00000024058602, 22.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(328.0, 0.0, 158.0, 108.0)
+margin = Rect2(34.00000012094324, 19.99999928127636, 84.00000024058602, 20.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(100.0, 108.0, 92.0, 124.0)
+margin = Rect2(6.000000120076265, 4.000001199028702, 150.00000024058602, 4.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 50.0, "frames": [{"duration": 5.0, "texture": SubResource("f0")},
+{"duration": 5.0, "texture": SubResource("f1")},
+{"duration": 5.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 15.0, "texture": SubResource("f4")},
+{"duration": 10.0, "texture": SubResource("f5")},
+{"duration": 5.0, "texture": SubResource("f6")}]}]

@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5002_KarBirdDark_Oth/Textures/ChrEvcTX_KarBirdDark_Oth.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(898.0, 414.0, 484.0, 276.0)
+margin = Rect2(0.0, 0.0, 4.000007313381502, 5.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(416.0, 414.0, 482.0, 274.0)
+margin = Rect2(2.000007313381502, 0.0, 6.000007313381502, 7.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(1382.0, 414.0, 486.0, 276.0)
+margin = Rect2(2.000007313381502, 0.0, 2.000007313381502, 5.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 726.0, 488.0, 276.0)
+margin = Rect2(0.0, 1.9999804579128977, 7.313381502171978e-06, 5.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(976.0, 726.0, 488.0, 278.0)
+margin = Rect2(0.0, 3.9999877712944, 7.313381502171978e-06, 3.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(1464.0, 726.0, 488.0, 278.0)
+margin = Rect2(0.0, 1.9999804579128977, 7.313381502171978e-06, 3.9999877712944)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 100.0, "frames": [{"duration": 37.0, "texture": SubResource("f0")},
+{"duration": 37.0, "texture": SubResource("f1")},
+{"duration": 37.0, "texture": SubResource("f2")},
+{"duration": 37.0, "texture": SubResource("f3")},
+{"duration": 37.0, "texture": SubResource("f4")},
+{"duration": 37.0, "texture": SubResource("f5")}]}]

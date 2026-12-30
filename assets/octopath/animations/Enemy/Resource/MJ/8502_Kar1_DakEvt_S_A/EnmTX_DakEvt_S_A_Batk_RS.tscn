@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Enemy/Resource/MJ/8502_Kar1_DakEvt_S_A/EnmTX_DakEvt_S_A_Batk_RS.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.01930501905622605
+offset = Vector2(0.9999971888773871, 35.00000120255754)

@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/5101_LzdSea_S_B/Textures/EnmTX_LzdSea_S_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(128.0, 198.0, 128.0, 100.0)
+margin = Rect2(0.0, 0.0, 4.000000599514351, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(242.0, 94.0, 128.0, 98.0)
+margin = Rect2(2.000000599514351, 2.000000599514351, 4.000000599514351, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(256.0, 198.0, 130.0, 100.0)
+margin = Rect2(2.000000599514351, 0.0, 2.000000599514351, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(370.0, 94.0, 128.0, 98.0)
+margin = Rect2(2.000000599514351, 2.000000599514351, 4.000000599514351, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(116.0, 94.0, 126.0, 98.0)
+margin = Rect2(2.000000599514351, 2.000000599514351, 6.000000599514351, 2.000000599514351)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 4.0, "texture": SubResource("f0")},
+{"duration": 4.0, "texture": SubResource("f1")},
+{"duration": 4.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 4.0, "texture": SubResource("f4")}]}]

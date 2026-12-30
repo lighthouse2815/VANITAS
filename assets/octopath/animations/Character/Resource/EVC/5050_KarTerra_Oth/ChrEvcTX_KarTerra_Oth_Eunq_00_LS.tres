@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5050_KarTerra_Oth/Textures/EnmTX_KarTerra_Oth.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 1276.0, 614.0, 394.0)
+margin = Rect2(0.0, 45.99998021949432, 0.0, 46.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(1236.0, 1276.0, 614.0, 420.0)
+margin = Rect2(0.0, 19.99999256740921, 0.0, 20.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 1696.0, 614.0, 440.0)
+margin = Rect2(0.0, 0.0, 0.0, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 12.0, "frames": [{"duration": 9.0, "texture": SubResource("f0")},
+{"duration": 9.0, "texture": SubResource("f1")},
+{"duration": 9.0, "texture": SubResource("f2")}]}]

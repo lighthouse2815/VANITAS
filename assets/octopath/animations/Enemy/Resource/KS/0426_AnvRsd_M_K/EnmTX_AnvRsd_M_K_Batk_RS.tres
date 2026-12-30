@@ -1,0 +1,107 @@
+[gd_resource type="SpriteFrames" load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0426_AnvRsd_M_K/Textures/EnmTX_AnvRsd_M_K.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 224.0, 148.0)
+margin = Rect2(35.99999736352402, 95.99998849348594, 235.99999569112606, 147.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(224.0, 0.0, 224.0, 192.0)
+margin = Rect2(12.000003597086106, 1.9999804579128977, 235.99999569112606, 103.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(448.0, 0.0, 230.0, 176.0)
+margin = Rect2(0.0, 31.999982736761012, 229.99999569112606, 119.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(678.0, 0.0, 180.0, 146.0)
+margin = Rect2(48.00000096061012, 45.99998021949432, 279.99999569112606, 149.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 192.0, 192.0, 126.0)
+margin = Rect2(19.99999256740921, 45.99998021949432, 267.99999569112606, 169.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(192.0, 192.0, 212.0, 178.0)
+margin = Rect2(9.999996283704604, 0.0, 247.99999569112606, 117.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(404.0, 192.0, 228.0, 154.0)
+margin = Rect2(115.99999784556303, 87.99998609542854, 231.99999569112606, 141.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(632.0, 192.0, 228.0, 152.0)
+margin = Rect2(231.99999569112606, 143.99998945409607, 231.99999569112606, 143.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 370.0, 174.0, 138.0)
+margin = Rect2(269.9999936541644, 101.99998357816185, 285.99999569112606, 157.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f9"]
+atlas = ExtResource("t0")
+region = Rect2(174.0, 370.0, 228.0, 126.0)
+margin = Rect2(199.99999616969717, 113.99998717524795, 231.99999569112606, 169.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f10"]
+atlas = ExtResource("t0")
+region = Rect2(402.0, 370.0, 256.0, 128.0)
+margin = Rect2(125.99999748620121, 99.99998969251465, 203.99999569112606, 167.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f11"]
+atlas = ExtResource("t0")
+region = Rect2(658.0, 370.0, 196.0, 138.0)
+margin = Rect2(151.99999688755383, 115.99999448862945, 263.99999569112606, 157.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f12"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 508.0, 230.0, 108.0)
+margin = Rect2(99.9999964063818, 123.99998345895256, 229.99999569112606, 187.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f13"]
+atlas = ExtResource("t0")
+region = Rect2(230.0, 508.0, 246.0, 138.0)
+margin = Rect2(45.99999364722862, 113.99998717524795, 213.99999569112606, 157.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f14"]
+atlas = ExtResource("t0")
+region = Rect2(476.0, 508.0, 200.0, 138.0)
+margin = Rect2(90.00000012267719, 137.99999436942016, 259.99999569112606, 157.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f15"]
+atlas = ExtResource("t0")
+region = Rect2(676.0, 508.0, 212.0, 124.0)
+margin = Rect2(57.99999724431473, 141.99998214071456, 247.99999569112606, 171.99998945409607)
+
+[sub_resource type="AtlasTexture" id="f16"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 646.0, 226.0, 150.0)
+margin = Rect2(34.00000347787682, 119.99998225992385, 233.99999569112606, 145.99998945409607)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 100.0, "frames": [{"duration": 15.0, "texture": SubResource("f0")},
+{"duration": 15.0, "texture": SubResource("f1")},
+{"duration": 8.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 5.0, "texture": SubResource("f4")},
+{"duration": 5.0, "texture": SubResource("f5")},
+{"duration": 8.0, "texture": SubResource("f6")},
+{"duration": 8.0, "texture": SubResource("f7")},
+{"duration": 8.0, "texture": SubResource("f8")},
+{"duration": 8.0, "texture": SubResource("f9")},
+{"duration": 8.0, "texture": SubResource("f10")},
+{"duration": 8.0, "texture": SubResource("f11")},
+{"duration": 8.0, "texture": SubResource("f12")},
+{"duration": 8.0, "texture": SubResource("f13")},
+{"duration": 10.0, "texture": SubResource("f14")},
+{"duration": 12.0, "texture": SubResource("f15")},
+{"duration": 12.0, "texture": SubResource("f16")}]}]

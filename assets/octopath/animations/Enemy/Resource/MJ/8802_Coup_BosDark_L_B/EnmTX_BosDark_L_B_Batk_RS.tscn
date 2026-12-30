@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Enemy/Resource/MJ/8802_Coup_BosDark_L_B/EnmTX_BosDark_L_B_Batk_RS.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.022727272850422822
+offset = Vector2(2.000002569935532, 228.99999407833275)

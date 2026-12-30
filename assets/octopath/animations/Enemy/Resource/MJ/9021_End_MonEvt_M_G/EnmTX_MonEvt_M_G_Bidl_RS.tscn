@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Enemy/Resource/MJ/9021_End_MonEvt_M_G/EnmTX_MonEvt_M_G_Bidl_RS.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.022727272850422822
+offset = Vector2(5.9999991585991665, 58.99999934434891)

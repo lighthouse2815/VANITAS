@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/PC/1600_ShoJ000_Mle/Textures/ChrPlyTX_ShoJ000_Mle_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(304.0, 0.0, 44.0, 84.0)
+margin = Rect2(21.99999988079071, 0.0, 23.999998801838274, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(348.0, 0.0, 44.0, 84.0)
+margin = Rect2(23.999998801838274, 0.0, 23.999998801838274, 0.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(376.0, 84.0, 50.0, 84.0)
+margin = Rect2(15.999999760714445, 0.0, 17.999998801838274, 0.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 252.0, 58.0, 84.0)
+margin = Rect2(7.999999041123829, 0.0, 9.999998801838274, 0.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(58.0, 252.0, 66.0, 84.0)
+margin = Rect2(0.0, 0.0, 1.9999988018382737, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 6.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 2.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 20.0, "texture": SubResource("f4")}]}]

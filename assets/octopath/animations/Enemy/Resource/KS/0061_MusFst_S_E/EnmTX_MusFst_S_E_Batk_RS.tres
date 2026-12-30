@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0061_MusFst_S_E/Textures/EnmTX_MusFst_S_E.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 104.0, 96.0)
+margin = Rect2(36.00000407739117, 53.999996045286025, 78.00000275915318, 54.00000036109577)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(118.0, 216.0, 108.0, 114.0)
+margin = Rect2(40.000001919486294, 19.99999256740921, 74.00000275915318, 36.00000036109577)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(326.0, 0.0, 102.0, 110.0)
+margin = Rect2(40.000001919486294, 4.000001199028702, 80.00000275915318, 40.00000036109577)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(116.0, 330.0, 106.0, 124.0)
+margin = Rect2(0.0, 0.0, 76.00000275915318, 26.000000361095772)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(350.0, 330.0, 110.0, 124.0)
+margin = Rect2(2.000000599514351, 16.00000479611481, 72.00000275915318, 26.000000361095772)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(104.0, 0.0, 116.0, 88.0)
+margin = Rect2(8.000002398057404, 61.99999844334343, 66.00000275915318, 62.00000036109577)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 110.0, 116.0, 98.0)
+margin = Rect2(6.000001798543053, 51.999995445771674, 66.00000275915318, 52.00000036109577)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(220.0, 0.0, 106.0, 104.0)
+margin = Rect2(46.00000371802935, 30.000002278848115, 76.00000275915318, 46.00000036109577)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(222.0, 330.0, 128.0, 104.0)
+margin = Rect2(54.000002759153176, 46.00000036109577, 54.000002759153176, 46.00000036109577)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 2.0, "texture": SubResource("f3")},
+{"duration": 2.0, "texture": SubResource("f4")},
+{"duration": 2.0, "texture": SubResource("f5")},
+{"duration": 4.0, "texture": SubResource("f6")},
+{"duration": 2.0, "texture": SubResource("f7")},
+{"duration": 2.0, "texture": SubResource("f8")}]}]

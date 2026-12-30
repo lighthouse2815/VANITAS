@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/_V200/NPC/PlyRud_J0/Textures/ChrTX_PlyRud_J0_cl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(362.0, 240.0, 22.0, 34.0)
+margin = Rect2(1.9999997602809572, 1.0000002997571755, 3.9999997004595684, 1.0000002997571755)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(24.0, 276.0, 20.0, 34.0)
+margin = Rect2(0.0, 1.0000002997571755, 5.999999700459568, 1.0000002997571755)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(46.0, 276.0, 22.0, 34.0)
+margin = Rect2(1.9999997602809572, 0.0, 3.9999997004595684, 1.0000002997571755)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(70.0, 276.0, 20.0, 34.0)
+margin = Rect2(5.999999700459568, 1.0000002997571755, 5.999999700459568, 1.0000002997571755)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")}]}]

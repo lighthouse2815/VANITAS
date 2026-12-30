@@ -1,0 +1,65 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0102_LzdDst_S_C/Textures/EnmTX_LzdDst_S_C.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(298.0, 110.0, 110.0, 108.0)
+margin = Rect2(21.99999988079071, 11.999996883218955, 77.99999892278151, 12.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(234.0, 230.0, 124.0, 108.0)
+margin = Rect2(2.000000599514351, 11.999996883218955, 63.999998922781515, 12.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(112.0, 230.0, 122.0, 106.0)
+margin = Rect2(0.0, 13.999997482733306, 65.99999892278151, 14.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(90.0, 110.0, 104.0, 120.0)
+margin = Rect2(51.99999880270525, 0.0, 83.99999892278151, 0.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(252.0, 338.0, 130.0, 74.0)
+margin = Rect2(57.999998922781515, 45.99999364722862, 57.999998922781515, 46.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(358.0, 230.0, 126.0, 84.0)
+margin = Rect2(57.999998922781515, 35.99999736352402, 61.999998922781515, 36.0)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 338.0, 126.0, 84.0)
+margin = Rect2(57.999998922781515, 35.99999736352402, 61.999998922781515, 36.0)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(126.0, 338.0, 126.0, 84.0)
+margin = Rect2(57.999998922781515, 35.99999736352402, 61.999998922781515, 36.0)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 230.0, 112.0, 78.0)
+margin = Rect2(57.999998922781515, 41.99999244819992, 75.99999892278151, 42.0)
+
+[sub_resource type="AtlasTexture" id="f9"]
+atlas = ExtResource("t0")
+region = Rect2(194.0, 110.0, 104.0, 92.0)
+margin = Rect2(56.00000000173395, 27.999994965466612, 83.99999892278151, 28.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 6.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 2.0, "texture": SubResource("f5")},
+{"duration": 2.0, "texture": SubResource("f6")},
+{"duration": 2.0, "texture": SubResource("f7")},
+{"duration": 1.0, "texture": SubResource("f8")},
+{"duration": 2.0, "texture": SubResource("f9")}]}]

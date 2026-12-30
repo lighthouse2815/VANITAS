@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Character/Resource/NPC/2905_NonBKuNbl001_Fml/ChrNpcTX_NonBKuNbl001_Fml_Nwlk_BK.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.022727272850422822
+offset = Vector2(1.9999996397712039, 37.99999682534826)

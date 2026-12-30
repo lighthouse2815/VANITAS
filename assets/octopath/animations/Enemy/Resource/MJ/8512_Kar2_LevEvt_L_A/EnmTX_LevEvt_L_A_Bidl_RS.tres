@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8512_Kar2_LevEvt_L_A/Textures/EnmTX_Kar2_LevEvt_L_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(1170.0, 0.0, 378.0, 308.0)
+margin = Rect2(1.9999938856472, 4.000014626763004, 6.0, 4.000014626763004)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(1146.0, 308.0, 384.0, 312.0)
+margin = Rect2(0.0, 0.0, 0.0, 1.4626763004343957e-05)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(762.0, 308.0, 384.0, 310.0)
+margin = Rect2(0.0, 2.000007313381502, 0.0, 2.0000146267630043)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 308.0, 382.0, 306.0)
+margin = Rect2(1.9999938856472, 5.999995084675902, 2.0, 6.000014626763004)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(792.0, 0.0, 378.0, 304.0)
+margin = Rect2(4.000001199028702, 8.000002398057404, 6.0, 8.000014626763004)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(1548.0, 0.0, 378.0, 308.0)
+margin = Rect2(1.9999938856472, 4.000014626763004, 6.0, 4.000014626763004)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 140.0, "frames": [{"duration": 43.0, "texture": SubResource("f0")},
+{"duration": 43.0, "texture": SubResource("f1")},
+{"duration": 43.0, "texture": SubResource("f2")},
+{"duration": 43.0, "texture": SubResource("f3")},
+{"duration": 43.0, "texture": SubResource("f4")},
+{"duration": 43.0, "texture": SubResource("f5")}]}]

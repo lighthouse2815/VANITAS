@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8490_SinE_BosCaldina_L_A/Textures/EnmTX_SinE_BosCaldina_L_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 406.0, 288.0)
+margin = Rect2(0.0, 0.0, 7.999993590170561, 1.916390101541765e-05)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(1280.0, 1094.0, 410.0, 286.0)
+margin = Rect2(0.0, 2.0000191639010154, 3.999993590170561, 2.0000191639010154)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 1382.0, 412.0, 286.0)
+margin = Rect2(0.0, 2.0000191639010154, 1.9999935901705612, 2.0000191639010154)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(412.0, 1382.0, 412.0, 284.0)
+margin = Rect2(1.9999935901705612, 4.000012754071577, 1.9999935901705612, 4.000019163901015)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(824.0, 1382.0, 410.0, 284.0)
+margin = Rect2(1.9999935901705612, 4.000012754071577, 3.999993590170561, 4.000019163901015)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(1234.0, 1382.0, 408.0, 286.0)
+margin = Rect2(1.9999935901705612, 2.0000191639010154, 5.999993590170561, 2.0000191639010154)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(1642.0, 1382.0, 400.0, 286.0)
+margin = Rect2(1.9999935901705612, 2.0000191639010154, 13.999993590170561, 2.0000191639010154)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 1668.0, 404.0, 288.0)
+margin = Rect2(0.0, 0.0, 9.999993590170561, 1.916390101541765e-05)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(404.0, 1668.0, 406.0, 288.0)
+margin = Rect2(0.0, 0.0, 7.999993590170561, 1.916390101541765e-05)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")},
+{"duration": 3.0, "texture": SubResource("f5")},
+{"duration": 3.0, "texture": SubResource("f6")},
+{"duration": 3.0, "texture": SubResource("f7")},
+{"duration": 3.0, "texture": SubResource("f8")}]}]

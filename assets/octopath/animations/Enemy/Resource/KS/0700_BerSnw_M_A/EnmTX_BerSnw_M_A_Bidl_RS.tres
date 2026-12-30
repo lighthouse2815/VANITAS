@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0700_BerSnw_M_A/Textures/EnmTX_BerSnw_M_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(350.0, 310.0, 176.0, 196.0)
+margin = Rect2(0.0, 1.9999938856472, 0.0, 2.000002398057404)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 310.0, 176.0, 192.0)
+margin = Rect2(0.0, 5.999995084675902, 0.0, 6.000002398057404)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(754.0, 120.0, 174.0, 190.0)
+margin = Rect2(0.0, 8.000002398057404, 2.0, 8.000002398057404)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(176.0, 310.0, 174.0, 192.0)
+margin = Rect2(0.0, 5.999995084675902, 2.0, 6.000002398057404)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(526.0, 310.0, 174.0, 196.0)
+margin = Rect2(0.0, 1.9999938856472, 2.0, 2.000002398057404)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(700.0, 310.0, 176.0, 198.0)
+margin = Rect2(0.0, 0.0, 0.0, 2.3980574042070657e-06)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 2.0, "texture": SubResource("f2")},
+{"duration": 2.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")},
+{"duration": 4.0, "texture": SubResource("f5")}]}]

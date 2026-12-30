@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/1080_SpyClf_M_A/Textures/EnmTX_SpyClf_M_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(330.0, 366.0, 164.0, 110.0)
+margin = Rect2(0.0, 23.00000353748146, 94.00000048030506, 23.000004855719453)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(230.0, 476.0, 168.0, 133.0)
+margin = Rect2(0.0, 0.0, 90.00000048030506, 4.855719453189522e-06)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 476.0, 230.0, 128.0)
+margin = Rect2(24.00000048030506, 5.000004855719453, 28.00000048030506, 5.000004855719453)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(213.0, 86.0, 234.0, 88.0)
+margin = Rect2(24.00000048030506, 45.00000341827217, 24.00000048030506, 45.00000485571945)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 230.0, 86.0)
+margin = Rect2(24.00000048030506, 47.00000401778652, 28.00000048030506, 47.00000485571945)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(230.0, 0.0, 224.0, 86.0)
+margin = Rect2(21.99999988079071, 47.00000401778652, 34.00000048030506, 47.00000485571945)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 86.0, 213.0, 86.0)
+margin = Rect2(15.999998082247657, 47.00000401778652, 45.00000048030506, 47.00000485571945)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 174.0, 207.0, 90.0)
+margin = Rect2(4.000001199028702, 43.00000281875782, 51.00000048030506, 43.00000485571945)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(328.0, 268.0, 164.0, 98.0)
+margin = Rect2(2.000000599514351, 35.00000042070042, 94.00000048030506, 35.00000485571945)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 5.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")},
+{"duration": 1.0, "texture": SubResource("f6")},
+{"duration": 1.0, "texture": SubResource("f7")},
+{"duration": 1.0, "texture": SubResource("f8")}]}]

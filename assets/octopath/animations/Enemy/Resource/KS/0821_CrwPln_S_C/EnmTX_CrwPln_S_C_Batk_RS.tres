@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0821_CrwPln_S_C/Textures/EnmTX_CrwPln_S_C.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 72.0, 102.0)
+margin = Rect2(4.000001199028702, 21.99999988079071, 139.9999986852299, 39.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(72.0, 0.0, 80.0, 68.0)
+margin = Rect2(47.999999282143335, 17.99999868176201, 131.9999986852299, 73.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(152.0, 0.0, 80.0, 52.0)
+margin = Rect2(61.99999844334343, 45.99999364722862, 131.9999986852299, 89.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(232.0, 0.0, 78.0, 98.0)
+margin = Rect2(79.99999712510544, 21.99999988079071, 133.9999986852299, 43.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(310.0, 0.0, 78.0, 102.0)
+margin = Rect2(83.99999832413414, 5.999995084675902, 133.9999986852299, 39.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(388.0, 0.0, 78.0, 100.0)
+margin = Rect2(85.99999892364849, 0.0, 133.9999986852299, 41.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 102.0, 82.0, 92.0)
+margin = Rect2(117.9999950881438, 0.0, 129.9999986852299, 49.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(82.0, 102.0, 82.0, 74.0)
+margin = Rect2(129.9999986852299, 51.99998873190452, 129.9999986852299, 67.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(164.0, 102.0, 82.0, 88.0)
+margin = Rect2(121.99999628717251, 4.000001199028702, 129.9999986852299, 53.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f9"]
+atlas = ExtResource("t0")
+region = Rect2(82.0, 102.0, 82.0, 74.0)
+margin = Rect2(129.9999986852299, 51.99998873190452, 129.9999986852299, 67.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f10"]
+atlas = ExtResource("t0")
+region = Rect2(164.0, 102.0, 82.0, 88.0)
+margin = Rect2(121.99999628717251, 4.000001199028702, 129.9999986852299, 53.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f11"]
+atlas = ExtResource("t0")
+region = Rect2(246.0, 102.0, 74.0, 92.0)
+margin = Rect2(73.99999868349596, 19.99999256740921, 137.9999986852299, 49.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f12"]
+atlas = ExtResource("t0")
+region = Rect2(320.0, 102.0, 72.0, 76.0)
+margin = Rect2(49.99999904242429, 65.99999292850498, 139.9999986852299, 65.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f13"]
+atlas = ExtResource("t0")
+region = Rect2(392.0, 102.0, 72.0, 60.0)
+margin = Rect2(25.999999401352625, 59.99999112996193, 139.9999986852299, 81.99999292850498)
+
+[sub_resource type="AtlasTexture" id="f14"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 194.0, 82.0, 94.0)
+margin = Rect2(0.0, 27.999994965466612, 129.9999986852299, 47.99999292850498)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")},
+{"duration": 1.0, "texture": SubResource("f6")},
+{"duration": 1.0, "texture": SubResource("f7")},
+{"duration": 1.0, "texture": SubResource("f8")},
+{"duration": 1.0, "texture": SubResource("f9")},
+{"duration": 2.0, "texture": SubResource("f10")},
+{"duration": 1.0, "texture": SubResource("f11")},
+{"duration": 1.0, "texture": SubResource("f12")},
+{"duration": 1.0, "texture": SubResource("f13")},
+{"duration": 1.0, "texture": SubResource("f14")}]}]

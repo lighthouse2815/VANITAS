@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5435_OdoBodyGuard_Mlb/Textures/ChrEvcTX_OdoBodyGuard_Mlb_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 78.0, 56.0, 78.0)
+margin = Rect2(0.0, 2.000000599514351, 10.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(56.0, 78.0, 60.0, 78.0)
+margin = Rect2(2.000000599514351, 3.999994485161551, 6.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(288.0, 78.0, 62.0, 80.0)
+margin = Rect2(4.000001199028702, 0.0, 4.000001199028702, 1.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(116.0, 78.0, 62.0, 78.0)
+margin = Rect2(4.000001199028702, 2.000000599514351, 4.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(178.0, 78.0, 60.0, 78.0)
+margin = Rect2(2.000000599514351, 3.999994485161551, 6.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(350.0, 78.0, 48.0, 80.0)
+margin = Rect2(4.000001199028702, 0.0, 18.000001199028702, 1.999994485161551)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

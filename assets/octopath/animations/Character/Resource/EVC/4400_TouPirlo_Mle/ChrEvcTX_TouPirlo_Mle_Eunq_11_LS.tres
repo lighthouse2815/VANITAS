@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4400_TouPirlo_Mle/Textures/ChrEvcTX_TouPirlo_Mle_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(258.0, 284.0, 46.0, 80.0)
+margin = Rect2(41.99999748360028, 0.0, 41.99999748360028, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(304.0, 284.0, 66.0, 80.0)
+margin = Rect2(7.999999041123829, 0.0, 21.999997483600282, 0.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(370.0, 284.0, 74.0, 80.0)
+margin = Rect2(0.0, 0.0, 13.999997483600282, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 10.0, "texture": SubResource("f2")}]}]

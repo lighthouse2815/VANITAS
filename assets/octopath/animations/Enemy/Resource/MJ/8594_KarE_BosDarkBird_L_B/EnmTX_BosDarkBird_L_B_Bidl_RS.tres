@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8594_KarE_BosDarkBird_L_B/Textures/EnmTX_KarE_BosDarkBird_L_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(494.0, 1632.0, 506.0, 276.0)
+margin = Rect2(0.0, 0.0, 0.0, 5.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(1000.0, 1632.0, 504.0, 274.0)
+margin = Rect2(0.0, 0.0, 2.0, 7.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(1504.0, 1632.0, 504.0, 278.0)
+margin = Rect2(0.0, 0.0, 2.0, 3.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 1938.0, 504.0, 276.0)
+margin = Rect2(0.0, 2.000007313381502, 2.0, 5.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(504.0, 1938.0, 504.0, 278.0)
+margin = Rect2(0.0, 3.9999877712944, 2.0, 3.9999877712944)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(1008.0, 1938.0, 504.0, 278.0)
+margin = Rect2(0.0, 2.000007313381502, 2.0, 3.9999877712944)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 140.0, "frames": [{"duration": 37.0, "texture": SubResource("f0")},
+{"duration": 37.0, "texture": SubResource("f1")},
+{"duration": 37.0, "texture": SubResource("f2")},
+{"duration": 37.0, "texture": SubResource("f3")},
+{"duration": 37.0, "texture": SubResource("f4")},
+{"duration": 37.0, "texture": SubResource("f5")}]}]

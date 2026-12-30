@@ -1,0 +1,17 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/UI/0010_JobSelect/Textures/0010_JobSelect.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(656.0, 1072.0, 44.0, 92.0)
+margin = Rect2(0.0, 0.0, 0.0, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(788.0, 1072.0, 44.0, 92.0)
+margin = Rect2(0.0, 0.0, 0.0, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 47.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")}]}]

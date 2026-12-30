@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5061_KarDarkMonster002_Oth/Textures/ChrEvcTX_KarDarkMonster002_Oth.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(328.0, 140.0, 168.0, 142.0)
+margin = Rect2(0.0, 0.0, 1.9999998807907104, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 148.0, 138.0)
+margin = Rect2(21.99999988079071, 4.000001199028702, 21.99999988079071, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(148.0, 0.0, 142.0, 138.0)
+margin = Rect2(17.99999868176201, 4.000001199028702, 27.99999988079071, 4.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 5.0, "texture": SubResource("f0")},
+{"duration": 5.0, "texture": SubResource("f1")},
+{"duration": 5.0, "texture": SubResource("f2")}]}]

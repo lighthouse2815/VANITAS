@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0124_LzdOtr_M_C/Textures/EnmTX_LzdOtr_M_C.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 178.0, 144.0)
+margin = Rect2(4.000001199028702, 81.99999101075264, 184.00000156012447, 82.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(178.0, 0.0, 192.0, 152.0)
+margin = Rect2(0.0, 73.99998861269523, 170.00000156012447, 74.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(370.0, 0.0, 186.0, 184.0)
+margin = Rect2(41.99999916206707, 41.99999244819992, 176.00000156012447, 42.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(556.0, 0.0, 312.0, 226.0)
+margin = Rect2(50.000001560124474, 0.0, 50.000001560124474, 0.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 226.0, 216.0, 118.0)
+margin = Rect2(145.99999676747757, 107.99999209057205, 146.00000156012447, 108.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(216.0, 226.0, 218.0, 116.0)
+margin = Rect2(143.9999995248968, 109.9999926900864, 144.00000156012447, 110.0)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(434.0, 226.0, 218.0, 116.0)
+margin = Rect2(143.9999995248968, 109.9999926900864, 144.00000156012447, 110.0)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(652.0, 226.0, 158.0, 138.0)
+margin = Rect2(87.99999952316284, 87.99999952316284, 204.00000156012447, 88.0)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(810.0, 226.0, 160.0, 138.0)
+margin = Rect2(33.999996764009666, 87.99999952316284, 202.00000156012447, 88.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 500.0, "frames": [{"duration": 35.0, "texture": SubResource("f0")},
+{"duration": 50.0, "texture": SubResource("f1")},
+{"duration": 50.0, "texture": SubResource("f2")},
+{"duration": 25.0, "texture": SubResource("f3")},
+{"duration": 25.0, "texture": SubResource("f4")},
+{"duration": 25.0, "texture": SubResource("f5")},
+{"duration": 175.0, "texture": SubResource("f6")},
+{"duration": 75.0, "texture": SubResource("f7")},
+{"duration": 50.0, "texture": SubResource("f8")}]}]

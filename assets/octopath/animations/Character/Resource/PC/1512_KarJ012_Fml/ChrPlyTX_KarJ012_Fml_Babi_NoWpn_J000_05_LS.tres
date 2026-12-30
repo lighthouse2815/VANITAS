@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/PC/1512_KarJ012_Fml/Textures/ChrPlyTX_KarJ012_Fml_trimBtl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(694.0, 306.0, 48.0, 82.0)
+margin = Rect2(49.999999881657686, 10.000002997571755, 49.999999881657686, 10.000003597086106)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(564.0, 1102.0, 58.0, 92.0)
+margin = Rect2(28.000000000866976, 0.0, 39.999999881657686, 3.5970861063105986e-06)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(851.0, 68.0, 70.0, 78.0)
+margin = Rect2(0.0, 13.999997482733306, 27.999999881657686, 14.000003597086106)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(608.0, 226.0, 64.0, 80.0)
+margin = Rect2(0.0, 12.000003597086106, 33.999999881657686, 12.000003597086106)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(742.0, 306.0, 54.0, 82.0)
+margin = Rect2(14.000000839666882, 10.000002997571755, 43.999999881657686, 10.000003597086106)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 2.0, "texture": SubResource("f2")},
+{"duration": 50.0, "texture": SubResource("f3")},
+{"duration": 2.0, "texture": SubResource("f4")}]}]

@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8803_Coup_DakEvt_S_B/Textures/EnmTX_Coup_DakEvt_S_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(60.0, 170.0, 62.0, 88.0)
+margin = Rect2(2.000000033404376, 0.0, 2.000000033404376, 4.018835170427337e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(188.0, 84.0, 62.0, 86.0)
+margin = Rect2(2.000000033404376, 2.000002009417585, 2.000000033404376, 2.0000040188351704)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(184.0, 0.0, 64.0, 84.0)
+margin = Rect2(0.0, 4.00000401883517, 3.3404376154066995e-08, 4.00000401883517)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 170.0, 60.0, 86.0)
+margin = Rect2(2.000000033404376, 2.000002009417585, 4.000000033404376, 2.0000040188351704)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 7.0, "texture": SubResource("f0")},
+{"duration": 7.0, "texture": SubResource("f1")},
+{"duration": 7.0, "texture": SubResource("f2")},
+{"duration": 7.0, "texture": SubResource("f3")}]}]

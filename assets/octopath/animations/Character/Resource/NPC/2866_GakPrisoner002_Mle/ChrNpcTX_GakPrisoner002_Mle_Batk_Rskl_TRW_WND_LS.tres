@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/NPC/2866_GakPrisoner002_Mle/Textures/ChrNpcTX_GakPrisoner002_Mle_trimBtl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 146.0, 44.0, 78.0)
+margin = Rect2(21.99999988079071, 2.000000599514351, 41.99999748360028, 4.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(40.0, 70.0, 48.0, 72.0)
+margin = Rect2(9.99999964063818, 9.999996283704604, 37.99999748360028, 10.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(88.0, 70.0, 56.0, 72.0)
+margin = Rect2(0.0, 9.999996283704604, 29.999997483600282, 10.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(126.0, 0.0, 52.0, 70.0)
+margin = Rect2(2.000000599514351, 11.999996883218955, 33.99999748360028, 12.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(178.0, 0.0, 40.0, 70.0)
+margin = Rect2(13.999997482733306, 11.999996883218955, 45.99999748360028, 12.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 70.0, 40.0, 70.0)
+margin = Rect2(13.999997482733306, 11.999996883218955, 45.99999748360028, 12.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(144.0, 70.0, 40.0, 72.0)
+margin = Rect2(13.999997482733306, 9.999996283704604, 45.99999748360028, 10.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(44.0, 146.0, 48.0, 80.0)
+margin = Rect2(25.999997722885837, 2.000000599514351, 37.99999748360028, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(92.0, 146.0, 44.0, 82.0)
+margin = Rect2(41.99999748360028, 0.0, 41.99999748360028, 5.995143510517664e-07)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 6.0, "texture": SubResource("f5")},
+{"duration": 1.0, "texture": SubResource("f6")},
+{"duration": 1.0, "texture": SubResource("f7")},
+{"duration": 1.0, "texture": SubResource("f8")}]}]

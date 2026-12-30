@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4040_KenSouthSoldierGeneral_Mle/Textures/ChrEvcTX_KenSouthSoldierGeneral_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(144.0, 0.0, 74.0, 124.0)
+margin = Rect2(50.000001560124474, 49.99999484625732, 74.00000036109577, 49.99999964237213)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(218.0, 0.0, 64.0, 164.0)
+margin = Rect2(62.00000012181022, 8.000002398057404, 84.00000036109577, 9.999999642372131)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(282.0, 0.0, 82.0, 172.0)
+margin = Rect2(50.000001560124474, 0.0, 66.00000036109577, 1.9999996423721313)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(364.0, 0.0, 102.0, 130.0)
+margin = Rect2(46.00000036109577, 41.99999244819992, 46.00000036109577, 43.99999964237213)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 172.0, 86.0, 110.0)
+margin = Rect2(48.00000096061012, 63.99999904285778, 62.00000036109577, 63.99999964237213)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(86.0, 172.0, 140.0, 108.0)
+margin = Rect2(0.0, 65.99999964237213, 8.000000361095772, 65.99999964237213)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(226.0, 172.0, 138.0, 112.0)
+margin = Rect2(2.000000599514351, 61.99999844334343, 10.000000361095772, 61.99999964237213)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")},
+{"duration": 10.0, "texture": SubResource("f6")}]}]

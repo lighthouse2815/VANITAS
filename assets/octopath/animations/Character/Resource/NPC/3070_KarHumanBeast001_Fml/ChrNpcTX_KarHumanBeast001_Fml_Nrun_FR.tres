@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/NPC/3070_KarHumanBeast001_Fml/Textures/ChrNpcTX_KarHumanBeast001_Fml_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(46.0, 74.0, 38.0, 74.0)
+margin = Rect2(9.99999964063818, 2.000000599514351, 17.999999400919137, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(84.0, 74.0, 44.0, 74.0)
+margin = Rect2(11.999999400919137, 4.000001199028702, 11.999999400919137, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(200.0, 149.0, 42.0, 76.0)
+margin = Rect2(9.99999964063818, 0.0, 13.999999400919137, 2.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(128.0, 74.0, 38.0, 74.0)
+margin = Rect2(7.999999041123829, 2.000000599514351, 17.999999400919137, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(166.0, 74.0, 44.0, 74.0)
+margin = Rect2(0.0, 4.000001199028702, 11.999999400919137, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(242.0, 149.0, 42.0, 76.0)
+margin = Rect2(3.9999995205619143, 0.0, 13.999999400919137, 2.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

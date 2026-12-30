@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4420_TouMother_Fml/Textures/ChrEvcTX_TouMother_Fml_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(258.0, 78.0, 80.0, 82.0)
+margin = Rect2(49.99999484625732, 18.00000539562916, 97.99999652559109, 18.00000599514351)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(228.0, 244.0, 92.0, 100.0)
+margin = Rect2(45.999997004162196, 0.0, 85.99999652559109, 5.995143510517664e-06)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(124.0, 244.0, 104.0, 94.0)
+margin = Rect2(49.99999484625732, 6.000001798543053, 73.99999652559109, 6.0000059951435105)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 78.0, 140.0, 80.0)
+margin = Rect2(0.0, 20.00000599514351, 37.99999652559109, 20.00000599514351)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(338.0, 78.0, 78.0, 82.0)
+margin = Rect2(77.99999652559109, 18.00000539562916, 99.99999652559109, 18.00000599514351)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(416.0, 78.0, 90.0, 82.0)
+margin = Rect2(79.99999544663865, 18.00000539562916, 87.99999652559109, 18.00000599514351)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 160.0, 100.0, 82.0)
+margin = Rect2(77.99999652559109, 18.00000539562916, 77.99999652559109, 18.00000599514351)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")},
+{"duration": 10.0, "texture": SubResource("f6")}]}]

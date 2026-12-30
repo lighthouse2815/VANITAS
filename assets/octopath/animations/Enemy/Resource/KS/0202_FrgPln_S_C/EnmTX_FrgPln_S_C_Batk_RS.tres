@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0202_FrgPln_S_C/Textures/EnmTX_FrgPln_S_C.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 142.0, 82.0)
+margin = Rect2(0.0, 4.000001199028702, 90.000003118515, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(142.0, 0.0, 150.0, 76.0)
+margin = Rect2(21.99999988079071, 9.999996283704604, 82.000003118515, 10.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(292.0, 0.0, 188.0, 86.0)
+margin = Rect2(44.000003118515, 0.0, 44.000003118515, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 86.0, 188.0, 84.0)
+margin = Rect2(44.000003118515, 2.000000599514351, 44.000003118515, 2.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(188.0, 86.0, 188.0, 84.0)
+margin = Rect2(44.000003118515, 2.000000599514351, 44.000003118515, 2.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 170.0, 150.0, 84.0)
+margin = Rect2(20.00000599514351, 2.000000599514351, 82.000003118515, 2.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 10.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

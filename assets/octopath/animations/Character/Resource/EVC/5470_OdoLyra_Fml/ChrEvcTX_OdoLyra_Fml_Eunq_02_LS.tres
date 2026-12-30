@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5470_OdoLyra_Fml/Textures/ChrEvcTX_OdoLyra_Fml_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(76.0, 0.0, 40.0, 80.0)
+margin = Rect2(46.00000036109577, 0.0, 46.00000179854305, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 252.0, 80.0, 38.0)
+margin = Rect2(6.000001798543053, 41.999995805133494, 6.000001798543053, 42.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(80.0, 252.0, 80.0, 32.0)
+margin = Rect2(4.000001199028702, 47.99999592520976, 6.000001798543053, 48.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(80.0, 252.0, 80.0, 32.0)
+margin = Rect2(2.000000599514351, 47.99999592520976, 6.000001798543053, 48.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(80.0, 252.0, 80.0, 32.0)
+margin = Rect2(0.0, 47.99999592520976, 6.000001798543053, 48.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 10.0, "texture": SubResource("f4")}]}]

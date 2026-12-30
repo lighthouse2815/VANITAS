@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4025_KenKuKing_Mle/Textures/ChrEvcTX_KenKuKing_Mle_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(64.0, 520.0, 64.0, 94.0)
+margin = Rect2(41.99999916206707, 6.000001798543053, 41.99999916206707, 6.0000059951435105)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(204.0, 520.0, 76.0, 100.0)
+margin = Rect2(29.99999892191454, 0.0, 29.99999916206707, 5.995143510517664e-06)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(370.0, 352.0, 86.0, 80.0)
+margin = Rect2(5.999995084675902, 20.00000599514351, 19.99999916206707, 20.00000599514351)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(290.0, 352.0, 80.0, 76.0)
+margin = Rect2(0.0, 24.00000048030506, 25.99999916206707, 24.00000599514351)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 10.0, "texture": SubResource("f3")}]}]

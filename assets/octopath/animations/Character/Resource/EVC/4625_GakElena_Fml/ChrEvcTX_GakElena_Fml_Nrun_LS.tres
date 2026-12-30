@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4625_GakElena_Fml/Textures/ChrEvcTX_GakElena_Fml_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(184.0, 148.0, 58.0, 68.0)
+margin = Rect2(0.0, 2.000000599514351, 2.0000001200762654, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(242.0, 148.0, 46.0, 68.0)
+margin = Rect2(4.000001199028702, 4.000001199028702, 14.000000120076265, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(288.0, 148.0, 48.0, 70.0)
+margin = Rect2(6.000000120076265, 0.0, 12.000000120076265, 2.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(336.0, 148.0, 54.0, 68.0)
+margin = Rect2(6.000000120076265, 2.000000599514351, 6.000000120076265, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(390.0, 148.0, 50.0, 68.0)
+margin = Rect2(4.000001199028702, 4.000001199028702, 10.000000120076265, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(440.0, 148.0, 48.0, 69.0)
+margin = Rect2(4.000001199028702, 0.0, 12.000000120076265, 3.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

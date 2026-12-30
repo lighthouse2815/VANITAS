@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/NPC/2865_GakPrisoner001_Mle/Textures/ChrNpcTX_GakPrisoner001_Mle_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(62.0, 396.0, 58.0, 84.0)
+margin = Rect2(33.99999844247645, 14.000004196600457, 37.99999844247645, 14.000004796114808)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 396.0, 62.0, 82.0)
+margin = Rect2(33.99999844247645, 16.00000479611481, 33.99999844247645, 16.00000479611481)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(194.0, 396.0, 56.0, 98.0)
+margin = Rect2(31.999997842962102, 0.0, 39.99999844247645, 4.796114808414131e-06)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(120.0, 396.0, 74.0, 92.0)
+margin = Rect2(0.0, 6.000001798543053, 21.999998442476453, 6.000004796114808)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(92.0, 26.0, 72.0, 72.0)
+margin = Rect2(1.9999972425807755, 26.000001079819413, 23.999998442476453, 26.00000479611481)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(164.0, 26.0, 70.0, 72.0)
+margin = Rect2(3.9999978420951265, 26.000001079819413, 25.999998442476453, 26.00000479611481)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 316.0, 68.0, 74.0)
+margin = Rect2(5.999998441609478, 24.00000048030506, 27.999998442476453, 24.00000479611481)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(68.0, 316.0, 64.0, 76.0)
+margin = Rect2(9.99999964063818, 21.99999988079071, 31.999998442476453, 22.00000479611481)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 5.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 2.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 15.0, "texture": SubResource("f5")},
+{"duration": 2.0, "texture": SubResource("f6")},
+{"duration": 2.0, "texture": SubResource("f7")}]}]

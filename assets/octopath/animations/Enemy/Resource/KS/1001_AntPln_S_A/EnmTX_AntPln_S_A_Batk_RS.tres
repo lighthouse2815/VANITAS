@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/1001_AntPln_S_A/Textures/EnmTX_AntPln_S_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 100.0, 60.0)
+margin = Rect2(1.9999997602809572, 7.999999041123829, 95.9999990419908, 8.000000480305062)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(100.0, 0.0, 100.0, 60.0)
+margin = Rect2(31.99999952142889, 7.999999041123829, 95.9999990419908, 8.000000480305062)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 60.0, 98.0, 68.0)
+margin = Rect2(31.99999952142889, 0.0, 97.9999990419908, 4.803050615009852e-07)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(98.0, 60.0, 92.0, 68.0)
+margin = Rect2(31.99999952142889, 0.0, 103.9999990419908, 4.803050615009852e-07)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 128.0, 144.0, 46.0)
+margin = Rect2(35.999999041990804, 21.99999988079071, 51.999999041990804, 22.00000048030506)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 174.0, 160.0, 44.0)
+margin = Rect2(35.999999041990804, 24.00000048030506, 35.999999041990804, 24.00000048030506)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 218.0, 110.0, 46.0)
+margin = Rect2(35.999999041990804, 21.99999988079071, 85.9999990419908, 22.00000048030506)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(110.0, 218.0, 106.0, 44.0)
+margin = Rect2(35.999999041990804, 24.00000048030506, 89.9999990419908, 24.00000048030506)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 264.0, 100.0, 60.0)
+margin = Rect2(0.0, 7.999999041123829, 95.9999990419908, 8.000000480305062)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 2.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")},
+{"duration": 1.0, "texture": SubResource("f6")},
+{"duration": 4.0, "texture": SubResource("f7")},
+{"duration": 1.0, "texture": SubResource("f8")}]}]

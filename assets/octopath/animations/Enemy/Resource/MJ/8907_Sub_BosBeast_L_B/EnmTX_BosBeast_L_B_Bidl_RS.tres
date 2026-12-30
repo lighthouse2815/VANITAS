@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8907_Sub_BosBeast_L_B/Textures/EnmTX_Sub_BosBeast_L_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(858.0, 250.0, 428.0, 256.0)
+margin = Rect2(24.000008609420547, 0.0, 24.00001391861315, 9.613902875571512e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 250.0, 430.0, 254.0)
+margin = Rect2(22.000000430421096, 2.000008178999451, 22.00001391861315, 2.0000096139028756)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(414.0, 0.0, 450.0, 250.0)
+margin = Rect2(2.000008178999451, 6.000009613902876, 2.000013918613149, 6.000009613902876)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(864.0, 0.0, 452.0, 250.0)
+margin = Rect2(0.0, 6.000009613902876, 1.3918613149144221e-05, 6.000009613902876)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(1316.0, 0.0, 434.0, 250.0)
+margin = Rect2(18.00001391861315, 6.000009613902876, 18.00001391861315, 6.000009613902876)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 4.0, "texture": SubResource("f0")},
+{"duration": 4.0, "texture": SubResource("f1")},
+{"duration": 4.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 4.0, "texture": SubResource("f4")}]}]

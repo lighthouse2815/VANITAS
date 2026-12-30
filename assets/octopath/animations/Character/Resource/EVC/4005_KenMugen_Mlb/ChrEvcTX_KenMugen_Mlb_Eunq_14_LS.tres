@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4005_KenMugen_Mlb/Textures/ChrEvcTX_KenMugen_Mlb_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(116.0, 250.0, 82.0, 90.0)
+margin = Rect2(53.9999994022196, 49.99999484625732, 65.99999760367655, 50.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(260.0, 546.0, 100.0, 114.0)
+margin = Rect2(47.99999760367655, 25.99999436595226, 47.99999760367655, 26.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(712.0, 1334.0, 102.0, 140.0)
+margin = Rect2(13.999997482733306, 0.0, 45.99999760367655, 0.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(738.0, 250.0, 112.0, 92.0)
+margin = Rect2(0.0, 47.99999424674297, 35.99999760367655, 48.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(378.0, 162.0, 92.0, 86.0)
+margin = Rect2(17.99999868176201, 53.999996045286025, 55.99999760367655, 54.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(900.0, 162.0, 92.0, 88.0)
+margin = Rect2(17.99999868176201, 51.999995445771674, 55.99999760367655, 52.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 10.0, "texture": SubResource("f5")}]}]

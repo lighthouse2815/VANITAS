@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5010_KarIslandBoss_Oth/Textures/ChrEvcTX_KarIslandBoss_Oth_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(116.0, 198.0, 186.0, 96.0)
+margin = Rect2(0.0, 2.000000599514351, 4.0, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(302.0, 198.0, 184.0, 98.0)
+margin = Rect2(0.0, 0.0, 6.0, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(188.0, 300.0, 186.0, 98.0)
+margin = Rect2(0.0, 0.0, 4.0, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 300.0, 188.0, 96.0)
+margin = Rect2(0.0, 2.000000599514351, 2.0, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 498.0, 190.0, 98.0)
+margin = Rect2(0.0, 0.0, 0.0, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 398.0, 188.0, 98.0)
+margin = Rect2(0.0, 0.0, 2.0, 5.995143510517664e-07)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 2.0, "texture": SubResource("f2")},
+{"duration": 2.0, "texture": SubResource("f3")},
+{"duration": 2.0, "texture": SubResource("f4")},
+{"duration": 2.0, "texture": SubResource("f5")}]}]

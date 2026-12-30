@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8190_KusE_BosFellow_L_A/Textures/EnmTX_KusE_BosFellow_L_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(266.0, 296.0, 266.0, 296.0)
+margin = Rect2(0.0, 2.000007313381502, 2.0, 2.0000146267630043)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(800.0, 0.0, 266.0, 294.0)
+margin = Rect2(0.0, 4.000014626763004, 2.0, 4.000014626763004)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(532.0, 0.0, 268.0, 292.0)
+margin = Rect2(0.0, 5.999995084675902, 0.0, 6.000014626763004)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(1066.0, 0.0, 268.0, 294.0)
+margin = Rect2(0.0, 4.000014626763004, 0.0, 4.000014626763004)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(532.0, 296.0, 266.0, 296.0)
+margin = Rect2(0.0, 2.000007313381502, 2.0, 2.0000146267630043)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(798.0, 296.0, 266.0, 298.0)
+margin = Rect2(0.0, 0.0, 2.0, 1.4626763004343957e-05)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 50.0, "frames": [{"duration": 19.0, "texture": SubResource("f0")},
+{"duration": 19.0, "texture": SubResource("f1")},
+{"duration": 19.0, "texture": SubResource("f2")},
+{"duration": 19.0, "texture": SubResource("f3")},
+{"duration": 19.0, "texture": SubResource("f4")},
+{"duration": 19.0, "texture": SubResource("f5")}]}]

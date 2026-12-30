@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4020_KenBenkei_Mlb/Textures/ChrEvcTX_KenBenkei_Mlb_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(390.0, 342.0, 56.0, 78.0)
+margin = Rect2(0.0, 2.000000599514351, 2.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(386.0, 0.0, 42.0, 78.0)
+margin = Rect2(6.000000120076265, 3.999994485161551, 16.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(124.0, 168.0, 46.0, 80.0)
+margin = Rect2(8.000000719590616, 0.0, 12.000001199028702, 1.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(336.0, 342.0, 54.0, 78.0)
+margin = Rect2(4.000001199028702, 2.000000599514351, 4.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(270.0, 0.0, 40.0, 78.0)
+margin = Rect2(8.000000719590616, 3.999994485161551, 18.000001199028702, 3.999994485161551)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(170.0, 168.0, 46.0, 80.0)
+margin = Rect2(6.000000120076265, 0.0, 12.000001199028702, 1.999994485161551)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

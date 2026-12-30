@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5005_KarPartnerWolf_Oth/Textures/ChrEvcTX_KarPartnerWolf_Oth_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(252.0, 50.0, 106.0, 52.0)
+margin = Rect2(6.000001798543053, 3.9999978420951265, 8.000001199028702, 4.000000240152531)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(354.0, 0.0, 112.0, 50.0)
+margin = Rect2(0.0, 0.0, 2.000001199028702, 6.000000240152531)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(140.0, 0.0, 106.0, 46.0)
+margin = Rect2(4.000001199028702, 9.99999964063818, 8.000001199028702, 10.00000024015253)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 110.0, 44.0)
+margin = Rect2(4.000001199028702, 12.00000024015253, 4.000001199028702, 12.00000024015253)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(246.0, 0.0, 108.0, 46.0)
+margin = Rect2(4.000001199028702, 9.99999964063818, 6.000001199028702, 10.00000024015253)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")}]}]

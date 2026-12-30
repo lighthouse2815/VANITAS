@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8111_Kus2_BosThief_L_A/Textures/EnmTX_Kus2_BosThief_L_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(566.0, 774.0, 190.0, 310.0)
+margin = Rect2(4.000001796417564, 0.0, 8.000002694626346, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(756.0, 774.0, 192.0, 308.0)
+margin = Rect2(6.000002694626346, 1.9999938333894534, 6.000002694626346, 2.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(948.0, 774.0, 194.0, 306.0)
+margin = Rect2(2.0000079630281107, 3.9999876667789067, 4.000002694626346, 4.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(1142.0, 774.0, 192.0, 306.0)
+margin = Rect2(0.0, 3.9999876667789067, 6.000002694626346, 4.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(1334.0, 774.0, 188.0, 308.0)
+margin = Rect2(2.0000079630281107, 1.9999938333894534, 10.000002694626346, 2.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 4.0, "texture": SubResource("f0")},
+{"duration": 4.0, "texture": SubResource("f1")},
+{"duration": 4.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 4.0, "texture": SubResource("f4")}]}]

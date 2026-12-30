@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/0012_MusMnt_S_F/Textures/EnmTX_MusMnt_S_F.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 116.0, 92.0)
+margin = Rect2(10.000002997571755, 24.00000048030506, 102.00000024188648, 24.000004077391168)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(116.0, 0.0, 124.0, 96.0)
+margin = Rect2(0.0, 19.99999928127636, 94.00000024188648, 20.000004077391168)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(240.0, 0.0, 202.0, 116.0)
+margin = Rect2(8.000002398057404, 0.0, 16.000000241886482, 4.077391167811584e-06)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 116.0, 150.0, 98.0)
+margin = Rect2(68.00000024188648, 17.99999868176201, 68.00000024188648, 18.000004077391168)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(150.0, 116.0, 148.0, 80.0)
+margin = Rect2(64.00000072132457, 36.00000407739117, 70.00000024188648, 36.00000407739117)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(298.0, 116.0, 128.0, 80.0)
+margin = Rect2(65.99999964237213, 36.00000407739117, 90.00000024188648, 36.00000407739117)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 214.0, 132.0, 92.0)
+margin = Rect2(58.0000006012483, 24.00000048030506, 86.00000024188648, 24.000004077391168)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 6.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 4.0, "texture": SubResource("f5")},
+{"duration": 2.0, "texture": SubResource("f6")}]}]

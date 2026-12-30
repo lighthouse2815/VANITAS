@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8791_OdoE_BosDulcinea_L_A/Textures/EnmTX_OdoE_BosDulcinea_L_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(1292.0, 1216.0, 640.0, 426.0)
+margin = Rect2(16.00000023841858, 0.0, 30.000000298023224, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 1216.0, 650.0, 424.0)
+margin = Rect2(8.00000011920929, 0.0, 20.000000298023224, 2.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(658.0, 794.0, 662.0, 420.0)
+margin = Rect2(0.0, 0.0, 8.000000298023224, 6.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(1320.0, 794.0, 660.0, 420.0)
+margin = Rect2(10.000000149011612, 0.0, 10.000000298023224, 6.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(1980.0, 794.0, 650.0, 422.0)
+margin = Rect2(20.000000298023224, 0.0, 20.000000298023224, 4.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(650.0, 1216.0, 642.0, 424.0)
+margin = Rect2(20.000000298023224, 0.0, 28.000000298023224, 2.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 100.0, "frames": [{"duration": 39.0, "texture": SubResource("f0")},
+{"duration": 39.0, "texture": SubResource("f1")},
+{"duration": 39.0, "texture": SubResource("f2")},
+{"duration": 39.0, "texture": SubResource("f3")},
+{"duration": 39.0, "texture": SubResource("f4")},
+{"duration": 39.0, "texture": SubResource("f5")}]}]

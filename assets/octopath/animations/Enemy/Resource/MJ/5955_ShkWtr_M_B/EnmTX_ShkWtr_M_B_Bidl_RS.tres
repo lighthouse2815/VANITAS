@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/5955_ShkWtr_M_B/Textures/EnmTX_ShkWtr_M_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 316.0, 216.0, 158.0)
+margin = Rect2(0.0, 2.000007313381502, 1.1990287021035329e-06, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 632.0, 214.0, 160.0)
+margin = Rect2(2.000000599514351, 0.0, 2.000001199028702, 2.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(216.0, 316.0, 212.0, 158.0)
+margin = Rect2(4.000001199028702, 2.000007313381502, 4.000001199028702, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 474.0, 212.0, 158.0)
+margin = Rect2(4.000001199028702, 4.000001199028702, 4.000001199028702, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(212.0, 474.0, 214.0, 158.0)
+margin = Rect2(2.000000599514351, 4.000001199028702, 2.000001199028702, 4.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 4.0, "texture": SubResource("f0")},
+{"duration": 4.0, "texture": SubResource("f1")},
+{"duration": 4.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 4.0, "texture": SubResource("f4")}]}]

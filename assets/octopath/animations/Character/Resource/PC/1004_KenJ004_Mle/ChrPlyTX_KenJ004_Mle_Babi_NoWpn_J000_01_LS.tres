@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/PC/1004_KenJ004_Mle/Textures/ChrPlyTX_KenJ004_Mle_trimBtl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(234.0, 292.0, 42.0, 80.0)
+margin = Rect2(14.000000839666882, 2.000000599514351, 16.000000839666882, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(824.0, 292.0, 44.0, 82.0)
+margin = Rect2(14.000000839666882, 0.0, 14.000000839666882, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(868.0, 292.0, 40.0, 82.0)
+margin = Rect2(16.000001439181233, 0.0, 18.000000839666882, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(908.0, 292.0, 46.0, 82.0)
+margin = Rect2(4.000001199028702, 0.0, 12.000000839666882, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(286.0, 68.0, 50.0, 70.0)
+margin = Rect2(0.0, 11.999996883218955, 8.000000839666882, 12.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(878.0, 68.0, 50.0, 72.0)
+margin = Rect2(0.0, 9.999996283704604, 8.000000839666882, 10.000000599514351)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 6.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 2.0, "texture": SubResource("f3")},
+{"duration": 2.0, "texture": SubResource("f4")},
+{"duration": 15.0, "texture": SubResource("f5")}]}]

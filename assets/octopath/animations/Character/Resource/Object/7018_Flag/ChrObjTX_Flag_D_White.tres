@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/Object/7018_Flag/Textures/ChrObjTX_Flag_Combine_White.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(350.0, 546.0, 62.0, 20.0)
+margin = Rect2(0.0, 0.0, 0.0, 1.7989765410675318e-07)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(416.0, 546.0, 62.0, 20.0)
+margin = Rect2(0.0, 0.0, 0.0, 1.7989765410675318e-07)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(2.0, 712.0, 62.0, 18.0)
+margin = Rect2(0.0, 2.000000179897654, 0.0, 2.000000179897654)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(68.0, 712.0, 62.0, 16.0)
+margin = Rect2(0.0, 2.000000179897654, 0.0, 4.000000179897654)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(134.0, 712.0, 62.0, 16.0)
+margin = Rect2(0.0, 2.000000179897654, 0.0, 4.000000179897654)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(200.0, 712.0, 62.0, 18.0)
+margin = Rect2(0.0, 2.000000179897654, 0.0, 2.000000179897654)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

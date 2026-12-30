@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/octopath/animations/Character/Resource/_V200/NPC/PlyThe_J09/ChrTX_PlyThe_J09_Blvu_FR.tres" id="frames"]
+
+[node name="Sprite" type="AnimatedSprite3D"]
+sprite_frames = ExtResource("frames")
+animation = &"default"
+billboard = 1
+texture_filter = 0
+pixel_size = 0.045454545700845644
+offset = Vector2(19.99999975984747, 11.000000120943241)

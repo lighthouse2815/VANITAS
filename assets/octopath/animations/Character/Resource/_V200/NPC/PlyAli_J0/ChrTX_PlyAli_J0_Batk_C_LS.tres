@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/_V200/NPC/PlyAli_J0/Textures/ChrTX_PlyAli_J0_cl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(356.0, 74.0, 18.0, 34.0)
+margin = Rect2(5.9999992808428715, 0.0, 5.9999992808428715, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(376.0, 74.0, 19.0, 33.0)
+margin = Rect2(2.999999220804739, 1.0000002997571755, 4.9999992808428715, 1.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(397.0, 74.0, 21.0, 32.0)
+margin = Rect2(0.0, 2.000000599514351, 2.9999992808428715, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(420.0, 74.0, 21.0, 32.0)
+margin = Rect2(0.0, 2.000000599514351, 2.9999992808428715, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(443.0, 74.0, 21.0, 32.0)
+margin = Rect2(0.0, 2.000000599514351, 2.9999992808428715, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(466.0, 74.0, 21.0, 32.0)
+margin = Rect2(0.0, 2.000000599514351, 2.9999992808428715, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(489.0, 74.0, 20.0, 33.0)
+margin = Rect2(1.9999997602809572, 1.0000002997571755, 3.9999992808428715, 1.000000599514351)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 2.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")},
+{"duration": 1.0, "texture": SubResource("f6")}]}]

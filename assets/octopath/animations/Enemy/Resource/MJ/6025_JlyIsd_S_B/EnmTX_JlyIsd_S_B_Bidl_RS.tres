@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/6025_JlyIsd_S_B/Textures/EnmTX_JlyIsd_S_B.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 224.0, 116.0, 108.0)
+margin = Rect2(2.000000599514351, 0.0, 4.0, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(116.0, 224.0, 112.0, 108.0)
+margin = Rect2(4.000001199028702, 0.0, 8.0, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(228.0, 224.0, 110.0, 106.0)
+margin = Rect2(4.000001199028702, 2.000000599514351, 10.0, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(338.0, 224.0, 114.0, 106.0)
+margin = Rect2(2.000000599514351, 2.000000599514351, 6.0, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 332.0, 118.0, 106.0)
+margin = Rect2(0.0, 2.000000599514351, 2.0, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(118.0, 332.0, 120.0, 108.0)
+margin = Rect2(0.0, 0.0, 0.0, 5.995143510517664e-07)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 28.0, "frames": [{"duration": 9.0, "texture": SubResource("f0")},
+{"duration": 9.0, "texture": SubResource("f1")},
+{"duration": 9.0, "texture": SubResource("f2")},
+{"duration": 9.0, "texture": SubResource("f3")},
+{"duration": 9.0, "texture": SubResource("f4")},
+{"duration": 9.0, "texture": SubResource("f5")}]}]

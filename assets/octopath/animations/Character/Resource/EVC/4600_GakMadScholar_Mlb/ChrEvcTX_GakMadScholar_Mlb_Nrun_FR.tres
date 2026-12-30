@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4600_GakMadScholar_Mlb/Textures/ChrEvcTX_GakMadScholar_Mlb_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 80.0, 62.0, 80.0)
+margin = Rect2(1.9999989210475633, 2.000000599514351, 1.9999989210475633, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(62.0, 80.0, 62.0, 80.0)
+margin = Rect2(0.0, 4.000001199028702, 1.9999989210475633, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(124.0, 80.0, 62.0, 80.0)
+margin = Rect2(0.0, 0.0, 1.9999989210475633, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(186.0, 80.0, 62.0, 80.0)
+margin = Rect2(0.0, 2.000000599514351, 1.9999989210475633, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(248.0, 80.0, 62.0, 80.0)
+margin = Rect2(1.9999989210475633, 4.000001199028702, 1.9999989210475633, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(310.0, 80.0, 62.0, 80.0)
+margin = Rect2(1.9999989210475633, 0.0, 1.9999989210475633, 4.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")}]}]

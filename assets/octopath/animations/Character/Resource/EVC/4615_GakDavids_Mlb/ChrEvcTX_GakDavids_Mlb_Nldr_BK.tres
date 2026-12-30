@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4615_GakDavids_Mlb/Textures/ChrEvcTX_GakDavids_Mlb_trim.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(118.0, 426.0, 60.0, 88.0)
+margin = Rect2(4.000001199028702, 0.0, 9.99999964063818, 4.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(112.0, 602.0, 60.0, 92.0)
+margin = Rect2(0.0, 0.0, 9.99999964063818, 0.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(178.0, 426.0, 60.0, 88.0)
+margin = Rect2(4.000001199028702, 0.0, 9.99999964063818, 4.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(238.0, 426.0, 58.0, 88.0)
+margin = Rect2(8.000000719590616, 0.0, 11.99999964063818, 4.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(172.0, 602.0, 58.0, 92.0)
+margin = Rect2(9.99999964063818, 0.0, 11.99999964063818, 0.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(296.0, 426.0, 60.0, 88.0)
+margin = Rect2(9.99999964063818, 0.0, 9.99999964063818, 4.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 2.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 2.0, "texture": SubResource("f3")},
+{"duration": 2.0, "texture": SubResource("f4")},
+{"duration": 3.0, "texture": SubResource("f5")}]}]

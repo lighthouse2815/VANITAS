@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/PC/1508_KarJ008_Fml/Textures/ChrPlyTX_KarJ008_Fml_trimBtl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 635.0, 44.0, 78.0)
+margin = Rect2(3.9999995205619143, 1.9999938856472, 5.999999520561914, 2.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(44.0, 635.0, 46.0, 78.0)
+margin = Rect2(3.9999995205619143, 1.9999938856472, 3.9999995205619143, 2.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(636.0, 795.0, 40.0, 80.0)
+margin = Rect2(5.9999992808428715, 0.0, 9.999999520561914, 0.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(676.0, 795.0, 44.0, 80.0)
+margin = Rect2(3.9999995205619143, 0.0, 5.999999520561914, 0.0)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(720.0, 795.0, 42.0, 80.0)
+margin = Rect2(5.9999992808428715, 0.0, 7.999999520561914, 0.0)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(762.0, 795.0, 44.0, 80.0)
+margin = Rect2(5.9999992808428715, 0.0, 5.999999520561914, 0.0)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(806.0, 795.0, 44.0, 80.0)
+margin = Rect2(3.9999995205619143, 0.0, 5.999999520561914, 0.0)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(850.0, 795.0, 42.0, 80.0)
+margin = Rect2(5.9999992808428715, 0.0, 7.999999520561914, 0.0)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(892.0, 795.0, 46.0, 80.0)
+margin = Rect2(0.0, 0.0, 3.9999995205619143, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 16.0, "frames": [{"duration": 6.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 2.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 5.0, "texture": SubResource("f4")},
+{"duration": 2.0, "texture": SubResource("f5")},
+{"duration": 2.0, "texture": SubResource("f6")},
+{"duration": 2.0, "texture": SubResource("f7")},
+{"duration": 40.0, "texture": SubResource("f8")}]}]

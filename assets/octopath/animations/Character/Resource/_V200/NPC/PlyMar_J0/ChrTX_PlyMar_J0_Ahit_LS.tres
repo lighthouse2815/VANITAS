@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/_V200/NPC/PlyMar_J0/Textures/ChrTX_PlyMar_J0_cl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(222.0, 2.0, 18.0, 33.0)
+margin = Rect2(14.000000000433488, 0.0, 14.000000000433488, 1.1990287021035329e-06)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(242.0, 2.0, 26.0, 32.0)
+margin = Rect2(4.99999982031909, 0.0, 6.000000000433488, 1.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(270.0, 2.0, 23.0, 29.0)
+margin = Rect2(1.0000002997571755, 4.000001199028702, 9.000000000433488, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(295.0, 2.0, 19.0, 29.0)
+margin = Rect2(0.0, 4.000001199028702, 13.000000000433488, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(316.0, 2.0, 19.0, 28.0)
+margin = Rect2(0.0, 4.99999982031909, 13.000000000433488, 5.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(337.0, 2.0, 18.0, 28.0)
+margin = Rect2(1.0000002997571755, 4.99999982031909, 14.000000000433488, 5.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(337.0, 2.0, 18.0, 28.0)
+margin = Rect2(1.0000002997571755, 4.99999982031909, 14.000000000433488, 5.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(357.0, 2.0, 18.0, 29.0)
+margin = Rect2(1.0000002997571755, 4.000001199028702, 14.000000000433488, 4.000001199028702)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("t0")
+region = Rect2(377.0, 2.0, 18.0, 31.0)
+margin = Rect2(4.99999982031909, 1.0000002997571755, 14.000000000433488, 2.000001199028702)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 1.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 1.0, "texture": SubResource("f5")},
+{"duration": 2.0, "texture": SubResource("f6")},
+{"duration": 1.0, "texture": SubResource("f7")},
+{"duration": 1.0, "texture": SubResource("f8")}]}]

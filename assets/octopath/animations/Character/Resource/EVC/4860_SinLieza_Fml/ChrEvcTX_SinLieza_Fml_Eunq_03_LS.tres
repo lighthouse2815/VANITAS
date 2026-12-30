@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4860_SinLieza_Fml/Textures/ChrEvcTX_SinLieza_Fml_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(64.0, 238.0, 58.0, 62.0)
+margin = Rect2(0.0, 16.00000479611481, 30.00000048030506, 16.00000479611481)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(82.0, 300.0, 46.0, 64.0)
+margin = Rect2(7.999999041123829, 14.000004196600457, 42.00000048030506, 14.000004796114808)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(40.0, 364.0, 64.0, 70.0)
+margin = Rect2(24.00000048030506, 8.000002398057404, 24.00000048030506, 8.000004796114808)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 434.0, 40.0, 78.0)
+margin = Rect2(37.999999641505156, 0.0, 48.00000048030506, 4.796114808414131e-06)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 5.0, "texture": SubResource("f3")}]}]

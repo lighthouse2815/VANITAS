@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/5430_OdoDulcinea_Fml/Textures/ChrEvcTX_OdoDulcinea_Fml_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(386.0, 340.0, 44.0, 88.0)
+margin = Rect2(48.00000096061012, 10.000002997571755, 102.0, 10.000004196600457)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(378.0, 166.0, 48.0, 86.0)
+margin = Rect2(46.00000036109577, 12.000003597086106, 98.0, 12.000004196600457)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(182.0, 80.0, 56.0, 84.0)
+margin = Rect2(50.000001560124474, 14.000004196600457, 90.0, 14.000004196600457)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(238.0, 80.0, 52.0, 84.0)
+margin = Rect2(46.00000036109577, 14.000004196600457, 94.0, 14.000004196600457)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 252.0, 64.0, 86.0)
+margin = Rect2(42.00000084053386, 12.000003597086106, 82.0, 12.000004196600457)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(224.0, 428.0, 110.0, 90.0)
+margin = Rect2(14.000000839666882, 8.000002398057404, 36.0, 8.000004196600457)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(78.0, 428.0, 146.0, 88.0)
+margin = Rect2(0.0, 8.000002398057404, 0.0, 10.000004196600457)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("t0")
+region = Rect2(334.0, 428.0, 132.0, 96.0)
+margin = Rect2(8.000002398057404, 0.0, 14.0, 2.0000041966004574)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 20.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 3.0, "texture": SubResource("f1")},
+{"duration": 3.0, "texture": SubResource("f2")},
+{"duration": 3.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")},
+{"duration": 3.0, "texture": SubResource("f5")},
+{"duration": 2.0, "texture": SubResource("f6")},
+{"duration": 20.0, "texture": SubResource("f7")}]}]

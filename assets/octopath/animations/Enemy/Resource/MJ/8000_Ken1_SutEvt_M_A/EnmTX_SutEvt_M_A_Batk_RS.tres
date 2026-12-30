@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/MJ/8000_Ken1_SutEvt_M_A/Textures/EnmTX_Ken1_SutEvt_M_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(220.0, 90.0, 86.0, 112.0)
+margin = Rect2(9.99999964063818, 0.0, 185.9999998816577, 5.995143510517664e-07)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(146.0, 90.0, 74.0, 110.0)
+margin = Rect2(6.000001798543053, 2.000000599514351, 197.9999998816577, 2.000000599514351)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 222.0, 88.0)
+margin = Rect2(49.999999881657686, 24.00000048030506, 49.999999881657686, 24.00000059951435)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 90.0, 146.0, 92.0)
+margin = Rect2(34.00000012094324, 19.99999928127636, 125.99999988165769, 20.00000059951435)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(222.0, 0.0, 134.0, 90.0)
+margin = Rect2(34.00000012094324, 21.99999988079071, 137.9999998816577, 22.00000059951435)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(356.0, 0.0, 134.0, 90.0)
+margin = Rect2(34.00000012094324, 21.99999988079071, 137.9999998816577, 22.00000059951435)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(306.0, 90.0, 120.0, 112.0)
+margin = Rect2(0.0, 0.0, 151.9999998816577, 5.995143510517664e-07)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 500.0, "frames": [{"duration": 50.0, "texture": SubResource("f0")},
+{"duration": 75.0, "texture": SubResource("f1")},
+{"duration": 35.0, "texture": SubResource("f2")},
+{"duration": 35.0, "texture": SubResource("f3")},
+{"duration": 50.0, "texture": SubResource("f4")},
+{"duration": 75.0, "texture": SubResource("f5")},
+{"duration": 25.0, "texture": SubResource("f6")}]}]

@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/Object/7008_Flag_Sword/Textures/ChrObjTX_Flag_Sword.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 32.0, 32.0)
+margin = Rect2(1.9999989210475633, 0.0, 1.9999989210475633, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(32.0, 0.0, 32.0, 32.0)
+margin = Rect2(1.9999989210475633, 0.0, 1.9999989210475633, 0.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 32.0, 32.0, 32.0)
+margin = Rect2(0.0, 0.0, 1.9999989210475633, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 5.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 1.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")}]}]

@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Enemy/Resource/KS/1080_SpyClf_M_A/Textures/EnmTX_SpyClf_M_A.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 366.0, 166.0, 98.0)
+margin = Rect2(0.0, 2.000000599514351, 0.0, 2.000001798543053)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(166.0, 366.0, 164.0, 100.0)
+margin = Rect2(0.0, 0.0, 2.0, 1.7985430531552993e-06)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 268.0, 164.0, 96.0)
+margin = Rect2(0.0, 4.000001199028702, 2.0, 4.000001798543053)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(207.0, 174.0, 164.0, 94.0)
+margin = Rect2(0.0, 6.000001798543053, 2.0, 6.000001798543053)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(164.0, 268.0, 164.0, 96.0)
+margin = Rect2(0.0, 4.000001199028702, 2.0, 4.000001798543053)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 14.0, "frames": [{"duration": 3.0, "texture": SubResource("f0")},
+{"duration": 4.0, "texture": SubResource("f1")},
+{"duration": 4.0, "texture": SubResource("f2")},
+{"duration": 4.0, "texture": SubResource("f3")},
+{"duration": 3.0, "texture": SubResource("f4")}]}]

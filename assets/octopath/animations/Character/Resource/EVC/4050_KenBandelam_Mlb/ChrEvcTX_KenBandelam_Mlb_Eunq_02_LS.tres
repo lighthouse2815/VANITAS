@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Character/Resource/EVC/4050_KenBandelam_Mlb/Textures/ChrEvcTX_KenBandelam_Mlb_trimUnq.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(90.0, 154.0, 112.0, 86.0)
+margin = Rect2(99.99999472791501, 0.0, 99.99999472791501, 0.0)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(202.0, 154.0, 108.0, 86.0)
+margin = Rect2(99.99999472791501, 0.0, 103.99999472791501, 0.0)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(310.0, 154.0, 136.0, 86.0)
+margin = Rect2(3.999994485161551, 0.0, 75.99999472791501, 0.0)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 240.0, 138.0, 86.0)
+margin = Rect2(0.0, 0.0, 73.99999472791501, 0.0)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 10.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")},
+{"duration": 2.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 10.0, "texture": SubResource("f3")}]}]
