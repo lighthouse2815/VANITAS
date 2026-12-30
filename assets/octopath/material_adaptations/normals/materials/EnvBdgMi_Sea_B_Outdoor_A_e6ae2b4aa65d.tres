@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Sea_B/Texture/EnvBdgTX_Sea_B_Outdoor_A_cl.png" id="1_vdpox"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Sea_B/Texture/EnvBdgTX_Sea_B_Outdoor_A_no.res" id="2_atc28"]
+
+[resource]
+resource_name = "EnvBdgMi_Sea_B_Outdoor_A_e6ae2b4aa65d"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_vdpox")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_atc28")
+metadata/_gltf_primary_texture_coord = 0

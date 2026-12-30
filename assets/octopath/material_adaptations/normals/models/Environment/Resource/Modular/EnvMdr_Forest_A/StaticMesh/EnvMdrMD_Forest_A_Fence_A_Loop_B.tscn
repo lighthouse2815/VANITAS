@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Forest_A/StaticMesh/EnvMdrMD_Forest_A_Fence_A_Loop_B.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Forest_A_817c53bb7e48.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Forest_A_Fence_A_Loop_B" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+[editable path="Model"]

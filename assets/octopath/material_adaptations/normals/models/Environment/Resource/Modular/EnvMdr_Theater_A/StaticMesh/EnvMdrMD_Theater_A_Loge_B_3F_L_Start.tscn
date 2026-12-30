@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Theater_A/StaticMesh/EnvMdrMD_Theater_A_Loge_B_3F_L_Start.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Theater_A_9a3643c196b5.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Theater_C_acb883b03525.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Theater_B_943e45a38f14.tres" id="m2"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Theater_A_Loge_B_3F_L_Start" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+surface_material_override/2 = ExtResource("m2")
+
+[editable path="Model"]

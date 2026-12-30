@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_DriedFood/Texture/EnvObjTX_DriedFood_A_cl.png" id="1_clvhe"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_DriedFood/Texture/EnvObjTX_DriedFood_A_no.res" id="2_guxn2"]
+
+[resource]
+resource_name = "EnvObjMi_DriedFood_A_21505ae42299"
+albedo_texture = ExtResource("1_clvhe")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_guxn2")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Level/Combine/Co_LastBattleMap.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Daiseidou_B_Debris_A_Alt_Battle_2967e9344298.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Ruins_A_Debris_6184eaa77046.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Atl_A_39a3edc69dfb.tres" id="m2"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Atl_A_Broken_b5408c719aea.tres" id="m3"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Co_LastBattleMap" parent="Model" index="0"]
+
+surface_material_override/3 = ExtResource("m0")
+
+surface_material_override/4 = ExtResource("m1")
+
+surface_material_override/5 = ExtResource("m2")
+
+surface_material_override/6 = ExtResource("m3")
+
+[editable path="Model"]

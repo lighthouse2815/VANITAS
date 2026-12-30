@@ -1,0 +1,1060 @@
+{
+  "bindings_checked": true,
+  "material_count": 11,
+  "models": [
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "branch_leaves",
+          "name": "FxMD_Bush_A",
+          "path": "Model/FxMD_Bush_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Effect/Resource/Model/FxMD_Bush_A.tscn",
+      "source": "Effect/Resource/Model/FxMD_Bush_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "waterfall",
+          "name": "FxMD_Env_waterfall_A",
+          "path": "Model/FxMD_Env_waterfall_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Effect/Resource/Model/FxMD_Env_waterfall_A.tscn",
+      "source": "Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 4,
+          "index": 0,
+          "material": "water",
+          "name": "EnvBdgMD_Snow_HerbGarden_Indoor",
+          "path": "Model/EnvBdgMD_Snow_HerbGarden_Indoor",
+          "surface": 3
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.tscn",
+      "source": "Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "name": "EnvBdgMD_Wilderness_A_Outdoor_Mansion_A",
+          "path": "Model/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.tscn",
+      "source": "Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "EnvFldMi_Tree_K_Ground",
+          "name": "EnvFldMD_Tree_K_Grape_A",
+          "path": "Model/EnvFldMD_Tree_K_Grape_A",
+          "surface": 2
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.tscn",
+      "source": "Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "rock",
+          "name": "EnvLscMD_Rock_A",
+          "path": "Model/EnvLscMD_Rock_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.tscn",
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "rock",
+          "name": "EnvLscMD_Rock_B",
+          "path": "Model/EnvLscMD_Rock_B",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.tscn",
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "rock",
+          "name": "EnvLscMD_Rock_C",
+          "path": "Model/EnvLscMD_Rock_C",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.tscn",
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "rock",
+          "name": "EnvLscMD_Rock_K",
+          "path": "Model/EnvLscMD_Rock_K",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.tscn",
+      "source": "Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "EnvMdrMi_Mansion_B_Grd_A_HalfDither",
+          "name": "Co_Hidden_EntranceHighPassage",
+          "path": "Model/Co_Hidden_EntranceHighPassage",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.tscn",
+      "source": "Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "water",
+          "name": "SM_MERGED_EnvObjMD_Pail_A_Barrel2",
+          "path": "Model/SM_MERGED_EnvObjMD_Pail_A_Barrel2",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.tscn",
+      "source": "Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 24,
+          "index": 0,
+          "material": "water",
+          "name": "SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C",
+          "path": "Model/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C",
+          "surface": 16
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.tscn",
+      "source": "Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "water",
+          "name": "SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B",
+          "path": "Model/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.tscn",
+      "source": "Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "water",
+          "name": "EnvMdrMD_Factory_A_Water_A",
+          "path": "Model/EnvMdrMD_Factory_A_Water_A",
+          "surface": 0
+        },
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "water",
+          "name": "EnvMdrMD_Factory_A_Water_A",
+          "path": "Model/EnvMdrMD_Factory_A_Water_A",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "name": "EnvMdrMD_Mansion_B_Exterior_Stairs_A",
+          "path": "Model/EnvMdrMD_Mansion_B_Exterior_Stairs_A",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "name": "EnvMdrMD_Mansion_B_Exterior_Wall_Arch",
+          "path": "Model/EnvMdrMD_Mansion_B_Exterior_Wall_Arch",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "mirror",
+          "name": "EnvMdrMD_Mansion_C_Wall_Deco_Mirror",
+          "path": "Model/EnvMdrMD_Mansion_C_Wall_Deco_Mirror",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_300W",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_300W",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_400W",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_400W",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_500W",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_500W",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_600W",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_600W",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_600W_Broken_B",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_600W_Broken_B",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_End",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_End",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_Loop",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_Loop",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvMdrMD_Mansion_C_Window_Start",
+          "path": "Model/EnvMdrMD_Mansion_C_Window_Start",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "EnvMdrMi_Mansion_B_Grd_A",
+          "name": "EnvMdrMD_MothersGarden_A_Stairs_A",
+          "path": "Model/EnvMdrMD_MothersGarden_A_Stairs_A",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "EnvMdrMi_Ruin_A_Grd_B",
+          "name": "EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A",
+          "path": "Model/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A",
+          "surface": 2
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.tscn",
+      "source": "Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "EnvMdrMi_Sea_A_Grd_C",
+          "name": "EnvObjMD_Bridge_C_Wide",
+          "path": "Model/EnvObjMD_Bridge_C_Wide",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_ChurchSquare_A_MountDaiseidou",
+          "path": "Model/EnvObjMD_ChurchSquare_A_MountDaiseidou",
+          "surface": 2
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.tscn",
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A",
+          "path": "Model/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.tscn",
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner",
+          "path": "Model/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.tscn",
+      "source": "Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Fountain_A",
+          "path": "Model/EnvObjMD_Fountain_A",
+          "surface": 1
+        },
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Fountain_A",
+          "path": "Model/EnvObjMD_Fountain_A",
+          "surface": 2
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Fountain_A_B",
+          "path": "Model/EnvObjMD_Fountain_A_B",
+          "surface": 1
+        },
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Fountain_A_B",
+          "path": "Model/EnvObjMD_Fountain_A_B",
+          "surface": 2
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvObjMD_Invention_Showcase_A_150W",
+          "path": "Model/EnvObjMD_Invention_Showcase_A_150W",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvObjMD_Invention_Showcase_A_200W",
+          "path": "Model/EnvObjMD_Invention_Showcase_A_200W",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvObjMD_Invention_Showcase_A_200W300H",
+          "path": "Model/EnvObjMD_Invention_Showcase_A_200W300H",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvObjMD_Invention_Showcase_A_250W",
+          "path": "Model/EnvObjMD_Invention_Showcase_A_250W",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvObjMD_Invention_Showcase_A_400W300H",
+          "path": "Model/EnvObjMD_Invention_Showcase_A_400W300H",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "glass",
+          "name": "EnvObjMD_Invention_Showcase_A_600W300H",
+          "path": "Model/EnvObjMD_Invention_Showcase_A_600W300H",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Pail_A_Barrel",
+          "path": "Model/EnvObjMD_Pail_A_Barrel",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Smith_Tub_A",
+          "path": "Model/EnvObjMD_Smith_Tub_A",
+          "surface": 1
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Windmill_B_Pail_A",
+          "path": "Model/EnvObjMD_Windmill_B_Pail_A",
+          "surface": 0
+        },
+        {
+          "expected_surfaces": 3,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Windmill_B_Pail_A",
+          "path": "Model/EnvObjMD_Windmill_B_Pail_A",
+          "surface": 2
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 2,
+          "index": 0,
+          "material": "water",
+          "name": "EnvObjMD_Windmill_B_Pail_A_NoStraw",
+          "path": "Model/EnvObjMD_Windmill_B_Pail_A_NoStraw",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.tscn",
+      "source": "Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "waterfall",
+          "name": "EnvWtrMD_Cascade_B",
+          "path": "Model/EnvWtrMD_Cascade_B",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.tscn",
+      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "waterfall",
+          "name": "EnvWtrMD_Cascade_C",
+          "path": "Model/EnvWtrMD_Cascade_C",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.tscn",
+      "source": "Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.gltf",
+      "unresolved": []
+    }
+  ],
+  "pending": [
+    {
+      "source": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Circle_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Net_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_SHIELD_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Spike_E.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Eve_DeepDive_Fire_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Effect/Resource/Model/FxMD_Triangle.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Lighting/StaticMesh/EnvObjMD_ShadowModel_A.gltf",
+      "unresolved": [
+        {
+          "material": "ShadowModel_VtxSwing",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Lighting/StaticMesh/ShadowModel_VtxSwing.props.txt'"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/EnvFX/StaticMesh/SM_FogSheet_Plane.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Level/Combine/Co_Fld_Ocn_1_1_A.gltf",
+      "unresolved": [
+        {
+          "material": "BasicShapeMaterial",
+          "reason": "Reference BasicShapeMaterial: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Entrance_Hall_A.gltf",
+      "unresolved": [
+        {
+          "material": "Black",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_Pillar_C_Mask.gltf",
+      "unresolved": [
+        {
+          "material": "Black",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Modular/EnvMdr_Daiseidou_A/StaticMesh/EnvMdrMD_Daiseidou_A_RoomEnter_B_Mark_10W.gltf",
+      "unresolved": [
+        {
+          "material": "Black",
+          "reason": "[Errno 2] No such file or directory: 'Environment/Material/Black.props.txt'"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Object/Combine/Combine/Co_Mount_BG_A.gltf",
+      "unresolved": [
+        {
+          "material": "BasicShapeMaterial",
+          "reason": "Reference BasicShapeMaterial: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_B.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_BosAntlionSand/StaticMesh/EnvObjMD_BosAntlionSand_C.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Object/EnvObj_SnowBuriedHuman/StaticMesh/EnvObjMD_SnowBuriedHuman_A.gltf",
+      "unresolved": [
+        {
+          "material": "dummy_material_0",
+          "reason": "Reference dummy_material_0: 0 candidates"
+        }
+      ]
+    },
+    {
+      "source": "Environment/Resource/Water/StaticMesh/SM_Cylinder_1.gltf",
+      "unresolved": [
+        {
+          "material": "M_Gray",
+          "reason": "[Errno 2] No such file or directory: 'UltimateRiverTool/Materials/M_Gray.props.txt'"
+        }
+      ]
+    },
+    {
+      "source": "Geometry/Meshes/1M_Cube.gltf",
+      "unresolved": [
+        {
+          "material": "CubeMaterial",
+          "reason": "[Errno 2] No such file or directory: 'Geometry/Meshes/CubeMaterial.props.txt'"
+        }
+      ]
+    }
+  ],
+  "scenes_built": 45,
+  "status": "ĐÃ TÍCH HỢP — NGƯỜI DÙNG CHO PHÉP TỰ DUYỆT",
+  "proposal": "art_source/proposals/octopath-materials-v1"
+}

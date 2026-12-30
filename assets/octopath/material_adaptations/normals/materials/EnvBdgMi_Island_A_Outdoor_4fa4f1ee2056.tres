@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Island_A/Texture/EnvBdgTX_Island_A_Outdoor_cl.png" id="1_xahha"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Island_A/Texture/EnvBdgTX_Island_A_Outdoor_no.res" id="2_oywvi"]
+
+[resource]
+resource_name = "EnvBdgMi_Island_A_Outdoor_4fa4f1ee2056"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_xahha")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_oywvi")
+metadata/_gltf_primary_texture_coord = 0

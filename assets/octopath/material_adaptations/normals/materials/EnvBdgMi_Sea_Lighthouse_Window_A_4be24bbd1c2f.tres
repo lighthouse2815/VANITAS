@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Sea_Lighthouse/Texture/EnvBdgTX_Sea_Lighthouse_A_cl.png" id="1_hlw37"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Sea_Lighthouse/Texture/EnvBdgTX_Sea_Lighthouse_A_no.res" id="2_igsd3"]
+
+[resource]
+resource_name = "EnvBdgMi_Sea_Lighthouse_Window_A_4be24bbd1c2f"
+albedo_texture = ExtResource("1_hlw37")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_igsd3")
+metadata/_gltf_primary_texture_coord = 0

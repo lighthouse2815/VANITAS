@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Atl_A/Texture/EnvMdrTX_Atl_A_cl.png" id="1_dg2ol"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Modular/EnvMdr_Atl_A/Texture/EnvMdrTX_Atl_A_no.res" id="2_oesyh"]
+
+[resource]
+resource_name = "EnvMdrMi_Atl_Tower_9bc7a6ab8eb7"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_dg2ol")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_oesyh")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Ruins_D/StaticMesh/EnvMdrMD_Ruins_D_Wall_CoOut_A.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Ruins_D_d9102a8a0fca.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Ruins_D_Wall_CoOut_A" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+[editable path="Model"]

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Furniture/Texture/EnvObjTX_Furniture_A_cl.png" id="1_7dfrk"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_Furniture/Texture/EnvObjTX_Furniture_A_no.res" id="2_bi2w0"]
+
+[resource]
+resource_name = "EnvObjMi_Furniture_A_52a95a8008bd"
+albedo_texture = ExtResource("1_7dfrk")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("2_bi2w0")
+metadata/_gltf_primary_texture_coord = 0

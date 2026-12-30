@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Sea_A/StaticMesh/EnvBdgMD_Sea_A_Indoor_Pub_A_2F_StageOnly.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Forest_A_Indoor_36216acc1ce8.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Sea_A_Indoor_A_Wood_2d92cccd6107.tres" id="m1"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvBdgMD_Sea_A_Indoor_Pub_A_2F_StageOnly" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+[editable path="Model"]

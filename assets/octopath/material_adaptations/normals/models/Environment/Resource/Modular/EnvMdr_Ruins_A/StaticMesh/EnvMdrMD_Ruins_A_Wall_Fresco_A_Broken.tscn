@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Ruins_A/StaticMesh/EnvMdrMD_Ruins_A_Wall_Fresco_A_Broken.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Ruins_A_93c6927c6b5e.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Ruins_A_Debris_9d8e5d37eae4.tres" id="m1"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Ruins_A_Wall_Fresco_A_Broken" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+[editable path="Model"]

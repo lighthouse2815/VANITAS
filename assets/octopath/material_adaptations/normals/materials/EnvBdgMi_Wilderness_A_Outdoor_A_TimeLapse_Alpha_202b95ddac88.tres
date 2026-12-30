@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Wilderness_A/Texture/EnvBdgTX_Wilderness_A_Outdoor_A_cl.png" id="1_aeduf"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Wilderness_A/Texture/EnvBdgTX_Wilderness_A_Outdoor_A_no.res" id="2_61cla"]
+
+[resource]
+resource_name = "EnvBdgMi_Wilderness_A_Outdoor_A_TimeLapse_Alpha_202b95ddac88"
+transparency = 1
+albedo_texture = ExtResource("1_aeduf")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_61cla")
+metadata/_gltf_primary_texture_coord = 0

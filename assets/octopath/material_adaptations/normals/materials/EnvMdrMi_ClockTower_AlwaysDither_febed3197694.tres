@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_ClockTower/Texture/EnvMdrTX_ClockTower_cl.png" id="1_ij326"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Modular/EnvMdr_ClockTower/Texture/EnvMdrTX_ClockTower_no.res" id="2_x2pec"]
+
+[resource]
+resource_name = "EnvMdrMi_ClockTower_AlwaysDither_febed3197694"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_ij326")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_x2pec")
+metadata/_gltf_primary_texture_coord = 0

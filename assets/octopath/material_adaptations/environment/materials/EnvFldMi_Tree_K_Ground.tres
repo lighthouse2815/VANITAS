@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/environment/shaders/ground.gdshader" id="1_icji6"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Landscape/EnvLsc_Sea/Texture/EnvLndTX_Sea_Grd_Road_cl.png" id="2_dou4d"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Landscape/EnvLsc_Cave/Texture/LndTX_Cave_Grd_Soil_Dark_cl.png" id="3_s3rf7"]
+
+[resource]
+resource_name = "EnvFldMi_Tree_K_Ground"
+render_priority = 0
+shader = ExtResource("1_icji6")
+shader_parameter/primary_texture = ExtResource("2_dou4d")
+shader_parameter/secondary_texture = ExtResource("3_s3rf7")
+shader_parameter/texture_scale = null
+shader_parameter/blend_amount = null

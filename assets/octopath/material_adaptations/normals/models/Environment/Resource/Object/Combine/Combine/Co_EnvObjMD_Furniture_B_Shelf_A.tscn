@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Furniture_B_Shelf_A.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Furniture_B_8671d4226a32.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Pot_A_dcdc6b12a84b.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Bottle_A_bf3686394b93.tres" id="m2"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Co_EnvObjMD_Furniture_B_Shelf_A" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+surface_material_override/2 = ExtResource("m2")
+
+[editable path="Model"]

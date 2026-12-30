@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_DepartmentStore_A/Texture/EnvMdrTX_DepartmentStore_A_Indoor_cl.png" id="1_wke3v"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Modular/EnvMdr_DepartmentStore_A/Texture/EnvMdrTX_DepartmentStore_A_Indoor_no.res" id="2_0lmiv"]
+
+[resource]
+resource_name = "EnvMdrMi_DepartmentStore_A_Indoor_B_1c772400310c"
+albedo_texture = ExtResource("1_wke3v")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.0
+normal_texture = ExtResource("2_0lmiv")
+metadata/_gltf_primary_texture_coord = 0

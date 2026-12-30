@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Windmill/Texture/EnvObjTX_Windmill_B_cl.png" id="1_3nytn"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_Windmill/Texture/EnvObjTX_Windmill_B_no.res" id="2_ig5oq"]
+
+[resource]
+resource_name = "EnvObjMi_Windmill_B_45a4357097f7"
+albedo_texture = ExtResource("1_3nytn")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_ig5oq")
+metadata/_gltf_primary_texture_coord = 0

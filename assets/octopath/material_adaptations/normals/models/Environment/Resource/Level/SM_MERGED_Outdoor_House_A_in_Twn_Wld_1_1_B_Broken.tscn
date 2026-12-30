@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Level/SM_MERGED_Outdoor_House_A_in_Twn_Wld_1_1_B_Broken.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Wilderness_A_Outdoor_A_Broken_fbdc7682706f.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Wilderness_A_Outdoor_A_Broken_b94041da202d.tres" id="m1"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="SM_MERGED_Outdoor_House_A_in_Twn_Wld_1_1_B_Broken" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+[editable path="Model"]

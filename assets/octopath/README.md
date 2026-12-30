@@ -22,6 +22,11 @@ có hình học. Cả 110 file đều import và instantiate được trong Godo
 83 mô hình thiếu vật liệu vẫn nằm trong danh sách giới hạn; không tính chúng
 là mô hình đã khôi phục đầy đủ.
 
+Bộ vật liệu Godot bổ sung đã tích hợp tại [`material_adaptations/`](material_adaptations/README.md):
+45 model môi trường có vật liệu thay thế và 3.252 model được bổ sung normal map.
+Dùng các scene bao ngoài trong thư mục này khi cần phiên bản nâng cấp. Đây là
+bản dựng tương ứng cho Godot; các số liệu khôi phục nguồn ở bảng trên giữ nguyên.
+
 113 clip mẫu thiếu dữ liệu được liệt kê với lý do trong báo cáo. Các clip này
 trỏ vào texture 4×4 gốc không đủ vùng cắt, không có hình đầy đủ để khôi phục.
 

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Courthouse_A/Texture/EnvBdgTX_Courthouse_A_Indoor_HiRoughness_cl.png" id="1_ao2c2"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Courthouse_A/Texture/EnvBdgTX_Courthouse_A_Indoor_no.res" id="2_uydab"]
+
+[resource]
+resource_name = "EnvBdgMi_Courthouse_A_Indoor_Wood_4fa07b45dc9d"
+albedo_texture = ExtResource("1_ao2c2")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_uydab")
+metadata/_gltf_primary_texture_coord = 0

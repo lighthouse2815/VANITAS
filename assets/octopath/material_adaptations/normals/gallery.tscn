@@ -1,0 +1,579 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Effect/Resource/Model/FxMD_Batlefield_A_fence_A.tscn" id="1_nvk1g"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/Common/StaticMesh/EnvBdgMD_Anim_Door_A.tscn" id="2_33dwb"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/Common/StaticMesh/EnvBdgMD_Anim_Door_B.tscn" id="3_jxmel"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/Common/StaticMesh/EnvBdgMD_Anim_Door_C.tscn" id="4_wa5op"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/Common/StaticMesh/EnvBdgMD_Anim_Door_D.tscn" id="5_busaq"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/Common/StaticMesh/EnvBdgMD_Anim_Door_D_Open.tscn" id="6_dr8sp"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/Common/StaticMesh/EnvBdgMD_Anim_Door_E.tscn" id="7_j2083"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_LostSeed_A/StaticMesh/EnvBdgMD_Castle_LostSeed_A_Arch_A.tscn" id="8_u47w0"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_LostSeed_A/StaticMesh/EnvBdgMD_Castle_LostSeed_A_Enter_A.tscn" id="9_7f16u"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_LostSeed_A/StaticMesh/EnvBdgMD_Castle_LostSeed_A_Pillar_A.tscn" id="10_yyap8"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_LostSeed_A/StaticMesh/EnvBdgMD_Castle_LostSeed_A_Tower_A.tscn" id="11_alo0b"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_LostSeed_A/StaticMesh/EnvBdgMD_Castle_LostSeed_A_Wall_A.tscn" id="12_2ue7p"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Raimei_A/StaticMesh/EnvBdgMD_Castle_Raimei_A_BridgeFoot_A_End_A.tscn" id="13_pv7d7"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Raimei_A/StaticMesh/EnvBdgMD_Castle_Raimei_A_BridgeFoot_A_Start_A.tscn" id="14_eydj1"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Raimei_A/StaticMesh/EnvBdgMD_Castle_Raimei_A_BridgeFoot_A_Start_B.tscn" id="15_1knv2"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Raimei_A/StaticMesh/EnvBdgMD_Castle_Raimei_A_BridgeFoot_A_loop_A.tscn" id="16_7n0yy"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Raimei_A/StaticMesh/EnvBdgMD_Castle_Raimei_A_Bridge_A_10W_Start_A.tscn" id="17_x1qsm"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Raimei_A/StaticMesh/EnvBdgMD_Castle_Raimei_A_Entrance_A.tscn" id="18_ouwj3"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Bridge_A.tscn" id="19_mpdhk"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Enter_A.tscn" id="20_loocp"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Loop_W3.tscn" id="21_ec0y2"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Pillar_A.tscn" id="22_wchve"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Portcullis_A.tscn" id="23_nl3s4"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Roof_A.tscn" id="24_4cdt0"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Roof_B.tscn" id="25_k3kr6"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Roof_C.tscn" id="26_lk625"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Tower_Boss.tscn" id="27_rvt62"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_WallTopDeco_A_150H.tscn" id="28_365es"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_WallTopDeco_A_250H.tscn" id="29_5h7p3"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Wall_B_Loop.tscn" id="30_pq81p"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Castle_Rain_A/StaticMesh/EnvBdgMD_Castle_Rain_A_Wall_C.tscn" id="31_eymio"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Door_L.tscn" id="32_cp7q0"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Door_R.tscn" id="33_bisfe"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Mount_A_Indoor.tscn" id="34_8l4qj"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Mount_A_Outdoor.tscn" id="35_3u8d0"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Mount_A_Outdoor_Steeple.tscn" id="36_pqsvg"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Mount_B_Outdoor.tscn" id="37_uxebn"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Mount_C_Indoor.tscn" id="38_vglrb"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Mount_C_Outdoor.tscn" id="39_sgkf3"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Sea_A_Indoor_A.tscn" id="40_ubtuh"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Sea_A_Indoor_A_Room.tscn" id="41_8kse5"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Sea_A_Indoor_A_RoomEnter.tscn" id="42_w8boc"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Sea_A_Outdoor_A.tscn" id="43_4ngki"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Indoor_Bar_1F.tscn" id="44_06imu"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Indoor_Bar_2F.tscn" id="45_kohk6"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Indoor_Bar_Window.tscn" id="46_fjguj"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Indoor_Robber_A.tscn" id="47_rmtdk"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Indoor_SA_A.tscn" id="48_srtsc"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Indoor_SA_B.tscn" id="49_3srcx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xr6tl"]
+
+[sub_resource type="Sky" id="Sky_f5tjq"]
+sky_material = SubResource("ProceduralSkyMaterial_xr6tl")
+
+[sub_resource type="Environment" id="Environment_x75wp"]
+background_mode = 2
+sky = SubResource("Sky_f5tjq")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uebl1"]
+albedo_color = Color(0.16, 0.19, 0.23, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_c2ygq"]
+material = SubResource("StandardMaterial3D_uebl1")
+size = Vector2(40.1, 41.1)
+
+[node name="MaterialPreview" type="Node3D" unique_id=360951333]
+
+[node name="@WorldEnvironment@2" type="WorldEnvironment" parent="." unique_id=64034218]
+environment = SubResource("Environment_x75wp")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1926391066]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=723482643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("PlaneMesh_c2ygq")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1584854303]
+transform = Transform3D(1, 0, 0, 0, 0.809017, 0.58778524, 0, -0.58778524, 0.809017, 0, 24, 33)
+projection = 1
+current = true
+size = 40.6
+
+[node name="Sample0" type="Node3D" parent="." unique_id=837333031 instance=ExtResource("1_nvk1g")]
+transform = Transform3D(1.3902161, 0, 0, 0, 1.3902161, 0, 0, 0, 1.3902161, -15.953248, 0.07201354, -15.905654)
+
+[node name="Label0" type="Label3D" parent="." unique_id=38813412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "01 · normal"
+
+[node name="Sample1" type="Node3D" parent="." unique_id=2039875014 instance=ExtResource("2_33dwb")]
+transform = Transform3D(1.5999998, 0, 0, 0, 1.5999998, 0, 0, 0, 1.5999998, -10.600008, 4.9030714e-17, -15.9)
+
+[node name="Label1" type="Label3D" parent="." unique_id=238339105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "02 · normal"
+
+[node name="Sample2" type="Node3D" parent="." unique_id=1851510185 instance=ExtResource("3_jxmel")]
+transform = Transform3D(1.5999998, 0, 0, 0, 1.5999998, 0, 0, 0, 1.5999998, -5.300008, 7.349561e-17, -15.9)
+
+[node name="Label2" type="Label3D" parent="." unique_id=534817354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "03 · normal"
+
+[node name="Sample3" type="Node3D" parent="." unique_id=2112078224 instance=ExtResource("4_wa5op")]
+transform = Transform3D(1.488372, 0, 0, 0, 1.488372, 0, 0, 0, 1.488372, -7.436315e-06, -1.7742776e-07, -15.9)
+
+[node name="Label3" type="Label3D" parent="." unique_id=1778470493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "04 · normal"
+
+[node name="Sample4" type="Node3D" parent="." unique_id=1328273880 instance=ExtResource("5_busaq")]
+transform = Transform3D(1.6000001, 0, 0, 0, 1.6000001, 0, 0, 0, 1.6000001, 5.299992, -1.9073488e-07, -15.9)
+
+[node name="Label4" type="Label3D" parent="." unique_id=131540650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "05 · normal"
+
+[node name="Sample5" type="Node3D" parent="." unique_id=313958205 instance=ExtResource("6_dr8sp")]
+transform = Transform3D(1.6000001, 0, 0, 0, 1.6000001, 0, 0, 0, 1.6000001, 10.599992, -1.9073488e-07, -15.900001)
+
+[node name="Label5" type="Label3D" parent="." unique_id=1674173517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "06 · normal"
+
+[node name="Sample6" type="Node3D" parent="." unique_id=1651730100 instance=ExtResource("7_j2083")]
+transform = Transform3D(1.3913045, 0, 0, 0, 1.3913045, 0, 0, 0, 1.3913045, 15.899993, 8.519283e-17, -15.9)
+
+[node name="Label6" type="Label3D" parent="." unique_id=1722204196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "07 · normal"
+
+[node name="Sample7" type="Node3D" parent="." unique_id=20650081 instance=ExtResource("8_u47w0")]
+transform = Transform3D(0.2184372, 0, 0, 0, 0.2184372, 0, 0, 0, 0.2184372, -15.9, 2.7658668e-17, -9.695096)
+
+[node name="Label7" type="Label3D" parent="." unique_id=724878003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "08 · normal"
+
+[node name="Sample8" type="Node3D" parent="." unique_id=835876085 instance=ExtResource("9_7f16u")]
+transform = Transform3D(0.13333334, 0, 0, 0, 0.13333334, 0, 0, 0, 0.13333334, -10.5, 7.947286e-09, -10.6)
+
+[node name="Label8" type="Label3D" parent="." unique_id=111992642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "09 · normal"
+
+[node name="Sample9" type="Node3D" parent="." unique_id=736166863 instance=ExtResource("10_yyap8")]
+transform = Transform3D(0.19278704, 0, 0, 0, 0.19278704, 0, 0, 0, 0.19278704, -5.3, 1.18048e-17, -10.6)
+
+[node name="Label9" type="Label3D" parent="." unique_id=1302633443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "10 · normal"
+
+[node name="Sample10" type="Node3D" parent="." unique_id=1128619275 instance=ExtResource("11_alo0b")]
+transform = Transform3D(0.20512821, 0, 0, 0, 0.20512821, 0, 0, 0, 0.20512821, 0, -6.3073254e-15, -10.6)
+
+[node name="Label10" type="Label3D" parent="." unique_id=194697327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "11 · normal"
+
+[node name="Sample11" type="Node3D" parent="." unique_id=533501034 instance=ExtResource("12_2ue7p")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 5.3, 9.7971735e-17, -10.6)
+
+[node name="Label11" type="Label3D" parent="." unique_id=803559657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "12 · normal"
+
+[node name="Sample12" type="Node3D" parent="." unique_id=772182243 instance=ExtResource("13_pv7d7")]
+transform = Transform3D(0.49230784, 0, 0, 0, 0.49230784, 0, 0, 0, 0.49230784, 10.6, 3.200001, -10.6)
+
+[node name="Label12" type="Label3D" parent="." unique_id=2061611098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "13 · normal"
+
+[node name="Sample13" type="Node3D" parent="." unique_id=1653614502 instance=ExtResource("14_eydj1")]
+transform = Transform3D(0.711111, 0, 0, 0, 0.711111, 0, 0, 0, 0.711111, 15.9, 3.0577772, -10.6)
+
+[node name="Label13" type="Label3D" parent="." unique_id=227666762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "14 · normal"
+
+[node name="Sample14" type="Node3D" parent="." unique_id=1943112162 instance=ExtResource("15_1knv2")]
+transform = Transform3D(0.51612914, 0, 0, 0, 0.51612914, 0, 0, 0, 0.51612914, -15.9, 3.0967739, -5.3)
+
+[node name="Label14" type="Label3D" parent="." unique_id=798877246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "15 · normal"
+
+[node name="Sample15" type="Node3D" parent="." unique_id=1812617237 instance=ExtResource("16_7n0yy")]
+transform = Transform3D(1.0666654, 0, 0, 0, 1.0666654, 0, 0, 0, 1.0666654, -10.6, 3.199998, -5.3)
+
+[node name="Label15" type="Label3D" parent="." unique_id=360747607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "16 · normal"
+
+[node name="Sample16" type="Node3D" parent="." unique_id=1893054970 instance=ExtResource("17_x1qsm")]
+transform = Transform3D(0.31840798, 0, 0, 0, 0.31840798, 0, 0, 0, 0.31840798, -5.650249, 3.1840792, -5.2999997)
+
+[node name="Label16" type="Label3D" parent="." unique_id=1087462292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "17 · normal"
+
+[node name="Sample17" type="Node3D" parent="." unique_id=1728527898 instance=ExtResource("18_ouwj3")]
+transform = Transform3D(0.31067967, 0, 0, 0, 0.31067967, 0, 0, 0, 0.31067967, -0.5747571, 9.351565e-09, -5.3)
+
+[node name="Label17" type="Label3D" parent="." unique_id=1237011477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "18 · normal"
+
+[node name="Sample18" type="Node3D" parent="." unique_id=617572915 instance=ExtResource("19_mpdhk")]
+transform = Transform3D(0.22857143, 0, 0, 0, 0.22857143, 0, 0, 0, 0.22857143, 4.8313837, 1.0718889, -6.9)
+
+[node name="Label18" type="Label3D" parent="." unique_id=1132430120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "19 · normal"
+
+[node name="Sample19" type="Node3D" parent="." unique_id=672963108 instance=ExtResource("20_loocp")]
+transform = Transform3D(0.30475798, 0, 0, 0, 0.30475798, 0, 0, 0, 0.30475798, 10.737141, 9.3305205e-17, -5.3)
+
+[node name="Label19" type="Label3D" parent="." unique_id=426976109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "20 · normal"
+
+[node name="Sample20" type="Node3D" parent="." unique_id=464556979 instance=ExtResource("21_ec0y2")]
+transform = Transform3D(0.30475798, 0, 0, 0, 0.30475798, 0, 0, 0, 0.30475798, 16.09389, 1.2129671e-17, -5.6580906)
+
+[node name="Label20" type="Label3D" parent="." unique_id=822626553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "21 · normal"
+
+[node name="Sample21" type="Node3D" parent="." unique_id=614000279 instance=ExtResource("22_wchve")]
+transform = Transform3D(0.6583433, 0, 0, 0, 0.6583433, 0, 0, 0, 0.6583433, -15.629287, 2.6202769e-17, 1.5696128e-07)
+
+[node name="Label21" type="Label3D" parent="." unique_id=646121148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "22 · normal"
+
+[node name="Sample22" type="Node3D" parent="." unique_id=1014250705 instance=ExtResource("23_nl3s4")]
+transform = Transform3D(0.7619047, 0, 0, 0, 0.7619047, 0, 0, 0, 0.7619047, -10.554501, -0.038095232, -2.2706529e-06)
+
+[node name="Label22" type="Label3D" parent="." unique_id=740603704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "23 · normal"
+
+[node name="Sample23" type="Node3D" parent="." unique_id=1154071510 instance=ExtResource("24_4cdt0")]
+transform = Transform3D(0.18079098, 0, 0, 0, 0.18079098, 0, 0, 0, 0.18079098, -5.3, 0.0813559, 0)
+
+[node name="Label23" type="Label3D" parent="." unique_id=970581520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "24 · normal"
+
+[node name="Sample24" type="Node3D" parent="." unique_id=1221062788 instance=ExtResource("25_k3kr6")]
+transform = Transform3D(0.20382164, 0, 0, 0, 0.20382164, 0, 0, 0, 0.20382164, -9.7189734e-08, 0.1426751, 0)
+
+[node name="Label24" type="Label3D" parent="." unique_id=1277190589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "25 · normal"
+
+[node name="Sample25" type="Node3D" parent="." unique_id=14848961 instance=ExtResource("26_lk625")]
+transform = Transform3D(0.51612896, 0, 0, 0, 0.51612896, 0, 0, 0, 0.51612896, 5.3, -4.9221893e-07, -1.2305473e-07)
+
+[node name="Label25" type="Label3D" parent="." unique_id=950731771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "26 · normal"
+
+[node name="Sample26" type="Node3D" parent="." unique_id=183705927 instance=ExtResource("27_rvt62")]
+transform = Transform3D(0.1039884, 0, 0, 0, 0.1039884, 0, 0, 0, 0.1039884, 10.65165, 2.7788565, -0.15194356)
+
+[node name="Label26" type="Label3D" parent="." unique_id=1725334070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "27 · normal"
+
+[node name="Sample27" type="Node3D" parent="." unique_id=1446133519 instance=ExtResource("28_365es")]
+transform = Transform3D(0.53333336, 0, 0, 0, 0.53333336, 0, 0, 0, 0.53333336, 15.9, 8.882111e-17, 0)
+
+[node name="Label27" type="Label3D" parent="." unique_id=1999550882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "28 · normal"
+
+[node name="Sample28" type="Node3D" parent="." unique_id=1108919925 instance=ExtResource("29_5h7p3")]
+transform = Transform3D(0.53333336, 0, 0, 0, 0.53333336, 0, 0, 0, 0.53333336, -15.9, 9.797174e-17, 5.3)
+
+[node name="Label28" type="Label3D" parent="." unique_id=1040746742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "29 · normal"
+
+[node name="Sample29" type="Node3D" parent="." unique_id=2018517668 instance=ExtResource("30_pq81p")]
+transform = Transform3D(0.32653406, 0, 0, 0, 0.32653406, 0, 0, 0, 0.32653406, -10.6, -5.602487e-18, 4.6469316)
+
+[node name="Label29" type="Label3D" parent="." unique_id=36910416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "30 · normal"
+
+[node name="Sample30" type="Node3D" parent="." unique_id=347693688 instance=ExtResource("31_eymio")]
+transform = Transform3D(0.24059474, 0, 0, 0, 0.24059474, 0, 0, 0, 0.24059474, -5.173688, 5.8928704e-17, 5.3)
+
+[node name="Label30" type="Label3D" parent="." unique_id=1319862595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "31 · normal"
+
+[node name="Sample31" type="Node3D" parent="." unique_id=273290348 instance=ExtResource("32_cp7q0")]
+transform = Transform3D(1.684211, 0, 0, 0, 1.684211, 0, 0, 0, 1.684211, -0.1263157, -2.4587673e-23, 4.6684203)
+
+[node name="Label31" type="Label3D" parent="." unique_id=383489088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "32 · normal"
+
+[node name="Sample32" type="Node3D" parent="." unique_id=1184999497 instance=ExtResource("33_bisfe")]
+transform = Transform3D(1.684211, 0, 0, 0, 1.684211, 0, 0, 0, 1.684211, 5.173684, 7.734611e-17, 5.9315786)
+
+[node name="Label32" type="Label3D" parent="." unique_id=1730746470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "33 · normal"
+
+[node name="Sample33" type="Node3D" parent="." unique_id=465087325 instance=ExtResource("34_8l4qj")]
+transform = Transform3D(0.13278009, 0, 0, 0, 0.13278009, 0, 0, 0, 0.13278009, 9.2722, -0.06639005, 5.2999997)
+
+[node name="Label33" type="Label3D" parent="." unique_id=944569824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "34 · normal"
+
+[node name="Sample34" type="Node3D" parent="." unique_id=1612896323 instance=ExtResource("35_3u8d0")]
+transform = Transform3D(0.29732868, 0, 0, 0, 0.29732868, 0, 0, 0, 0.29732868, 15.758769, 2.2152713e-08, 5.3)
+
+[node name="Label34" type="Label3D" parent="." unique_id=33142869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "35 · normal"
+
+[node name="Sample35" type="Node3D" parent="." unique_id=1840910282 instance=ExtResource("36_pqsvg")]
+transform = Transform3D(0.36994213, 0, 0, 0, 0.36994213, 0, 0, 0, 0.36994213, -15.9, -0.14797671, 10.6)
+
+[node name="Label35" type="Label3D" parent="." unique_id=767014054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "36 · normal"
+
+[node name="Sample36" type="Node3D" parent="." unique_id=1717606583 instance=ExtResource("37_uxebn")]
+transform = Transform3D(0.1931199, 0, 0, 0, 0.1931199, 0, 0, 0, 0.1931199, -11.124319, 0.030254293, 10.526819)
+
+[node name="Label36" type="Label3D" parent="." unique_id=130159305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "37 · normal"
+
+[node name="Sample37" type="Node3D" parent="." unique_id=1708455012 instance=ExtResource("38_vglrb")]
+transform = Transform3D(0.1450425, 0, 0, 0, 0.1450425, 0, 0, 0, 0.1450425, -6.02068, -0.072521254, 10.531105)
+
+[node name="Label37" type="Label3D" parent="." unique_id=532966648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "38 · normal"
+
+[node name="Sample38" type="Node3D" parent="." unique_id=1835685123 instance=ExtResource("39_sgkf3")]
+transform = Transform3D(0.29732868, 0, 0, 0, 0.29732868, 0, 0, 0, 0.29732868, -0.14123124, 2.2152713e-08, 10.6)
+
+[node name="Label38" type="Label3D" parent="." unique_id=962119387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "39 · normal"
+
+[node name="Sample39" type="Node3D" parent="." unique_id=1031562770 instance=ExtResource("40_ubtuh")]
+transform = Transform3D(0.094814815, 0, 0, 0, 0.094814815, 0, 0, 0, 0.094814815, 4.7334814, -0.009481464, 10.611852)
+
+[node name="Label39" type="Label3D" parent="." unique_id=362966627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "40 · normal"
+
+[node name="Sample40" type="Node3D" parent="." unique_id=986092817 instance=ExtResource("41_8kse5")]
+transform = Transform3D(0.3764705, 0, 0, 0, 0.3764705, 0, 0, 0, 0.3764705, 10.505882, -0.37647042, 10.599451)
+
+[node name="Label40" type="Label3D" parent="." unique_id=900496825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "41 · normal"
+
+[node name="Sample41" type="Node3D" parent="." unique_id=119731380 instance=ExtResource("42_w8boc")]
+transform = Transform3D(0.55172414, 0, 0, 0, 0.55172414, 0, 0, 0, 0.55172414, 15.913793, -0.551724, 10.6)
+
+[node name="Label41" type="Label3D" parent="." unique_id=279726801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "42 · normal"
+
+[node name="Sample42" type="Node3D" parent="." unique_id=430240917 instance=ExtResource("43_4ngki")]
+transform = Transform3D(0.1725065, 0, 0, 0, 0.1725065, 0, 0, 0, 0.1725065, -15.85256, 5.141094e-09, 15.895687)
+
+[node name="Label42" type="Label3D" parent="." unique_id=71121782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "43 · normal"
+
+[node name="Sample43" type="Node3D" parent="." unique_id=1755573650 instance=ExtResource("44_06imu")]
+transform = Transform3D(0.17763023, 0, 0, 0, 0.17763023, 0, 0, 0, 0.17763023, -11.852293, 0.035526067, 15.896017)
+
+[node name="Label43" type="Label3D" parent="." unique_id=881485007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "44 · normal"
+
+[node name="Sample44" type="Node3D" parent="." unique_id=2013681966 instance=ExtResource("45_kohk6")]
+transform = Transform3D(0.19970998, 0, 0, 0, 0.19970998, 0, 0, 0, 0.19970998, -6.8999996, 0.3994203, 15.905269)
+
+[node name="Label44" type="Label3D" parent="." unique_id=1678721973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "45 · normal"
+
+[node name="Sample45" type="Node3D" parent="." unique_id=161870246 instance=ExtResource("46_fjguj")]
+transform = Transform3D(1.8836966, 0, 0, 0, 1.8836966, 0, 0, 0, 1.8836966, 1.4034633e-08, 8.651151e-17, 15.899998)
+
+[node name="Label45" type="Label3D" parent="." unique_id=1114894153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "46 · normal"
+
+[node name="Sample46" type="Node3D" parent="." unique_id=1104571355 instance=ExtResource("47_rmtdk")]
+transform = Transform3D(0.2666666, 0, 0, 0, 0.2666666, 0, 0, 0, 0.2666666, 3.9667268, 0.6666663, 14.300001)
+
+[node name="Label46" type="Label3D" parent="." unique_id=864959506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "47 · normal"
+
+[node name="Sample47" type="Node3D" parent="." unique_id=218383321 instance=ExtResource("48_srtsc")]
+transform = Transform3D(0.26888755, 0, 0, 0, 0.26888755, 0, 0, 0, 0.26888755, 9.510886, 0, 14.555563)
+
+[node name="Label47" type="Label3D" parent="." unique_id=1315379278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "48 · normal"
+
+[node name="Sample48" type="Node3D" parent="." unique_id=1961068345 instance=ExtResource("49_3srcx")]
+transform = Transform3D(0.26888755, 0, 0, 0, 0.26888755, 0, 0, 0, 0.26888755, 14.810886, 0, 14.555563)
+
+[node name="Label48" type="Label3D" parent="." unique_id=597075828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "49 · normal"

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/Texture/EnvBdgTX_Snow_HerbGarden_Indoor_cl.png" id="1_uuqyy"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/Texture/EnvBdgTX_Snow_HerbGarden_Indoor_no.res" id="2_ylwqr"]
+
+[resource]
+resource_name = "EnvBdgMi_Snow_HerbGarden_Window_A_9e1365d63b1b"
+albedo_texture = ExtResource("1_uuqyy")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("2_ylwqr")
+metadata/_gltf_primary_texture_coord = 0

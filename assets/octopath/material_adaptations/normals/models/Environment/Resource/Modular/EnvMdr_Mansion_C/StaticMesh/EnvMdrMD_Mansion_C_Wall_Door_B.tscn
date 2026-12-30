@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Door_B.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Mansion_C_f362853fa3aa.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Mansion_C_Wall_Door_B" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+[editable path="Model"]

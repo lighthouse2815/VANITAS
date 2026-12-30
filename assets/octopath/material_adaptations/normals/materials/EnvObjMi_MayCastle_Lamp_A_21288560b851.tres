@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_MayCastle/Texture/EnvObjTX_MayCastle_A_cl.png" id="1_8d48t"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Castle_Raimei_A/Texture/EnvBdgTX_Castle_Raimei_A_no.res" id="2_gxxhk"]
+
+[resource]
+resource_name = "EnvObjMi_MayCastle_Lamp_A_21288560b851"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_8d48t")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_gxxhk")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Level/Combine/Co_HiddenWall_Twn_Cty_1_1_C.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_City_B_Casino_A_Mark_6f5dcb7ac6e0.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Picture_A_Golden_4e5ee6d12d5b.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Mansion_D_1c8699f91324.tres" id="m2"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Mansion_D_e21186915aa6.tres" id="m3"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Co_HiddenWall_Twn_Cty_1_1_C" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+surface_material_override/2 = ExtResource("m2")
+
+surface_material_override/3 = ExtResource("m3")
+
+[editable path="Model"]

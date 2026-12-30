@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/natural_stream.gdshader" id="1_cny11"]
+
+[resource]
+resource_name = "water"
+render_priority = 0
+shader = ExtResource("1_cny11")
+shader_parameter/fade_uv_edges = false
+shader_parameter/opacity = 0.88

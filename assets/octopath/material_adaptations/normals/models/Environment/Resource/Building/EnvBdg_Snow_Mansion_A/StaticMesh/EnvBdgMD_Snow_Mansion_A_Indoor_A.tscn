@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Snow_Mansion_A/StaticMesh/EnvBdgMD_Snow_Mansion_A_Indoor_A.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Snow_Mansion_A_Indoor_A_Wall_b6c9e528d963.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Snow_Mansion_A_Indoor_A_Wood_cf16c29e196c.tres" id="m1"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvBdgMD_Snow_Mansion_A_Indoor_A" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+[editable path="Model"]

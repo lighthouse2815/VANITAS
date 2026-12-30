@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/environment/materials/EnvMdrMi_Ruin_A_Grd_B.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A" parent="Model" index="0"]
+
+surface_material_override/2 = ExtResource("m0")
+
+[editable path="Model"]

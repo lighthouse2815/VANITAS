@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/environment/shaders/foliage.gdshader" id="1_8j17f"]
+[ext_resource type="Texture2D" path="res://assets/octopath/UltimateRiverTool/Meshes/Bushes/Textures/T_Tree_Bush_Leaves_BC.png" id="2_r67kl"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Tree_Bush_Leaves_BC_Alpha.png" id="3_qokkd"]
+
+[resource]
+resource_name = "branch_leaves"
+render_priority = 0
+shader = ExtResource("1_8j17f")
+shader_parameter/albedo_texture = ExtResource("2_r67kl")
+shader_parameter/opacity_texture = ExtResource("3_qokkd")
+shader_parameter/alpha_cutoff = null

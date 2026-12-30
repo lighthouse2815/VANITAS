@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Sea_A/StaticMesh/EnvMdrMD_Sea_A_GrdWall_A_Bridge_A.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Sea_A_Exterior_C_11b31c2ed840.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Sea_A_Exterior_A_fb7f86376dd1.tres" id="m1"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Sea_A_GrdWall_A_Bridge_A" parent="Model" index="0"]
+
+surface_material_override/1 = ExtResource("m0")
+
+surface_material_override/2 = ExtResource("m1")
+
+[editable path="Model"]

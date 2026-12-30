@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Level/Combine/Co_CatsleRainBG.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Castle_Rain_A_7ea475553702.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Daiseidou_B_Castle_Rain_A_78f1f7f1ab9b.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Daiseidou_B_B_44292594aaec.tres" id="m2"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Castle_Rain_A_dcb753a9e3fc.tres" id="m3"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Daiseidou_B_Castle_Rain_A_B_809f4a014e67.tres" id="m4"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Co_CatsleRainBG" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/2 = ExtResource("m1")
+
+surface_material_override/4 = ExtResource("m2")
+
+surface_material_override/5 = ExtResource("m3")
+
+surface_material_override/8 = ExtResource("m4")
+
+[editable path="Model"]

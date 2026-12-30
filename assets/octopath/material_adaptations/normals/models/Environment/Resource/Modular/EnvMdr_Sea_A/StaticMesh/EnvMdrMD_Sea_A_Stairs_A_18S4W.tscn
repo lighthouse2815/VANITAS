@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Sea_A/StaticMesh/EnvMdrMD_Sea_A_Stairs_A_18S4W.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Sea_A_Exterior_A_444fd143d99d.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Sea_A_Stairs_A_18S4W" parent="Model" index="0"]
+
+surface_material_override/1 = ExtResource("m0")
+
+[editable path="Model"]

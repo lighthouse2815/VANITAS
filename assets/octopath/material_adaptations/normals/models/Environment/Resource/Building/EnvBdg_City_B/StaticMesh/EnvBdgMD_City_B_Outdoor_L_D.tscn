@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_City_B/StaticMesh/EnvBdgMD_City_B_Outdoor_L_D.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_City_B_Outdoor_5a95780a3fde.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvBdgMD_City_B_Outdoor_L_D" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+[editable path="Model"]

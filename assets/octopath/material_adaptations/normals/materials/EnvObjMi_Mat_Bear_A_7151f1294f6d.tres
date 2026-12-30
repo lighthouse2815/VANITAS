@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Mat/Texture/EnvObjTX_Mat_Bear_A_cl.png" id="1_lodpe"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_Mat/Texture/EnvObjTX_Mat_Bear_A_no.res" id="2_ucaj4"]
+
+[resource]
+resource_name = "EnvObjMi_Mat_Bear_A_7151f1294f6d"
+albedo_texture = ExtResource("1_lodpe")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("2_ucaj4")
+metadata/_gltf_primary_texture_coord = 0

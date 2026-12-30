@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Furniture_B_Cupboard_A_A.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Furniture_B_8671d4226a32.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Pot_A_dcdc6b12a84b.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Basket_A_ea1d5d0ff5d0.tres" id="m2"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Dish_B_ad544a9e62d9.tres" id="m3"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Cup_A_3135374aa63d.tres" id="m4"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Kitchen_B_523943321ad2.tres" id="m5"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Co_EnvObjMD_Furniture_B_Cupboard_A_A" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+surface_material_override/2 = ExtResource("m2")
+
+surface_material_override/3 = ExtResource("m3")
+
+surface_material_override/4 = ExtResource("m4")
+
+surface_material_override/5 = ExtResource("m5")
+
+[editable path="Model"]

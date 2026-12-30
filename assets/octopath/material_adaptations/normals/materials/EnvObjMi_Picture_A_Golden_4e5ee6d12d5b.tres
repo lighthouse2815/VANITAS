@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Picture/Texture/EnvObjTX_Picture_A_cl_Golden.png" id="1_sw1yp"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_Picture/Texture/EnvObjTX_Picture_A_no.res" id="2_3fvpr"]
+
+[resource]
+resource_name = "EnvObjMi_Picture_A_Golden_4e5ee6d12d5b"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_sw1yp")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_3fvpr")
+metadata/_gltf_primary_texture_coord = 0

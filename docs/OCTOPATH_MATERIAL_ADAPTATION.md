@@ -93,3 +93,12 @@ Toàn bộ wrapper vẫn được dựng và tải lại, không giới hạn �
 Chưa gán `MaskMap` thành ORM hoặc phát sáng: metadata hiện không xác định
 chắc thứ tự kênh và cách graph/giờ ngày đêm sử dụng chúng. Những phần đó cần
 bản dựng riêng; không suy ra kênh chỉ từ tên texture.
+
+## Đã tích hợp vào runtime
+
+Người dùng đã chỉ thị tự làm, không cần chờ duyệt proposal trong chat.
+Đã chuyển hai bộ vào `assets/octopath/material_adaptations/environment/` và
+`assets/octopath/material_adaptations/normals/`; các tham chiếu proposal được
+đổi thành đường dẫn runtime. Chỉ giữ ImageTexture `.res` dùng thực tế, không
+đưa `.ctex` trung gian hoặc cache import vào thư viện. Xem README tại thư mục
+runtime để chọn scene và đọc giới hạn. Chưa tự thay bố cục màn chơi hiện tại.

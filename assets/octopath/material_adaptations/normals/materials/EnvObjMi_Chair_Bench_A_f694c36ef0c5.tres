@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Chair/Texture/EnvObjTX_Chair_Bench_A_cl.png" id="1_mt6ck"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_Chair/Texture/EnvObjTX_Chair_Bench_A_no.res" id="2_khma6"]
+
+[resource]
+resource_name = "EnvObjMi_Chair_Bench_A_f694c36ef0c5"
+albedo_texture = ExtResource("1_mt6ck")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_khma6")
+metadata/_gltf_primary_texture_coord = 0

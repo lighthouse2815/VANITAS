@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/recovered_models/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/environment/materials/water.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvBdgMD_Snow_HerbGarden_Indoor" parent="Model" index="0"]
+
+surface_material_override/3 = ExtResource("m0")
+
+[editable path="Model"]

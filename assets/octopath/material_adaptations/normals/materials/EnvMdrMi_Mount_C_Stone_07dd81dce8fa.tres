@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Mount_C/Texture/EnvMdrTX_Mount_C_cl.png" id="1_bjcyw"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Modular/EnvMdr_Mount_C/Texture/EnvMdrTX_Mount_C_no.res" id="2_3kt8t"]
+
+[resource]
+resource_name = "EnvMdrMi_Mount_C_Stone_07dd81dce8fa"
+albedo_texture = ExtResource("1_bjcyw")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_3kt8t")
+metadata/_gltf_primary_texture_coord = 0

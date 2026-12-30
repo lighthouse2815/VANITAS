@@ -1,0 +1,535 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Effect/Resource/Model/FxMD_Bush_A.tscn" id="1_71apj"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Effect/Resource/Model/FxMD_Env_waterfall_A.tscn" id="2_4h0uo"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Building/EnvBdg_Snow_HerbGarden/StaticMesh/EnvBdgMD_Snow_HerbGarden_Indoor.tscn" id="3_ymdce"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Building/EnvBdg_Wilderness_A/StaticMesh/EnvBdgMD_Wilderness_A_Outdoor_Mansion_A.tscn" id="4_whmhw"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Field/EnvFld_Tree_K/StaticMesh/EnvFldMD_Tree_K_Grape_A.tscn" id="5_gh18v"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_A.tscn" id="6_ojgca"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_B.tscn" id="7_g6ykp"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_C.tscn" id="8_y0qnb"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_K.tscn" id="9_3atar"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/Combine/Co_Hidden_EntranceHighPassage.tscn" id="10_y6y5j"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/SM_MERGED_EnvObjMD_Pail_A_Barrel2.tscn" id="11_6qc4l"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_C.tscn" id="12_6qspe"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Level/SM_MERGED_RIVER_88_Btl_Fld_Dst_River_B.tscn" id="13_wxjb6"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Factory_A/StaticMesh/EnvMdrMD_Factory_A_Water_A.tscn" id="14_ovfc1"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Stairs_A.tscn" id="15_f7se4"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_B/StaticMesh/EnvMdrMD_Mansion_B_Exterior_Wall_Arch.tscn" id="16_o4qy1"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Wall_Deco_Mirror.tscn" id="17_ri7d0"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_300W.tscn" id="18_oqsmf"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_400W.tscn" id="19_tpuqh"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_500W.tscn" id="20_xnnn7"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W.tscn" id="21_40x3q"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_600W_Broken_B.tscn" id="22_45sr8"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_End.tscn" id="23_4seqp"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Loop.tscn" id="24_oqijd"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mansion_C/StaticMesh/EnvMdrMD_Mansion_C_Window_Start.tscn" id="25_rifkt"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_MothersGarden_A/StaticMesh/EnvMdrMD_MothersGarden_A_Stairs_A.tscn" id="26_w47dh"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Modular/EnvMdr_Mount_C/StaticMesh/EnvMdrMD_Mount_C_Bridge_Floor_Unique_Deform_A.tscn" id="27_c1n40"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_C_Wide.tscn" id="28_0tdvg"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou.tscn" id="29_qfb76"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A.tscn" id="30_dgnki"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_ChurchSquare/StaticMesh/EnvObjMD_ChurchSquare_A_MountDaiseidou_Stairs_A_corner.tscn" id="31_7modi"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.tscn" id="32_73a68"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A_B.tscn" id="33_i8xdn"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_150W.tscn" id="34_uy1k2"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W.tscn" id="35_xdu60"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_200W300H.tscn" id="36_7cx4y"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_250W.tscn" id="37_u5yw0"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_400W300H.tscn" id="38_xc82c"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Invention/StaticMesh/EnvObjMD_Invention_Showcase_A_600W300H.tscn" id="39_c3keq"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Pail/StaticMesh/EnvObjMD_Pail_A_Barrel.tscn" id="40_7nfi1"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Tub_A.tscn" id="41_ylqgt"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A.tscn" id="42_tboq6"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Windmill/StaticMesh/EnvObjMD_Windmill_B_Pail_A_NoStraw.tscn" id="43_kno56"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_B.tscn" id="44_2nspu"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Water/StaticMesh/EnvWtrMD_Cascade_C.tscn" id="45_44ac7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hw4a7"]
+
+[sub_resource type="Sky" id="Sky_ckor1"]
+sky_material = SubResource("ProceduralSkyMaterial_hw4a7")
+
+[sub_resource type="Environment" id="Environment_rmpa1"]
+background_mode = 2
+sky = SubResource("Sky_ckor1")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xov1d"]
+albedo_color = Color(0.16, 0.19, 0.23, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wawaf"]
+material = SubResource("StandardMaterial3D_xov1d")
+size = Vector2(40.1, 41.1)
+
+[node name="MaterialPreview" type="Node3D" unique_id=1311208412]
+
+[node name="@WorldEnvironment@2" type="WorldEnvironment" parent="." unique_id=1222585236]
+environment = SubResource("Environment_rmpa1")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1817209313]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=46288442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("PlaneMesh_wawaf")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=770799904]
+transform = Transform3D(1, 0, 0, 0, 0.809017, 0.58778524, 0, -0.58778524, 0.809017, 0, 24, 33)
+projection = 1
+current = true
+size = 40.6
+
+[node name="Sample0" type="Node3D" parent="." unique_id=1714366421 instance=ExtResource("1_71apj")]
+transform = Transform3D(0.9330915, 0, 0, 0, 0.9330915, 0, 0, 0, 0.9330915, -15.59556, 0.010967421, -15.641295)
+
+[node name="Label0" type="Label3D" parent="." unique_id=1369165935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "01 · foliage"
+
+[node name="Sample1" type="Node3D" parent="." unique_id=855645855 instance=ExtResource("2_4h0uo")]
+transform = Transform3D(1.9484287e-05, 0, -0.2844354, 0, 0.2844354, 0, 0.2844354, 0, 1.9484287e-05, -10.600029, 3.1950684, -16.320093)
+
+[node name="Label1" type="Label3D" parent="." unique_id=372994113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "02 · waterfall"
+
+[node name="Sample2" type="Node3D" parent="." unique_id=1535075296 instance=ExtResource("3_ymdce")]
+transform = Transform3D(0.15403281, 0, 0, 0, 0.15403281, 0, 0, 0, 0.15403281, -6.156823, 2.4784303e-08, -15.9)
+
+[node name="Label2" type="Label3D" parent="." unique_id=491607225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "03 · water"
+
+[node name="Sample3" type="Node3D" parent="." unique_id=1379971339 instance=ExtResource("4_whmhw")]
+transform = Transform3D(0.12241773, 0, 0, 0, 0.12241773, 0, 0, 0, 0.12241773, -1.0472836, 8.676532e-17, -15.9)
+
+[node name="Label3" type="Label3D" parent="." unique_id=1055062912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "04 · ground"
+
+[node name="Sample4" type="Node3D" parent="." unique_id=1091380944 instance=ExtResource("5_gh18v")]
+transform = Transform3D(1.2906218, 0, 0, 0, 1.2906218, 0, 0, 0, 1.2906218, 5.3, 0.057195824, -15.896965)
+
+[node name="Label4" type="Label3D" parent="." unique_id=331410058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "05 · ground"
+
+[node name="Sample5" type="Node3D" parent="." unique_id=831080560 instance=ExtResource("6_ojgca")]
+transform = Transform3D(0.3557115, 0, 0, 0, 0.3557115, 0, 0, 0, 0.3557115, 9.300952, 0.061465755, -15.94621)
+
+[node name="Label5" type="Label3D" parent="." unique_id=1142029823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "06 · rock"
+
+[node name="Sample6" type="Node3D" parent="." unique_id=1128479325 instance=ExtResource("7_g6ykp")]
+transform = Transform3D(0.725377, 0, 0, 0, 0.725377, 0, 0, 0, 0.725377, 14.9679985, 0.725377, -17.107077)
+
+[node name="Label6" type="Label3D" parent="." unique_id=1623258736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, -13.8)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "07 · rock"
+
+[node name="Sample7" type="Node3D" parent="." unique_id=986322220 instance=ExtResource("8_y0qnb")]
+transform = Transform3D(0.3208121, 0, 0, 0, 0.3208121, 0, 0, 0, 0.3208121, -15.820558, 0.74912727, -10.596387)
+
+[node name="Label7" type="Label3D" parent="." unique_id=314613916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "08 · rock"
+
+[node name="Sample8" type="Node3D" parent="." unique_id=1970648592 instance=ExtResource("9_3atar")]
+transform = Transform3D(3.7091684, 0, 0, 0, 3.7091684, 0, 0, 0, 3.7091684, -10.298209, 2.0876788e-16, -10.414541)
+
+[node name="Label8" type="Label3D" parent="." unique_id=67243398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "09 · rock"
+
+[node name="Sample9" type="Node3D" parent="." unique_id=1892628122 instance=ExtResource("10_y6y5j")]
+transform = Transform3D(0.08050303, 0, 0, 0, 0.08050303, 0, 0, 0, 0.08050303, -4.816982, 0.036226362, -11.334594)
+
+[node name="Label9" type="Label3D" parent="." unique_id=1406220704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "10 · ground"
+
+[node name="Sample10" type="Node3D" parent="." unique_id=273434631 instance=ExtResource("11_6qc4l")]
+transform = Transform3D(0.47725803, 0, 0, 0, 0.47725803, 0, 0, 0, 0.47725803, -0.011931439, 1.9090321, -10.564206)
+
+[node name="Label10" type="Label3D" parent="." unique_id=220337183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "11 · water"
+
+[node name="Sample11" type="Node3D" parent="." unique_id=167680704 instance=ExtResource("12_6qspe")]
+transform = Transform3D(0.08664314, 0, 0, 0, 0.08664314, 0, 0, 0, 0.08664314, 5.903604, 0.053389467, -10.258492)
+
+[node name="Label11" type="Label3D" parent="." unique_id=254165091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "12 · water"
+
+[node name="Sample12" type="Node3D" parent="." unique_id=106794800 instance=ExtResource("13_wxjb6")]
+transform = Transform3D(0.03227091, 0, 0, 0, 0.03227091, 0, 0, 0, 0.03227091, 10.478284, -0.0023699403, -11.008427)
+
+[node name="Label12" type="Label3D" parent="." unique_id=707556137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "13 · water"
+
+[node name="Sample13" type="Node3D" parent="." unique_id=1308110480 instance=ExtResource("14_ovfc1")]
+transform = Transform3D(0.9641416, 0, 0, 0, 0.9641416, 0, 0, 0, 0.9641416, 15.906524, 0.022569396, -10.6)
+
+[node name="Label13" type="Label3D" parent="." unique_id=1864347260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, -8.5)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "14 · water"
+
+[node name="Sample14" type="Node3D" parent="." unique_id=899454519 instance=ExtResource("15_f7se4")]
+transform = Transform3D(0.15857284, 0, 0, 0, 0.15857284, 0, 0, 0, 0.15857284, -17.471457, 0, -6.1325073)
+
+[node name="Label14" type="Label3D" parent="." unique_id=1728866117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "15 · ground"
+
+[node name="Sample15" type="Node3D" parent="." unique_id=1103708405 instance=ExtResource("16_o4qy1")]
+transform = Transform3D(0.74345547, 0, 0, 0, 0.74345547, 0, 0, 0, 0.74345547, -10.096254, -2.6020937, -7.1586385)
+
+[node name="Label15" type="Label3D" parent="." unique_id=66304876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "16 · ground"
+
+[node name="Sample16" type="Node3D" parent="." unique_id=433463653 instance=ExtResource("17_ri7d0")]
+transform = Transform3D(1.2755923e-05, 0, 0.53333336, 0, 0.53333336, 0, -0.53333336, 0, 1.2755923e-05, -6.3666677, -2.420463e-17, -5.2510366)
+
+[node name="Label16" type="Label3D" parent="." unique_id=237581184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "17 · mirror"
+
+[node name="Sample17" type="Node3D" parent="." unique_id=153788411 instance=ExtResource("18_oqsmf")]
+transform = Transform3D(1.2755923e-05, 0, 0.53333336, 0, 0.53333336, 0, -0.53333336, 0, 1.2755923e-05, -5.6584677e-06, 2.9391325e-17, -5.064533)
+
+[node name="Label17" type="Label3D" parent="." unique_id=465187656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "18 · glass"
+
+[node name="Sample18" type="Node3D" parent="." unique_id=1943856123 instance=ExtResource("19_tpuqh")]
+transform = Transform3D(1.2755923e-05, 0, 0.53333336, 0, 0.53333336, 0, -0.53333336, 0, 1.2755923e-05, 5.2999945, 4.5719947e-17, -5.064533)
+
+[node name="Label18" type="Label3D" parent="." unique_id=2071471108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "19 · glass"
+
+[node name="Sample19" type="Node3D" parent="." unique_id=1411858 instance=ExtResource("20_xnnn7")]
+transform = Transform3D(1.2755923e-05, 0, 0.53333336, 0, 0.53333336, 0, -0.53333336, 0, 1.2755923e-05, 10.599995, 6.2048565e-17, -5.064533)
+
+[node name="Label19" type="Label3D" parent="." unique_id=74364653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "20 · glass"
+
+[node name="Sample20" type="Node3D" parent="." unique_id=1131775510 instance=ExtResource("21_40x3q")]
+transform = Transform3D(1.2755871e-05, 0, 0.53333116, 0, 0.53333116, 0, -0.53333116, 0, 1.2755871e-05, 15.899995, 7.837687e-17, -5.064534)
+
+[node name="Label20" type="Label3D" parent="." unique_id=1108829757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "21 · glass"
+
+[node name="Sample21" type="Node3D" parent="." unique_id=956781581 instance=ExtResource("22_45sr8")]
+transform = Transform3D(0.05460019, 0, 0.52407795, 0, 0.5269145, 0, -0.52407795, 0, 0.05460019, -15.924108, 9.679262e-17, 0.23139851)
+
+[node name="Label21" type="Label3D" parent="." unique_id=1705864581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "22 · glass"
+
+[node name="Sample22" type="Node3D" parent="." unique_id=2140967439 instance=ExtResource("23_4seqp")]
+transform = Transform3D(1.2755923e-05, 0, 0.53333336, 0, 0.53333336, 0, -0.53333336, 0, 1.2755923e-05, -10.8666725, 2.5129816e-17, 0.23546037)
+
+[node name="Label22" type="Label3D" parent="." unique_id=529149957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "23 · glass"
+
+[node name="Sample23" type="Node3D" parent="." unique_id=1916190378 instance=ExtResource("24_oqijd")]
+transform = Transform3D(1.2755923e-05, 0, 0.53333336, 0, 0.53333336, 0, -0.53333336, 0, 1.2755923e-05, -5.5777416, 0, 0.23546012)
+
+[node name="Label23" type="Label3D" parent="." unique_id=562800643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "24 · glass"
+
+[node name="Sample24" type="Node3D" parent="." unique_id=2061523582 instance=ExtResource("25_rifkt")]
+transform = Transform3D(1.2755923e-05, 0, 0.53333336, 0, 0.53333336, 0, -0.53333336, 0, 1.2755923e-05, -0.2777418, 2.5129816e-17, 0.23546012)
+
+[node name="Label24" type="Label3D" parent="." unique_id=1296767336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "25 · glass"
+
+[node name="Sample25" type="Node3D" parent="." unique_id=1558009446 instance=ExtResource("26_w47dh")]
+transform = Transform3D(0.33334768, 0, 0, 0, 0.33334768, 0, 0, 0, 0.33334768, 5.758353, 9.797596e-17, 6.882646e-05)
+
+[node name="Label25" type="Label3D" parent="." unique_id=749952800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "26 · ground"
+
+[node name="Sample26" type="Node3D" parent="." unique_id=1716107950 instance=ExtResource("27_c1n40")]
+transform = Transform3D(0.035516094, 0, 0, 0, 0.035516094, 0, 0, 0, 0.035516094, 12.2, 0.39067703, 0)
+
+[node name="Label26" type="Label3D" parent="." unique_id=1717722314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "27 · ground"
+
+[node name="Sample27" type="Node3D" parent="." unique_id=617258757 instance=ExtResource("28_0tdvg")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 15.9, 0.9, 0)
+
+[node name="Label27" type="Label3D" parent="." unique_id=363591127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "28 · ground"
+
+[node name="Sample28" type="Node3D" parent="." unique_id=1901339576 instance=ExtResource("29_qfb76")]
+transform = Transform3D(0.17148681, 0, 0, 0, 0.17148681, 0, 0, 0, 0.17148681, -15.908443, 0.09431784, 5.300188)
+
+[node name="Label28" type="Label3D" parent="." unique_id=1867897866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "29 · water"
+
+[node name="Sample29" type="Node3D" parent="." unique_id=1732980148 instance=ExtResource("30_dgnki")]
+transform = Transform3D(0.31840795, 0, 0, 0, 0.31840795, 0, 0, 0, 0.31840795, -9.015921, 0.04776119, 5.3)
+
+[node name="Label29" type="Label3D" parent="." unique_id=1774544463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "30 · water"
+
+[node name="Sample30" type="Node3D" parent="." unique_id=1959642683 instance=ExtResource("31_7modi")]
+transform = Transform3D(0.23529416, 0, 0, 0, 0.23529416, 0, 0, 0, 0.23529416, -3.7117648, 0.035294123, 5.947059)
+
+[node name="Label30" type="Label3D" parent="." unique_id=1655466583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "31 · water"
+
+[node name="Sample31" type="Node3D" parent="." unique_id=411382020 instance=ExtResource("32_73a68")]
+transform = Transform3D(0.57862383, 0, 0, 0, 0.57862383, 0, 0, 0, 0.57862383, 0.21248303, 0.026799906, 5.3)
+
+[node name="Label31" type="Label3D" parent="." unique_id=994447231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "32 · water"
+
+[node name="Sample32" type="Node3D" parent="." unique_id=711940378 instance=ExtResource("33_i8xdn")]
+transform = Transform3D(0.57862383, 0, 0, 0, 0.57862383, 0, 0, 0, 0.57862383, 5.5124826, 0.026801666, 5.3)
+
+[node name="Label32" type="Label3D" parent="." unique_id=412641714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "33 · water"
+
+[node name="Sample33" type="Node3D" parent="." unique_id=2111272238 instance=ExtResource("34_uy1k2")]
+transform = Transform3D(5.5358447e-05, 0, 1.4712651, 0, 1.4712651, 0, -1.4712651, 0, 5.5358447e-05, 10.6, 7.893212e-17, 5.3)
+
+[node name="Label33" type="Label3D" parent="." unique_id=483615373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "34 · glass"
+
+[node name="Sample34" type="Node3D" parent="." unique_id=1023040025 instance=ExtResource("35_xdu60")]
+transform = Transform3D(5.5358447e-05, 0, 1.4712651, 0, 1.4712651, 0, -1.4712651, 0, 5.5358447e-05, 15.900001, 9.694991e-17, 5.3)
+
+[node name="Label34" type="Label3D" parent="." unique_id=959961062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "35 · glass"
+
+[node name="Sample35" type="Node3D" parent="." unique_id=227166957 instance=ExtResource("36_7cx4y")]
+transform = Transform3D(4.0472136e-05, 0, 1.0756307, 0, 1.0756307, 0, -1.0756307, 0, 4.0472136e-05, -15.9, 7.087937e-17, 10.6)
+
+[node name="Label35" type="Label3D" parent="." unique_id=807774315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "36 · glass"
+
+[node name="Sample36" type="Node3D" parent="." unique_id=1410869564 instance=ExtResource("37_u5yw0")]
+transform = Transform3D(4.5660327e-05, 0, 1.2135175, 0, 1.2135175, 0, -1.2135175, 0, 4.5660327e-05, -10.599999, 1.0225745e-16, 10.6)
+
+[node name="Label36" type="Label3D" parent="." unique_id=116051781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "37 · glass"
+
+[node name="Sample37" type="Node3D" parent="." unique_id=1666535379 instance=ExtResource("38_xc82c")]
+transform = Transform3D(2.9825527e-05, 0, 0.792675, 0, 0.792675, 0, -0.792675, 0, 2.9825527e-05, -5.3, 1.0077117e-16, 10.6)
+
+[node name="Label37" type="Label3D" parent="." unique_id=1166301597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "38 · glass"
+
+[node name="Sample38" type="Node3D" parent="." unique_id=263119795 instance=ExtResource("39_c3keq")]
+transform = Transform3D(2.135983e-05, 0, 0.5676816, 0, 0.5676816, 0, -0.5676816, 0, 2.135983e-05, 0, 9.279887e-17, 10.6)
+
+[node name="Label38" type="Label3D" parent="." unique_id=801291697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "39 · glass"
+
+[node name="Sample39" type="Node3D" parent="." unique_id=1171923522 instance=ExtResource("40_7nfi1")]
+transform = Transform3D(1.4953269, 0, 0, 0, 1.4953269, 0, 0, 0, 1.4953269, 5.3, -1.11410436e-10, 10.6)
+
+[node name="Label39" type="Label3D" parent="." unique_id=261583979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "40 · water"
+
+[node name="Sample40" type="Node3D" parent="." unique_id=401891045 instance=ExtResource("41_ylqgt")]
+transform = Transform3D(2.5187485, 0, 0, 0, 2.5187485, 0, 0, 0, 2.5187485, 10.6, 6.2462684e-17, 10.599999)
+
+[node name="Label40" type="Label3D" parent="." unique_id=1860060585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "41 · water"
+
+[node name="Sample41" type="Node3D" parent="." unique_id=2015754934 instance=ExtResource("42_tboq6")]
+transform = Transform3D(0.6931542, 0, 0, 0, 0.6931542, 0, 0, 0, 0.6931542, 15.9, 6.366518e-17, 10.110405)
+
+[node name="Label41" type="Label3D" parent="." unique_id=738441490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0.12, 12.7)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "42 · water"
+
+[node name="Sample42" type="Node3D" parent="." unique_id=1305164872 instance=ExtResource("43_kno56")]
+transform = Transform3D(0.998777, 0, 0, 0, 0.998777, 0, 0, 0, 0.998777, -15.9, 9.1736176e-17, 15.9)
+
+[node name="Label42" type="Label3D" parent="." unique_id=1429513191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "43 · water"
+
+[node name="Sample43" type="Node3D" parent="." unique_id=1847309002 instance=ExtResource("44_2nspu")]
+transform = Transform3D(5.708547e-07, 0, -0.21157639, 0, 0.21157639, 0, 0.21157639, 0, 5.708547e-07, -10.5999975, 1.5321385, 17.138338)
+
+[node name="Label43" type="Label3D" parent="." unique_id=2025580831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "44 · waterfall"
+
+[node name="Sample44" type="Node3D" parent="." unique_id=2070387741 instance=ExtResource("45_44ac7")]
+transform = Transform3D(2.175952e-06, 0, -0.39999732, 0, 0.39999732, 0, 0.39999732, 0, 2.175952e-06, -5.300005, 2.8965871, 16.059874)
+
+[node name="Label44" type="Label3D" parent="." unique_id=992130336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 18)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "45 · waterfall"

@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Sea_A/Texture/EnvBdgTX_Sea_A_Indoor_A_cl.png" id="1_wettg"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Sea_A/Texture/EnvBdgTX_Sea_A_Indoor_A_no.res" id="2_xqa0p"]
+
+[resource]
+resource_name = "EnvBdgMi_Sea_A_Indoor_A_Wood_2d92cccd6107"
+albedo_texture = ExtResource("1_wettg")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_xqa0p")
+metadata/_gltf_primary_texture_coord = 0

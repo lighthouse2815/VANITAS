@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Ship/Combine/Co_EnvObjMD_EventShip_C.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Ship_C_0f339a5f2f17.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_City_A_Door_A_39efece8d168.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_City_A_Door_A_Blue_24881fe56ba7.tres" id="m2"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Ship_A_Lamp_A_99670c2a3e51.tres" id="m3"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Ship_B_Stairs_b30aaf684f18.tres" id="m4"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Co_EnvObjMD_EventShip_C" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+surface_material_override/2 = ExtResource("m2")
+
+surface_material_override/3 = ExtResource("m3")
+
+surface_material_override/4 = ExtResource("m4")
+
+[editable path="Model"]

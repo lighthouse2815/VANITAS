@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Field/EnvFld_Tree_G/StaticMesh/EnvFldMD_Tree_G_Mangrove_Leaf_B.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvFldMi_Tree_G_Stem_dbb370e38a28.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvFldMD_Tree_G_Mangrove_Leaf_B" parent="Model" index="0"]
+
+surface_material_override/1 = ExtResource("m0")
+
+[editable path="Model"]

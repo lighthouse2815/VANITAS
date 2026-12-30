@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Atl_A/StaticMesh/EnvMdrMD_Atl_A_Glass.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Atl_A_Toge_8e74f781761a.tres" id="m0"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="EnvMdrMD_Atl_A_Glass" parent="Model" index="0"]
+
+surface_material_override/1 = ExtResource("m0")
+
+[editable path="Model"]

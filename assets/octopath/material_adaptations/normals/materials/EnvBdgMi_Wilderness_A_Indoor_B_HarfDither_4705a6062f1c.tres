@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Wilderness_A/Texture/EnvBdgTX_Wilderness_A_Indoor_B_cl.png" id="1_5byqn"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Wilderness_A/Texture/EnvBdgTX_Wilderness_A_Indoor_B_no.res" id="2_golqg"]
+
+[resource]
+resource_name = "EnvBdgMi_Wilderness_A_Indoor_B_HarfDither_4705a6062f1c"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_5byqn")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_golqg")
+metadata/_gltf_primary_texture_coord = 0

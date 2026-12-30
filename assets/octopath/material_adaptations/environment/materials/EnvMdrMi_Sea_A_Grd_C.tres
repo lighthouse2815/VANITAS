@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/environment/shaders/ground.gdshader" id="1_lw8m4"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_City_B/Texture/EnvMdrTX_City_B_Grd_A_Field_cl.png" id="2_ldgxw"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Landscape/EnvLsc_City/Texture/EnvLndTX_Cty_Grd_Gravel_cl.png" id="3_x15o1"]
+
+[resource]
+resource_name = "EnvMdrMi_Sea_A_Grd_C"
+render_priority = 0
+shader = ExtResource("1_lw8m4")
+shader_parameter/primary_texture = ExtResource("2_ldgxw")
+shader_parameter/secondary_texture = ExtResource("3_x15o1")
+shader_parameter/texture_scale = null
+shader_parameter/blend_amount = null

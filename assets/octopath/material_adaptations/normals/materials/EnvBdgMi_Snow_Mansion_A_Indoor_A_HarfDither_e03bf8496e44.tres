@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Snow_Mansion_A/Texture/EnvBdgTX_Snow_Mansion_A_Indoor_A_cl.png" id="1_b2shr"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Snow_Mansion_A/Texture/EnvBdgTX_Snow_Mansion_A_Indoor_A_no.res" id="2_tssio"]
+
+[resource]
+resource_name = "EnvBdgMi_Snow_Mansion_A_Indoor_A_HarfDither_e03bf8496e44"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_b2shr")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.1
+normal_texture = ExtResource("2_tssio")
+metadata/_gltf_primary_texture_coord = 0

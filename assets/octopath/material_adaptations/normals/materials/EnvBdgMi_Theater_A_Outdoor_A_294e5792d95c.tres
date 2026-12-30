@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Theater_A/Texture/EnvBdgTX_Theater_A_Outdoor_cl.png" id="1_it636"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Theater_A/Texture/EnvBdgTX_Theater_A_Outdoor_no.res" id="2_0gmiv"]
+
+[resource]
+resource_name = "EnvBdgMi_Theater_A_Outdoor_A_294e5792d95c"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_it636")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_0gmiv")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/environment/shaders/ground.gdshader" id="1_ionk6"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Modular/EnvMdr_Mansion_B/Texture/EnvMdrTX_Mansion_B_Grd_A_cl.png" id="2_u7uoc"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Landscape/EnvLsc_Wilderness/Texture/EnvLndTX_Wld_Grd_Road_cl.png" id="3_cvnpa"]
+
+[resource]
+resource_name = "EnvMdrMi_Mansion_B_Grd_A"
+render_priority = 0
+shader = ExtResource("1_ionk6")
+shader_parameter/primary_texture = ExtResource("2_u7uoc")
+shader_parameter/secondary_texture = ExtResource("3_cvnpa")
+shader_parameter/texture_scale = null
+shader_parameter/blend_amount = null

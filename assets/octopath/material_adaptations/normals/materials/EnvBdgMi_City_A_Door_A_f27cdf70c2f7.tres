@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_City_A/Texture/EnvBdgTX_City_A_Door_A_cl.png" id="1_r8pvo"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_City_A/Texture/EnvBdgTX_City_A_Door_A_no.res" id="2_nhmo0"]
+
+[resource]
+resource_name = "EnvBdgMi_City_A_Door_A_f27cdf70c2f7"
+transparency = 2
+alpha_scissor_threshold = 0.333
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_r8pvo")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_nhmo0")
+metadata/_gltf_primary_texture_coord = 0

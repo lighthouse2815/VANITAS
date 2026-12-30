@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_City_B_Casino_A/Texture/EnvBdgTX_City_B_Casino_A_cl.png" id="1_1lwlk"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_City_B_Casino_A/Texture/EnvBdgTX_City_B_Casino_A_no.res" id="2_6f28c"]
+
+[resource]
+resource_name = "EnvBdgMi_City_B_Casino_A_Mark_6f5dcb7ac6e0"
+transparency = 2
+alpha_scissor_threshold = 0.01
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_1lwlk")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.0
+normal_texture = ExtResource("2_6f28c")
+metadata/_gltf_primary_texture_coord = 0

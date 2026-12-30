@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Vase/Texture/EnvObjTX_Vase_D_cl.png" id="1_xevx6"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_Vase/Texture/EnvObjTX_Vase_C_no_2.res" id="2_ig6wa"]
+
+[resource]
+resource_name = "EnvObjMi_Vase_D_93036c675a13"
+albedo_texture = ExtResource("1_xevx6")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.0
+normal_texture = ExtResource("2_ig6wa")
+metadata/_gltf_primary_texture_coord = 0

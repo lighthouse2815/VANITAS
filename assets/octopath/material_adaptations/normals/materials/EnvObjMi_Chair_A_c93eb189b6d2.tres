@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Chair/Texture/EnvObjTX_Chair_A_cl.png" id="1_5s6vh"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Object/EnvObj_Chair/Texture/EnvObjTX_Chair_A_no.res" id="2_1jlbs"]
+
+[resource]
+resource_name = "EnvObjMi_Chair_A_c93eb189b6d2"
+albedo_texture = ExtResource("1_5s6vh")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_1jlbs")
+metadata/_gltf_primary_texture_coord = 0

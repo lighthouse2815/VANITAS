@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Snow_Mansion_A/Texture/EnvBdgTX_Snow_Mansion_A_Indoor_A_cl.png" id="1_ckf7q"]
+[ext_resource type="Texture2D" path="res://assets/octopath/material_adaptations/normals/textures/Environment/Resource/Building/EnvBdg_Snow_Mansion_A/Texture/EnvBdgTX_Snow_Mansion_A_Indoor_A_no.res" id="2_tq8li"]
+
+[resource]
+resource_name = "EnvBdgMi_Snow_Mansion_A_Indoor_A_Stone_c0ae9c31c364"
+albedo_texture = ExtResource("1_ckf7q")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_tq8li")
+metadata/_gltf_primary_texture_coord = 0

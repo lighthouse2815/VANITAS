@@ -1,0 +1,103 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Level/SM_MERGED_HiddenAfter_inTwn_Wld_1_1_B.gltf" id="model"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Box_B_b51c56fa090e.tres" id="m0"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Bulletinboard_A_6e98cdcbfd96.tres" id="m1"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Barrel_A_4a44315ffd31.tres" id="m2"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Batlefield_A_f3b62a661278.tres" id="m3"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_Wilderness_A_b3efab20e6e7.tres" id="m4"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Wilderness_A_Outdoor_Shop_A_b04aa6a7214a.tres" id="m5"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Rope_A_4dc524cc67e5.tres" id="m6"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Lamppost_B_cf3de780de41.tres" id="m7"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_FoliagePlant_A_0e15678eabce.tres" id="m8"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Picture_C_0642f360e187.tres" id="m9"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Flower_C_Wallplanter_7ef4bcc7243f.tres" id="m10"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvMdrMi_ClockTower_db294c7115f0.tres" id="m11"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Table_C_16b3f159ea05.tres" id="m12"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Wagon_A_828e8ef52d0f.tres" id="m13"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Wilderness_A_Outdoor_A_af3c8772d504.tres" id="m14"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Lamp_A_8ce3ea5445d2.tres" id="m15"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Signboard_A_a95af06076eb.tres" id="m16"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Bag_A_dfff5f506a70.tres" id="m17"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Vegetable_A_9bcdf54d1b37.tres" id="m18"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Fireplace_Firewood_A_17858de98e5e.tres" id="m19"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Barrel_A_28c851061789.tres" id="m20"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvObjMi_Chair_A_5254df7963ed.tres" id="m21"]
+
+[ext_resource type="Material" path="res://assets/octopath/material_adaptations/normals/materials/EnvBdgMi_Wilderness_A_Door_B_17f8313a4139.tres" id="m22"]
+
+[node name="AdaptedModel" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="SM_MERGED_HiddenAfter_inTwn_Wld_1_1_B" parent="Model" index="0"]
+
+surface_material_override/0 = ExtResource("m0")
+
+surface_material_override/1 = ExtResource("m1")
+
+surface_material_override/2 = ExtResource("m2")
+
+surface_material_override/3 = ExtResource("m3")
+
+surface_material_override/4 = ExtResource("m4")
+
+surface_material_override/5 = ExtResource("m5")
+
+surface_material_override/6 = ExtResource("m6")
+
+surface_material_override/8 = ExtResource("m7")
+
+surface_material_override/9 = ExtResource("m8")
+
+surface_material_override/10 = ExtResource("m9")
+
+surface_material_override/11 = ExtResource("m10")
+
+surface_material_override/12 = ExtResource("m11")
+
+surface_material_override/13 = ExtResource("m12")
+
+surface_material_override/14 = ExtResource("m13")
+
+surface_material_override/15 = ExtResource("m14")
+
+surface_material_override/16 = ExtResource("m15")
+
+surface_material_override/17 = ExtResource("m16")
+
+surface_material_override/18 = ExtResource("m17")
+
+surface_material_override/19 = ExtResource("m18")
+
+surface_material_override/20 = ExtResource("m19")
+
+surface_material_override/21 = ExtResource("m20")
+
+surface_material_override/22 = ExtResource("m21")
+
+surface_material_override/23 = ExtResource("m22")
+
+[editable path="Model"]
