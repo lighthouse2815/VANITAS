@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_bvr2p"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_G.png" id="2_sv2mb"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_ky_noise4.png" id="3_4nddu"]
+
+[resource]
+resource_name = "FxMii_Spiral_J_9258411533"
+render_priority = 0
+shader = ExtResource("1_bvr2p")
+shader_parameter/base_texture = ExtResource("2_sv2mb")
+shader_parameter/opacity_texture = ExtResource("3_4nddu")
+shader_parameter/tile = Vector2(4, 4)
+shader_parameter/scroll = Vector2(-0.304762, -0.5)
+shader_parameter/mask_tile = Vector2(3, 3)
+shader_parameter/mask_scroll = Vector2(0, 0)
+shader_parameter/mask_turns = 0.0
+shader_parameter/opacity_power = 1.0
+shader_parameter/base_turns = 0.0
+shader_parameter/use_particle_color = null

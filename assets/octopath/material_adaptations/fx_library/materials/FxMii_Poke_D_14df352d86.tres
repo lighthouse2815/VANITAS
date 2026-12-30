@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_2wek1"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_B.png" id="2_q77me"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_gaSlash_C.png" id="3_7vy56"]
+
+[resource]
+resource_name = "FxMii_Poke_D_14df352d86"
+render_priority = 0
+shader = ExtResource("1_2wek1")
+shader_parameter/base_texture = ExtResource("2_q77me")
+shader_parameter/opacity_texture = ExtResource("3_7vy56")
+shader_parameter/tile = Vector2(0.5, 1)
+shader_parameter/scroll = Vector2(0, -1)
+shader_parameter/mask_tile = Vector2(-1, 1)
+shader_parameter/mask_scroll = Vector2(0, 0)
+shader_parameter/mask_turns = 1.0
+shader_parameter/opacity_power = 1.5
+shader_parameter/base_turns = 0.0
+shader_parameter/use_particle_color = null

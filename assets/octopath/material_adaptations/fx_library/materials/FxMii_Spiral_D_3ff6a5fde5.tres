@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_8wrfv"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Env_smokerep_A.png" id="2_mta1x"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_B.png" id="3_vuges"]
+
+[resource]
+resource_name = "FxMii_Spiral_D_3ff6a5fde5"
+render_priority = 0
+shader = ExtResource("1_8wrfv")
+shader_parameter/base_texture = ExtResource("2_mta1x")
+shader_parameter/opacity_texture = ExtResource("3_vuges")
+shader_parameter/tile = Vector2(0.2, 0.1)
+shader_parameter/scroll = Vector2(0, -0.2)
+shader_parameter/mask_tile = Vector2(1, 1)
+shader_parameter/mask_scroll = Vector2(0, 0)
+shader_parameter/mask_turns = 0.5
+shader_parameter/opacity_power = 1.0
+shader_parameter/base_turns = 0.0
+shader_parameter/use_particle_color = null

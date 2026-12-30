@@ -33,3 +33,11 @@ Ba mesh trong `fx_lightning/` là lớp hiển thị bổ sung cho nhóm FX còn
 đã có playback một phần cho lịch phát, lifetime, màu/alpha qua
 `fx_lightning/playback.tscn`. Chưa chuyển toàn bộ particle behavior. Xem README và manifest trong
 thư mục đó để biết nguồn liên kết, tham số và các phần chưa chuyển.
+
+## Bộ FX mở rộng và phần còn lại
+
+`fx_library/`: 37 scene biến thể, 27 material trên 14 mesh nguồn (11 mesh
+thêm ngoài ba mesh sét). Xem manifest để chọn đúng biến thể theo particle.
+`remaining-work.json` liệt kê cụ thể 24 mesh chưa có bản thích ứng và 93 cặp
+FX/material chưa hỗ trợ, cùng các nhóm dữ liệu Unreal chưa port.
+Đây là thư viện tài nguyên chuyển đổi, chưa phải toàn bộ game được port.

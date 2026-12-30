@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Circle_A/FxMii_Poke_A_635024a949.tscn" id="1_b7gs1"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Circle_A/FxMii_Poke_B_30d08656cb.tscn" id="2_4hxh1"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Circle_A/FxMii_Scroll_C_750edc0854.tscn" id="3_we00s"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Crescent_A/FxMii_Poke_A_635024a949.tscn" id="4_yneaq"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Crescent_A/FxMii_Poke_D_14df352d86.tscn" id="5_olsup"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Crescent_A/FxMii_Spiral_B_a05c93c69d.tscn" id="6_n230e"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Crescent_A/FxMii_Spiral_D_3ff6a5fde5.tscn" id="7_4ayxw"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Funnel_A/FxMii_Locus_B_c2187c0a0f.tscn" id="8_xerwf"]
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/fx_library/models/Effect/Resource/Model/FxMD_Btl_Locus_A/FxMii_Locus_B_c2187c0a0f.tscn" id="9_7v2qq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hnwbo"]
+
+[sub_resource type="Sky" id="Sky_2wlj6"]
+sky_material = SubResource("ProceduralSkyMaterial_hnwbo")
+
+[sub_resource type="Environment" id="Environment_1hxu3"]
+background_mode = 2
+sky = SubResource("Sky_2wlj6")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhx0j"]
+albedo_color = Color(0.16, 0.19, 0.23, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tc3vb"]
+material = SubResource("StandardMaterial3D_xhx0j")
+size = Vector2(18.9, 19.9)
+
+[node name="MaterialPreview" type="Node3D" unique_id=1431571206]
+
+[node name="@WorldEnvironment@3" type="WorldEnvironment" parent="." unique_id=2027094800]
+environment = SubResource("Environment_1hxu3")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1814393021]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1736055387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("PlaneMesh_tc3vb")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=516010091]
+transform = Transform3D(1, 0, 0, 0, 0.809017, 0.58778524, 0, -0.58778524, 0.809017, 0, 24, 33)
+projection = 1
+current = true
+size = 17.4
+
+[node name="Sample0" type="Node3D" parent="." unique_id=961172452 instance=ExtResource("1_b7gs1")]
+transform = Transform3D(1.5981724, 0, 0, 0, 1.5981724, 0, 0, 0, 1.5981724, -5.3, 2.5729962e-16, -5.3)
+
+[node name="Label0" type="Label3D" parent="." unique_id=2070489660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "01 · mesh_fx"
+
+[node name="Sample1" type="Node3D" parent="." unique_id=99736567 instance=ExtResource("2_4hxh1")]
+transform = Transform3D(1.5981724, 0, 0, 0, 1.5981724, 0, 0, 0, 1.5981724, 0, 2.5729962e-16, -5.3)
+
+[node name="Label1" type="Label3D" parent="." unique_id=507091000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "02 · mesh_fx"
+
+[node name="Sample2" type="Node3D" parent="." unique_id=1649621555 instance=ExtResource("3_we00s")]
+transform = Transform3D(1.5981724, 0, 0, 0, 1.5981724, 0, 0, 0, 1.5981724, 5.3, 2.5729962e-16, -5.3)
+
+[node name="Label2" type="Label3D" parent="." unique_id=136682710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, -3.2)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "03 · mesh_fx"
+
+[node name="Sample3" type="Node3D" parent="." unique_id=472333822 instance=ExtResource("4_yneaq")]
+transform = Transform3D(1.6000001, 0, 0, 0, 1.6000001, 0, 0, 0, 1.6000001, -5.3, 0.09520241, 0.5929444)
+
+[node name="Label3" type="Label3D" parent="." unique_id=782657054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "04 · mesh_fx"
+
+[node name="Sample4" type="Node3D" parent="." unique_id=1247574100 instance=ExtResource("5_olsup")]
+transform = Transform3D(1.6000001, 0, 0, 0, 1.6000001, 0, 0, 0, 1.6000001, -2.8610233e-07, 0.09520241, 0.5929444)
+
+[node name="Label4" type="Label3D" parent="." unique_id=69507656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "05 · mesh_fx"
+
+[node name="Sample5" type="Node3D" parent="." unique_id=89966182 instance=ExtResource("6_n230e")]
+transform = Transform3D(1.6000001, 0, 0, 0, 1.6000001, 0, 0, 0, 1.6000001, 5.2999997, 0.09520241, 0.5929444)
+
+[node name="Label5" type="Label3D" parent="." unique_id=2112181919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 2.1)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "06 · mesh_fx"
+
+[node name="Sample6" type="Node3D" parent="." unique_id=679396764 instance=ExtResource("7_4ayxw")]
+transform = Transform3D(1.6000001, 0, 0, 0, 1.6000001, 0, 0, 0, 1.6000001, -5.3, 0.09520241, 5.8929443)
+
+[node name="Label6" type="Label3D" parent="." unique_id=629672983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "07 · mesh_fx"
+
+[node name="Sample7" type="Node3D" parent="." unique_id=2087205006 instance=ExtResource("8_xerwf")]
+transform = Transform3D(1.2634512, 0, 0, 0, 1.2634512, 0, 0, 0, 1.2634512, 3.0123024e-07, 0.006659443, 5.3)
+
+[node name="Label7" type="Label3D" parent="." unique_id=1407393473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "08 · mesh_fx"
+
+[node name="Sample8" type="Node3D" parent="." unique_id=2043900460 instance=ExtResource("9_7v2qq")]
+transform = Transform3D(2.3841803, 0, 0, 0, 2.3841803, 0, 0, 0, 2.3841803, 5.2999883, 9.797177e-17, 5.3)
+
+[node name="Label8" type="Label3D" parent="." unique_id=50515017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.12, 7.4)
+pixel_size = 0.014
+billboard = 1
+no_depth_test = true
+text = "09 · mesh_fx"

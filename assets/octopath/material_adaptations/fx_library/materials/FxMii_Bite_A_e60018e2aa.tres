@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath/material_adaptations/fx_library/shaders/mesh_fx.gdshader" id="1_olwo1"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTx_nullAlpha_B.png" id="2_kgwgf"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Effect/Resource/Textures/FxTX_Ene_Fang_A.png" id="3_4ot1b"]
+
+[resource]
+resource_name = "FxMii_Bite_A_e60018e2aa"
+render_priority = 0
+shader = ExtResource("1_olwo1")
+shader_parameter/base_texture = ExtResource("2_kgwgf")
+shader_parameter/opacity_texture = ExtResource("3_4ot1b")
+shader_parameter/tile = Vector2(0.5, 0.5)
+shader_parameter/scroll = Vector2(0, 0)
+shader_parameter/mask_tile = Vector2(1, 1)
+shader_parameter/mask_scroll = Vector2(0, 0)
+shader_parameter/mask_turns = 0.0
+shader_parameter/opacity_power = 2.5
+shader_parameter/base_turns = 0.0
+shader_parameter/use_particle_color = null
