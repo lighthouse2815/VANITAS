@@ -1,0 +1,297 @@
+[
+  {
+    "file": "EnvObjMD_Barrel_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A.gltf",
+    "textures": [
+      "EnvObjTX_Barrel_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Barrel_A_Back.glb",
+    "source": "Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A_Back.gltf",
+    "textures": [
+      "EnvObjTX_Barrel_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Barrel_A_Open.glb",
+    "source": "Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A_Open.gltf",
+    "textures": [
+      "EnvObjTX_Barrel_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Barrel_A_Stand.glb",
+    "source": "Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A_Stand.gltf",
+    "textures": [
+      "EnvObjTX_Barrel_A_cl.png",
+      "EnvObjTX_Barrel_Stand_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Barrel_StandOnly.glb",
+    "source": "Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_StandOnly.gltf",
+    "textures": [
+      "EnvObjTX_Barrel_Stand_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Box_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Box/StaticMesh/EnvObjMD_Box_A.gltf",
+    "textures": [
+      "EnvObjTX_Box_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Box_B.glb",
+    "source": "Environment/Resource/Object/EnvObj_Box/StaticMesh/EnvObjMD_Box_B.gltf",
+    "textures": [
+      "EnvObjTX_Box_B_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Box_C.glb",
+    "source": "Environment/Resource/Object/EnvObj_Box/StaticMesh/EnvObjMD_Box_C.gltf",
+    "textures": [
+      "EnvObjTX_Box_C_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_A_Purple_C.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_A_Purple_C.gltf",
+    "textures": [
+      "ENvObjTX_Flower_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_B_Pot_BigYellow.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_BigYellow.gltf",
+    "textures": [
+      "EnvObjTX_Flower_B_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_B_Pot_Red.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_Red.gltf",
+    "textures": [
+      "EnvObjTX_Flower_B_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_B_Pot_Single.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_Single.gltf",
+    "textures": [
+      "EnvObjTX_Flower_B_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_B_Pot_White.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_White.gltf",
+    "textures": [
+      "EnvObjTX_Flower_B_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_C_Wallplanter_Purple.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_C_Wallplanter_Purple.gltf",
+    "textures": [
+      "EnvObjTX_Flower_C_Wallplanter_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_C_Wallplanter_Red.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_C_Wallplanter_Red.gltf",
+    "textures": [
+      "EnvObjTX_Flower_C_Wallplanter_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_C_Wallplanter_Yellow.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_C_Wallplanter_Yellow.gltf",
+    "textures": [
+      "EnvObjTX_Flower_C_Wallplanter_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_D_L.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_D_L.gltf",
+    "textures": [
+      "EnvObjTX_Flower_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_D_Leaf_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_D_Leaf_A.gltf",
+    "textures": [
+      "EnvObjTX_Flower_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_D_Leaf_B.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_D_Leaf_B.gltf",
+    "textures": [
+      "EnvObjTX_Flower_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_D_M.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_D_M.gltf",
+    "textures": [
+      "EnvObjTX_Flower_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Flower_D_S.glb",
+    "source": "Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_D_S.gltf",
+    "textures": [
+      "EnvObjTX_Flower_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_A_Frame_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_A_Frame_A.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_A_Lamp_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_A_Lamp_A.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_B.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_B.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_B_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_C.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_C.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_C_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_Casino_A_Wall_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_Casino_A_Wall_A.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_Casino_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_D_CandleStick_One_Wall.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_D_CandleStick_One_Wall.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_D_CandleStick_Tri_Grd.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_D_CandleStick_Tri_Grd.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_D_CandleStick_Tri_Wall.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_D_CandleStick_Tri_Wall.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_D_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_E.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_E.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_E_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_E_CandleStick_One_Wall.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_E_CandleStick_One_Wall.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_E_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_F.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_F.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_F_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_G.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_G.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_G_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_Hanging_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_Hanging_A.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_Hanging_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_I.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_I.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_I_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_I_Sea.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_I_Sea.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_I_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_J.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_J.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_J_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_K.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_K.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_K_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_Stand_A_Many.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_Stand_A_Many.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_Stand_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_Stand_A_Single.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_Stand_A_Single.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_Stand_A_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_Stand_B_Single.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_Stand_B_Single.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_Stand_B_cl.png"
+    ]
+  },
+  {
+    "file": "EnvObjMD_Lamp_Wall_A.glb",
+    "source": "Environment/Resource/Object/EnvObj_Lamp/StaticMesh/EnvObjMD_Lamp_Wall_A.gltf",
+    "textures": [
+      "EnvObjTX_Lamp_Wall_A_cl.png"
+    ]
+  }
+]

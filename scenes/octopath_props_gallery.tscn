@@ -1,0 +1,625 @@
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Barrel_A.glb" id="p0"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Barrel_A_Back.glb" id="p1"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Barrel_A_Open.glb" id="p2"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Barrel_A_Stand.glb" id="p3"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Barrel_StandOnly.glb" id="p4"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Box_A.glb" id="p5"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Box_B.glb" id="p6"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Box_C.glb" id="p7"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_A_Purple_C.glb" id="p8"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_B_Pot_BigYellow.glb" id="p9"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_B_Pot_Red.glb" id="p10"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_B_Pot_Single.glb" id="p11"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_B_Pot_White.glb" id="p12"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_C_Wallplanter_Purple.glb" id="p13"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_C_Wallplanter_Red.glb" id="p14"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_C_Wallplanter_Yellow.glb" id="p15"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_D_L.glb" id="p16"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_D_Leaf_A.glb" id="p17"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_D_Leaf_B.glb" id="p18"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_D_M.glb" id="p19"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Flower_D_S.glb" id="p20"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_A_Frame_A.glb" id="p21"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_A_Lamp_A.glb" id="p22"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_B.glb" id="p23"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_C.glb" id="p24"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_Casino_A_Wall_A.glb" id="p25"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_D_CandleStick_One_Wall.glb" id="p26"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_D_CandleStick_Tri_Grd.glb" id="p27"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_D_CandleStick_Tri_Wall.glb" id="p28"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_E.glb" id="p29"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_E_CandleStick_One_Wall.glb" id="p30"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_F.glb" id="p31"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_G.glb" id="p32"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_Hanging_A.glb" id="p33"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_I.glb" id="p34"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_I_Sea.glb" id="p35"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_J.glb" id="p36"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_K.glb" id="p37"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_Stand_A_Many.glb" id="p38"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_Stand_A_Single.glb" id="p39"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_Stand_B_Single.glb" id="p40"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_props/EnvObjMD_Lamp_Wall_A.glb" id="p41"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.055, 0.075, 0.095, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.85, 0.9, 1, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="StandardMaterial3D" id="floor_material"]
+albedo_color = Color(0.18, 0.2, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="floor"]
+size = Vector2(25, 23)
+material = SubResource("floor_material")
+
+[node name="OctopathPropsGallery" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -30, 0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 19, 26)
+rotation_degrees = Vector3(-36.16, 0, 0)
+projection = 1
+size = 20
+current = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.03, 0)
+mesh = SubResource("floor")
+
+[node name="Prop0" parent="." instance=ExtResource("p0")]
+position = Vector3(-9.899999999999999, 0.00501, -8.25)
+
+[node name="Name0" type="Label3D" parent="."]
+position = Vector3(-9.899999999999999, 0.08, -7.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Barrel A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop1" parent="." instance=ExtResource("p1")]
+position = Vector3(-6.6, 0.00000, -8.25)
+
+[node name="Name1" type="Label3D" parent="."]
+position = Vector3(-6.6, 0.08, -7.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Barrel A Back"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop2" parent="." instance=ExtResource("p2")]
+position = Vector3(-3.3, 0.00501, -8.25)
+
+[node name="Name2" type="Label3D" parent="."]
+position = Vector3(-3.3, 0.08, -7.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Barrel A Open"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop3" parent="." instance=ExtResource("p3")]
+position = Vector3(0.0, 0.00000, -8.25)
+
+[node name="Name3" type="Label3D" parent="."]
+position = Vector3(0.0, 0.08, -7.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Barrel A Stand"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop4" parent="." instance=ExtResource("p4")]
+position = Vector3(3.3, 0.00000, -8.25)
+
+[node name="Name4" type="Label3D" parent="."]
+position = Vector3(3.3, 0.08, -7.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Barrel StandOnly"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop5" parent="." instance=ExtResource("p5")]
+position = Vector3(6.6, 0.00000, -8.25)
+
+[node name="Name5" type="Label3D" parent="."]
+position = Vector3(6.6, 0.08, -7.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Box A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop6" parent="." instance=ExtResource("p6")]
+position = Vector3(9.899999999999999, 0.00000, -8.25)
+
+[node name="Name6" type="Label3D" parent="."]
+position = Vector3(9.899999999999999, 0.08, -7.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Box B"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop7" parent="." instance=ExtResource("p7")]
+position = Vector3(-9.899999999999999, 0.00000, -4.949999999999999)
+
+[node name="Name7" type="Label3D" parent="."]
+position = Vector3(-9.899999999999999, 0.08, -3.7999999999999994)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Box C"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop8" parent="." instance=ExtResource("p8")]
+position = Vector3(-6.6, 0.00000, -4.949999999999999)
+
+[node name="Name8" type="Label3D" parent="."]
+position = Vector3(-6.6, 0.08, -3.7999999999999994)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower A Purple C"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop9" parent="." instance=ExtResource("p9")]
+position = Vector3(-3.3, 0.00021, -4.949999999999999)
+
+[node name="Name9" type="Label3D" parent="."]
+position = Vector3(-3.3, 0.08, -3.7999999999999994)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower B Pot BigYellow"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop10" parent="." instance=ExtResource("p10")]
+position = Vector3(0.0, -0.00000, -4.949999999999999)
+
+[node name="Name10" type="Label3D" parent="."]
+position = Vector3(0.0, 0.08, -3.7999999999999994)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower B Pot Red"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop11" parent="." instance=ExtResource("p11")]
+position = Vector3(3.3, 0.00000, -4.949999999999999)
+
+[node name="Name11" type="Label3D" parent="."]
+position = Vector3(3.3, 0.08, -3.7999999999999994)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower B Pot Single"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop12" parent="." instance=ExtResource("p12")]
+position = Vector3(6.6, -0.00000, -4.949999999999999)
+
+[node name="Name12" type="Label3D" parent="."]
+position = Vector3(6.6, 0.08, -3.7999999999999994)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower B Pot White"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop13" parent="." instance=ExtResource("p13")]
+position = Vector3(9.899999999999999, 0.18000, -4.949999999999999)
+
+[node name="Name13" type="Label3D" parent="."]
+position = Vector3(9.899999999999999, 0.08, -3.7999999999999994)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower C Wallplanter Purple"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop14" parent="." instance=ExtResource("p14")]
+position = Vector3(-9.899999999999999, 0.18000, -1.65)
+
+[node name="Name14" type="Label3D" parent="."]
+position = Vector3(-9.899999999999999, 0.08, -0.5)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower C Wallplanter Red"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop15" parent="." instance=ExtResource("p15")]
+position = Vector3(-6.6, 0.18000, -1.65)
+
+[node name="Name15" type="Label3D" parent="."]
+position = Vector3(-6.6, 0.08, -0.5)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower C Wallplanter Yellow"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop16" parent="." instance=ExtResource("p16")]
+position = Vector3(-3.3, 0.55000, -1.65)
+
+[node name="Name16" type="Label3D" parent="."]
+position = Vector3(-3.3, 0.08, -0.5)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower D L"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop17" parent="." instance=ExtResource("p17")]
+position = Vector3(0.0, -0.05000, -1.65)
+
+[node name="Name17" type="Label3D" parent="."]
+position = Vector3(0.0, 0.08, -0.5)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower D Leaf A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop18" parent="." instance=ExtResource("p18")]
+position = Vector3(3.3, -0.05000, -1.65)
+
+[node name="Name18" type="Label3D" parent="."]
+position = Vector3(3.3, 0.08, -0.5)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower D Leaf B"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop19" parent="." instance=ExtResource("p19")]
+position = Vector3(6.6, 0.50000, -1.65)
+
+[node name="Name19" type="Label3D" parent="."]
+position = Vector3(6.6, 0.08, -0.5)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower D M"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop20" parent="." instance=ExtResource("p20")]
+position = Vector3(9.899999999999999, 0.50000, -1.65)
+
+[node name="Name20" type="Label3D" parent="."]
+position = Vector3(9.899999999999999, 0.08, -0.5)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Flower D S"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop21" parent="." instance=ExtResource("p21")]
+position = Vector3(-9.899999999999999, 0.40000, 1.65)
+
+[node name="Name21" type="Label3D" parent="."]
+position = Vector3(-9.899999999999999, 0.08, 2.8)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp A Frame A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop22" parent="." instance=ExtResource("p22")]
+position = Vector3(-6.6, 0.50000, 1.65)
+
+[node name="Name22" type="Label3D" parent="."]
+position = Vector3(-6.6, 0.08, 2.8)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp A Lamp A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop23" parent="." instance=ExtResource("p23")]
+position = Vector3(-3.3, 1.19884, 1.65)
+
+[node name="Name23" type="Label3D" parent="."]
+position = Vector3(-3.3, 0.08, 2.8)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp B"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop24" parent="." instance=ExtResource("p24")]
+position = Vector3(0.0, 0.00000, 1.65)
+
+[node name="Name24" type="Label3D" parent="."]
+position = Vector3(0.0, 0.08, 2.8)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp C"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop25" parent="." instance=ExtResource("p25")]
+position = Vector3(3.3, 0.40000, 1.65)
+
+[node name="Name25" type="Label3D" parent="."]
+position = Vector3(3.3, 0.08, 2.8)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp Casino A Wall A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop26" parent="." instance=ExtResource("p26")]
+position = Vector3(6.6, 0.05000, 1.65)
+
+[node name="Name26" type="Label3D" parent="."]
+position = Vector3(6.6, 0.08, 2.8)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp D CandleStick One Wall"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop27" parent="." instance=ExtResource("p27")]
+position = Vector3(9.899999999999999, -0.00000, 1.65)
+
+[node name="Name27" type="Label3D" parent="."]
+position = Vector3(9.899999999999999, 0.08, 2.8)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp D CandleStick Tri Grd"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop28" parent="." instance=ExtResource("p28")]
+position = Vector3(-9.899999999999999, 0.05000, 4.949999999999999)
+
+[node name="Name28" type="Label3D" parent="."]
+position = Vector3(-9.899999999999999, 0.08, 6.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp D CandleStick Tri Wall"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop29" parent="." instance=ExtResource("p29")]
+position = Vector3(-6.6, 0.00000, 4.949999999999999)
+
+[node name="Name29" type="Label3D" parent="."]
+position = Vector3(-6.6, 0.08, 6.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp E"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop30" parent="." instance=ExtResource("p30")]
+position = Vector3(-3.3, 0.00000, 4.949999999999999)
+
+[node name="Name30" type="Label3D" parent="."]
+position = Vector3(-3.3, 0.08, 6.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp E CandleStick One Wall"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop31" parent="." instance=ExtResource("p31")]
+position = Vector3(0.0, 1.59957, 4.949999999999999)
+
+[node name="Name31" type="Label3D" parent="."]
+position = Vector3(0.0, 0.08, 6.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp F"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop32" parent="." instance=ExtResource("p32")]
+position = Vector3(3.3, 4.00000, 4.949999999999999)
+
+[node name="Name32" type="Label3D" parent="."]
+position = Vector3(3.3, 0.08, 6.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp G"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop33" parent="." instance=ExtResource("p33")]
+position = Vector3(6.6, 3.15000, 4.949999999999999)
+
+[node name="Name33" type="Label3D" parent="."]
+position = Vector3(6.6, 0.08, 6.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp Hanging A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop34" parent="." instance=ExtResource("p34")]
+position = Vector3(9.899999999999999, 1.00000, 4.949999999999999)
+
+[node name="Name34" type="Label3D" parent="."]
+position = Vector3(9.899999999999999, 0.08, 6.1)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp I"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop35" parent="." instance=ExtResource("p35")]
+position = Vector3(-9.899999999999999, 0.76985, 8.25)
+
+[node name="Name35" type="Label3D" parent="."]
+position = Vector3(-9.899999999999999, 0.08, 9.4)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp I Sea"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop36" parent="." instance=ExtResource("p36")]
+position = Vector3(-6.6, 0.00096, 8.25)
+
+[node name="Name36" type="Label3D" parent="."]
+position = Vector3(-6.6, 0.08, 9.4)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp J"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop37" parent="." instance=ExtResource("p37")]
+position = Vector3(-3.3, 0.00000, 8.25)
+
+[node name="Name37" type="Label3D" parent="."]
+position = Vector3(-3.3, 0.08, 9.4)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp K"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop38" parent="." instance=ExtResource("p38")]
+position = Vector3(0.0, 0.00000, 8.25)
+
+[node name="Name38" type="Label3D" parent="."]
+position = Vector3(0.0, 0.08, 9.4)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp Stand A Many"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop39" parent="." instance=ExtResource("p39")]
+position = Vector3(3.3, 0.00000, 8.25)
+
+[node name="Name39" type="Label3D" parent="."]
+position = Vector3(3.3, 0.08, 9.4)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp Stand A Single"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop40" parent="." instance=ExtResource("p40")]
+position = Vector3(6.6, -0.00000, 8.25)
+
+[node name="Name40" type="Label3D" parent="."]
+position = Vector3(6.6, 0.08, 9.4)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp Stand B Single"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
+
+[node name="Prop41" parent="." instance=ExtResource("p41")]
+position = Vector3(9.899999999999999, 0.00000, 8.25)
+
+[node name="Name41" type="Label3D" parent="."]
+position = Vector3(9.899999999999999, 0.08, 9.4)
+billboard = 1
+font_size = 24
+pixel_size = 0.01
+text = "Lamp Wall A"
+modulate = Color(1, 0.9, 0.7, 1)
+no_depth_test = true
