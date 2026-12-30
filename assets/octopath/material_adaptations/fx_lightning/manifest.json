@@ -1,0 +1,131 @@
+{
+  "bindings_checked": true,
+  "material_count": 2,
+  "models": [
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_LIghtningMdl_A",
+          "name": "FxMD_Btl_lightning_A",
+          "path": "Model/FxMD_Btl_lightning_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/Effect/Resource/Model/FxMD_Btl_lightning_A.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_LIghtningMdl_A",
+          "name": "FxMD_Btl_lightning_B",
+          "path": "Model/FxMD_Btl_lightning_B",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/Effect/Resource/Model/FxMD_Btl_lightning_B.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+      "unresolved": []
+    },
+    {
+      "bindings": [
+        {
+          "expected_surfaces": 1,
+          "index": 0,
+          "material": "FxMii_LightningShock_A",
+          "name": "FxMD_Btl_bow_A",
+          "path": "Model/FxMD_Btl_bow_A",
+          "surface": 0
+        }
+      ],
+      "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/Effect/Resource/Model/FxMD_Btl_bow_A.tscn",
+      "source": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+      "unresolved": []
+    }
+  ],
+  "pending": [],
+  "scenes_built": 3,
+  "status": "ĐÃ TÍCH HỢP THEO QUYỀN TỰ DUYỆT",
+  "source_particle": "Effect/Resource/Particles/Btl/CommonMagic/FxPS_Btl_Tar_Thunder_All_A.uasset",
+  "source_links": [
+    {
+      "emitter": "MainLightning",
+      "lod_export": 31,
+      "mesh": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+      "material": "Effect/Material/Mii/FxMii_LIghtningMdl_A.mat"
+    },
+    {
+      "emitter": "SubLightning",
+      "lod_export": 36,
+      "mesh": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+      "material": "Effect/Material/Mii/FxMii_LIghtningMdl_A.mat"
+    },
+    {
+      "emitter": "LightningRange",
+      "lod_export": 32,
+      "mesh": "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+      "material": "Effect/Material/Mii/FxMii_LIghtningMdl_A.mat"
+    },
+    {
+      "emitter": "LightningCylinder",
+      "lod_export": 41,
+      "mesh": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+      "material": "Effect/Material/Mii/FxMii_LightningShock_A.mat"
+    }
+  ],
+  "source_materials": {
+    "FxMii_LIghtningMdl_A": {
+      "kind": "mesh_fx",
+      "base": "res://assets/octopath/Effect/Resource/Textures/FxTX_Btl_Locus_C.png",
+      "opacity": "res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png",
+      "tile": [
+        0.5,
+        0.5
+      ],
+      "scroll": [
+        0.0,
+        1.0
+      ],
+      "mask_tile": [
+        1.0,
+        1.0
+      ],
+      "mask_scroll": [
+        0.0,
+        0.0
+      ],
+      "mask_turns": 0.0,
+      "opacity_power": 0.5,
+      "source": "Effect/Material/Mii/FxMii_LIghtningMdl_A.mat"
+    },
+    "FxMii_LightningShock_A": {
+      "kind": "mesh_fx",
+      "base": "res://assets/octopath/Effect/Resource/Textures/FxTX_btl_Lightningrep_B1.png",
+      "opacity": "res://assets/octopath/Effect/Resource/Textures/FxTx_gradation_A.png",
+      "tile": [
+        1.5,
+        1.0
+      ],
+      "scroll": [
+        0.0,
+        -0.5
+      ],
+      "mask_tile": [
+        1.0,
+        1.0
+      ],
+      "mask_scroll": [
+        0.0,
+        0.0
+      ],
+      "mask_turns": 0.5,
+      "opacity_power": 0.75,
+      "source": "Effect/Material/Mii/FxMii_LightningShock_A.mat"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Mesh FX sét có tham chiếu nguồn
+
+TỰ DUYỆT THEO CHỈ THỊ NGƯỜI DÙNG — ĐÃ TÍCH HỢP
+
+Ba mesh `FxMD_Btl_lightning_A`, `FxMD_Btl_lightning_B`, `FxMD_Btl_bow_A`
+đã có mẫu ShaderMaterial Godot. Hai material nguồn là `FxMii_LIghtningMdl_A`
+và `FxMii_LightningShock_A`; manifest lưu bốn liên kết emitter/LOD đang bật
+của `FxPS_Btl_Tar_Thunder_All_A`, với `bOverrideMaterial=true`. LOD bị tắt
+không được chọn. Không gán material dựa vào việc chúng chỉ cùng xuất hiện
+trong danh sách imports.
+
+Shader Godot mới lấy texture BaseTexture/OpacityTexture, tiling, scroll,
+rotation và OpacityPower kế thừa từ nguồn. Đây là bản dựng tương ứng:
+opacity dùng pow(mask.r, power) nhân độ sáng texture, xoay theo vòng và cuộn
+bằng TIME. Không khẳng định đây là graph Unreal gốc. Mẫu dùng màu texture
+trung tính, unshaded, alpha blend và không đổ bóng.
+
+Chưa chuyển particle color/HDR intensity, dynamic parameters, spawn, lifetime,
+chuyển động, depth fade, refraction, distortion hoặc trigger/sát thương.
+Không phải toàn bộ đòn sét. Có thể kéo scene mesh vào cảnh để dùng làm lớp
+hiển thị FX; cần điều khiển bật/tắt và màu/chuyển động theo gameplay riêng.
+
+Đã dựng/lưu/tải lại ba scene và hai material; render OpenGL cho thấy texture
+cuộn theo thời gian. Mesh mảnh và trong suốt nên hiển thị nhẹ trên nền sáng.
+Không đổi glTF/BIN hay báo cáo recovery nguồn. `closeup.tscn` xem ba mẫu.

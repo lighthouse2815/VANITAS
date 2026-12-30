@@ -6,6 +6,7 @@ Bộ tài nguyên này đã được chuyển vào runtime từ bản xem trư�
 | Thư mục | Model | Material | Nội dung |
 | --- | ---: | ---: | --- |
 | `environment/` | 45 | 11 | Nước, thác, kính, gương, nền hai lớp, đá và lá có mask |
+| `fx_lightning/` | 3 | 2 | Mẫu mesh sét, có liên kết material từ particle nguồn |
 | `normals/` | 3.252 | 635 | Bổ sung normal map trên UV0, 387 ImageTexture riêng |
 
 Kéo scene `.tscn` trong `models/` vào màn chơi. Scene giữ hình học/UV gốc và
@@ -24,5 +25,10 @@ Không suy đoán các kênh `MaskMap` thành ORM/phát sáng. 38 mesh FX/phụ 
 vẫn còn. Không tính các bản dựng Godot này là đã khôi phục shader Unreal gốc.
 Chưa tự có collision hoặc hành vi gameplay khi kéo vào scene.
 
-`import-check.json` ghi lượt tải tài nguyên và instantiate scene sau tích hợp.
+`import-check.json` ghi lượt tải/instantiate hai bộ environment và normals;
+`fx_lightning/import-check.json` ghi lượt kiểm tra bổ sung mẫu FX.
 Không thay báo cáo kiểm tra toàn thư viện hoặc báo cáo recovery nguồn.
+
+Ba mesh trong `fx_lightning/` là lớp hiển thị bổ sung cho nhóm FX còn thiếu;
+không tính là đã chuyển particle behavior. Xem README và manifest trong
+thư mục đó để biết nguồn liên kết, tham số và các phần chưa chuyển.
