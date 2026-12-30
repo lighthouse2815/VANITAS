@@ -1,16 +1,17 @@
 # Thiết kế khu dân cư mới
 
-Trạng thái: **CHỜ NGƯỜI DÙNG DUYỆT BỘ HÌNH V2**. Người dùng đã chốt hướng
-**u tối, trung cổ, cổ điển**, sau khi từ chối phương án nhà sáng màu v1.
-Chốt hướng thẩm mỹ chưa đồng nghĩa duyệt ảnh, model hoặc map để tích hợp.
+Trạng thái: **CHỜ NGƯỜI DÙNG DUYỆT BỘ HÌNH V3**. Hướng hiện tại là
+**trung cổ, cổ điển, ánh sáng ban ngày trung tính**, theo yêu cầu bỏ không
+khí u tối. Giữ sáu thiết kế kiến trúc riêng biệt. Chốt hướng thẩm mỹ chưa
+đồng nghĩa duyệt ảnh, model hoặc map để tích hợp.
 
 Đây là thiết kế kiến trúc và bố cục, chưa thay map, model hoặc vật liệu trong
-game. Bản xem trước và prompt v2 nằm tại
-`art_source/proposals/residential-dark-medieval-v2/`; không commit bộ hình
-chờ duyệt theo `AGENTS.md`. Giữ proposal v1 riêng, đánh dấu đã từ chối.
-Proposal v2 có ảnh PNG, prompt, metadata và `REVIEW.md` ghi rõ
+game. Bản xem trước và prompt v3 nằm tại
+`art_source/proposals/residential-classical-day-v3/`; không commit bộ hình
+chờ duyệt theo `AGENTS.md`. Giữ proposal v1/v2 riêng với trạng thái tương ứng.
+Proposal v3 có ảnh PNG, prompt, metadata và `REVIEW.md` ghi rõ
 **CHỜ NGƯỜI DÙNG DUYỆT**; không có HTML xem trước. Không xóa hoặc ghi đè
-ảnh proposal v1; phản hồi từ chối được ghi trong metadata/review của nó.
+ảnh proposal cũ; ghi chú trạng thái được cập nhật trong metadata/review.
 
 ## Yêu cầu đã chốt
 
@@ -21,10 +22,11 @@ Proposal v2 có ảnh PNG, prompt, metadata và `REVIEW.md` ghi rõ
   mạng đường. Không để đồ trang trí, bồn cây hoặc hàng rào bịt tuyến đi.
 - Giữ cách thể hiện HD-2D: khối kiến trúc 3D kết hợp bề mặt pixel vẽ tay,
   sprite nhân vật hiện tại, cùng mật độ pixel và hướng ánh sáng.
-- Cùng thuộc một thị trấn châu Âu trung cổ: tông lạnh ít bão hòa, đá ẩm,
-  gỗ sẫm, mái phong hóa, cửa sổ vàng nhỏ. Vùng tối vẫn thấy mặt đường và
-  chân nhân vật. Không dùng sân hoa dày đặc, nắng vàng hoặc phối nhà từ
-  nhiều vùng văn hóa không ăn nhập để tạo khác biệt một cách máy móc.
+- Cùng thuộc một thị trấn châu Âu trung cổ: vật liệu đá/gỗ/gạch tự nhiên,
+  mái phong hóa, ánh sáng ban ngày trung tính, màu sắc tiết chế. Bóng râm
+  vẫn thấy chi tiết mặt đường và chân nhân vật. Không phủ xanh đen kiểu
+  đêm, sương u ám hoặc vàng cam hoàng hôn lên toàn cảnh. Không dùng sân hoa
+  dày đặc hay ghép nhà từ nhiều vùng văn hóa thiếu ăn nhập để tạo khác biệt.
 
 ## Sáu căn nhà, sáu ngôn ngữ kiến trúc
 
@@ -62,8 +64,8 @@ chứng trong runtime.
   Dây phơi và giàn cây nằm trong sân bên, không bắc qua đường người đi.
 - Phân biệt vật liệu: đường chính đá cuội xám sáng vừa, ngõ đá nhỏ lẫn đất,
   lối sân phiến đá hoặc gạch theo từng căn. Mép đường sáng hơn đất/cỏ và
-  chân rào; đèn dẫn đường đặt tại cửa khu, chỗ rẽ và sân chung, giữ nền tối
-  nhưng không giấu đường đi trong bóng đen.
+  chân rào; đèn dẫn đường đặt tại cửa khu, chỗ rẽ và sân chung để đọc được
+  đường khi đồng hồ hiện tại chuyển sang tối. Ảnh duyệt v3 là cảnh ban ngày.
 
 | Dải vị trí | Phía tây | Phía đông |
 | --- | --- | --- |
