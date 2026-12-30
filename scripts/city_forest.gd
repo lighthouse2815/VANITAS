@@ -5,8 +5,22 @@ const TREE := preload("res://assets/models/city/broadleaf_tree.glb")
 
 func _ready() -> void:
 	var placements: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/city_forest.json"))
+	# Older terrain imports baked colliders from a previous placement list.
+	# Build both visuals and collision from the current data, even with that cache.
+	for previous in get_parent().find_children("ForestTrunks", "StaticBody3D", true, false):
+		previous.queue_free()
+	var trunks := StaticBody3D.new()
+	trunks.name = "ForestTrunks"
+	add_child(trunks)
 	var cells := {}
 	for p in placements:
+		var shape := CylinderShape3D.new()
+		shape.radius = 0.32 * float(p[3])
+		shape.height = 2.0 * float(p[3])
+		var collider := CollisionShape3D.new()
+		collider.shape = shape
+		collider.position = Vector3(p[0], float(p[1]) + shape.height * 0.5, p[2])
+		trunks.add_child(collider)
 		var cell := Vector2i(floori(float(p[0]) / 24.0), floori(float(p[2]) / 24.0))
 		if not cells.has(cell):
 			cells[cell] = []
