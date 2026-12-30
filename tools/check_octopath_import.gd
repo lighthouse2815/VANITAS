@@ -22,7 +22,7 @@ func check_directory(path: String) -> void:
 	for directory in DirAccess.get_directories_at(path):
 		check_directory(path.path_join(directory))
 	for filename in DirAccess.get_files_at(path):
-		if filename.get_extension() not in ["png", "hdr", "gltf", "tscn", "tres", "wav", "ogg"]:
+		if filename.get_extension() not in ["png", "hdr", "gltf", "tscn", "tres", "wav", "ogg", "ttf", "otf", "jpg", "jpeg"]:
 			continue
 		var resource_path := path.path_join(filename)
 		var resource := ResourceLoader.load(resource_path, "", ResourceLoader.CACHE_MODE_IGNORE)
