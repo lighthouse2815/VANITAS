@@ -30,5 +30,6 @@ Chưa tự có collision hoặc hành vi gameplay khi kéo vào scene.
 Không thay báo cáo kiểm tra toàn thư viện hoặc báo cáo recovery nguồn.
 
 Ba mesh trong `fx_lightning/` là lớp hiển thị bổ sung cho nhóm FX còn thiếu;
-không tính là đã chuyển particle behavior. Xem README và manifest trong
+đã có playback một phần cho lịch phát, lifetime, màu/alpha qua
+`fx_lightning/playback.tscn`. Chưa chuyển toàn bộ particle behavior. Xem README và manifest trong
 thư mục đó để biết nguồn liên kết, tham số và các phần chưa chuyển.

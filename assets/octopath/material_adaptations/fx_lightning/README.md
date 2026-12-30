@@ -23,3 +23,7 @@ hiển thị FX; cần điều khiển bật/tắt và màu/chuyển động the
 Đã dựng/lưu/tải lại ba scene và hai material; render OpenGL cho thấy texture
 cuộn theo thời gian. Mesh mảnh và trong suốt nên hiển thị nhẹ trên nền sáng.
 Không đổi glTF/BIN hay báo cáo recovery nguồn. `closeup.tscn` xem ba mẫu.
+
+Đã bổ sung [playback.tscn](playback.tscn) và [hướng dẫn phát lại/dừng](PLAYBACK.md).
+Phần này chuyển lịch phát, lifetime, màu/alpha cho lớp mesh; các giới hạn
+particle khác ở trên vẫn còn.

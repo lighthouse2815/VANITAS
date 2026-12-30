@@ -9,6 +9,7 @@ uniform vec2 mask_tile = vec2(1.0);
 uniform vec2 mask_scroll = vec2(0.0);
 uniform float mask_turns = 0.0;
 uniform float opacity_power = 1.0;
+uniform bool use_particle_color = false;
 
 void fragment() {
 	vec3 base = texture(base_texture, UV * tile + TIME * scroll).rgb;
@@ -19,4 +20,8 @@ void fragment() {
 	float mask = texture(opacity_texture, rotated + vec2(0.5) + TIME * mask_scroll).r;
 	ALBEDO = base;
 	ALPHA = pow(clamp(mask, 0.0, 1.0), opacity_power) * max(base.r, max(base.g, base.b));
+	if (use_particle_color) {
+		ALBEDO *= COLOR.rgb;
+		ALPHA *= COLOR.a;
+	}
 }

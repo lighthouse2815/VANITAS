@@ -117,3 +117,18 @@ material lạ hoặc nhiều variant khác nhau cho cùng mesh.
 `assets/octopath/material_adaptations/fx_lightning/`. Đây là lớp hiển thị
 texture cuộn với opacity, không phải toàn bộ đòn sét. README tại đó ghi rõ
 công thức Godot và các phần particle chưa chuyển; báo cáo nguồn giữ nguyên.
+
+## Playback cho lớp mesh sét
+
+Chuẩn bị recipe bằng `python3 tools/prepare_octopath_lightning_playback.py PARTICLE_JSON NEW_PROPOSAL_DIRECTORY`.
+Dựng scene bằng `godot --headless --path . --script tools/build_octopath_lightning_playback.gd -- res://art_source/proposals/NEW_PROPOSAL_DIRECTORY/recipe.json`.
+Dùng cùng JSON nguồn đã đọc bằng UAssetAPI cho lượt liên kết mesh/material.
+Công cụ xác minh lại particle system, LOD đang bật, mesh và material trước
+khi đọc delay, burst/rate, lifetime và bảng baked màu/alpha.
+
+Scene runtime: `assets/octopath/material_adaptations/fx_lightning/playback.tscn`.
+Script `scripts/octopath_lightning_playback.gd` điều phối CPUParticles3D native,
+có play/stop, autoplay và finished; không thêm dependency. Shader chỉ nhân
+particle COLOR khi được bật tường minh, các mẫu tĩnh giữ mặc định cũ.
+Xem `PLAYBACK.md` cạnh scene để biết công thức lịch phát, kích thước trình bày
+và các module chưa chuyển. Đây vẫn là bản chuyển một phần hiệu ứng.

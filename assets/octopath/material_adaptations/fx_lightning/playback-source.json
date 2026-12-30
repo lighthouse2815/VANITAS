@@ -1,0 +1,255 @@
+{
+  "source": "Effect/Resource/Particles/Btl/CommonMagic/FxPS_Btl_Tar_Thunder_All_A.uasset",
+  "emitters": [
+    {
+      "name": "MainLightning",
+      "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/Effect/Resource/Model/FxMD_Btl_lightning_A.tscn",
+      "delay": 0.0,
+      "duration": 0.5,
+      "lifetime_min": 0.20000000298023224,
+      "lifetime_max": 0.4000000059604645,
+      "bursts": [
+        {
+          "time": 0.0,
+          "count": 3
+        }
+      ],
+      "rate": 0.0,
+      "ramp": [
+        {
+          "time": 0.0,
+          "color": [
+            0.800000011920929,
+            2.3999810218811035,
+            20.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.5,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.800000011920929,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.9999999928474445,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            0.0
+          ]
+        },
+        {
+          "time": 1.0,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            0.0
+          ]
+        }
+      ],
+      "lod_export": 31,
+      "unconverted_modules": [
+        "ParticleModuleLocation",
+        "ParticleModuleMeshRotation",
+        "ParticleModuleMeshRotationRate",
+        "ParticleModuleParameterDynamic",
+        "ParticleModuleSize",
+        "ParticleModuleSizeMultiplyLife"
+      ]
+    },
+    {
+      "name": "SubLightning",
+      "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/Effect/Resource/Model/FxMD_Btl_lightning_A.tscn",
+      "delay": 0.20000000298023224,
+      "duration": 0.3499999940395355,
+      "lifetime_min": 0.05000000074505806,
+      "lifetime_max": 0.15000000596046448,
+      "bursts": [
+        {
+          "time": 0.0,
+          "count": 10
+        }
+      ],
+      "rate": 1.0,
+      "ramp": [
+        {
+          "time": 0.0,
+          "color": [
+            0.800000011920929,
+            2.3999810218811035,
+            20.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.5,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.800000011920929,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.9999999928474445,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            0.0
+          ]
+        },
+        {
+          "time": 1.0,
+          "color": [
+            1.5,
+            1.5,
+            15.0,
+            0.0
+          ]
+        }
+      ],
+      "lod_export": 36,
+      "unconverted_modules": [
+        "ParticleModuleLocationEmitterDirect",
+        "ParticleModuleLocationWorldOffset",
+        "ParticleModuleMeshRotation",
+        "ParticleModuleMeshRotationRate",
+        "ParticleModuleParameterDynamic",
+        "ParticleModuleSize",
+        "ParticleModuleSizeMultiplyLife"
+      ]
+    },
+    {
+      "name": "LightningRange",
+      "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/Effect/Resource/Model/FxMD_Btl_lightning_B.tscn",
+      "delay": 0.20000000298023224,
+      "duration": 0.5,
+      "lifetime_min": 0.25,
+      "lifetime_max": 0.30000001192092896,
+      "bursts": [
+        {
+          "time": 0.0,
+          "count": 10
+        }
+      ],
+      "rate": 5.0,
+      "ramp": [
+        {
+          "time": 0.0,
+          "color": [
+            1.0,
+            3.9999990463256836,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.30000000715255754,
+          "color": [
+            1.0,
+            1.0,
+            10.0,
+            0.6999999928474425
+          ]
+        },
+        {
+          "time": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            10.0,
+            0.0
+          ]
+        }
+      ],
+      "lod_export": 32,
+      "unconverted_modules": [
+        "ParticleModuleEventReceiverSpawn",
+        "ParticleModuleLocation",
+        "ParticleModuleLocationPrimitiveCylinder",
+        "ParticleModuleMeshRotation",
+        "ParticleModuleParameterDynamic",
+        "ParticleModuleSize"
+      ]
+    },
+    {
+      "name": "LightningCylinder",
+      "scene": "res://assets/octopath/material_adaptations/fx_lightning/models/Effect/Resource/Model/FxMD_Btl_bow_A.tscn",
+      "delay": 0.10000000149011612,
+      "duration": 0.800000011920929,
+      "lifetime_min": 0.25,
+      "lifetime_max": 0.3499999940395355,
+      "bursts": [
+        {
+          "time": 0.0,
+          "count": 4
+        }
+      ],
+      "rate": 0.0,
+      "ramp": [
+        {
+          "time": 0.0,
+          "color": [
+            2.0,
+            5.599997043609619,
+            20.0,
+            1.0
+          ]
+        },
+        {
+          "time": 0.5,
+          "color": [
+            2.5000030994415283,
+            1.0,
+            10.0,
+            0.5
+          ]
+        },
+        {
+          "time": 1.0,
+          "color": [
+            2.5000030994415283,
+            1.0,
+            10.0,
+            0.0
+          ]
+        }
+      ],
+      "lod_export": 41,
+      "unconverted_modules": [
+        "ParticleModuleLocationEmitterDirect",
+        "ParticleModuleMeshRotation",
+        "ParticleModuleParameterDynamic",
+        "ParticleModuleSize",
+        "ParticleModuleSizeMultiplyLife"
+      ]
+    }
+  ],
+  "presentation_size_metres": 3.2,
+  "source_transform_not_converted": true
+}
