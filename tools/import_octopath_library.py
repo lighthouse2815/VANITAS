@@ -27,6 +27,8 @@ for argument, folder in [(3, "native"), (4, "native-local")]:
                 shutil.copy2(path, target)
 report["native"] = [path.relative_to(OUTPUT).as_posix() for folder in ["native", "native-local"] for path in sorted((OUTPUT / folder).rglob("*")) if path.is_file() and path.suffix != ".import"]
 files = list(SOURCE.rglob("*"))
+reference_file = SOURCE / "mesh-materials.json"
+mesh_materials = json.loads(reference_file.read_text()) if reference_file.exists() else {}
 textures = defaultdict(list)
 materials = defaultdict(list)
 for path in files:
@@ -83,7 +85,8 @@ for path in sorted(p for p in files if p.suffix == ".gltf"):
         doc = json.loads(path.read_text())
         doc["images"], doc["textures"] = [], []
         for mat in doc.get("materials", []):
-            material = resolve(materials, mat["name"])
+            reference = mesh_materials.get(relative.as_posix(), {}).get(mat["name"])
+            material = SOURCE / reference if reference else resolve(materials, mat["name"])
             mapping = dict(line.split("=", 1) for line in material.read_text().splitlines() if "=" in line)
             if "Diffuse" not in mapping:
                 raise ValueError(f"Material {mat['name']} has no exported diffuse texture")

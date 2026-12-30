@@ -13,6 +13,21 @@ static JsonNode? Value(JsonNode? n) {
  }
  return n?.DeepClone();
 }
+if(args.Length==4 && args[3]=="--mesh-references") {
+ var result=new JsonObject();var sources=System.Text.Json.JsonSerializer.Deserialize<string[]>(File.ReadAllText(args[1]))!;
+ foreach(var relative in sources) {
+  var asset=new UAsset(Path.Combine(args[0],relative),EngineVersion.VER_UE4_27);var references=new JsonObject();
+  foreach(var item in asset.Imports) {
+   string type=item.ClassName.ToString();if(type!="MaterialInstanceConstant" && type!="Material")continue;
+   string name=item.ObjectName.ToString();var parent=item;
+   while(parent.OuterIndex.Index<0)parent=asset.Imports[-parent.OuterIndex.Index-1];
+   string package=parent.ObjectName.ToString();
+   if(package.StartsWith("/Game/"))references[name]=package.Substring(6)+".mat";
+  }
+  result[Path.ChangeExtension(relative,".gltf").Replace('\\','/')]=references;
+ }
+ File.WriteAllText(args[2],result.ToJsonString());Console.WriteLine("Resolved mesh references: "+sources.Length);return;
+}
 if(args.Length==3 && args[2]=="--memory-banks") {
  Directory.CreateDirectory(args[1]);int banks=0;
  foreach(var path in Directory.EnumerateFiles(args[0],"CueSheet*.uasset",SearchOption.AllDirectories)) {
