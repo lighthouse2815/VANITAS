@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_BigYellow.tscn" id="1_3i03e"]
+
+[node name="YellowFlowers" type="Node3D" unique_id=1253913196]
+
+[node name="Model" type="Node3D" parent="." unique_id=1874341815 instance=ExtResource("1_3i03e")]
+transform = Transform3D(-3.885457e-08, 0, 0.8888889, 0, 0.8888889, 0, -0.8888889, 0, -3.885457e-08, 0, 0.00018485387, 0.013556295)

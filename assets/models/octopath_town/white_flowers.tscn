@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_White.tscn" id="1_5llmu"]
+
+[node name="WhiteFlowers" type="Node3D" unique_id=1051791798]
+
+[node name="Model" type="Node3D" parent="." unique_id=40351825 instance=ExtResource("1_5llmu")]
+transform = Transform3D(-5.0436217e-08, 0, 1.1538461, 0, 1.1538461, 0, -1.1538461, 0, -5.0436217e-08, 0, -5.8337765e-08, 0.028810948)

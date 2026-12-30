@@ -42,26 +42,27 @@ func build() -> void:
 		var factor := float(spec.width) / maxf(bounds.size.x, bounds.size.z)
 		model.scale *= factor
 		model.position -= Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * factor
-		var body := StaticBody3D.new()
-		body.name = "Body"
-		root.add_child(body)
-		body.owner = root
-		var collision := CollisionShape3D.new()
-		collision.name = "Shape"
 		var size := bounds.size * factor
-		if spec.collision == "trunk":
-			var trunk := CylinderShape3D.new()
-			trunk.radius = 0.25
-			trunk.height = 2.0
-			collision.shape = trunk
-			collision.position.y = 1.0
-		else:
-			var box := BoxShape3D.new()
-			box.size = Vector3(maxf(0.2, size.x * 0.76), minf(2.8, size.y), maxf(0.2, size.z * 0.76))
-			collision.shape = box
-			collision.position.y = box.size.y * 0.5
-		body.add_child(collision)
-		collision.owner = root
+		if spec.collision != "none":
+			var body := StaticBody3D.new()
+			body.name = "Body"
+			root.add_child(body)
+			body.owner = root
+			var collision := CollisionShape3D.new()
+			collision.name = "Shape"
+			if spec.collision == "trunk":
+				var trunk := CylinderShape3D.new()
+				trunk.radius = 0.25
+				trunk.height = 2.0
+				collision.shape = trunk
+				collision.position.y = 1.0
+			else:
+				var box := BoxShape3D.new()
+				box.size = Vector3(maxf(0.2, size.x * 0.76), minf(2.8, size.y), maxf(0.2, size.z * 0.76))
+				collision.shape = box
+				collision.position.y = box.size.y * 0.5
+			body.add_child(collision)
+			collision.owner = root
 		var packed := PackedScene.new()
 		if packed.pack(root) != OK or ResourceSaver.save(packed, output.path_join(str(spec.key) + ".tscn")) != OK:
 			quit(1)
@@ -70,5 +71,5 @@ func build() -> void:
 		root.free()
 	var file := FileAccess.open(output.get_base_dir().path_join("kit-report.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "\t") + "\n")
-	print("Town kit built: ", report.size(), " prefabs with ground-level pivots and colliders")
+	print("Town kit built: ", report.size(), " prefabs with fitted pivots and optional colliders")
 	quit()

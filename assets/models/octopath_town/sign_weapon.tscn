@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Signboard/StaticMesh/EnvObjMD_Signboard_A_Weapon.tscn" id="1_s8u1i"]
+
+[node name="SignWeapon" type="Node3D" unique_id=3347965]
+
+[node name="Model" type="Node3D" parent="." unique_id=430452259 instance=ExtResource("1_s8u1i")]
+transform = Transform3D(-4.9175316e-08, 0, 1.1250001, 0, 1.1250001, 0, -1.1250001, 0, -4.9175316e-08, 0, 1.2465112, -1.3411046e-07)

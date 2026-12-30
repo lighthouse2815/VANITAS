@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Signboard/StaticMesh/EnvObjMD_Signboard_A_Bar.tscn" id="1_tatd3"]
+
+[node name="SignBar" type="Node3D" unique_id=133220577]
+
+[node name="Model" type="Node3D" parent="." unique_id=1517558209 instance=ExtResource("1_tatd3")]
+transform = Transform3D(-4.9175327e-08, 0, 1.1250004, 0, 1.1250004, 0, -1.1250004, 0, -4.9175327e-08, -2.68221e-07, 1.2465115, -1.341105e-07)

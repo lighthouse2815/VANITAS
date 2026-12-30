@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Outdoor_SB.tscn" id="1_3v2b0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u4qg8"]
+size = Vector3(4.712, 2.8, 2.810094)
+
+[node name="HouseGable" type="Node3D" unique_id=692040945]
+
+[node name="Model" type="Node3D" parent="." unique_id=1014706888 instance=ExtResource("1_3v2b0")]
+transform = Transform3D(-4.301756e-08, 0, 0.9841271, 0, 0.9841271, 0, -0.9841271, 0, -4.301756e-08, 2.3463419e-07, 1.875606e-16, 1.1036484)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=764791706]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=587674392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_u4qg8")

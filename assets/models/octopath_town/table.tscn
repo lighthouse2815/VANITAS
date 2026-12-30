@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Table/StaticMesh/EnvObjMD_Table_B.tscn" id="1_b3570"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_86aub"]
+size = Vector3(1.6719997, 0.676923, 1.6719998)
+
+[node name="Table" type="Node3D" unique_id=1700006822]
+
+[node name="Model" type="Node3D" parent="." unique_id=620571630 instance=ExtResource("1_b3570")]
+transform = Transform3D(0.8461536, 0, 0, 0, 0.8461536, 0, 0, 0, 0.8461536, 0, -2.5217343e-08, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1935404764]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1320384115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3384615, 0)
+shape = SubResource("BoxShape3D_86aub")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Well/StaticMesh/EnvObjMD_Well_B.gltf" id="1_dudrd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pyd5r"]
+size = Vector3(1.3679999, 0.6124405, 1.3679999)
+
+[node name="Well" type="Node3D" unique_id=995762891]
+
+[node name="Model" type="Node3D" parent="." unique_id=917900334 instance=ExtResource("1_dudrd")]
+transform = Transform3D(0.76555055, 0, 0, 0, 0.76555055, 0, 0, 0, 0.76555055, -1.8252148e-07, 0.30622035, -9.126074e-08)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=758138612]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=678248198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30622026, 0)
+shape = SubResource("BoxShape3D_pyd5r")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Clocktower/StaticMesh/EnvBdgMD_Clocktower_A.tscn" id="1_twd0b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gptut"]
+size = Vector3(3.6479998, 2.8, 2.8598967)
+
+[node name="Clocktower" type="Node3D" unique_id=499462223]
+
+[node name="Model" type="Node3D" parent="." unique_id=1678246025 instance=ExtResource("1_twd0b")]
+transform = Transform3D(0.493918, 0, 0, 0, 0.493918, 0, 0, 0, 0.493918, 0.7206719, 9.0731264e-17, 0.0043653348)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=611499576]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=155099432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_gptut")

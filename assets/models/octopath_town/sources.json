@@ -103,5 +103,131 @@
     "width": 0.8,
     "yaw": 0,
     "collision": "box"
+  },
+  {
+    "key": "house_gable",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Outdoor_SB.tscn",
+    "width": 6.2,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "house_corner",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Outdoor_SC.tscn",
+    "width": 6.0,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "merchant_house",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_B/StaticMesh/EnvBdgMD_City_B_Outdoor_L_E.tscn",
+    "width": 6.0,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "clocktower",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_Clocktower/StaticMesh/EnvBdgMD_Clocktower_A.tscn",
+    "width": 4.8,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "sign_inn",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Signboard/StaticMesh/EnvObjMD_Signboard_A_Inn.tscn",
+    "width": 0.9,
+    "yaw": 90,
+    "collision": "none"
+  },
+  {
+    "key": "sign_item",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Signboard/StaticMesh/EnvObjMD_Signboard_A_Item.tscn",
+    "width": 0.9,
+    "yaw": 90,
+    "collision": "none"
+  },
+  {
+    "key": "sign_weapon",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Signboard/StaticMesh/EnvObjMD_Signboard_A_Weapon.tscn",
+    "width": 0.9,
+    "yaw": 90,
+    "collision": "none"
+  },
+  {
+    "key": "sign_bar",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Signboard/StaticMesh/EnvObjMD_Signboard_A_Bar.tscn",
+    "width": 0.9,
+    "yaw": 90,
+    "collision": "none"
+  },
+  {
+    "key": "table",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Table/StaticMesh/EnvObjMD_Table_B.tscn",
+    "width": 2.2,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "chair",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Chair/StaticMesh/EnvObjMD_Chair_B.tscn",
+    "width": 0.8,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "well",
+    "source": "res://assets/octopath/Environment/Resource/Object/EnvObj_Well/StaticMesh/EnvObjMD_Well_B.gltf",
+    "width": 1.8,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "bread",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Bread_A.tscn",
+    "width": 0.8,
+    "yaw": 0,
+    "collision": "none"
+  },
+  {
+    "key": "fish",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Fish_A.tscn",
+    "width": 0.8,
+    "yaw": 0,
+    "collision": "none"
+  },
+  {
+    "key": "grapes",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Grape_A.tscn",
+    "width": 0.8,
+    "yaw": 0,
+    "collision": "none"
+  },
+  {
+    "key": "basket",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Basket/StaticMesh/EnvObjMD_Basket_A_M.tscn",
+    "width": 0.65,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "white_flowers",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_White.tscn",
+    "width": 0.75,
+    "yaw": 90,
+    "collision": "none"
+  },
+  {
+    "key": "yellow_flowers",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_BigYellow.tscn",
+    "width": 0.8,
+    "yaw": 90,
+    "collision": "none"
+  },
+  {
+    "key": "statue",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Statue/StaticMesh/EnvObjMD_Statue_A_L.tscn",
+    "width": 1.8,
+    "yaw": 0,
+    "collision": "box"
   }
 ]

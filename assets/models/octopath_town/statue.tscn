@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Statue/StaticMesh/EnvObjMD_Statue_A_L.tscn" id="1_dqmi4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cu42j"]
+size = Vector3(0.8423221, 2.8, 1.3679999)
+
+[node name="Statue" type="Node3D" unique_id=309554184]
+
+[node name="Model" type="Node3D" parent="." unique_id=32470702 instance=ExtResource("1_dqmi4")]
+transform = Transform3D(1.1262449, 0, 0, 0, 1.1262449, 0, 0, 0, 1.1262449, 0.16982926, -0.023168916, -0.24280237)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=519387403]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=464398752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_cu42j")
