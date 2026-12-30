@@ -102,3 +102,18 @@ Người dùng đã chỉ thị tự làm, không cần chờ duyệt proposal t
 đổi thành đường dẫn runtime. Chỉ giữ ImageTexture `.res` dùng thực tế, không
 đưa `.ctex` trung gian hoặc cache import vào thư viện. Xem README tại thư mục
 runtime để chọn scene và đọc giới hạn. Chưa tự thay bố cục màn chơi hiện tại.
+
+## Mẫu mesh sét từ tham chiếu particle
+
+`tools/prepare_octopath_lightning.py EXPORT_DIRECTORY PARTICLE_JSON PROPOSAL_DIRECTORY`
+đọc JSON do helper UAssetAPI có sẵn xuất từ `FxPS_Btl_Tar_Thunder_All_A.uasset`.
+Dùng helper hai đối số (`dotnet run --project tools/octopath_metadata -- ASSET JSON`)
+rồi builder vật liệu hiện có. Không commit dump JSON thô.
+Công cụ đi qua Emitters → LODLevels → TypeDataModule/RequiredModule, chỉ nhận
+LOD đang bật, mesh thuộc recovery và bOverrideMaterial=true. Nó từ chối
+material lạ hoặc nhiều variant khác nhau cho cùng mesh.
+
+Đã tích hợp ba mesh, hai ShaderMaterial tại
+`assets/octopath/material_adaptations/fx_lightning/`. Đây là lớp hiển thị
+texture cuộn với opacity, không phải toàn bộ đòn sét. README tại đó ghi rõ
+công thức Godot và các phần particle chưa chuyển; báo cáo nguồn giữ nguyên.

@@ -38,7 +38,7 @@ func build() -> void:
 			return
 	DirAccess.make_dir_recursive_absolute(output.path_join("materials"))
 	DirAccess.make_dir_recursive_absolute(output.path_join("shaders"))
-	for filename in ["ground.gdshader", "foliage.gdshader"]:
+	for filename in ["ground.gdshader", "foliage.gdshader", "mesh_fx.gdshader"]:
 		var code := FileAccess.get_file_as_string("res://tools/octopath_material_templates/" + filename)
 		var file := FileAccess.open(output.path_join("shaders/" + filename), FileAccess.WRITE)
 		file.store_string(code)
@@ -153,6 +153,16 @@ func build() -> void:
 
 func make_material(spec: Dictionary) -> Material:
 	match str(spec.kind):
+		"mesh_fx":
+			var material := ShaderMaterial.new()
+			material.shader = load(output.path_join("shaders/mesh_fx.gdshader"))
+			material.set_shader_parameter("base_texture", load(spec.base))
+			material.set_shader_parameter("opacity_texture", load(spec.opacity))
+			for key in ["tile", "scroll", "mask_tile", "mask_scroll"]:
+				material.set_shader_parameter(key, Vector2(float(spec[key][0]), float(spec[key][1])))
+			material.set_shader_parameter("mask_turns", float(spec.mask_turns))
+			material.set_shader_parameter("opacity_power", float(spec.opacity_power))
+			return material
 		"normal":
 			var scene := load(spec.base_scene) as PackedScene
 			if scene == null:
@@ -245,7 +255,7 @@ func write_wrapper(path: String, model_path: String, bindings: Array[Dictionary]
 		var all_transparent := true
 		for binding: Dictionary in grouped[node_path]:
 			surfaces[binding.surface] = true
-			if material_kinds[binding.material] not in ["water", "waterfall", "glass"]:
+			if material_kinds[binding.material] not in ["water", "waterfall", "glass", "mesh_fx"]:
 				all_transparent = false
 		if all_transparent and surfaces.size() == int(grouped[node_path][0].expected_surfaces):
 			no_shadow.append(node_path)
