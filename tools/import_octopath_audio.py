@@ -1,6 +1,6 @@
 """Convert unencrypted, user-provided AWB banks into Godot Ogg Vorbis files.
 
-python3 tools/import_octopath_audio.py CRIWARE_DIRECTORY VGMSTREAM_CLI
+python3 tools/import_octopath_audio.py CRIWARE_DIRECTORY VGMSTREAM_CLI [REPORT_FILENAME] [WORKERS]
 Requires existing FFmpeg. No keys or encrypted streams are accepted.
 """
 
@@ -14,6 +14,8 @@ SOURCE = Path(sys.argv[1]).resolve()
 DECODER = str(Path(sys.argv[2]).resolve())
 OUTPUT = Path(__file__).resolve().parents[1] / "assets/octopath/audio"
 OUTPUT.mkdir(parents=True, exist_ok=True)
+REPORT = OUTPUT / (sys.argv[3] if len(sys.argv) > 3 else "conversion-report.json")
+WORKERS = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 jobs = []
 blocked = []
 
@@ -82,15 +84,15 @@ def convert(job):
 
 
 report = {"banks": len(list(SOURCE.glob("*.awb"))), "streams": [], "blocked": blocked}
-with ThreadPoolExecutor(max_workers=4) as pool:
+with ThreadPoolExecutor(max_workers=WORKERS) as pool:
     futures = [pool.submit(convert, job) for job in jobs]
     for i, future in enumerate(as_completed(futures), 1):
         report["streams"].append(future.result())
         if i % 500 == 0:
             print(f"Converted {i}/{len(jobs)} streams", flush=True)
-            (OUTPUT / "conversion-report.json").write_text(json.dumps(report, indent=2) + "\n")
+            REPORT.write_text(json.dumps(report, indent=2) + "\n")
 report["streams"].sort(key=lambda item: (item["bank"], item["stream"]))
-(OUTPUT / "conversion-report.json").write_text(json.dumps(report, indent=2) + "\n")
+REPORT.write_text(json.dumps(report, indent=2) + "\n")
 failures = sum("error" in item for item in report["streams"])
 print(f"Finished: {len(jobs)} streams, {failures} errors, {len(blocked)} blocked", flush=True)
 sys.exit(1 if failures else 0)

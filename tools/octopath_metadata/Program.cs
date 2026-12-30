@@ -13,6 +13,30 @@ static JsonNode? Value(JsonNode? n) {
  }
  return n?.DeepClone();
 }
+if(args.Length==3 && args[2]=="--memory-banks") {
+ Directory.CreateDirectory(args[1]);int banks=0;
+ foreach(var path in Directory.EnumerateFiles(args[0],"CueSheet*.uasset",SearchOption.AllDirectories)) {
+  var asset=new UAsset(path,EngineVersion.VER_UE4_27);int bankIndex=0;
+  foreach(var export in asset.Exports) {
+   var data=export.Extras;if(data==null || data.Length<16)continue;
+   int cursor=0;
+   while(cursor<data.Length-16) {
+    int found=data.AsSpan(cursor).IndexOf("AFS2"u8);if(found<0)break;
+    int start=cursor+found;cursor=start+4;
+    int width=data[start+5];int ids=BitConverter.ToUInt16(data,start+6);int entryCount=BitConverter.ToInt32(data,start+8);
+    if((width!=2 && width!=4) || (ids!=2 && ids!=4) || entryCount<=0)continue;
+    long last=start+16L+entryCount*(long)ids+entryCount*(long)width;
+    if(last+width>data.Length)continue;
+    long length=width==4?BitConverter.ToUInt32(data,(int)last):BitConverter.ToUInt16(data,(int)last);
+    if(length<16 || start+length>data.Length)continue;
+    string target=Path.Combine(args[1],Path.GetFileNameWithoutExtension(path)+"_memory_"+(++bankIndex).ToString("D2")+".awb");
+    File.WriteAllBytes(target,data.AsSpan(start,(int)length).ToArray());banks++;
+    cursor=start+(int)length;
+   }
+  }
+ }
+ Console.WriteLine("Extracted memory banks: "+banks);return;
+}
 if(args.Length==2) {var a=new UAsset(args[0],EngineVersion.VER_UE4_27);File.WriteAllText(args[1],a.SerializeJson());return;}
 using var output=new StreamWriter(args[1]);using var errors=new StreamWriter(args[2]);
 int count=0;
