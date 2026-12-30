@@ -1,0 +1,21 @@
+{
+  "model_files_match": true,
+  "clips_match": true,
+  "conversion-report.json": {
+    "count": 36688,
+    "blocked": 0,
+    "errors": 0,
+    "all_exist": true
+  },
+  "memory-conversion-report.json": {
+    "count": 1654,
+    "blocked": 0,
+    "errors": 0,
+    "all_exist": true
+  },
+  "largest_file_bytes": 67583985,
+  "models": 3986,
+  "animations": 18626,
+  "unsupported_models": 110,
+  "incomplete_template_clips": 113
+}

@@ -1,0 +1,467 @@
+{
+  "archive": "Octopath_Traveler2-WindowsNoEditor.pak",
+  "entries": 373957,
+  "extensions": {
+    ".ini": 46,
+    ".uasset": 182694,
+    ".uexp": 183737,
+    ".ubulk": 2162,
+    ".ufont": 31,
+    ".brk": 9,
+    ".res": 648,
+    ".icu": 4,
+    ".cfu": 1,
+    ".nrm": 3,
+    ".locmeta": 4,
+    ".locres": 4,
+    ".umap": 1043,
+    ".png": 273,
+    ".PNG": 9,
+    ".tps": 3,
+    ".ttf": 14,
+    ".bin": 3,
+    ".uplugin": 87,
+    "": 3180,
+    ".uproject": 1,
+    ".upluginmanifest": 1
+  },
+  "categories": {
+    "Engine/Config/Base.ini": 1,
+    "Engine/Config/BaseCompat.ini": 1,
+    "Engine/Config/BaseDeviceProfiles.ini": 1,
+    "Engine/Config/BaseEngine.ini": 1,
+    "Engine/Config/BaseGame.ini": 1,
+    "Engine/Config/BaseGameUserSettings.ini": 1,
+    "Engine/Config/BaseHardware.ini": 1,
+    "Engine/Config/BaseInput.ini": 1,
+    "Engine/Config/BaseInstallBundle.ini": 1,
+    "Engine/Config/BaseRuntimeOptions.ini": 1,
+    "Engine/Config/BaseScalability.ini": 1,
+    "Engine/Config/Layouts": 1,
+    "Engine/Config/Windows": 4,
+    "Engine/Content/Animation": 4,
+    "Engine/Content/ArtTools": 2,
+    "Engine/Content/BasicShapes": 12,
+    "Engine/Content/BufferVisualization": 2,
+    "Engine/Content/EditorBlueprintResources": 2,
+    "Engine/Content/EditorLandscapeResources": 6,
+    "Engine/Content/EditorMaterials": 44,
+    "Engine/Content/EditorMeshes": 14,
+    "Engine/Content/EditorResources": 37,
+    "Engine/Content/EngineDamageTypes": 2,
+    "Engine/Content/EngineDebugMaterials": 10,
+    "Engine/Content/EngineFonts": 22,
+    "Engine/Content/EngineMaterials": 96,
+    "Engine/Content/EngineMeshes": 4,
+    "Engine/Content/EngineResources": 17,
+    "Engine/Content/EngineSky": 21,
+    "Engine/Content/EngineSounds": 12,
+    "Engine/Content/EngineVolumetrics": 4,
+    "Engine/Content/Engine_MI_Shaders": 3,
+    "Engine/Content/Functions": 157,
+    "Engine/Content/Internationalization": 665,
+    "Engine/Content/Localization": 2,
+    "Engine/Content/Maps": 10,
+    "Engine/Content/MobileResources": 38,
+    "Engine/Content/Slate": 299,
+    "Engine/Content/Tutorial": 2,
+    "Engine/Content/VREditor": 21,
+    "Engine/GlobalShaderCache-PCD3D_ES31.bin": 1,
+    "Engine/GlobalShaderCache-PCD3D_SM5.bin": 1,
+    "Engine/Plugins/2D": 17,
+    "Engine/Plugins/AI": 2,
+    "Engine/Plugins/Blendables": 1,
+    "Engine/Plugins/Cameras": 2,
+    "Engine/Plugins/Compression": 2,
+    "Engine/Plugins/Developer": 3,
+    "Engine/Plugins/Editor": 31,
+    "Engine/Plugins/Enterprise": 3,
+    "Engine/Plugins/Experimental": 16,
+    "Engine/Plugins/FX": 2,
+    "Engine/Plugins/Media": 5,
+    "Engine/Plugins/MeshPainting": 1,
+    "Engine/Plugins/Messaging": 2,
+    "Engine/Plugins/MovieScene": 5,
+    "Engine/Plugins/Online": 9,
+    "Engine/Plugins/Portal": 1,
+    "Engine/Plugins/Runtime": 28,
+    "Engine/Plugins/Tests": 1,
+    "Octopath_Traveler2/AssetRegistry.bin": 1,
+    "Octopath_Traveler2/Config/DefaultDeviceProfiles.ini": 1,
+    "Octopath_Traveler2/Config/DefaultEngine.ini": 1,
+    "Octopath_Traveler2/Config/DefaultGame.ini": 1,
+    "Octopath_Traveler2/Config/DefaultGame": 5,
+    "Octopath_Traveler2/Config/DefaultGameUserSettings.ini": 1,
+    "Octopath_Traveler2/Config/DefaultInput.ini": 1,
+    "Octopath_Traveler2/Config/DefaultScalability.ini": 1,
+    "Octopath_Traveler2/Config/Windows": 2,
+    "Octopath_Traveler2/Content/Ability": 44,
+    "Octopath_Traveler2/Content/Achievement": 4,
+    "Octopath_Traveler2/Content/Activity": 4,
+    "Octopath_Traveler2/Content/Battle": 5478,
+    "Octopath_Traveler2/Content/CRIWARE": 16,
+    "Octopath_Traveler2/Content/Camera": 10,
+    "Octopath_Traveler2/Content/ChallengeBattleMode": 2,
+    "Octopath_Traveler2/Content/Character": 205853,
+    "Octopath_Traveler2/Content/Database": 2,
+    "Octopath_Traveler2/Content/Debug": 144,
+    "Octopath_Traveler2/Content/Editor": 44,
+    "Octopath_Traveler2/Content/Effect": 4514,
+    "Octopath_Traveler2/Content/Enemy": 32600,
+    "Octopath_Traveler2/Content/Environment": 19131,
+    "Octopath_Traveler2/Content/Event": 4968,
+    "Octopath_Traveler2/Content/ExtraJobEvent": 10,
+    "Octopath_Traveler2/Content/Fade": 2,
+    "Octopath_Traveler2/Content/FieldCommand": 122,
+    "Octopath_Traveler2/Content/Flag": 4,
+    "Octopath_Traveler2/Content/Flipbook": 14,
+    "Octopath_Traveler2/Content/GameColor": 2,
+    "Octopath_Traveler2/Content/GameParam": 8,
+    "Octopath_Traveler2/Content/GameText": 18,
+    "Octopath_Traveler2/Content/Geometry": 4,
+    "Octopath_Traveler2/Content/Gift": 2,
+    "Octopath_Traveler2/Content/Item": 14,
+    "Octopath_Traveler2/Content/Level": 2658,
+    "Octopath_Traveler2/Content/Library": 72,
+    "Octopath_Traveler2/Content/MillionaireMode": 2,
+    "Octopath_Traveler2/Content/Mission": 6,
+    "Octopath_Traveler2/Content/Movie": 2,
+    "Octopath_Traveler2/Content/PROTOTYPE": 4107,
+    "Octopath_Traveler2/Content/PartyChat": 2,
+    "Octopath_Traveler2/Content/Placement": 4,
+    "Octopath_Traveler2/Content/PostProcess": 46,
+    "Octopath_Traveler2/Content/Reminiscence": 4,
+    "Octopath_Traveler2/Content/Render": 2,
+    "Octopath_Traveler2/Content/Sequencer": 40,
+    "Octopath_Traveler2/Content/Shop": 12,
+    "Octopath_Traveler2/Content/Sound": 76084,
+    "Octopath_Traveler2/Content/Story": 10,
+    "Octopath_Traveler2/Content/System": 14,
+    "Octopath_Traveler2/Content/Talk": 22,
+    "Octopath_Traveler2/Content/Test": 8,
+    "Octopath_Traveler2/Content/Text": 38,
+    "Octopath_Traveler2/Content/Texture": 12,
+    "Octopath_Traveler2/Content/TimeZone": 2,
+    "Octopath_Traveler2/Content/Trigger": 8,
+    "Octopath_Traveler2/Content/Tutorial": 10,
+    "Octopath_Traveler2/Content/UltimateRiverTool": 95,
+    "Octopath_Traveler2/Content/UserInterface": 15839,
+    "Octopath_Traveler2/Content/Util": 4,
+    "Octopath_Traveler2/Content/Vibration": 148,
+    "Octopath_Traveler2/Octopath_Traveler2.uproject": 1,
+    "Octopath_Traveler2/Plugins/AcqPaperFlipbookPlugin": 1,
+    "Octopath_Traveler2/Plugins/CriWare": 9,
+    "Octopath_Traveler2/Plugins/JSONQuery": 1,
+    "Octopath_Traveler2/Plugins/Ks_MergeActor": 1,
+    "Octopath_Traveler2/Plugins/MJRawInput": 1,
+    "Octopath_Traveler2/Plugins/Octopath_Traveler2.upluginmanifest": 1,
+    "Octopath_Traveler2/Plugins/OnlineSubsystemSteam": 4,
+    "Octopath_Traveler2/Plugins/PlatformCrypto": 1,
+    "Octopath_Traveler2/Plugins/SharedSaveGame": 1
+  },
+  "exporter_status": [
+    {
+      "category": "Ability",
+      "exit_code": 0
+    },
+    {
+      "category": "Achievement",
+      "exit_code": 0
+    },
+    {
+      "category": "Activity",
+      "exit_code": 0
+    },
+    {
+      "category": "Battle",
+      "exit_code": 0
+    },
+    {
+      "category": "CRIWARE",
+      "exit_code": 0
+    },
+    {
+      "category": "Camera",
+      "exit_code": 0
+    },
+    {
+      "category": "ChallengeBattleMode",
+      "exit_code": 0
+    },
+    {
+      "category": "Character",
+      "exit_code": 0
+    },
+    {
+      "category": "Database",
+      "exit_code": 0
+    },
+    {
+      "category": "Debug",
+      "exit_code": 0
+    },
+    {
+      "category": "Editor",
+      "exit_code": 0
+    },
+    {
+      "category": "Effect",
+      "exit_code": 0
+    },
+    {
+      "category": "Enemy",
+      "exit_code": 0
+    },
+    {
+      "category": "Environment",
+      "exit_code": 0
+    },
+    {
+      "category": "Event",
+      "exit_code": 0
+    },
+    {
+      "category": "ExtraJobEvent",
+      "exit_code": 0
+    },
+    {
+      "category": "Fade",
+      "exit_code": 0
+    },
+    {
+      "category": "FieldCommand",
+      "exit_code": 0
+    },
+    {
+      "category": "Flag",
+      "exit_code": 0
+    },
+    {
+      "category": "Flipbook",
+      "exit_code": 0
+    },
+    {
+      "category": "GameColor",
+      "exit_code": 0
+    },
+    {
+      "category": "GameParam",
+      "exit_code": 0
+    },
+    {
+      "category": "GameText",
+      "exit_code": 0
+    },
+    {
+      "category": "Geometry",
+      "exit_code": 0
+    },
+    {
+      "category": "Gift",
+      "exit_code": 0
+    },
+    {
+      "category": "Item",
+      "exit_code": 0
+    },
+    {
+      "category": "Level",
+      "exit_code": 0
+    },
+    {
+      "category": "Library",
+      "exit_code": 0
+    },
+    {
+      "category": "MillionaireMode",
+      "exit_code": 0
+    },
+    {
+      "category": "Mission",
+      "exit_code": 0
+    },
+    {
+      "category": "Movie",
+      "exit_code": 0
+    },
+    {
+      "category": "PROTOTYPE",
+      "exit_code": 0
+    },
+    {
+      "category": "PartyChat",
+      "exit_code": 0
+    },
+    {
+      "category": "Placement",
+      "exit_code": 0
+    },
+    {
+      "category": "PostProcess",
+      "exit_code": 0
+    },
+    {
+      "category": "Reminiscence",
+      "exit_code": 0
+    },
+    {
+      "category": "Render",
+      "exit_code": 0
+    },
+    {
+      "category": "Sequencer",
+      "exit_code": 0
+    },
+    {
+      "category": "Shop",
+      "exit_code": 0
+    },
+    {
+      "category": "Sound",
+      "exit_code": 0
+    },
+    {
+      "category": "Story",
+      "exit_code": 0
+    },
+    {
+      "category": "System",
+      "exit_code": 0
+    },
+    {
+      "category": "Talk",
+      "exit_code": 0
+    },
+    {
+      "category": "Test",
+      "exit_code": 0
+    },
+    {
+      "category": "Text",
+      "exit_code": 0
+    },
+    {
+      "category": "Texture",
+      "exit_code": 0
+    },
+    {
+      "category": "TimeZone",
+      "exit_code": 0
+    },
+    {
+      "category": "Trigger",
+      "exit_code": 0
+    },
+    {
+      "category": "Tutorial",
+      "exit_code": 0
+    },
+    {
+      "category": "UltimateRiverTool",
+      "exit_code": 0
+    },
+    {
+      "category": "UserInterface",
+      "exit_code": 0
+    },
+    {
+      "category": "Util",
+      "exit_code": 0
+    },
+    {
+      "category": "Vibration",
+      "exit_code": 0
+    }
+  ],
+  "sprite_metadata_errors": 0,
+  "flipbook_metadata_errors": 0,
+  "not_ported": [
+    "Unreal maps: scene layout, landscape and navmesh",
+    "Blueprints, C++ gameplay and widget logic",
+    "Unreal material graphs and Niagara/particle behavior",
+    "Skeletal animation clips: UE Viewer CLI does not export glTF animation clips",
+    "CRIWARE cue routing and gameplay triggers; stream audio converted separately"
+  ],
+  "native_external": [
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/00c9ddd4c17714dc6f87c61ce8d8d3692f19cf38.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/05c5964019f33840187bfe08d882c26bb8cee202.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/06db760585232f14d409322efa51f7c68f78e179.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/082d11f1bfae26067b840d3962d16106c9667d45.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/0a5e5e5053f2fac564747c8141e7996ee0655405.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/0cd5e069229726642d19907590d40369a8837eed.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/0e5ca914f39aff96ce34d641e7d76ccbde46cf9e.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/0f4229d6a927a5dd455998dba0378498f331f8a5.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/0f51448c4c47c45f0012256076f51c07e27e86ad.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/10379af2f044927757d6665cdb12b205697e46f8.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/14062c4f5836f25cec0af4cbf0b7a49a6e74f91a.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/18e6d0c178222fe9e11314d59ed749b485cbb942.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/19bc2aa9bb9c92b6bc74b723ebfc4132d837762f.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/22998ea86b2b524f74fef47ccfdef6f098963a72.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/24c2aa01a172df90925ef7cfbaddfbfa561073f3.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/2ce32bc030d36aa90b658adaba59f5c694cd0d0f.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/3168fd2fa3c77cef0bf595bfa69744e1984f8fb4.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/397302ca4c15057e13b9997059d4d5d2b9d7a077.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/3cabc3bdfa9d4d2218f5291557fe4eb49d242630.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/3d5ab0a233588745b985ce583343637b349c0a5f.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/3d7f3b05ff073d35cc35092b313e1657efd0d78a.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/3fb02717368c4f6a7a35f024671ec46ac9e2b43a.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/4029d16e0965811a2e8855a43e11e3fb22af7e5e.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/43488a3a1a4cf6dd8e08b7328735dff2b9361b1d.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/43ee0fc7a257714de7bd41da2c5ed9e3902d9e12.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/468edc2c0023994f655e39a52084b31566a7ce08.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/4a39fc873092818a07d89c44350e8368f170b4ea.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/4ad1c0120dd2bec52b1b9dd2c62668676a9d4cd4.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/4cb3e24ecd4b72357f461b5edefc117b8b98c602.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/525d7d4cfff29f04a120d1bf7722292a01f71a78.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/54f662b3a3534329d05d79fb9411ec0cd7e64393.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/55c49b31c94ed4ebdd09f8432db46a65ad3c6487.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/571f0318dee6277425a503d345c0f53d2d7feed2.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/5ae84063b8366bdb0aa6e2e9961d726ef29879b9.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/5b6d6c2fe504b71e975c94bbdc7d8b54f5269eb6.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/6c693e9b6d2e0d28d3f3d832278b7902b4b79976.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/6db42ae090e940a1ce24ca9e44718a2634c754af.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/6dda714a95cc1b3ec91c62c46656c9e8cac47e89.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/781948ed0a05e3092d09c0f0291ef7332acb6ded.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/7b903c7375443ed7e851bcb53405ffa8eb8dc9f7.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/8085de65ea09c34fa796f5ff5df0665a764b3eb9.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/9029085431fc5273fd946294cda8af8f987ee4f2.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/902e07cd2b103199fa96235f26b0e037e1542b21.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/a4eeee35b4b68b94c6e54c1dc6688f2a5b2b8fc0.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/a66f888ef04a8fcd3c78c7b63373ff63d2d69afb.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/aa549330a47b7f2b829aa57457853c9e40b7f05c.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/ad31bc986407c978579ae6196968442e0b30e7b5.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/b86180c31360c5fcd36b2b17c2b90afcd982a079.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/ba9c5edf7827ccf3404ea026acea671a0871999e.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/bf08af08784a02d52a1f34636cb5722f28e94496.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/c537781ac0f00f60f68d25e72213b44e758b2445.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/c5c842b0f6a264aaa67158f41fc71c5088aac0f7.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/c8a69e709fa0817d4e567d186acaa160c56f581c.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/c9caa5deebe92a7a9d50c5289c625322ff78fc81.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/cd25f9883f70014ef5060a0bcd4bdaf28de4b8f1.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/d1366421a9bc5c323badbdfd9ff4491626dbdc96.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/d2a4f2ff67fe397b68353454c3734bdaf80c3ea5.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/d4577484e4d4a4165b9d2dd91062dba60d2471e0.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/da61141c33906f3101cc047c99d96e166c52ed3e.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/db106bd1fdbba3b082b3994e3795dd6d16991a59.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/ddc7cb6b2b906ae64886efb6cbb3f5a6a06640d5.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/e00b89573937d1051adbb6bab024095d25f58248.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/ea34281ad56adb4c309b0d9744a110517fe79989.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/ed1bf166f8e00832d505932fdd962dd5fcebf98d.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/efb0944371d614b2f175fe564ef8dfa748ede7f0.jpg",
+    "Engine/Binaries/ThirdParty/Steamworks/Steamv151/Win64/achievement_images/f0aefe3c1aecc4d3e69213728f58daa65420a313.jpg",
+    "Engine/Content/SlateDebug/Fonts/LastResort.ttf"
+  ],
+  "audio_banks_external": 125,
+  "audio_streams_unencrypted": 36688,
+  "audio_banks_embedded": 6,
+  "audio_streams_embedded": 1654,
+  "audio_streams_total": 38342,
+  "audio_channels": {
+    "mono": 37902,
+    "stereo": 440
+  },
+  "audio_cipher_types": {
+    "unencrypted": 38342
+  },
+  "movies_external": 4
+}

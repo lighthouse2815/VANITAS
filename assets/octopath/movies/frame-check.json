@@ -1,0 +1,34 @@
+[
+  {
+    "file": "Day_1080p_60fps.ogv",
+    "bytes": 67583286,
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "60/1",
+    "nb_read_packets": "10036"
+  },
+  {
+    "file": "Day_720p_30fps.ogv",
+    "bytes": 38772519,
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "30/1",
+    "nb_read_packets": "5018"
+  },
+  {
+    "file": "Night_1080p_60fps.ogv",
+    "bytes": 67583985,
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "60/1",
+    "nb_read_packets": "10036"
+  },
+  {
+    "file": "Night_720p_30fps.ogv",
+    "bytes": 38778151,
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "30/1",
+    "nb_read_packets": "5018"
+  }
+]

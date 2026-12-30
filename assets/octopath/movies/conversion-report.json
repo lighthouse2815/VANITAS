@@ -1,0 +1,30 @@
+[
+  {
+    "source": "Day_1080p_60fps.usm",
+    "file": "Day_1080p_60fps.ogv",
+    "video_bitrate": "3500k",
+    "frames": 10036,
+    "fps": "60000/1000"
+  },
+  {
+    "source": "Day_720p_30fps.usm",
+    "file": "Day_720p_30fps.ogv",
+    "video_bitrate": "2000k",
+    "frames": 5018,
+    "fps": "30000/1000"
+  },
+  {
+    "source": "Night_1080p_60fps.usm",
+    "file": "Night_1080p_60fps.ogv",
+    "video_bitrate": "3500k",
+    "frames": 10036,
+    "fps": "60000/1000"
+  },
+  {
+    "source": "Night_720p_30fps.usm",
+    "file": "Night_720p_30fps.ogv",
+    "video_bitrate": "2000k",
+    "frames": 5018,
+    "fps": "30000/1000"
+  }
+]

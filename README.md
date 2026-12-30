@@ -4,6 +4,13 @@ Bản chơi thử game 2.5D fantasy, nhân vật pixel trong thành phố và kh
 Dùng Godot Standard
 4.7.2 và GDScript, không cần .NET SDK hay thư viện bên ngoài.
 
+Thư viện chuyển đổi từ bản OCTOPATH TRAVELER II cục bộ nằm tại
+[`assets/octopath/`](assets/octopath/README.md), gồm texture, mô hình, hoạt ảnh
+sprite, âm thanh và video. Mở `scenes/octopath_library_gallery.tscn` để xem
+mẫu trong Godot. Đây là tài nguyên để chọn dùng; map và logic Unreal không
+được thay vào game hiện tại. Công cụ chuyển đổi ngoại tuyến có dependency
+riêng, không cần chúng khi chạy game.
+
 Nhân vật điều khiển là nữ kiếm sĩ ronin tóc cam đã được duyệt, dùng 88 clip
 cho tám hướng: đứng, đi/chạy, rút/tra kiếm, cầm kiếm, chém, nhảy, lăn,
 trúng đòn và gục. Mỗi hướng có hình riêng để giữ đúng tay kiếm và bên giáp.
