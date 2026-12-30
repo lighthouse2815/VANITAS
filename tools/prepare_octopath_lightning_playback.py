@@ -118,6 +118,14 @@ for link in manifest["source_links"]:
                 raise ValueError("Changing initial location needs emitter-time sampling")
             spec["local_location"] = location
             converted.add("ParticleModuleLocation")
+        if source_rotation and "ParticleModuleLocationPrimitiveCylinder" in modules:
+            cylinder = modules["ParticleModuleLocationPrimitiveCylinder"]
+            radius = table(cylinder["StartRadius"], 1)
+            height = table(cylinder["StartHeight"], 1)
+            center = vector_distribution(cylinder["StartLocation"])
+            if len(radius["values"]) != 1 or len(height["values"]) != 1 or center["kind"] != "curve" or len(center["values"]) != 1:
+                raise ValueError("Cylinder needs constant radius, height and center")
+            spec["cylinder"] = {"radius_cm": radius["values"][0][0], "height_cm": height["values"][0][0], "center_cm": center["values"][0], "godot_distribution": "uniform_disk", "source_defaults_unresolved": True}
         spec["unconverted_modules"] = [k for k in spec["unconverted_modules"] if k not in converted]
 output.mkdir(parents=True)
 (output / "recipe.json").write_text(json.dumps({"source": manifest["source_particle"], "emitters": emitters, "presentation_size_metres": 3.2, "source_transform_not_converted": True, "source_layout": source_layout, "source_rotation": source_rotation, "sample_seed": 20261231, "uniform_size_sampled_at_build": source_layout}, ensure_ascii=False, indent=2) + "\n")

@@ -127,6 +127,12 @@ func build() -> void:
 				var extents := particles.emission_box_extents
 				if particles.emission_shape == CPUParticles3D.EMISSION_SHAPE_BOX:
 					particles.position += Vector3(rng.randf_range(-extents.x, extents.x), rng.randf_range(-extents.y, extents.y), rng.randf_range(-extents.z, extents.z))
+				if spec.has("cylinder"):
+					var cylinder: Dictionary = spec.cylinder
+					var angle := rng.randf_range(0.0, TAU)
+					var radius := sqrt(rng.randf()) * float(cylinder.radius_cm) * 0.01
+					var center: Array = cylinder.center_cm
+					particles.position += Vector3(cos(angle) * radius + float(center[0]) * 0.01, float(center[2]) * 0.01 + rng.randf_range(-0.5, 0.5) * float(cylinder.height_cm) * 0.01, sin(angle) * radius + float(center[1]) * 0.01)
 				particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_POINT
 				var turns := sample_vector(spec.initial_rotation, rng)
 				particles.rotation_order = EULER_ORDER_YZX

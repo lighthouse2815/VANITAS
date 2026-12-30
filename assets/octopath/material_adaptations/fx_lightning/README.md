@@ -35,3 +35,6 @@ Bản playback nhỏ gọn trước đó tiếp tục có sẵn.
 [rotation_layout.tscn](rotation_layout.tscn) bổ sung góc xoay ban đầu và xoay
 liên tục vào bản source_layout. Xem [ROTATION.md](ROTATION.md) để đọc quy đổi,
 seed và giới hạn chưa đối chiếu với renderer Unreal.
+
+[cylinder_layout.tscn](cylinder_layout.tscn) bổ sung phân bố đĩa Godot cho
+LightningRange theo bán kính nguồn; xem [CYLINDER.md](CYLINDER.md) về default chưa xác nhận.
