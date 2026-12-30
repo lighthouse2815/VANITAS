@@ -1,6 +1,8 @@
 """Import UE Viewer's existing export and UAssetAPI sprite metadata into Godot.
 
 python3 tools/import_octopath_library.py EXPORT_DIRECTORY SPRITES_JSONL [UNPACKED_DIRECTORY] [LOCAL_GAME_DIRECTORY]
+Add --recover-models to revisit failed models and retain incomplete geometry
+with explicit material coverage in recovered_models/manifest.json.
 Only portable data is converted. Unsupported assets are recorded, not fabricated.
 """
 
@@ -14,10 +16,21 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
+RECOVER_MODELS = "--recover-models" in sys.argv
+if RECOVER_MODELS:
+    if sys.argv.count("--recover-models") != 1:
+        raise ValueError("Use --recover-models once")
+    sys.argv.remove("--recover-models")
+    if len(sys.argv) > 3:
+        raise ValueError("Recovery accepts EXPORT_DIRECTORY and an optional unused metadata argument")
 SOURCE = Path(sys.argv[1]).resolve()
 OUTPUT = ROOT / "assets/octopath"
 OUTPUT.mkdir(parents=True, exist_ok=True)
-report = {"models": [], "animations": [], "textures": [], "issues": []}
+report = json.loads((OUTPUT / "conversion-report.json").read_text()) if RECOVER_MODELS else {"models": [], "animations": [], "textures": [], "issues": []}
+pending = {item["source"] for item in report["issues"] if item["kind"] == "model"}
+if RECOVER_MODELS:
+    pending.update(entry["source"] for entry in report.get("model_recovery", []))
+recovered = []
 for argument, folder in [(3, "native"), (4, "native-local")]:
     if len(sys.argv) > argument:
         native_root = Path(sys.argv[argument]).resolve()
@@ -30,17 +43,21 @@ report["native"] = [path.relative_to(OUTPUT).as_posix() for folder in ["native",
 files = list(SOURCE.rglob("*"))
 reference_file = SOURCE / "mesh-materials.json"
 mesh_materials = json.loads(reference_file.read_text()) if reference_file.exists() else {}
+recovery_references = OUTPUT / "recovered_models/source-material-references.json"
+if RECOVER_MODELS and recovery_references.exists():
+    mesh_materials.update(json.loads(recovery_references.read_text()))
 textures = defaultdict(list)
 materials = defaultdict(list)
 for path in files:
     if path.suffix in {".png", ".hdr", ".wav", ".ogg"}:
         target = OUTPUT / path.relative_to(SOURCE)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if not target.exists() or target.stat().st_mtime_ns != path.stat().st_mtime_ns or target.stat().st_size != path.stat().st_size:
+        if not RECOVER_MODELS and (not target.exists() or target.stat().st_mtime_ns != path.stat().st_mtime_ns or target.stat().st_size != path.stat().st_size):
             shutil.copy2(path, target)
         if path.suffix in {".png", ".hdr"}:
             textures[path.stem].append(path)
-            report["textures"].append(path.relative_to(SOURCE).as_posix())
+            if not RECOVER_MODELS:
+                report["textures"].append(path.relative_to(SOURCE).as_posix())
     elif path.suffix == ".mat":
         materials[path.stem].append(path)
 
@@ -60,6 +77,19 @@ def native_path(reference, suffix):
     return SOURCE / (package + suffix)
 
 
+def parameter_blocks(text, section):
+    """Read the balanced entry blocks emitted by UE Viewer's text exporter."""
+    for match in re.finditer(re.escape(section) + r"\[\d+\] =\s*\{", text):
+        start = match.end()
+        depth, end = 1, start
+        while depth and end < len(text):
+            depth += (text[end] == "{") - (text[end] == "}")
+            end += 1
+        block = text[start:end - 1]
+        if section + "[" not in block:
+            yield block
+
+
 def properties(path, seen=None):
     seen = set() if seen is None else seen
     if path in seen:
@@ -72,12 +102,154 @@ def properties(path, seen=None):
         name = parent[1].rsplit(".", 1)[-1]
         parent_path = native_path(parent[1], ".mat")
         inherited = properties(parent_path if parent_path.is_file() else resolve(materials, name), seen)
+    if RECOVER_MODELS:
+        inherited["References"] = inherited.get("References", []) + re.findall(r"Texture2D'([^']+)'", text)
+        parameters = dict(inherited.get("TextureParameters", {}))
+        for reference, name in re.findall(r"Texture = Texture2D'([^']+)'\s+Name = (\w+)", text):
+            parameters[name] = reference
+        for block in parameter_blocks(text, "TextureParameterValues"):
+            info = re.search(r"ParameterInfo = \{([^}]*)\}", block)
+            value = re.search(r"ParameterValue = ([^\n]+)", block)
+            if not info or not value:
+                continue
+            name = re.search(r'Name=("[^\"]*"|[^,}\s]+)', info[1])
+            if not name:
+                raise ValueError("Unnamed texture parameter in " + str(path.relative_to(SOURCE)))
+            if "Association=" in info[1] or "Index=" in info[1]:
+                raise ValueError("Layer-specific texture parameter requires explicit mapping")
+            texture = re.fullmatch(r"Texture2D'([^']+)'", value[1].strip())
+            parameters[name[1].strip('"')] = texture[1] if texture else None
+        inherited["TextureParameters"] = parameters
+        switches = dict(inherited.get("StaticSwitches", {}))
+        for enabled, name in re.findall(r"StaticSwitchParameters\[\d+\] =\s*\{\s*Value = (true|false)\s+ParameterInfo = \{ Name=(\w+)[^}]*\}\s+bOverride = true", text):
+            switches[name] = enabled == "true"
+        inherited["StaticSwitches"] = switches
     for key in ["BlendMode", "TwoSided", "OpacityMaskClipValue"]:
         override = re.search(r"bOverride_" + key + r" = (\w+)", text)
         match = re.search(r"^\s*" + key + r" = ([^\n]+)", text, re.M)
         if match and (not parent or override and override[1] == "true"):
             inherited[key] = match[1].strip()
     return inherited
+
+
+def recover_material(material, path, relative):
+    reference = mesh_materials.get(relative.as_posix(), {}).get(material["name"])
+    source = SOURCE / reference if reference else resolve(materials, material["name"])
+    native = properties(source)
+    mapping = dict(line.split("=", 1) for line in source.read_text().splitlines() if "=" in line)
+    parameters = native.get("TextureParameters", {})
+    texture_name = mapping.get("Diffuse")
+    limits = []
+    if texture_name:
+        active = [ref for ref in parameters.values() if ref and ref.rsplit(".", 1)[-1] == texture_name]
+        if not active and any(ref is None for ref in parameters.values()):
+            raise ValueError("Diffuse cannot be resolved after a texture override was cleared")
+        candidates = active or [ref for ref in native["References"] if ref.rsplit(".", 1)[-1] == texture_name]
+        exact = set(native_path(ref, ".png") for ref in candidates)
+        if len(exact) > 1:
+            raise ValueError("Ambiguous active diffuse reference: " + texture_name)
+        diffuse = next(iter(exact)) if exact else resolve(textures, texture_name)
+    elif "BaseTexture" in parameters:
+        if "OpacityTexture" in parameters and native.get("StaticSwitches", {}).get("OpacityTexture_Switch") is not False:
+            raise ValueError("Separate opacity texture requires a material graph conversion")
+        if parameters["BaseTexture"] is None:
+            raise ValueError("BaseTexture explicitly cleared in source material")
+        diffuse = native_path(parameters["BaseTexture"], ".png")
+        limits.append("Static BaseTexture only; particle UV tiling, animation, distortion and refraction are not transferred")
+        if "Translucent" in native.get("BlendMode", ""):
+            raise ValueError("Translucent effect requires opacity/distortion shader, not just BaseTexture")
+    elif "GrdV1_Texture_cl" in parameters:
+        if parameters.get("GrdV2_Texture_cl", parameters["GrdV1_Texture_cl"]) != parameters["GrdV1_Texture_cl"]:
+            raise ValueError("Different ground color layers require the original blend/weight data")
+        if parameters["GrdV1_Texture_cl"] is None:
+            raise ValueError("Ground color texture explicitly cleared")
+        diffuse = native_path(parameters["GrdV1_Texture_cl"], ".png")
+        limits.append("Ground color retained on exported mesh UVs; Unreal world projection, dithering and dissolve are not transferred")
+    else:
+        raise ValueError("No source diffuse/color texture; shader-only material cannot be inferred")
+    if not diffuse.is_file() or not (OUTPUT / diffuse.relative_to(SOURCE)).is_file():
+        raise ValueError("Missing referenced texture: " + str(diffuse.relative_to(SOURCE)))
+    blend = native.get("BlendMode", "BLEND_Opaque")
+    if any(mode in blend for mode in ["Additive", "Modulate", "AlphaComposite"]):
+        raise ValueError("Unsupported shader blend: " + blend)
+    return diffuse, native, limits
+
+
+if RECOVER_MODELS:
+    absent = [source for source in sorted(pending) if not (SOURCE / source).is_file()]
+    if absent:
+        raise ValueError("Missing recovery source files: " + ", ".join(absent))
+    for path in sorted(SOURCE / source for source in pending):
+        relative = path.relative_to(SOURCE)
+        target = OUTPUT / "recovered_models" / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        document = json.loads(path.read_text())
+        original_materials = document.get("materials", [])
+        used_materials = {primitive["material"] for mesh in document["meshes"] for primitive in mesh["primitives"] if "material" in primitive}
+        if any(not isinstance(index, int) or not 0 <= index < len(original_materials) for index in used_materials):
+            raise ValueError("Invalid source material index: " + relative.as_posix())
+        document["images"], document["textures"] = [], []
+        material_list, remap, missing, limitations = [], {}, [], []
+        for index, original in enumerate(original_materials):
+            if index not in used_materials:
+                continue
+            try:
+                if not original.get("name"):
+                    raise ValueError("Unnamed source material")
+                diffuse, native, limits = recover_material(original, path, relative)
+                image_index = len(document["images"])
+                texture = OUTPUT / diffuse.relative_to(SOURCE)
+                document["images"].append({"uri": os.path.relpath(texture, target.parent)})
+                document["textures"].append({"source": image_index})
+                texcoord = original.get("pbrMetallicRoughness", {}).get("baseColorTexture", {}).get("texCoord", 0)
+                material = {"name": original["name"], "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "baseColorTexture": {"index": image_index, "texCoord": texcoord}, "metallicFactor": 0, "roughnessFactor": 0.85}}
+                blend = native.get("BlendMode", "BLEND_Opaque")
+                material["alphaMode"] = "MASK" if "Masked" in blend else "BLEND" if "Translucent" in blend else "OPAQUE"
+                material["doubleSided"] = native.get("TwoSided") == "true"
+                if material["alphaMode"] == "MASK":
+                    material["alphaCutoff"] = float(native.get("OpacityMaskClipValue", "0.333"))
+                remap[index] = len(material_list)
+                material_list.append(material)
+                limitations.extend(limits)
+            except (ValueError, KeyError, OSError) as error:
+                missing.append({"material": original.get("name", f"material_{index}"), "reason": str(error).replace(str(SOURCE) + "/", "")})
+        for mesh in document["meshes"]:
+            for primitive in mesh["primitives"]:
+                original_index = primitive.pop("material", None)
+                if original_index in remap:
+                    primitive["material"] = remap[original_index]
+        if material_list:
+            document["materials"] = material_list
+        else:
+            document.pop("materials", None)
+            document.pop("images", None)
+            document.pop("textures", None)
+        for buffer in document.get("buffers", []):
+            target_buffer = target.parent / buffer["uri"]
+            target_buffer.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path.parent / buffer["uri"], target_buffer)
+        coverage = "textured" if material_list and not missing else "partial_materials" if material_list else "geometry_only"
+        extras = document.get("extras", {})
+        if not isinstance(extras, dict):
+            extras = {"source_extras": extras}
+        extras.update({"source": relative.as_posix(), "coverage": coverage, "missing_materials": missing, "limitations": sorted(set(limitations))})
+        document["extras"] = extras
+        target.write_text(json.dumps(document, separators=(",", ":")) + "\n")
+        entry = {"source": relative.as_posix(), "file": target.relative_to(OUTPUT).as_posix(), "coverage": coverage, "materials_recovered": len(material_list), "missing_materials": missing, "limitations": sorted(set(limitations))}
+        recovered.append(entry)
+    report["models"] = [path for path in report["models"] if not path.startswith("recovered_models/")]
+    report["issues"] = [issue for issue in report["issues"] if issue["kind"] != "model"]
+    for entry in recovered:
+        if entry["coverage"] == "textured" and entry["file"] not in report["models"]:
+            report["models"].append(entry["file"])
+        else:
+            report["issues"].append({"source": entry["source"], "kind": "model", "reason": "; ".join(item["reason"] for item in entry["missing_materials"]), "recovered_geometry": entry["file"]})
+    report["model_recovery"] = recovered
+    (OUTPUT / "conversion-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    (OUTPUT / "recovered_models/manifest.json").write_text(json.dumps(recovered, ensure_ascii=False, indent=2) + "\n")
+    recovery_references.write_text(json.dumps({source: mesh_materials.get(source, {}) for source in sorted(pending)}, indent=2) + "\n")
+    print("Recovery:", dict(Counter(entry["coverage"] for entry in recovered)))
+    sys.exit(0)
 
 
 for path in sorted(p for p in files if p.suffix == ".gltf"):
@@ -208,6 +380,17 @@ for clip in clips:
     except (ValueError, KeyError, TypeError, IndexError) as error:
         report["issues"].append({"source": clip["path"], "reason": str(error), "kind": "animation"})
 
+recovery_manifest = OUTPUT / "recovered_models/manifest.json"
+if recovery_manifest.exists():
+    entries = json.loads(recovery_manifest.read_text())
+    sources = {entry["source"] for entry in entries}
+    report["issues"] = [issue for issue in report["issues"] if issue["kind"] != "model" or issue["source"] not in sources]
+    for entry in entries:
+        if entry["coverage"] == "textured" and (OUTPUT / entry["file"]).is_file():
+            report["models"].append(entry["file"])
+        elif entry["missing_materials"]:
+            report["issues"].append({"source": entry["source"], "kind": "model", "reason": "; ".join(item["material"] + ": " + item["reason"] for item in entry["missing_materials"]), "recovered_geometry": entry["file"]})
+    report["model_recovery"] = entries
 (OUTPUT / "conversion-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 print({key: len(value) for key, value in report.items()})
 print(Counter(item["kind"] for item in report["issues"]))

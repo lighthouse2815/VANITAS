@@ -4,17 +4,29 @@ extends SceneTree
 var checked: int = 0
 var failures: Array[String] = []
 var visual_only: bool = false
+var resource_directory: String = "res://assets/octopath"
 
 
 func _initialize() -> void:
 	visual_only = OS.get_cmdline_user_args().has("--visual-only")
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--directory="):
+			resource_directory = argument.trim_prefix("--directory=")
 	call_deferred("check_library")
 
 
 func check_library() -> void:
-	check_directory("res://assets/octopath")
-	var report := {"checked": checked, "failures": failures, "visual_only": visual_only}
+	if not resource_directory.begins_with("res://assets/octopath") or not DirAccess.dir_exists_absolute(resource_directory):
+		push_error("Invalid Octopath resource directory: " + resource_directory)
+		quit(1)
+		return
+	check_directory(resource_directory)
+	if checked == 0:
+		failures.append(resource_directory + ": no resources found")
+	var report := {"checked": checked, "failures": failures, "visual_only": visual_only, "directory": resource_directory}
 	var report_name := "visual-import-check.json" if visual_only else "import-check.json"
+	if resource_directory != "res://assets/octopath":
+		report_name = "model-recovery-import-check.json"
 	var file := FileAccess.open("res://assets/octopath/" + report_name, FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "\t") + "\n")
 	print("Octopath import: ", checked, " resources; ", failures.size(), " failures")
