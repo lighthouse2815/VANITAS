@@ -110,17 +110,17 @@ external("Material", "assets/materials/court/cobbles.tres", "road_material")
 external("Material", "assets/materials/court/flagstones.tres", "plaza_material")
 external("PackedScene", "assets/models/city/cathedral_court.glb", "cathedral_court")
 external("PackedScene", "assets/models/city/natural_city_terrain.glb", "natural_terrain")
-external("PackedScene", "scenes/octopath_market_props.tscn", "octopath_props")
-external("Shader", "assets/shaders/canal_water.gdshader", "water_shader")
 external("Shader", "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
-for asset in ["townhouse", "cottage", "inn", "market_stall", "cypress", "city_fountain", "cathedral", "broadleaf_tree", "stone_planter"]:
+for asset in ["cypress", "cathedral", "broadleaf_tree"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
-for asset in ["canal_townhouse", "canal_bridge", "terrace_stairs", "ornate_lamp", "terrace_rail"]:
+for asset in ["canal_bridge", "terrace_stairs", "ornate_lamp", "terrace_rail"]:
     external("PackedScene", f"assets/models/city/terraced/{asset}.glb", asset)
 
+# Fitted imported Octopath assets; prefab owns its static collider.
+for asset in ["house_small", "house_tall", "shop", "guild", "fountain", "stall", "wagon", "bench", "flowers", "planter", "barrel", "box", "tree", "produce", "vegetables"]:
+    external("PackedScene", f"assets/models/octopath_town/{asset}.tscn", "ot_" + asset)
+
 resource("TorusMesh", "plaza_border", 'inner_radius = 3.15\nouter_radius = 3.28\nrings = 64\nring_segments = 8\nmaterial = ExtResource("stone_material")\n')
-resource("ShaderMaterial", "water", 'shader = ExtResource("water_shader")\n')
-resource("CylinderMesh", "fountain_water", 'top_radius = 1.8\nbottom_radius = 1.8\nheight = 0.025\nradial_segments = 48\nmaterial = SubResource("water")\n')
 resource("StandardMaterial3D", "droplet", 'shading_mode = 0\nalbedo_color = Color(0.46, 0.7, 0.72, 1)\n')
 resource("SphereMesh", "drop", 'radius = 0.035\nheight = 0.1\nradial_segments = 6\nrings = 3\nmaterial = SubResource("droplet")\n')
 resource("ProceduralSkyMaterial", "sky_material", '''sky_top_color = Color(0.25, 0.47, 0.7, 1)
@@ -186,19 +186,11 @@ for z in [11.4, 16.6]:
         box(f"CanalQuay{z}_{index}", f"{x}, -0.6, {z}", f"{width}, 1.2, 0.45", "paving")
         balustrade(f"CanalRailing{z}_{index}", x, z, width)
 
-model("Fountain", "city_fountain", 0, -1, collision=(4.3, 0.9, 4.3))
-node("Water", "MeshInstance3D", "Fountain", 'position = Vector3(0, 0.47, 0)\nmesh = SubResource("fountain_water")\n')
-node("Spray", "CPUParticles3D", "Fountain", '''position = Vector3(0, 2.05, 0)
-amount = 32
-lifetime = 1.2
-preprocess = 1.2
-mesh = SubResource("drop")
-direction = Vector3(0, 1, 0)
-spread = 45.0
-gravity = Vector3(0, -4, 0)
-initial_velocity_min = 0.4
-initial_velocity_max = 1.5
-cast_shadow = 0''')
+model("Fountain", "ot_fountain", 0, -1)
+for index, x in enumerate((-2.0, 2.0)):
+    node("BasinGlow" + str(index), "OmniLight3D", "Fountain",
+         f'position = Vector3({x}, 1.4, 1.5)\nlight_color = Color(0.32, 0.65, 0.85, 1)\nlight_energy = 0.0\nomni_range = 4.8\nomni_attenuation = 1.4\n')
+    nodes[-1] = nodes[-1].replace(']\n', ' groups=["city_window_lights"]]\n', 1)
 # Raise the approved terrace so its supports meet the lower town level.
 court_height = 13.08
 court_z = -23.3
@@ -270,38 +262,58 @@ node("TempleReturn", "Marker3D", ".", f'position = Vector3(0, {court_height + 0.
 node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
 
-for side, x, rotation in [("West", -15, 0), ("East", 15, 0)]:
-    for index, z in enumerate([-10, -2, 6, 25, 33]):
-        kind = ["townhouse", "inn", "cottage"][index % 3]
-        if index in (2, 3):
-            house_x = (-16 if x < 0 else 16) if index == 2 else (-11.5 if x < 0 else 11.5)
-            house_z = 6.0 if index == 2 else (24.5 if x < 0 else 25.5)
-            model(side + "House" + str(index), "canal_townhouse", house_x,
-                  house_z, 0, (5.2, 5.4, 4.4))
-            node("WindowLight", "OmniLight3D", side + "House" + str(index),
-                 'position = Vector3(1.45, 3.3, 2.4)\nlight_color = Color(1, 0.48, 0.16, 1)\nlight_energy = 0.0\nomni_range = 4.0\nomni_attenuation = 1.5\n')
-            nodes[-1] = nodes[-1].replace('type="OmniLight3D"', 'type="OmniLight3D" groups=["city_window_lights"]')
-        else:
-            house_x, house_z = x * (1.3 if index == 0 else 1.0), z
-            if side == "East" and index == 0:
-                house_x, house_z = 25, -1
-            model(side + "House" + str(index), kind, house_x, house_z, rotation, (5.2, 4, 4.4))
-        box(side + "Path" + str(index), f"{x / 2}, 0.025, {z}", "12, 0.05, 2", material="road", collision=True)
-    for index, z in enumerate([-12, 1, 24, 33]):
-        house_x, house_z = x * 1.75, z
-        if side == "East" and index == 1:
-            house_x, house_z = 28, 7
-        model(side + "OuterHouse" + str(index), "cottage" if index % 2 else "townhouse", house_x, house_z, rotation, (5.2, 4, 4.4))
-for index, (x, z) in enumerate([(-6.5, 1.4), (6.5, 1.4), (-6.5, -6.5), (6.5, -6.5)]):
-    model("Market" + str(index), "market_stall", x, z, collision=(2.6, 1.8, 1.6))
-node("OctopathMarketProps", None, ".", instance="octopath_props")
-for index, (x, z) in enumerate([(-8, 0), (8, 0), (-7, -12), (7, -12), (-14, 21), (14, 21), (-23, 8), (23, 8), (-23, 20), (23, 20),(-23,-20),(23,-20)]):
-    model("Tree" + str(index), "cypress", x, z, collision=(1.2, 2, 1.2), y=ground_height(x, z))
-for index, (x, z) in enumerate([(-19, -5), (19, -5), (-17, 8), (17, 8), (-23, -23), (23, -23)]):
+# New three-district plan: market west, civic garden east, canal homes south.
+for name, kind, x, z, yaw in [
+    ("WestInn", "house_tall", -26, -9, 0),
+    ("WestBakery", "shop", -26, 1, 0),
+    ("WestWorkshop", "house_small", -26, 8, 0),
+    ("EastGuild", "guild", 23, -7, 0),
+    ("EastHouse", "house_tall", 25, 5, 0),
+    ("WestCanalHome", "house_small", -14, 23, 0),
+    ("EastCanalHome", "house_tall", 14, 24, 0),
+    ("WestSouthHome", "house_tall", -13, 33, 0),
+    ("EastSouthShop", "shop", 13, 34, 0),
+    ("WestOuterHome", "house_small", -27, 25, 0),
+    ("EastOuterHome", "house_small", 27, 28, 0),
+    ("WestGateHome", "house_small", -14, 42, 0),
+    ("EastGateHome", "house_small", 13, 43, 0),
+    ("WestRiversideShop", "shop", -34, 21, 0),
+    ("EastRiversideShop", "shop", 32, 22, 0),
+]:
+    model(name, "ot_" + kind, x, z, yaw, y=ground_height(x, z))
+    node("PorchLight", "OmniLight3D", name,
+         'position = Vector3(0, 1.8, 2.65)\nlight_color = Color(1, 0.56, 0.25, 1)\nlight_energy = 0.0\nomni_range = 4.0\nomni_attenuation = 1.4\ndistance_fade_enabled = true\ndistance_fade_begin = 28.0\ndistance_fade_length = 8.0\n')
+    nodes[-1] = nodes[-1].replace(']\n', ' groups=["city_window_lights"]]\n', 1)
+# Connect the canal walks to the market and garden without blocking the stairs.
+for name, x, z, width, depth in [
+    ("MarketLane", -14.5, 0, 17, 14),
+    ("GardenWalk", 16, 1, 12, 12),
+    ("WestCanalLane", -14, 25, 3.5, 19),
+    ("EastCanalLane", 14, 27, 3.5, 29),
+    ("SouthCrossStreet", 0, 38, 33, 3),
+    ("CanalSouthStreet", 0, 20, 61, 3),
+    ("WestShopLane", -23, 6, 4, 20),
+    ("EastGuildLane", 22, 2, 3, 16),
+]:
+    box(name, f"{x}, 0.025, {z}", f"{width}, 0.05, {depth}", "road", collision=True)
+for index, (x, z) in enumerate([(-15, -4), (-20, -4), (-15, 3), (-20, 3)]):
+    model("Market" + str(index), "ot_stall", x, z)
+    for shelf in (-0.6, 0.6):
+        model("DisplayBox" + str(index) + str(shelf), "ot_box", x + shelf, z + 0.65)
+        model("Produce" + str(index) + str(shelf), "ot_produce" if index % 2 else "ot_vegetables", x + shelf, z + 0.65, y=1.0)
+    model("MarketBarrel" + str(index), "ot_barrel", x - 1.6, z + 1.2)
+    model("MarketFlowers" + str(index), "ot_flowers", x + 1.65, z + 0.3)
+model("MarketWagon", "ot_wagon", -21, 6, 90)
+for index, (x, z, yaw) in enumerate([(14, -4, 0), (19, -4, 0), (14, 5, 180), (19, 5, 180), (-7, 19, 0), (7, 19, 0)]):
+    model("GardenBench" + str(index), "ot_bench", x, z, yaw)
+for index, (x, z) in enumerate([(13, -8), (19, -12), (13, 8), (20, 10), (-7, 22), (7, 22), (-20, -8), (-20, 8)]):
+    model("TownTree" + str(index), "ot_tree", x, z, rotation=index * 57, y=ground_height(x, z))
+for index, (x, z) in enumerate([(14, -3), (19, -3), (14, 4), (19, 4), (-6, 9), (6, 9), (-7, 23), (7, 23)]):
+    model("TownFlowers" + str(index), "ot_planter", x, z, y=0.1)
+# Outer trees frame the settlement, leaving central views and walking lanes open.
+for index, (x, z) in enumerate([(-29,-15),(29,-15),(-32,3),(32,7),(-25,33),(25,37)]):
     model("Broadleaf" + str(index), "broadleaf_tree", x, z, rotation=index * 73, collision=(1.55, 2, 1.55), y=ground_height(x, z))
-for index, (x, z) in enumerate([(-4, -1), (4, -1), (-5.5, -8), (5.5, -8), (-5.5, 9.2), (5.5, 9.2)]):
-    model("Flowers" + str(index), "stone_planter", x, z, collision=(1.5, 0.5, 1.5))
-for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-5, -9), (5, -9), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (22, 8), (-22, 20), (22, 20), (-2.75, 14), (2.75, 14)]):
+for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-15, -8), (-14, 7), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29), (-22, 8), (19, 7), (-22, 20), (22, 20), (-2.75, 14), (2.75, 14)]):
     lamp_y = 1.09 if z == 14 else (court_height if z <= -15.6 and abs(x) < 11 else 0)
     model("Lamp" + str(index), "ornate_lamp", x, z, collision=(0.65, 2.8, 0.65), y=lamp_y)
     # Emit below the opaque lantern housing so it does not occlude its own shadow light.

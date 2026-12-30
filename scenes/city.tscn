@@ -1,4 +1,4 @@
-[gd_scene load_steps=439 format=3]
+[gd_scene load_steps=402 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
@@ -24,31 +24,13 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/city/natural_city_terrain.glb" id="natural_terrain"]
 
-[ext_resource type="PackedScene" path="res://scenes/octopath_market_props.tscn" id="octopath_props"]
-
-[ext_resource type="Shader" path="res://assets/shaders/canal_water.gdshader" id="water_shader"]
-
 [ext_resource type="Shader" path="res://assets/shaders/hd2d_post.gdshader" id="hd2d_post_shader"]
 
-[ext_resource type="PackedScene" path="res://assets/models/city/townhouse.glb" id="townhouse"]
-
-[ext_resource type="PackedScene" path="res://assets/models/city/cottage.glb" id="cottage"]
-
-[ext_resource type="PackedScene" path="res://assets/models/city/inn.glb" id="inn"]
-
-[ext_resource type="PackedScene" path="res://assets/models/city/market_stall.glb" id="market_stall"]
-
 [ext_resource type="PackedScene" path="res://assets/models/city/cypress.glb" id="cypress"]
-
-[ext_resource type="PackedScene" path="res://assets/models/city/city_fountain.glb" id="city_fountain"]
 
 [ext_resource type="PackedScene" path="res://assets/models/city/cathedral.glb" id="cathedral"]
 
 [ext_resource type="PackedScene" path="res://assets/models/city/broadleaf_tree.glb" id="broadleaf_tree"]
-
-[ext_resource type="PackedScene" path="res://assets/models/city/stone_planter.glb" id="stone_planter"]
-
-[ext_resource type="PackedScene" path="res://assets/models/city/terraced/canal_townhouse.glb" id="canal_townhouse"]
 
 [ext_resource type="PackedScene" path="res://assets/models/city/terraced/canal_bridge.glb" id="canal_bridge"]
 
@@ -58,24 +40,42 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/city/terraced/terrace_rail.glb" id="terrace_rail"]
 
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/house_small.tscn" id="ot_house_small"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/house_tall.tscn" id="ot_house_tall"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/shop.tscn" id="ot_shop"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/guild.tscn" id="ot_guild"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/fountain.tscn" id="ot_fountain"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/stall.tscn" id="ot_stall"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/wagon.tscn" id="ot_wagon"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/bench.tscn" id="ot_bench"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/flowers.tscn" id="ot_flowers"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/planter.tscn" id="ot_planter"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/barrel.tscn" id="ot_barrel"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/box.tscn" id="ot_box"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/tree.tscn" id="ot_tree"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/produce.tscn" id="ot_produce"]
+
+[ext_resource type="PackedScene" path="res://assets/models/octopath_town/vegetables.tscn" id="ot_vegetables"]
+
 [sub_resource type="TorusMesh" id="plaza_border"]
 inner_radius = 3.15
 outer_radius = 3.28
 rings = 64
 ring_segments = 8
 material = ExtResource("stone_material")
-
-
-[sub_resource type="ShaderMaterial" id="water"]
-shader = ExtResource("water_shader")
-
-
-[sub_resource type="CylinderMesh" id="fountain_water"]
-top_radius = 1.8
-bottom_radius = 1.8
-height = 0.025
-radial_segments = 48
-material = SubResource("water")
 
 
 [sub_resource type="StandardMaterial3D" id="droplet"]
@@ -500,10 +500,6 @@ size = Vector3(16.35, 1.2, 0.4)
 
 [sub_resource type="BoxShape3D" id="CanalRailing16_6_2_barrier"]
 size = Vector3(29.35, 1.2, 0.4)
-
-
-[sub_resource type="BoxShape3D" id="Fountain_shape"]
-size = Vector3(4.3, 0.9, 4.3)
 
 
 [sub_resource type="BoxShape3D" id="Cathedral_shape"]
@@ -1486,142 +1482,6 @@ size = Vector3(1.2, 2, 1.2)
 size = Vector3(1.2, 2, 1.2)
 
 
-[sub_resource type="BoxShape3D" id="WestHouse0_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestHouse1_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestHouse2_shape"]
-size = Vector3(5.2, 5.4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestHouse3_shape"]
-size = Vector3(5.2, 5.4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestHouse4_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestOuterHouse0_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestOuterHouse1_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestOuterHouse2_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="WestOuterHouse3_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastHouse0_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastHouse1_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastHouse2_shape"]
-size = Vector3(5.2, 5.4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastHouse3_shape"]
-size = Vector3(5.2, 5.4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastHouse4_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastOuterHouse0_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastOuterHouse1_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastOuterHouse2_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="EastOuterHouse3_shape"]
-size = Vector3(5.2, 4, 4.4)
-
-
-[sub_resource type="BoxShape3D" id="Market0_shape"]
-size = Vector3(2.6, 1.8, 1.6)
-
-
-[sub_resource type="BoxShape3D" id="Market1_shape"]
-size = Vector3(2.6, 1.8, 1.6)
-
-
-[sub_resource type="BoxShape3D" id="Market2_shape"]
-size = Vector3(2.6, 1.8, 1.6)
-
-
-[sub_resource type="BoxShape3D" id="Market3_shape"]
-size = Vector3(2.6, 1.8, 1.6)
-
-
-[sub_resource type="BoxShape3D" id="Tree0_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree1_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree2_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree3_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree4_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree5_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree6_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree7_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree8_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree9_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree10_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
-[sub_resource type="BoxShape3D" id="Tree11_shape"]
-size = Vector3(1.2, 2, 1.2)
-
-
 [sub_resource type="BoxShape3D" id="Broadleaf0_shape"]
 size = Vector3(1.55, 2, 1.55)
 
@@ -1644,30 +1504,6 @@ size = Vector3(1.55, 2, 1.55)
 
 [sub_resource type="BoxShape3D" id="Broadleaf5_shape"]
 size = Vector3(1.55, 2, 1.55)
-
-
-[sub_resource type="BoxShape3D" id="Flowers0_shape"]
-size = Vector3(1.5, 0.5, 1.5)
-
-
-[sub_resource type="BoxShape3D" id="Flowers1_shape"]
-size = Vector3(1.5, 0.5, 1.5)
-
-
-[sub_resource type="BoxShape3D" id="Flowers2_shape"]
-size = Vector3(1.5, 0.5, 1.5)
-
-
-[sub_resource type="BoxShape3D" id="Flowers3_shape"]
-size = Vector3(1.5, 0.5, 1.5)
-
-
-[sub_resource type="BoxShape3D" id="Flowers4_shape"]
-size = Vector3(1.5, 0.5, 1.5)
-
-
-[sub_resource type="BoxShape3D" id="Flowers5_shape"]
-size = Vector3(1.5, 0.5, 1.5)
 
 
 [sub_resource type="BoxShape3D" id="Lamp0_shape"]
@@ -2918,34 +2754,24 @@ position = Vector3(0, 0, -1)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Fountain" instance=ExtResource("city_fountain")]
+[node name="Model" parent="Fountain" instance=ExtResource("ot_fountain")]
 
 
-[node name="Body" type="StaticBody3D" parent="Fountain"]
+[node name="BasinGlow0" type="OmniLight3D" parent="Fountain" groups=["city_window_lights"]]
+position = Vector3(-2.0, 1.4, 1.5)
+light_color = Color(0.32, 0.65, 0.85, 1)
+light_energy = 0.0
+omni_range = 4.8
+omni_attenuation = 1.4
 
 
-[node name="Shape" type="CollisionShape3D" parent="Fountain/Body"]
-position = Vector3(0, 0.45, 0)
-shape = SubResource("Fountain_shape")
+[node name="BasinGlow1" type="OmniLight3D" parent="Fountain" groups=["city_window_lights"]]
+position = Vector3(2.0, 1.4, 1.5)
+light_color = Color(0.32, 0.65, 0.85, 1)
+light_energy = 0.0
+omni_range = 4.8
+omni_attenuation = 1.4
 
-
-[node name="Water" type="MeshInstance3D" parent="Fountain"]
-position = Vector3(0, 0.47, 0)
-mesh = SubResource("fountain_water")
-
-
-[node name="Spray" type="CPUParticles3D" parent="Fountain"]
-position = Vector3(0, 2.05, 0)
-amount = 32
-lifetime = 1.2
-preprocess = 1.2
-mesh = SubResource("drop")
-direction = Vector3(0, 1, 0)
-spread = 45.0
-gravity = Vector3(0, -4, 0)
-initial_velocity_min = 0.4
-initial_velocity_max = 1.5
-cast_shadow = 0
 
 [node name="Cathedral" type="Node3D" parent="."]
 position = Vector3(0, 13.08, -24)
@@ -4632,654 +4458,757 @@ collision_mask = 2
 shape = SubResource("gate_range")
 
 
-[node name="WestHouse0" type="Node3D" parent="."]
-position = Vector3(-19.5, 0, -10)
+[node name="WestInn" type="Node3D" parent="."]
+position = Vector3(-26, 0.1498, -9)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="WestHouse0" instance=ExtResource("townhouse")]
+[node name="Model" parent="WestInn" instance=ExtResource("ot_house_tall")]
 
 
-[node name="Body" type="StaticBody3D" parent="WestHouse0"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestHouse0/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("WestHouse0_shape")
-
-
-[node name="WestPath0" type="CSGBox3D" parent="."]
-position = Vector3(-7.5, 0.025, -10)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="WestHouse1" type="Node3D" parent="."]
-position = Vector3(-15.0, 0, -2)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="WestHouse1" instance=ExtResource("inn")]
-
-
-[node name="Body" type="StaticBody3D" parent="WestHouse1"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestHouse1/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("WestHouse1_shape")
-
-
-[node name="WestPath1" type="CSGBox3D" parent="."]
-position = Vector3(-7.5, 0.025, -2)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="WestHouse2" type="Node3D" parent="."]
-position = Vector3(-16, 0, 6.0)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="WestHouse2" instance=ExtResource("canal_townhouse")]
-
-
-[node name="Body" type="StaticBody3D" parent="WestHouse2"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestHouse2/Body"]
-position = Vector3(0, 2.7, 0)
-shape = SubResource("WestHouse2_shape")
-
-
-[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="WestHouse2"]
-position = Vector3(1.45, 3.3, 2.4)
-light_color = Color(1, 0.48, 0.16, 1)
+[node name="PorchLight" type="OmniLight3D" parent="WestInn" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
 light_energy = 0.0
 omni_range = 4.0
-omni_attenuation = 1.5
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
 
 
-[node name="WestPath2" type="CSGBox3D" parent="."]
-position = Vector3(-7.5, 0.025, 6)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="WestHouse3" type="Node3D" parent="."]
-position = Vector3(-11.5, 0, 24.5)
+[node name="WestBakery" type="Node3D" parent="."]
+position = Vector3(-26, 0.0221, 1)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="WestHouse3" instance=ExtResource("canal_townhouse")]
+[node name="Model" parent="WestBakery" instance=ExtResource("ot_shop")]
 
 
-[node name="Body" type="StaticBody3D" parent="WestHouse3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestHouse3/Body"]
-position = Vector3(0, 2.7, 0)
-shape = SubResource("WestHouse3_shape")
-
-
-[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="WestHouse3"]
-position = Vector3(1.45, 3.3, 2.4)
-light_color = Color(1, 0.48, 0.16, 1)
+[node name="PorchLight" type="OmniLight3D" parent="WestBakery" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
 light_energy = 0.0
 omni_range = 4.0
-omni_attenuation = 1.5
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
 
 
-[node name="WestPath3" type="CSGBox3D" parent="."]
-position = Vector3(-7.5, 0.025, 25)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="WestHouse4" type="Node3D" parent="."]
-position = Vector3(-15.0, 0, 33)
+[node name="WestWorkshop" type="Node3D" parent="."]
+position = Vector3(-26, 0.0105, 8)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="WestHouse4" instance=ExtResource("inn")]
+[node name="Model" parent="WestWorkshop" instance=ExtResource("ot_house_small")]
 
 
-[node name="Body" type="StaticBody3D" parent="WestHouse4"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestHouse4/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("WestHouse4_shape")
-
-
-[node name="WestPath4" type="CSGBox3D" parent="."]
-position = Vector3(-7.5, 0.025, 33)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="WestOuterHouse0" type="Node3D" parent="."]
-position = Vector3(-26.25, 0, -12)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="WestOuterHouse0" instance=ExtResource("townhouse")]
-
-
-[node name="Body" type="StaticBody3D" parent="WestOuterHouse0"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse0/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("WestOuterHouse0_shape")
-
-
-[node name="WestOuterHouse1" type="Node3D" parent="."]
-position = Vector3(-26.25, 0, 1)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="WestOuterHouse1" instance=ExtResource("cottage")]
-
-
-[node name="Body" type="StaticBody3D" parent="WestOuterHouse1"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse1/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("WestOuterHouse1_shape")
-
-
-[node name="WestOuterHouse2" type="Node3D" parent="."]
-position = Vector3(-26.25, 0, 24)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="WestOuterHouse2" instance=ExtResource("townhouse")]
-
-
-[node name="Body" type="StaticBody3D" parent="WestOuterHouse2"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse2/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("WestOuterHouse2_shape")
-
-
-[node name="WestOuterHouse3" type="Node3D" parent="."]
-position = Vector3(-26.25, 0, 33)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="WestOuterHouse3" instance=ExtResource("cottage")]
-
-
-[node name="Body" type="StaticBody3D" parent="WestOuterHouse3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="WestOuterHouse3/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("WestOuterHouse3_shape")
-
-
-[node name="EastHouse0" type="Node3D" parent="."]
-position = Vector3(25, 0, -1)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="EastHouse0" instance=ExtResource("townhouse")]
-
-
-[node name="Body" type="StaticBody3D" parent="EastHouse0"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastHouse0/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("EastHouse0_shape")
-
-
-[node name="EastPath0" type="CSGBox3D" parent="."]
-position = Vector3(7.5, 0.025, -10)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="EastHouse1" type="Node3D" parent="."]
-position = Vector3(15.0, 0, -2)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="EastHouse1" instance=ExtResource("inn")]
-
-
-[node name="Body" type="StaticBody3D" parent="EastHouse1"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastHouse1/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("EastHouse1_shape")
-
-
-[node name="EastPath1" type="CSGBox3D" parent="."]
-position = Vector3(7.5, 0.025, -2)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="EastHouse2" type="Node3D" parent="."]
-position = Vector3(16, 0, 6.0)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="EastHouse2" instance=ExtResource("canal_townhouse")]
-
-
-[node name="Body" type="StaticBody3D" parent="EastHouse2"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastHouse2/Body"]
-position = Vector3(0, 2.7, 0)
-shape = SubResource("EastHouse2_shape")
-
-
-[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="EastHouse2"]
-position = Vector3(1.45, 3.3, 2.4)
-light_color = Color(1, 0.48, 0.16, 1)
+[node name="PorchLight" type="OmniLight3D" parent="WestWorkshop" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
 light_energy = 0.0
 omni_range = 4.0
-omni_attenuation = 1.5
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
 
 
-[node name="EastPath2" type="CSGBox3D" parent="."]
-position = Vector3(7.5, 0.025, 6)
-size = Vector3(12, 0.05, 2)
-use_collision = true
-material = ExtResource("road_material")
-
-
-[node name="EastHouse3" type="Node3D" parent="."]
-position = Vector3(11.5, 0, 25.5)
+[node name="EastGuild" type="Node3D" parent="."]
+position = Vector3(23, -1.0218, -7)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="EastHouse3" instance=ExtResource("canal_townhouse")]
+[node name="Model" parent="EastGuild" instance=ExtResource("ot_guild")]
 
 
-[node name="Body" type="StaticBody3D" parent="EastHouse3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastHouse3/Body"]
-position = Vector3(0, 2.7, 0)
-shape = SubResource("EastHouse3_shape")
-
-
-[node name="WindowLight" type="OmniLight3D" groups=["city_window_lights"] parent="EastHouse3"]
-position = Vector3(1.45, 3.3, 2.4)
-light_color = Color(1, 0.48, 0.16, 1)
+[node name="PorchLight" type="OmniLight3D" parent="EastGuild" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
 light_energy = 0.0
 omni_range = 4.0
-omni_attenuation = 1.5
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
 
 
-[node name="EastPath3" type="CSGBox3D" parent="."]
-position = Vector3(7.5, 0.025, 25)
-size = Vector3(12, 0.05, 2)
+[node name="EastHouse" type="Node3D" parent="."]
+position = Vector3(25, 0.0143, 5)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="EastHouse" instance=ExtResource("ot_house_tall")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="EastHouse" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="WestCanalHome" type="Node3D" parent="."]
+position = Vector3(-14, 0.0001, 23)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="WestCanalHome" instance=ExtResource("ot_house_small")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="WestCanalHome" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="EastCanalHome" type="Node3D" parent="."]
+position = Vector3(14, 0.0002, 24)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="EastCanalHome" instance=ExtResource("ot_house_tall")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="EastCanalHome" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="WestSouthHome" type="Node3D" parent="."]
+position = Vector3(-13, 0.0, 33)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="WestSouthHome" instance=ExtResource("ot_house_tall")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="WestSouthHome" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="EastSouthShop" type="Node3D" parent="."]
+position = Vector3(13, 0.0, 34)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="EastSouthShop" instance=ExtResource("ot_shop")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="EastSouthShop" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="WestOuterHome" type="Node3D" parent="."]
+position = Vector3(-27, 0.0001, 25)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="WestOuterHome" instance=ExtResource("ot_house_small")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="WestOuterHome" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="EastOuterHome" type="Node3D" parent="."]
+position = Vector3(27, 0.0001, 28)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="EastOuterHome" instance=ExtResource("ot_house_small")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="EastOuterHome" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="WestGateHome" type="Node3D" parent="."]
+position = Vector3(-14, 2.1496, 42)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="WestGateHome" instance=ExtResource("ot_house_small")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="WestGateHome" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="EastGateHome" type="Node3D" parent="."]
+position = Vector3(13, 2.6689, 43)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="EastGateHome" instance=ExtResource("ot_house_small")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="EastGateHome" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="WestRiversideShop" type="Node3D" parent="."]
+position = Vector3(-34, 1.0278, 21)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="WestRiversideShop" instance=ExtResource("ot_shop")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="WestRiversideShop" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="EastRiversideShop" type="Node3D" parent="."]
+position = Vector3(32, 0.209, 22)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="EastRiversideShop" instance=ExtResource("ot_shop")]
+
+
+[node name="PorchLight" type="OmniLight3D" parent="EastRiversideShop" groups=["city_window_lights"]]
+position = Vector3(0, 1.8, 2.65)
+light_color = Color(1, 0.56, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0
+omni_attenuation = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+
+
+[node name="MarketLane" type="CSGBox3D" parent="."]
+position = Vector3(-14.5, 0.025, 0)
+size = Vector3(17, 0.05, 14)
 use_collision = true
 material = ExtResource("road_material")
 
 
-[node name="EastHouse4" type="Node3D" parent="."]
-position = Vector3(15.0, 0, 33)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="EastHouse4" instance=ExtResource("inn")]
-
-
-[node name="Body" type="StaticBody3D" parent="EastHouse4"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastHouse4/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("EastHouse4_shape")
-
-
-[node name="EastPath4" type="CSGBox3D" parent="."]
-position = Vector3(7.5, 0.025, 33)
-size = Vector3(12, 0.05, 2)
+[node name="GardenWalk" type="CSGBox3D" parent="."]
+position = Vector3(16, 0.025, 1)
+size = Vector3(12, 0.05, 12)
 use_collision = true
 material = ExtResource("road_material")
 
 
-[node name="EastOuterHouse0" type="Node3D" parent="."]
-position = Vector3(26.25, 0, -12)
-rotation_degrees = Vector3(0, 0, 0)
+[node name="WestCanalLane" type="CSGBox3D" parent="."]
+position = Vector3(-14, 0.025, 25)
+size = Vector3(3.5, 0.05, 19)
+use_collision = true
+material = ExtResource("road_material")
 
 
-[node name="Model" parent="EastOuterHouse0" instance=ExtResource("townhouse")]
+[node name="EastCanalLane" type="CSGBox3D" parent="."]
+position = Vector3(14, 0.025, 27)
+size = Vector3(3.5, 0.05, 29)
+use_collision = true
+material = ExtResource("road_material")
 
 
-[node name="Body" type="StaticBody3D" parent="EastOuterHouse0"]
+[node name="SouthCrossStreet" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.025, 38)
+size = Vector3(33, 0.05, 3)
+use_collision = true
+material = ExtResource("road_material")
 
 
-[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse0/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("EastOuterHouse0_shape")
+[node name="CanalSouthStreet" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.025, 20)
+size = Vector3(61, 0.05, 3)
+use_collision = true
+material = ExtResource("road_material")
 
 
-[node name="EastOuterHouse1" type="Node3D" parent="."]
-position = Vector3(28, 0, 7)
-rotation_degrees = Vector3(0, 0, 0)
+[node name="WestShopLane" type="CSGBox3D" parent="."]
+position = Vector3(-23, 0.025, 6)
+size = Vector3(4, 0.05, 20)
+use_collision = true
+material = ExtResource("road_material")
 
 
-[node name="Model" parent="EastOuterHouse1" instance=ExtResource("cottage")]
-
-
-[node name="Body" type="StaticBody3D" parent="EastOuterHouse1"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse1/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("EastOuterHouse1_shape")
-
-
-[node name="EastOuterHouse2" type="Node3D" parent="."]
-position = Vector3(26.25, 0, 24)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="EastOuterHouse2" instance=ExtResource("townhouse")]
-
-
-[node name="Body" type="StaticBody3D" parent="EastOuterHouse2"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse2/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("EastOuterHouse2_shape")
-
-
-[node name="EastOuterHouse3" type="Node3D" parent="."]
-position = Vector3(26.25, 0, 33)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="EastOuterHouse3" instance=ExtResource("cottage")]
-
-
-[node name="Body" type="StaticBody3D" parent="EastOuterHouse3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="EastOuterHouse3/Body"]
-position = Vector3(0, 2.0, 0)
-shape = SubResource("EastOuterHouse3_shape")
+[node name="EastGuildLane" type="CSGBox3D" parent="."]
+position = Vector3(22, 0.025, 2)
+size = Vector3(3, 0.05, 16)
+use_collision = true
+material = ExtResource("road_material")
 
 
 [node name="Market0" type="Node3D" parent="."]
-position = Vector3(-6.5, 0, 1.4)
+position = Vector3(-15, 0, -4)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Market0" instance=ExtResource("market_stall")]
+[node name="Model" parent="Market0" instance=ExtResource("ot_stall")]
 
 
-[node name="Body" type="StaticBody3D" parent="Market0"]
+[node name="DisplayBox0-0.6" type="Node3D" parent="."]
+position = Vector3(-15.6, 0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Shape" type="CollisionShape3D" parent="Market0/Body"]
-position = Vector3(0, 0.9, 0)
-shape = SubResource("Market0_shape")
+[node name="Model" parent="DisplayBox0-0.6" instance=ExtResource("ot_box")]
+
+
+[node name="Produce0-0.6" type="Node3D" parent="."]
+position = Vector3(-15.6, 1.0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Produce0-0.6" instance=ExtResource("ot_vegetables")]
+
+
+[node name="DisplayBox00.6" type="Node3D" parent="."]
+position = Vector3(-14.4, 0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="DisplayBox00.6" instance=ExtResource("ot_box")]
+
+
+[node name="Produce00.6" type="Node3D" parent="."]
+position = Vector3(-14.4, 1.0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Produce00.6" instance=ExtResource("ot_vegetables")]
+
+
+[node name="MarketBarrel0" type="Node3D" parent="."]
+position = Vector3(-16.6, 0, -2.8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="MarketBarrel0" instance=ExtResource("ot_barrel")]
+
+
+[node name="MarketFlowers0" type="Node3D" parent="."]
+position = Vector3(-13.35, 0, -3.7)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="MarketFlowers0" instance=ExtResource("ot_flowers")]
 
 
 [node name="Market1" type="Node3D" parent="."]
-position = Vector3(6.5, 0, 1.4)
+position = Vector3(-20, 0, -4)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Market1" instance=ExtResource("market_stall")]
+[node name="Model" parent="Market1" instance=ExtResource("ot_stall")]
 
 
-[node name="Body" type="StaticBody3D" parent="Market1"]
+[node name="DisplayBox1-0.6" type="Node3D" parent="."]
+position = Vector3(-20.6, 0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Shape" type="CollisionShape3D" parent="Market1/Body"]
-position = Vector3(0, 0.9, 0)
-shape = SubResource("Market1_shape")
+[node name="Model" parent="DisplayBox1-0.6" instance=ExtResource("ot_box")]
+
+
+[node name="Produce1-0.6" type="Node3D" parent="."]
+position = Vector3(-20.6, 1.0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Produce1-0.6" instance=ExtResource("ot_produce")]
+
+
+[node name="DisplayBox10.6" type="Node3D" parent="."]
+position = Vector3(-19.4, 0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="DisplayBox10.6" instance=ExtResource("ot_box")]
+
+
+[node name="Produce10.6" type="Node3D" parent="."]
+position = Vector3(-19.4, 1.0, -3.35)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Produce10.6" instance=ExtResource("ot_produce")]
+
+
+[node name="MarketBarrel1" type="Node3D" parent="."]
+position = Vector3(-21.6, 0, -2.8)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="MarketBarrel1" instance=ExtResource("ot_barrel")]
+
+
+[node name="MarketFlowers1" type="Node3D" parent="."]
+position = Vector3(-18.35, 0, -3.7)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="MarketFlowers1" instance=ExtResource("ot_flowers")]
 
 
 [node name="Market2" type="Node3D" parent="."]
-position = Vector3(-6.5, 0, -6.5)
+position = Vector3(-15, 0, 3)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Market2" instance=ExtResource("market_stall")]
+[node name="Model" parent="Market2" instance=ExtResource("ot_stall")]
 
 
-[node name="Body" type="StaticBody3D" parent="Market2"]
+[node name="DisplayBox2-0.6" type="Node3D" parent="."]
+position = Vector3(-15.6, 0, 3.65)
+rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Shape" type="CollisionShape3D" parent="Market2/Body"]
-position = Vector3(0, 0.9, 0)
-shape = SubResource("Market2_shape")
+[node name="Model" parent="DisplayBox2-0.6" instance=ExtResource("ot_box")]
+
+
+[node name="Produce2-0.6" type="Node3D" parent="."]
+position = Vector3(-15.6, 1.0, 3.65)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Produce2-0.6" instance=ExtResource("ot_vegetables")]
+
+
+[node name="DisplayBox20.6" type="Node3D" parent="."]
+position = Vector3(-14.4, 0, 3.65)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="DisplayBox20.6" instance=ExtResource("ot_box")]
+
+
+[node name="Produce20.6" type="Node3D" parent="."]
+position = Vector3(-14.4, 1.0, 3.65)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="Produce20.6" instance=ExtResource("ot_vegetables")]
+
+
+[node name="MarketBarrel2" type="Node3D" parent="."]
+position = Vector3(-16.6, 0, 4.2)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="MarketBarrel2" instance=ExtResource("ot_barrel")]
+
+
+[node name="MarketFlowers2" type="Node3D" parent="."]
+position = Vector3(-13.35, 0, 3.3)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="MarketFlowers2" instance=ExtResource("ot_flowers")]
 
 
 [node name="Market3" type="Node3D" parent="."]
-position = Vector3(6.5, 0, -6.5)
+position = Vector3(-20, 0, 3)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Market3" instance=ExtResource("market_stall")]
+[node name="Model" parent="Market3" instance=ExtResource("ot_stall")]
 
 
-[node name="Body" type="StaticBody3D" parent="Market3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Market3/Body"]
-position = Vector3(0, 0.9, 0)
-shape = SubResource("Market3_shape")
-
-
-[node name="Tree0" type="Node3D" parent="."]
-position = Vector3(-8, 0.0154, 0)
+[node name="DisplayBox3-0.6" type="Node3D" parent="."]
+position = Vector3(-20.6, 0, 3.65)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree0" instance=ExtResource("cypress")]
+[node name="Model" parent="DisplayBox3-0.6" instance=ExtResource("ot_box")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree0"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree0/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree0_shape")
-
-
-[node name="Tree1" type="Node3D" parent="."]
-position = Vector3(8, 0.016, 0)
+[node name="Produce3-0.6" type="Node3D" parent="."]
+position = Vector3(-20.6, 1.0, 3.65)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree1" instance=ExtResource("cypress")]
+[node name="Model" parent="Produce3-0.6" instance=ExtResource("ot_produce")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree1"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree1/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree1_shape")
-
-
-[node name="Tree2" type="Node3D" parent="."]
-position = Vector3(-7, 0.1284, -12)
+[node name="DisplayBox30.6" type="Node3D" parent="."]
+position = Vector3(-19.4, 0, 3.65)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree2" instance=ExtResource("cypress")]
+[node name="Model" parent="DisplayBox30.6" instance=ExtResource("ot_box")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree2"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree2/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree2_shape")
-
-
-[node name="Tree3" type="Node3D" parent="."]
-position = Vector3(7, 0.1183, -12)
+[node name="Produce30.6" type="Node3D" parent="."]
+position = Vector3(-19.4, 1.0, 3.65)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree3" instance=ExtResource("cypress")]
+[node name="Model" parent="Produce30.6" instance=ExtResource("ot_produce")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree3/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree3_shape")
-
-
-[node name="Tree4" type="Node3D" parent="."]
-position = Vector3(-14, 0.0001, 21)
+[node name="MarketBarrel3" type="Node3D" parent="."]
+position = Vector3(-21.6, 0, 4.2)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree4" instance=ExtResource("cypress")]
+[node name="Model" parent="MarketBarrel3" instance=ExtResource("ot_barrel")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree4"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree4/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree4_shape")
-
-
-[node name="Tree5" type="Node3D" parent="."]
-position = Vector3(14, 0.0003, 21)
+[node name="MarketFlowers3" type="Node3D" parent="."]
+position = Vector3(-18.35, 0, 3.3)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree5" instance=ExtResource("cypress")]
+[node name="Model" parent="MarketFlowers3" instance=ExtResource("ot_flowers")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree5"]
+[node name="MarketWagon" type="Node3D" parent="."]
+position = Vector3(-21, 0, 6)
+rotation_degrees = Vector3(0, 90, 0)
 
 
-[node name="Shape" type="CollisionShape3D" parent="Tree5/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree5_shape")
+[node name="Model" parent="MarketWagon" instance=ExtResource("ot_wagon")]
 
 
-[node name="Tree6" type="Node3D" parent="."]
-position = Vector3(-23, 0.0103, 8)
+[node name="GardenBench0" type="Node3D" parent="."]
+position = Vector3(14, 0, -4)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree6" instance=ExtResource("cypress")]
+[node name="Model" parent="GardenBench0" instance=ExtResource("ot_bench")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree6"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree6/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree6_shape")
-
-
-[node name="Tree7" type="Node3D" parent="."]
-position = Vector3(23, 0.0112, 8)
+[node name="GardenBench1" type="Node3D" parent="."]
+position = Vector3(19, 0, -4)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree7" instance=ExtResource("cypress")]
+[node name="Model" parent="GardenBench1" instance=ExtResource("ot_bench")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree7"]
+[node name="GardenBench2" type="Node3D" parent="."]
+position = Vector3(14, 0, 5)
+rotation_degrees = Vector3(0, 180, 0)
 
 
-[node name="Shape" type="CollisionShape3D" parent="Tree7/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree7_shape")
+[node name="Model" parent="GardenBench2" instance=ExtResource("ot_bench")]
 
 
-[node name="Tree8" type="Node3D" parent="."]
-position = Vector3(-23, 0.0014, 20)
+[node name="GardenBench3" type="Node3D" parent="."]
+position = Vector3(19, 0, 5)
+rotation_degrees = Vector3(0, 180, 0)
+
+
+[node name="Model" parent="GardenBench3" instance=ExtResource("ot_bench")]
+
+
+[node name="GardenBench4" type="Node3D" parent="."]
+position = Vector3(-7, 0, 19)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree8" instance=ExtResource("cypress")]
+[node name="Model" parent="GardenBench4" instance=ExtResource("ot_bench")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree8"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree8/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree8_shape")
-
-
-[node name="Tree9" type="Node3D" parent="."]
-position = Vector3(23, 0.0028, 20)
+[node name="GardenBench5" type="Node3D" parent="."]
+position = Vector3(7, 0, 19)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree9" instance=ExtResource("cypress")]
+[node name="Model" parent="GardenBench5" instance=ExtResource("ot_bench")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree9"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Tree9/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree9_shape")
-
-
-[node name="Tree10" type="Node3D" parent="."]
-position = Vector3(-23, 12.6972, -20)
+[node name="TownTree0" type="Node3D" parent="."]
+position = Vector3(13, -0.7515, -8)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree10" instance=ExtResource("cypress")]
+[node name="Model" parent="TownTree0" instance=ExtResource("ot_tree")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree10"]
+[node name="TownTree1" type="Node3D" parent="."]
+position = Vector3(19, 0.8778, -12)
+rotation_degrees = Vector3(0, 57, 0)
 
 
-[node name="Shape" type="CollisionShape3D" parent="Tree10/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree10_shape")
+[node name="Model" parent="TownTree1" instance=ExtResource("ot_tree")]
 
 
-[node name="Tree11" type="Node3D" parent="."]
-position = Vector3(23, 12.6972, -20)
+[node name="TownTree2" type="Node3D" parent="."]
+position = Vector3(13, 0.0091, 8)
+rotation_degrees = Vector3(0, 114, 0)
+
+
+[node name="Model" parent="TownTree2" instance=ExtResource("ot_tree")]
+
+
+[node name="TownTree3" type="Node3D" parent="."]
+position = Vector3(20, 0.0446, 10)
+rotation_degrees = Vector3(0, 171, 0)
+
+
+[node name="Model" parent="TownTree3" instance=ExtResource("ot_tree")]
+
+
+[node name="TownTree4" type="Node3D" parent="."]
+position = Vector3(-7, 0.0001, 22)
+rotation_degrees = Vector3(0, 228, 0)
+
+
+[node name="Model" parent="TownTree4" instance=ExtResource("ot_tree")]
+
+
+[node name="TownTree5" type="Node3D" parent="."]
+position = Vector3(7, 0.0002, 22)
+rotation_degrees = Vector3(0, 285, 0)
+
+
+[node name="Model" parent="TownTree5" instance=ExtResource("ot_tree")]
+
+
+[node name="TownTree6" type="Node3D" parent="."]
+position = Vector3(-20, 0.1041, -8)
+rotation_degrees = Vector3(0, 342, 0)
+
+
+[node name="Model" parent="TownTree6" instance=ExtResource("ot_tree")]
+
+
+[node name="TownTree7" type="Node3D" parent="."]
+position = Vector3(-20, 0.01, 8)
+rotation_degrees = Vector3(0, 399, 0)
+
+
+[node name="Model" parent="TownTree7" instance=ExtResource("ot_tree")]
+
+
+[node name="TownFlowers0" type="Node3D" parent="."]
+position = Vector3(14, 0.1, -3)
 rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Model" parent="Tree11" instance=ExtResource("cypress")]
+[node name="Model" parent="TownFlowers0" instance=ExtResource("ot_planter")]
 
 
-[node name="Body" type="StaticBody3D" parent="Tree11"]
+[node name="TownFlowers1" type="Node3D" parent="."]
+position = Vector3(19, 0.1, -3)
+rotation_degrees = Vector3(0, 0, 0)
 
 
-[node name="Shape" type="CollisionShape3D" parent="Tree11/Body"]
-position = Vector3(0, 1.0, 0)
-shape = SubResource("Tree11_shape")
+[node name="Model" parent="TownFlowers1" instance=ExtResource("ot_planter")]
+
+
+[node name="TownFlowers2" type="Node3D" parent="."]
+position = Vector3(14, 0.1, 4)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="TownFlowers2" instance=ExtResource("ot_planter")]
+
+
+[node name="TownFlowers3" type="Node3D" parent="."]
+position = Vector3(19, 0.1, 4)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="TownFlowers3" instance=ExtResource("ot_planter")]
+
+
+[node name="TownFlowers4" type="Node3D" parent="."]
+position = Vector3(-6, 0.1, 9)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="TownFlowers4" instance=ExtResource("ot_planter")]
+
+
+[node name="TownFlowers5" type="Node3D" parent="."]
+position = Vector3(6, 0.1, 9)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="TownFlowers5" instance=ExtResource("ot_planter")]
+
+
+[node name="TownFlowers6" type="Node3D" parent="."]
+position = Vector3(-7, 0.1, 23)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="TownFlowers6" instance=ExtResource("ot_planter")]
+
+
+[node name="TownFlowers7" type="Node3D" parent="."]
+position = Vector3(7, 0.1, 23)
+rotation_degrees = Vector3(0, 0, 0)
+
+
+[node name="Model" parent="TownFlowers7" instance=ExtResource("ot_planter")]
 
 
 [node name="Broadleaf0" type="Node3D" parent="."]
-position = Vector3(-19, 0.058, -5)
+position = Vector3(-29, 0.5843, -15)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5295,7 +5224,7 @@ shape = SubResource("Broadleaf0_shape")
 
 
 [node name="Broadleaf1" type="Node3D" parent="."]
-position = Vector3(19, 0.558, -5)
+position = Vector3(29, 0.5692, -15)
 rotation_degrees = Vector3(0, 73, 0)
 
 
@@ -5311,7 +5240,7 @@ shape = SubResource("Broadleaf1_shape")
 
 
 [node name="Broadleaf2" type="Node3D" parent="."]
-position = Vector3(-17, 0.0097, 8)
+position = Vector3(-32, 0.378, 3)
 rotation_degrees = Vector3(0, 146, 0)
 
 
@@ -5327,7 +5256,7 @@ shape = SubResource("Broadleaf2_shape")
 
 
 [node name="Broadleaf3" type="Node3D" parent="."]
-position = Vector3(17, 0.0096, 8)
+position = Vector3(32, 0.3286, 7)
 rotation_degrees = Vector3(0, 219, 0)
 
 
@@ -5343,7 +5272,7 @@ shape = SubResource("Broadleaf3_shape")
 
 
 [node name="Broadleaf4" type="Node3D" parent="."]
-position = Vector3(-23, 13.0, -23)
+position = Vector3(-25, 0.0, 33)
 rotation_degrees = Vector3(0, 292, 0)
 
 
@@ -5359,7 +5288,7 @@ shape = SubResource("Broadleaf4_shape")
 
 
 [node name="Broadleaf5" type="Node3D" parent="."]
-position = Vector3(23, 13.0, -23)
+position = Vector3(25, 0.099, 37)
 rotation_degrees = Vector3(0, 365, 0)
 
 
@@ -5372,102 +5301,6 @@ rotation_degrees = Vector3(0, 365, 0)
 [node name="Shape" type="CollisionShape3D" parent="Broadleaf5/Body"]
 position = Vector3(0, 1.0, 0)
 shape = SubResource("Broadleaf5_shape")
-
-
-[node name="Flowers0" type="Node3D" parent="."]
-position = Vector3(-4, 0, -1)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="Flowers0" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="Flowers0"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Flowers0/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("Flowers0_shape")
-
-
-[node name="Flowers1" type="Node3D" parent="."]
-position = Vector3(4, 0, -1)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="Flowers1" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="Flowers1"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Flowers1/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("Flowers1_shape")
-
-
-[node name="Flowers2" type="Node3D" parent="."]
-position = Vector3(-5.5, 0, -8)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="Flowers2" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="Flowers2"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Flowers2/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("Flowers2_shape")
-
-
-[node name="Flowers3" type="Node3D" parent="."]
-position = Vector3(5.5, 0, -8)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="Flowers3" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="Flowers3"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Flowers3/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("Flowers3_shape")
-
-
-[node name="Flowers4" type="Node3D" parent="."]
-position = Vector3(-5.5, 0, 9.2)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="Flowers4" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="Flowers4"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Flowers4/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("Flowers4_shape")
-
-
-[node name="Flowers5" type="Node3D" parent="."]
-position = Vector3(5.5, 0, 9.2)
-rotation_degrees = Vector3(0, 0, 0)
-
-
-[node name="Model" parent="Flowers5" instance=ExtResource("stone_planter")]
-
-
-[node name="Body" type="StaticBody3D" parent="Flowers5"]
-
-
-[node name="Shape" type="CollisionShape3D" parent="Flowers5/Body"]
-position = Vector3(0, 0.25, 0)
-shape = SubResource("Flowers5_shape")
 
 
 [node name="Lamp0" type="Node3D" parent="."]
@@ -5535,7 +5368,7 @@ distance_fade_shadow = 26.0
 
 
 [node name="Lamp2" type="Node3D" parent="."]
-position = Vector3(-5, 0, -9)
+position = Vector3(-15, 0, -8)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5567,7 +5400,7 @@ distance_fade_shadow = 26.0
 
 
 [node name="Lamp3" type="Node3D" parent="."]
-position = Vector3(5, 0, -9)
+position = Vector3(-14, 0, 7)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -5823,7 +5656,7 @@ distance_fade_shadow = 26.0
 
 
 [node name="Lamp11" type="Node3D" parent="."]
-position = Vector3(22, 0, 8)
+position = Vector3(19, 0, 7)
 rotation_degrees = Vector3(0, 0, 0)
 
 
@@ -6106,6 +5939,3 @@ theme_override_colors/font_color = Color(1, 0.83, 0.48, 1)
 text = "E · Vào Đền Tro"
 horizontal_alignment = 1
 mouse_filter = 2
-
-
-[node name="OctopathMarketProps" parent="." instance=ExtResource("octopath_props")]

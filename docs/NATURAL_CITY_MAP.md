@@ -9,6 +9,10 @@ rìa map và quay mặt tiền các căn nhà về camera. Phần quay nhà đã
 trong scene và generator, commit `48e05e0`. Thiết kế địa hình tiếp tục theo
 [nghiên cứu ảnh tham khảo](REFERENCE_STUDY_2026-12-30.md).
 
+Phần trung tâm/khu nhà/chợ đã được bố trí lại bằng asset Octopath; xem
+[bản thiết kế mới](OCTOPATH_TOWN_REDESIGN.md). Tài liệu này giữ mô tả địa hình
+và đường ngoại vi; vị trí nhà/quầy cũ không còn là bố cục hiện tại.
+
 ## Bố cục toàn map
 
 Đơn vị là mét của Godot, X sang đông, Y lên trên, Z về phía camera. Bố cục
