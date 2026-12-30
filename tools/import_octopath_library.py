@@ -39,13 +39,15 @@ for argument, folder in [(3, "native"), (4, "native-local")]:
                 target = OUTPUT / folder / path.relative_to(native_root)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, target)
-report["native"] = [path.relative_to(OUTPUT).as_posix() for folder in ["native", "native-local"] for path in sorted((OUTPUT / folder).rglob("*")) if path.is_file() and path.suffix != ".import"]
+if not RECOVER_MODELS:
+    report["native"] = [path.relative_to(OUTPUT).as_posix() for folder in ["native", "native-local"] for path in sorted((OUTPUT / folder).rglob("*")) if path.is_file() and path.suffix != ".import"]
 files = list(SOURCE.rglob("*"))
 reference_file = SOURCE / "mesh-materials.json"
 mesh_materials = json.loads(reference_file.read_text()) if reference_file.exists() else {}
 recovery_references = OUTPUT / "recovered_models/source-material-references.json"
 if RECOVER_MODELS and recovery_references.exists():
-    mesh_materials.update(json.loads(recovery_references.read_text()))
+    for source, references in json.loads(recovery_references.read_text()).items():
+        mesh_materials.setdefault(source, references)
 textures = defaultdict(list)
 materials = defaultdict(list)
 for path in files:
@@ -142,7 +144,8 @@ def recover_material(material, path, relative):
     limits = []
     if texture_name:
         active = [ref for ref in parameters.values() if ref and ref.rsplit(".", 1)[-1] == texture_name]
-        if not active and any(ref is None for ref in parameters.values()):
+        color_roles = {"BaseTexture", "ColorMap", "GrdV1_Texture_cl", "DiffuseTexture", "Diffuse", "Albedo"}
+        if not active and any(parameters.get(role, "absent") is None for role in color_roles):
             raise ValueError("Diffuse cannot be resolved after a texture override was cleared")
         candidates = active or [ref for ref in native["References"] if ref.rsplit(".", 1)[-1] == texture_name]
         exact = set(native_path(ref, ".png") for ref in candidates)
@@ -150,7 +153,7 @@ def recover_material(material, path, relative):
             raise ValueError("Ambiguous active diffuse reference: " + texture_name)
         diffuse = next(iter(exact)) if exact else resolve(textures, texture_name)
     elif "BaseTexture" in parameters:
-        if "OpacityTexture" in parameters and native.get("StaticSwitches", {}).get("OpacityTexture_Switch") is not False:
+        if parameters.get("OpacityTexture") is not None and native.get("StaticSwitches", {}).get("OpacityTexture_Switch") is not False:
             raise ValueError("Separate opacity texture requires a material graph conversion")
         if parameters["BaseTexture"] is None:
             raise ValueError("BaseTexture explicitly cleared in source material")
@@ -198,11 +201,12 @@ if RECOVER_MODELS:
                     raise ValueError("Unnamed source material")
                 diffuse, native, limits = recover_material(original, path, relative)
                 image_index = len(document["images"])
+                texture_index = len(document["textures"])
                 texture = OUTPUT / diffuse.relative_to(SOURCE)
                 document["images"].append({"uri": os.path.relpath(texture, target.parent)})
                 document["textures"].append({"source": image_index})
                 texcoord = original.get("pbrMetallicRoughness", {}).get("baseColorTexture", {}).get("texCoord", 0)
-                material = {"name": original["name"], "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "baseColorTexture": {"index": image_index, "texCoord": texcoord}, "metallicFactor": 0, "roughnessFactor": 0.85}}
+                material = {"name": original["name"], "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "baseColorTexture": {"index": texture_index, "texCoord": texcoord}, "metallicFactor": 0, "roughnessFactor": 0.85}}
                 blend = native.get("BlendMode", "BLEND_Opaque")
                 material["alphaMode"] = "MASK" if "Masked" in blend else "BLEND" if "Translucent" in blend else "OPAQUE"
                 material["doubleSided"] = native.get("TwoSided") == "true"
@@ -243,7 +247,7 @@ if RECOVER_MODELS:
         if entry["coverage"] == "textured" and entry["file"] not in report["models"]:
             report["models"].append(entry["file"])
         else:
-            report["issues"].append({"source": entry["source"], "kind": "model", "reason": "; ".join(item["reason"] for item in entry["missing_materials"]), "recovered_geometry": entry["file"]})
+            report["issues"].append({"source": entry["source"], "kind": "model", "reason": "; ".join(item["material"] + ": " + item["reason"] for item in entry["missing_materials"]), "recovered_geometry": entry["file"]})
     report["model_recovery"] = recovered
     (OUTPUT / "conversion-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     (OUTPUT / "recovered_models/manifest.json").write_text(json.dumps(recovered, ensure_ascii=False, indent=2) + "\n")
@@ -383,12 +387,16 @@ for clip in clips:
 recovery_manifest = OUTPUT / "recovered_models/manifest.json"
 if recovery_manifest.exists():
     entries = json.loads(recovery_manifest.read_text())
+    base_models = set(report["models"])
     sources = {entry["source"] for entry in entries}
     report["issues"] = [issue for issue in report["issues"] if issue["kind"] != "model" or issue["source"] not in sources]
     for entry in entries:
-        if entry["coverage"] == "textured" and (OUTPUT / entry["file"]).is_file():
+        exists = (OUTPUT / entry["file"]).is_file()
+        if entry["coverage"] == "textured" and exists:
             report["models"].append(entry["file"])
-        elif entry["missing_materials"]:
+        elif entry["source"] not in base_models and not exists:
+            report["issues"].append({"source": entry["source"], "kind": "model", "reason": "Recovered output file is missing: " + entry["file"]})
+        elif entry["source"] not in base_models and entry["missing_materials"]:
             report["issues"].append({"source": entry["source"], "kind": "model", "reason": "; ".join(item["material"] + ": " + item["reason"] for item in entry["missing_materials"]), "recovered_geometry": entry["file"]})
     report["model_recovery"] = entries
 (OUTPUT / "conversion-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
