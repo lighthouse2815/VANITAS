@@ -162,6 +162,7 @@ func make_material(spec: Dictionary) -> Material:
 				material.set_shader_parameter(key, Vector2(float(spec[key][0]), float(spec[key][1])))
 			material.set_shader_parameter("mask_turns", float(spec.mask_turns))
 			material.set_shader_parameter("opacity_power", float(spec.opacity_power))
+			material.set_shader_parameter("base_turns", float(spec.get("base_turns", 0.0)))
 			return material
 		"normal":
 			var scene := load(spec.base_scene) as PackedScene

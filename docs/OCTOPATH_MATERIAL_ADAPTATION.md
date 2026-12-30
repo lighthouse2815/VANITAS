@@ -153,3 +153,29 @@ track Euler tuyến tính, chỉ hỗ trợ rate trục Z nguồn; mẫu ba tr�
 Scene mới `fx_lightning/rotation_layout.tscn` dùng cùng script play/stop, tự
 khởi động lại animation khi replay và dừng animation khi hủy lượt phát.
 Xem ROTATION.md cạnh scene về quy đổi Euler, sampling lúc build và giới hạn.
+
+## Quét toàn bộ liên kết mesh/material của particle
+
+Helper hiện có hỗ trợ:
+
+```bash
+dotnet run --project tools/octopath_metadata -- PARTICLE_DIRECTORY LINKS_JSON ERRORS_JSON --particle-links
+python3 tools/prepare_octopath_fx_library.py EXPORT_DIRECTORY LINKS_JSON NEW_PROPOSAL_DIRECTORY
+```
+
+Helper đi từ ParticleSystem.Emitters đến LODLevels, chỉ nhận LOD reachable,
+đang bật, có TypeData.Mesh và bOverrideMaterial=true; đọc Material ở
+RequiredModule cùng LOD. Không suy luận liên kết từ việc cùng xuất hiện trong
+imports. Lỗi đọc có source và lý do riêng; không tính là đã chuyển.
+
+Preparer tạo từng biến thể mesh-material riêng, không gom mọi material của
+một mesh thành một bản. Chỉ xử lý họ FxMi_DpBasetexOpaDepfadeMdl_A có
+BaseTexture và OpacityTexture bật tường minh, blend translucent. Dùng shader
+mesh_fx đã có, không khôi phục graph Unreal hoặc behavior particle. Blend
+khác, master khác và slot có material sẵn được ghi pending. Base rotation
+đã có tham số riêng, mặc định 0 giữ cách hiển thị các bộ cũ.
+
+Bộ runtime cuối tại `assets/octopath/material_adaptations/fx_library/`: 37 biến
+thể, 27 material, 14 mesh nguồn; giữ wrapper riêng cho mỗi cặp mesh/material.
+`remaining-work.json` liệt kê 24 mesh chưa có bản thích ứng, 93 cặp material
+chưa hỗ trợ và các nhóm dữ liệu chưa port. Không tính chúng là đã hoàn thành.
