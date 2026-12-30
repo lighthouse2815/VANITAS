@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Wagon/StaticMesh/EnvObjMD_Wagon_A.tscn" id="1_smrgk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chwfe"]
+size = Vector3(1.5621847, 1.779201, 2.432)
+
+[node name="Wagon" type="Node3D" unique_id=1372969805]
+
+[node name="Model" type="Node3D" parent="." unique_id=2026781991 instance=ExtResource("1_smrgk")]
+transform = Transform3D(-3.455732e-08, 0, 0.7905793, 0, 0.7905793, 0, -0.7905793, 0, -3.455732e-08, 0, 0.08957584, -0.10691443)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=130327846]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=884742457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8896005, 0)
+shape = SubResource("BoxShape3D_chwfe")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Field/EnvFld_Tree_E/StaticMesh/EnvFldMD_Tree_E_SA.gltf" id="1_3eu7v"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vwn5d"]
+radius = 0.25
+
+[node name="Tree" type="Node3D" unique_id=1183223812]
+
+[node name="Model" type="Node3D" parent="." unique_id=424128261 instance=ExtResource("1_3eu7v")]
+transform = Transform3D(2.286442, 0, 0, 0, 2.286442, 0, 0, 0, 2.286442, 0.51085645, 0.5557189, 0.2320276)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1657370682]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=391482999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_vwn5d")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_Red.tscn" id="1_j35q4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s7mhj"]
+size = Vector3(0.25110766, 0.8674086, 0.608)
+
+[node name="Flowers" type="Node3D" unique_id=114235177]
+
+[node name="Model" type="Node3D" parent="." unique_id=2048487983 instance=ExtResource("1_j35q4")]
+transform = Transform3D(1.2307693, 0, 0, 0, 1.2307693, 0, 0, 0, 1.2307693, -0.030731624, -6.222695e-08, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1700798998]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=634140771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4337043, 0)
+shape = SubResource("BoxShape3D_s7mhj")

@@ -1,0 +1,107 @@
+[
+  {
+    "key": "house_small",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Outdoor_SA.tscn",
+    "width": 6.0,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "house_tall",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Outdoor_LA.tscn",
+    "width": 7.4,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "shop",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_B/StaticMesh/EnvBdgMD_City_B_Outdoor_S_D.tscn",
+    "width": 6.2,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "guild",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_B/StaticMesh/EnvBdgMD_City_B_Outdoor_L_F.tscn",
+    "width": 8.5,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "fountain",
+    "source": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.tscn",
+    "width": 6.4,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "stall",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Stall/StaticMesh/EnvObjMD_Stall_C.tscn",
+    "width": 3.3,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "wagon",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Wagon/StaticMesh/EnvObjMD_Wagon_A.tscn",
+    "width": 3.2,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "bench",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Chair/StaticMesh/EnvObjMD_Chair_Bench_A_M.tscn",
+    "width": 2.2,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "flowers",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_Red.tscn",
+    "width": 0.8,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "planter",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_C_Wallplanter_Red.tscn",
+    "width": 1.4,
+    "yaw": 90,
+    "collision": "box"
+  },
+  {
+    "key": "barrel",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A_Back.tscn",
+    "width": 1.0,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "box",
+    "source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Box/StaticMesh/EnvObjMD_Box_A.tscn",
+    "width": 1.0,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "tree",
+    "source": "res://assets/octopath/Environment/Resource/Field/EnvFld_Tree_E/StaticMesh/EnvFldMD_Tree_E_SA.gltf",
+    "width": 5.0,
+    "yaw": 0,
+    "collision": "trunk"
+  },
+  {
+    "key": "produce",
+    "source": "res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Orange_A.gltf",
+    "width": 0.8,
+    "yaw": 0,
+    "collision": "box"
+  },
+  {
+    "key": "vegetables",
+    "source": "res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Vegetable_A.gltf",
+    "width": 0.8,
+    "yaw": 0,
+    "collision": "box"
+  }
+]

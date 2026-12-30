@@ -1,0 +1,152 @@
+[
+	{
+		"key": "house_small",
+		"scale": 1.13207563466135,
+		"size_metres": [
+			6.0,
+			5.80279588699341,
+			4.2533540725708
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Outdoor_SA.tscn"
+	},
+	{
+		"key": "house_tall",
+		"scale": 0.949373406844722,
+		"size_metres": [
+			7.40000009536743,
+			9.73107719421387,
+			4.6230845451355
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_A/StaticMesh/EnvBdgMD_City_A_Outdoor_LA.tscn"
+	},
+	{
+		"key": "shop",
+		"scale": 1.04958173630571,
+		"size_metres": [
+			6.20000028610229,
+			5.37994813919067,
+			4.00900030136108
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_B/StaticMesh/EnvBdgMD_City_B_Outdoor_S_D.tscn"
+	},
+	{
+		"key": "guild",
+		"scale": 1.57043868839264,
+		"size_metres": [
+			8.5,
+			11.1906356811523,
+			7.47077941894531
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Building/EnvBdg_City_B/StaticMesh/EnvBdgMD_City_B_Outdoor_L_F.tscn"
+	},
+	{
+		"key": "fountain",
+		"scale": 1.15724770762438,
+		"size_metres": [
+			6.24474239349365,
+			3.67221355438232,
+			6.39999961853027
+		],
+		"source": "res://assets/octopath/material_adaptations/environment/models/Environment/Resource/Object/EnvObj_Fountain/StaticMesh/EnvObjMD_Fountain_A.tscn"
+	},
+	{
+		"key": "stall",
+		"scale": 0.804878067502233,
+		"size_metres": [
+			3.29999995231628,
+			2.81707358360291,
+			2.12669515609741
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Stall/StaticMesh/EnvObjMD_Stall_C.tscn"
+	},
+	{
+		"key": "wagon",
+		"scale": 0.790579329752674,
+		"size_metres": [
+			2.05550622940063,
+			1.7792010307312,
+			3.20000004768372
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Wagon/StaticMesh/EnvObjMD_Wagon_A.tscn"
+	},
+	{
+		"key": "bench",
+		"scale": 1.22222225460005,
+		"size_metres": [
+			2.19999980926514,
+			1.34948563575745,
+			0.886111259460449
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Chair/StaticMesh/EnvObjMD_Chair_Bench_A_M.tscn"
+	},
+	{
+		"key": "flowers",
+		"scale": 1.23076927591358,
+		"size_metres": [
+			0.330404818058014,
+			0.867408573627472,
+			0.800000011920929
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_Red.tscn"
+	},
+	{
+		"key": "planter",
+		"scale": 1.73394783089889,
+		"size_metres": [
+			1.39999997615814,
+			1.02784729003906,
+			0.822353363037109
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_C_Wallplanter_Red.tscn"
+	},
+	{
+		"key": "barrel",
+		"scale": 0.921641941908685,
+		"size_metres": [
+			1.0,
+			1.22841024398804,
+			0.95506739616394
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A_Back.tscn"
+	},
+	{
+		"key": "box",
+		"scale": 1.0,
+		"size_metres": [
+			1.0,
+			1.0,
+			1.0
+		],
+		"source": "res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Box/StaticMesh/EnvObjMD_Box_A.tscn"
+	},
+	{
+		"key": "tree",
+		"scale": 2.2864419567123,
+		"size_metres": [
+			3.419278383255,
+			3.6107349395752,
+			5.0
+		],
+		"source": "res://assets/octopath/Environment/Resource/Field/EnvFld_Tree_E/StaticMesh/EnvFldMD_Tree_E_SA.gltf"
+	},
+	{
+		"key": "produce",
+		"scale": 0.685909638282071,
+		"size_metres": [
+			0.800000011920929,
+			0.396377801895142,
+			0.703232109546661
+		],
+		"source": "res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Orange_A.gltf"
+	},
+	{
+		"key": "vegetables",
+		"scale": 0.685909918705369,
+		"size_metres": [
+			0.800000011920929,
+			0.658986210823059,
+			0.703232049942017
+		],
+		"source": "res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Vegetable_A.gltf"
+	}
+]

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Orange_A.gltf" id="1_xhcm8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwtxr"]
+size = Vector3(0.608, 0.3963778, 0.53445643)
+
+[node name="Produce" type="Node3D" unique_id=1483463135]
+
+[node name="Model" type="Node3D" parent="." unique_id=725885411 instance=ExtResource("1_xhcm8")]
+transform = Transform3D(0.6859096, 0, 0, 0, 0.6859096, 0, 0, 0, 0.6859096, 0.038008235, 0.0055146916, 0.0042838035)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=446610658]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=852364031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1981889, 0)
+shape = SubResource("BoxShape3D_bwtxr")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/material_adaptations/normals/models/Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A_Back.tscn" id="1_m8cwj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8h2av"]
+size = Vector3(0.76, 1.2284102, 0.72585124)
+
+[node name="Barrel" type="Node3D" unique_id=669462747]
+
+[node name="Model" type="Node3D" parent="." unique_id=1303295120 instance=ExtResource("1_m8cwj")]
+transform = Transform3D(0.92164195, 0, 0, 0, 0.92164195, 0, 0, 0, 0.92164195, 0.09811968, 2.180675e-17, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1613757899]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=576537508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6142051, 0)
+shape = SubResource("BoxShape3D_8h2av")

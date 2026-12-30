@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/Combine/Combine/Co_EnvObjMD_Basket_A_M_Vegetable_A.gltf" id="1_x87j5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u13pm"]
+size = Vector3(0.608, 0.6589862, 0.5344564)
+
+[node name="Vegetables" type="Node3D" unique_id=1650309602]
+
+[node name="Model" type="Node3D" parent="." unique_id=1735388445 instance=ExtResource("1_x87j5")]
+transform = Transform3D(0.6859099, 0, 0, 0, 0.6859099, 0, 0, 0, 0.6859099, 0.03800821, 0.0055145393, 0.0042840918)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=287178926]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=543606795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3294931, 0)
+shape = SubResource("BoxShape3D_u13pm")
