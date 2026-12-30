@@ -5,6 +5,7 @@ var checked: int = 0
 var failures: Array[String] = []
 var visual_only: bool = false
 var resource_directory: String = "res://assets/octopath"
+var report_path: String = ""
 
 
 func _initialize() -> void:
@@ -12,6 +13,8 @@ func _initialize() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--directory="):
 			resource_directory = argument.trim_prefix("--directory=")
+		if argument.begins_with("--report="):
+			report_path = argument.trim_prefix("--report=")
 	call_deferred("check_library")
 
 
@@ -27,7 +30,17 @@ func check_library() -> void:
 	var report_name := "visual-import-check.json" if visual_only else "import-check.json"
 	if resource_directory != "res://assets/octopath":
 		report_name = "model-recovery-import-check.json"
-	var file := FileAccess.open("res://assets/octopath/" + report_name, FileAccess.WRITE)
+	if report_path.is_empty():
+		report_path = "res://assets/octopath/" + report_name
+	if not report_path.simplify_path().begins_with("res://assets/octopath/"):
+		push_error("Report must remain under assets/octopath")
+		quit(1)
+		return
+	var file := FileAccess.open(report_path, FileAccess.WRITE)
+	if file == null:
+		push_error("Cannot write import report: " + report_path)
+		quit(1)
+		return
 	file.store_string(JSON.stringify(report, "\t") + "\n")
 	print("Octopath import: ", checked, " resources; ", failures.size(), " failures")
 	quit(0 if failures.is_empty() else 1)
@@ -39,7 +52,7 @@ func check_directory(path: String) -> void:
 			continue
 		check_directory(path.path_join(directory))
 	for filename in DirAccess.get_files_at(path):
-		if filename.get_extension().to_lower() not in ["png", "hdr", "gltf", "tscn", "tres", "wav", "ogg", "ogv", "ttf", "otf", "jpg", "jpeg"]:
+		if filename.get_extension().to_lower() not in ["png", "hdr", "gltf", "tscn", "tres", "res", "gdshader", "wav", "ogg", "ogv", "ttf", "otf", "jpg", "jpeg"]:
 			continue
 		var resource_path := path.path_join(filename)
 		var resource := ResourceLoader.load(resource_path, "", ResourceLoader.CACHE_MODE_IGNORE)
