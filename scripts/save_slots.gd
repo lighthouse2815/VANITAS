@@ -60,6 +60,8 @@ static func read(slot: int) -> Dictionary:
 			data.supplies[key] = 0
 		if not data.supplies[key] is int or data.supplies[key] < 0:
 			return {}
+	if data.supplies.energy > 100:
+		return {}
 	if data.supplies.depth > 10 or data.supplies.slain > 7 or data.supplies.looted > 1 or data.supplies.layout > 4294967295:
 		return {}
 	if data.supplies.sigil > 1:

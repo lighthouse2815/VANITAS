@@ -46,6 +46,7 @@ enum Surface { DRY, WET, SNOW, MUD }
 enum CineState { NONE, APPROACH, HOLD, RETURN }
 
 var _arrival := ColorRect.new()
+var _ultimate_left := 0.0
 var _arrival_left := 0.0
 var _arrival_fov := 0.0
 var _last_position := Vector3.INF
@@ -142,6 +143,9 @@ func _ready() -> void:
 	if _player.has_signal("footstep"):
 		_player.connect("footstep", _on_footstep)
 
+	_player.connect("ultimate_cast", func():
+		if _cine_state == CineState.NONE and _arrival_left <= 0:
+			_ultimate_left = 0.65)
 	_player.connect("spell_impact", _on_spell_impact)
 	_setup_footprints()
 	_setup_hd2d_nodes()
@@ -335,6 +339,9 @@ func _update_arrival(delta: float) -> void:
 	if room != _last_room or pos.distance_squared_to(_last_position) > 64.0:
 		if _cine_state != CineState.NONE:
 			_finish_boss_cinematic()
+		if _ultimate_left > 0:
+			_ultimate_left = 0
+			_camera.fov = _arrival_fov
 		if _arrival_left <= 0.0:
 			_arrival_fov = _camera.fov
 		_arrival_left = 0.44
@@ -371,7 +378,10 @@ func _process(delta: float) -> void:
 
 	if not loading:
 		_update_arrival(delta)
-		if _cine_state == CineState.NONE and _arrival_left == 0.0:
+		if _ultimate_left > 0:
+			_ultimate_left = maxf(0, _ultimate_left - delta)
+			_camera.fov = _arrival_fov * (1.0 - 0.12 * sin(PI * _ultimate_left / 0.65))
+		elif _cine_state == CineState.NONE and _arrival_left == 0.0:
 			_check_boss_encounter()
 		elif _cine_state != CineState.NONE:
 			_update_boss_cinematic(delta)
@@ -1467,10 +1477,10 @@ func _finish_boss_cinematic() -> void:
 func _update_boss_ui() -> void:
 	if not is_instance_valid(_cine_layer):
 		return
-	_cine_layer.visible = _cine_state != CineState.NONE
+	_cine_layer.visible = _cine_state != CineState.NONE or _ultimate_left > 0
 	if not _cine_layer.visible:
 		return
-	var bar_h := LETTERBOX_HEIGHT * _cine_weight
+	var bar_h := LETTERBOX_HEIGHT * maxf(_cine_weight, 0.6 * sin(PI * _ultimate_left / 0.65))
 	_letterbox_top.offset_bottom = bar_h
 	_letterbox_bottom.offset_top = -bar_h
 	var banner_alpha := 0.0

@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal health_changed(current: int, maximum: int)
 signal died
+signal ultimate_cast
 signal footstep
 signal spell_impact(element: StringName, point: Vector3)
 
@@ -321,6 +322,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var key: int = key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
 		match key:
+			KEY_U:
+				_ultimate()
 			KEY_1:
 				_cast_spell(Spell.FIRE)
 			KEY_2:
@@ -533,6 +536,7 @@ func defend_hit(attacker: Node3D) -> bool:
 		if stance == Stance.SPRING:
 			health = mini(max_health, health + 8)
 			health_changed.emit(health, max_health)
+		_charge(25)
 		attacker.call("take_damage", attack_damage, (attacker.global_position - global_position).normalized())
 		feedback.strike(attacker, true)
 		_notice("Phản đòn!")
@@ -713,6 +717,7 @@ func _apply_attack_hits() -> void:
 		if critical:
 			multiplier *= critical_multiplier
 			_notice("Chí mạng!")
+		_charge(15)
 		feedback.strike(target, critical or _special or _combo == 3)
 		target.call("take_damage", roundi(attack_damage * multiplier), attack_direction)
 
@@ -962,6 +967,42 @@ func _enemies_in_radius(center: Vector3, radius: float, check_los := true) -> Ar
 	return found
 
 
+func _charge(amount: int) -> void:
+	GameMenu.supplies.energy = mini(100, GameMenu.supplies.energy + amount)
+
+
+func _ultimate() -> void:
+	if not is_physics_processing() or is_dead or not is_on_floor() or is_rolling or attack_animation.is_playing() or _cast_lock > 0:
+		return
+	if GameMenu.supplies.energy < 100:
+		_notice("Thiên Kiếm · %d/100" % GameMenu.supplies.energy)
+		return
+	var targets := _enemies_in_radius(global_position, 7.0)
+	if targets.is_empty():
+		_notice("Không có địch trong tầm")
+		return
+	GameMenu.supplies.energy = 0
+	_cast_lock = 0.7
+	_invulnerable_timer = maxf(_invulnerable_timer, 0.7)
+	ultimate_cast.emit()
+	var flash := Node3D.new()
+	_effect_root().add_child(flash)
+	var gold := Color("ffcf68")
+	var damage := attack_damage * 4
+	for enemy in targets:
+		var foot := _ground_point(enemy.global_position)
+		_spawn_bolt_flash(flash, foot, gold)
+		_bolt_segment(flash, foot, foot + Vector3(2, 7, 0), 0.13, gold)
+		_bolt_segment(flash, foot, foot + Vector3(-2, 7, 0), 0.09, Color.WHITE)
+		enemy.call("take_damage", damage, (foot - global_position).normalized(), true, gold)
+	var fade := flash.create_tween()
+	fade.tween_interval(0.28)
+	fade.tween_callback(flash.queue_free)
+	_play_spell_sound(Spell.LIGHTNING, 0.65)
+	_shake_camera(0.12)
+	_notice("Thiên Kiếm · %d mục tiêu" % targets.size(), 1.1)
+
+
 func _cast_spell(spell: int) -> void:
 	if is_dead or _parry_left > 0.0 or is_rolling or attack_animation.is_playing() or not is_on_floor():
 		return
@@ -1107,6 +1148,7 @@ func _explode_fireball(center: Vector3) -> void:
 		if enemy.has_method("apply_burn"):
 			enemy.call("apply_burn", FIRE_BURN_DURATION, burn_tick)
 		if is_instance_valid(enemy):
+			_charge(10)
 			enemy.call("take_damage", dmg, push_dir, true, Color("ff8838"))
 	var vfx := Node3D.new()
 	var shell := MeshInstance3D.new()
@@ -1161,6 +1203,7 @@ func _cast_ice() -> void:
 		if enemy.has_method("apply_slow"):
 			enemy.call("apply_slow", slow_duration)
 		if is_instance_valid(enemy):
+			_charge(10)
 			enemy.call("take_damage", dmg, push_dir, true, Color("4eeaff"))
 	var vfx := Node3D.new()
 	var disc := MeshInstance3D.new()
@@ -1289,6 +1332,7 @@ func _cast_lightning() -> void:
 		if target.has_method("apply_shock"):
 			target.call("apply_shock", LIGHTNING_SHOCK_DURATION)
 		if is_instance_valid(target):
+			_charge(10)
 			target.call("take_damage", dmg, Vector3.ZERO, false, Color("d69bff"))
 		prev_pos = target_pos
 	var tween := vfx.create_tween()

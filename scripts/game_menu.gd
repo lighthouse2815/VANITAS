@@ -21,7 +21,7 @@ enum Job { NONE, HUNT, FISH }
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
 	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0,
 	"rank": 0, "job": 0, "kills": 0, "tokens": 0, "cores": 0, "sigil": 0,
-	"depth": 0, "layout": 0, "slain": 0, "looted": 0}
+	"energy": 0, "depth": 0, "layout": 0, "slain": 0, "looted": 0}
 var sea_slain := false
 var twin_hook := false
 var wolf_slain := false
@@ -271,7 +271,7 @@ func _open(key: int, forge := false) -> void:
 		KEY_J:
 			_journal()
 		KEY_F1:
-			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ     Nguyệt trảm    ·    1–4     Phép [H]    ·    K     Kỹ năng\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
+			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
 			var full := get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]
 			_button(content, "F11    Toàn màn hình    ·    " + ("Bật" if full else "Tắt"), _fullscreen)
