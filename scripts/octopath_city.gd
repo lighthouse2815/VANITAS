@@ -6,19 +6,23 @@ const PLAYER_SCENE = preload("res://scenes/player.tscn")
 const CAMERA_YAW := -PI * 0.5
 # X/Z outline of the supported streets. Roofs and distant scenery extend past it.
 const STREET_EDGE := [
-	Vector2(-53, 1), Vector2(-33, 1), Vector2(-33, 15), Vector2(-25, 15),
-	Vector2(-25, 13), Vector2(15, 13), Vector2(15, 2), Vector2(21, 2),
-	Vector2(21, 11), Vector2(30, 11), Vector2(30, 25), Vector2(34, 25),
-	Vector2(34, 31), Vector2(30, 31), Vector2(30, 48), Vector2(23, 48),
-	Vector2(23, 72), Vector2(16, 72), Vector2(16, 96), Vector2(-8, 96),
-	Vector2(-8, 70), Vector2(-20, 70), Vector2(-20, 73), Vector2(-31, 73),
-	Vector2(-31, 70), Vector2(-53, 70),
+	Vector2(-54.5, -5), Vector2(-30.3, -5), Vector2(-30.3, 7), Vector2(-33, 7),
+	Vector2(-33, 15), Vector2(-25, 15), Vector2(-25, 13), Vector2(15, 13),
+	Vector2(15, 2), Vector2(21, 2), Vector2(21, 11), Vector2(30, 11),
+	Vector2(30, 23.5), Vector2(32.5, 23.5), Vector2(32.5, 21.5), Vector2(44, 21.5),
+	Vector2(44, 34), Vector2(32.5, 34), Vector2(32.5, 32), Vector2(30, 32),
+	Vector2(30, 48), Vector2(24, 48), Vector2(24, 72), Vector2(16, 72),
+	Vector2(16, 96), Vector2(-8, 96), Vector2(-8, 70), Vector2(-20, 70),
+	Vector2(-20, 73), Vector2(-31.5, 73), Vector2(-31.5, 70), Vector2(-42, 70),
+	Vector2(-42, 71), Vector2(-44, 71), Vector2(-44, 70), Vector2(-55, 70),
+	Vector2(-55, 67.5), Vector2(-56, 67.5), Vector2(-56, 31.5), Vector2(-63, 31.5),
+	Vector2(-63, 18), Vector2(-54.5, 18),
 ]
 # VANITAS destinations use the walkable side of each gate.
-const TEMPLE_GATE := Rect2(29.0, 25.0, 5.0, 6.0)
+const TEMPLE_GATE := Rect2(37.0, 26.0, 7.0, 3.5)
 const CLOSED_ROADS := [
-	Rect2(-53, 52, 3, 12), Rect2(-39, 1, 6, 3), Rect2(-25, 13, 5, 3),
-	Rect2(15, 2, 6, 3), Rect2(20, 58, 3, 5),
+	Rect2(-56, 52, 3, 12), Rect2(-39, -5, 6, 3), Rect2(-25, 13, 5, 3),
+	Rect2(15, 2, 6, 3), Rect2(21, 58, 3, 5),
 ]
 static var temple_return_position := Vector3.INF
 
@@ -128,7 +132,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_previous_floor_height = _floor_height
 	var point := Vector2(player.position.x, player.position.z)
-	if TEMPLE_GATE.has_point(point) and point.x >= 32.0 and _can_travel():
+	if TEMPLE_GATE.has_point(point) and point.x >= 40.0 and _can_travel():
 		_travel_to_temple()
 		return
 	if player.is_on_floor():
@@ -172,7 +176,7 @@ func _camera_position(follow: Vector3) -> Vector3:
 	# Stop tracking before the player reaches the outermost visible paving.
 	var left := minf(19.0, follow.z + 8.0)
 	var right := maxf(61.0, follow.z - 9.0)
-	follow.x = clampf(follow.x, -46.0, 25.0)
+	follow.x = clampf(follow.x, -56.0, 35.0)
 	follow.z = clampf(follow.z, left, right)
 	return follow + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
 
@@ -224,7 +228,7 @@ func _travel_to_temple() -> void:
 	_changing_scene = true
 	var point := player.global_position
 	if TEMPLE_GATE.has_point(Vector2(point.x, point.z)):
-		point = Vector3(28.0, point.y, 27.5)
+		point = Vector3(36.0, point.y, 27.5)
 	var floor_hit := _find_floor(point)
 	temple_return_position = floor_hit.position + Vector3.UP * 0.1 if not floor_hit.is_empty() else _safe_position
 	_enter_temple.call_deferred()
