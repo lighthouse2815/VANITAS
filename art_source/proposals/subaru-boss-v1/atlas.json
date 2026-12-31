@@ -1,0 +1,236 @@
+{ "frames": [
+   {
+    "filename": "subaru 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 620
+   },
+   {
+    "filename": "subaru 1.aseprite",
+    "frame": { "x": 112, "y": 0, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 520
+   },
+   {
+    "filename": "subaru 2.aseprite",
+    "frame": { "x": 224, "y": 0, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 95
+   },
+   {
+    "filename": "subaru 3.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 75
+   },
+   {
+    "filename": "subaru 4.aseprite",
+    "frame": { "x": 448, "y": 0, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 80
+   },
+   {
+    "filename": "subaru 5.aseprite",
+    "frame": { "x": 560, "y": 0, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 95
+   },
+   {
+    "filename": "subaru 6.aseprite",
+    "frame": { "x": 0, "y": 88, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 75
+   },
+   {
+    "filename": "subaru 7.aseprite",
+    "frame": { "x": 112, "y": 88, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 80
+   },
+   {
+    "filename": "subaru 8.aseprite",
+    "frame": { "x": 224, "y": 88, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 150
+   },
+   {
+    "filename": "subaru 9.aseprite",
+    "frame": { "x": 336, "y": 88, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 180
+   },
+   {
+    "filename": "subaru 10.aseprite",
+    "frame": { "x": 448, "y": 88, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 320
+   },
+   {
+    "filename": "subaru 11.aseprite",
+    "frame": { "x": 560, "y": 88, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 60
+   },
+   {
+    "filename": "subaru 12.aseprite",
+    "frame": { "x": 0, "y": 176, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 120
+   },
+   {
+    "filename": "subaru 13.aseprite",
+    "frame": { "x": 112, "y": 176, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 160
+   },
+   {
+    "filename": "subaru 14.aseprite",
+    "frame": { "x": 224, "y": 176, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 190
+   },
+   {
+    "filename": "subaru 15.aseprite",
+    "frame": { "x": 336, "y": 176, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 500
+   },
+   {
+    "filename": "subaru 16.aseprite",
+    "frame": { "x": 448, "y": 176, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 100
+   },
+   {
+    "filename": "subaru 17.aseprite",
+    "frame": { "x": 560, "y": 176, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 150
+   },
+   {
+    "filename": "subaru 18.aseprite",
+    "frame": { "x": 0, "y": 264, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 100
+   },
+   {
+    "filename": "subaru 19.aseprite",
+    "frame": { "x": 112, "y": 264, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 150
+   },
+   {
+    "filename": "subaru 20.aseprite",
+    "frame": { "x": 224, "y": 264, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 170
+   },
+   {
+    "filename": "subaru 21.aseprite",
+    "frame": { "x": 336, "y": 264, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 180
+   },
+   {
+    "filename": "subaru 22.aseprite",
+    "frame": { "x": 448, "y": 264, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 130
+   },
+   {
+    "filename": "subaru 23.aseprite",
+    "frame": { "x": 560, "y": 264, "w": 112, "h": 88 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 88 },
+    "sourceSize": { "w": 112, "h": 88 },
+    "duration": 600
+   }
+ ],
+ "meta": {
+  "app": "http://www.aseprite.org/",
+  "version": "1.3.18.7-dev",
+  "image": "atlas.png",
+  "format": "RGBA8888",
+  "size": { "w": 672, "h": 352 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle", "from": 0, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "move", "from": 2, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "windup", "from": 8, "to": 10, "direction": "forward", "color": "#000000ff" },
+   { "name": "attack", "from": 11, "to": 12, "direction": "forward", "color": "#000000ff" },
+   { "name": "recover", "from": 13, "to": 15, "direction": "forward", "color": "#000000ff" },
+   { "name": "hurt", "from": 16, "to": 17, "direction": "forward", "color": "#000000ff" },
+   { "name": "death", "from": 18, "to": 23, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}
