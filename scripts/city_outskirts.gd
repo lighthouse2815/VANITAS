@@ -1,5 +1,5 @@
 extends Node3D
-## Non-interactive scenery beyond the city streets. Coordinates are in world metres.
+## Street planting beds and distant scenery. Coordinates are in world metres.
 
 const HOUSE := preload("res://assets/models/city/terraced/canal_townhouse.glb")
 const TREE := preload("res://assets/models/city/cypress.glb")
@@ -17,6 +17,7 @@ func _ready() -> void:
 	_stone.uv1_triplanar = true
 	_stone.uv1_world_triplanar = true
 	_stone.uv1_scale = Vector3.ONE * 0.25
+	_fill_tree_beds()
 	# A continuous lower district and stone plinths beneath the elevated streets.
 	_terrace(-104, 190, -83, 175, -5.2)
 	_terrace(-80, -29, -24, 15, -4.15)
@@ -36,6 +37,33 @@ func _ready() -> void:
 	_row(Vector3(-6, 3.3, 109), 5)
 	for i in 5:
 		_place(HOUSE, Vector3(65, 3.46, 9 + i * 8), -90.0, 1.3)
+
+
+func _fill_tree_beds() -> void:
+	# The trunks sit off-centre in 2 m square openings in the 3.65 m pavement.
+	var beds := StaticBody3D.new()
+	beds.name = "TreeBeds"
+	add_child(beds)
+	var soil := BoxMesh.new()
+	soil.size = Vector3(2.04, 0.4, 2.04)
+	var moss := preload("res://assets/materials/court/moss.tres").duplicate() as StandardMaterial3D
+	moss.albedo_color = Color(0.36, 0.27, 0.22)
+	soil.material = moss
+	var shape := BoxShape3D.new()
+	shape.size = soil.size
+	for center: Vector2 in [
+		Vector2(25, 16), Vector2(25, 19.5), Vector2(25, 36.5), Vector2(25, 40), Vector2(25, 43.5),
+		Vector2(-6, 62.5), Vector2(-6, 66), Vector2(-6, 69.5), Vector2(-6, 73), Vector2(-6, 76.5),
+		Vector2(-1, 79), Vector2(3, 79), Vector2(7, 79), Vector2(11, 79),
+	]:
+		var bed := MeshInstance3D.new()
+		bed.mesh = soil
+		bed.position = Vector3(center.x, 3.61 - soil.size.y * 0.5, center.y)
+		beds.add_child(bed)
+		var floor_shape := CollisionShape3D.new()
+		floor_shape.shape = shape
+		floor_shape.position = bed.position
+		beds.add_child(floor_shape)
 
 
 func _row(start: Vector3, count: int) -> void:
