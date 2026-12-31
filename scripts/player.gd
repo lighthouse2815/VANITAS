@@ -40,6 +40,9 @@ static var potions := 3
 const LEVEL_XP := [0, 30, 80, 150, 240, 350]
 const HP_PER_LEVEL := 8
 const DAMAGE_PER_LEVEL := 2
+enum Stance { FLAME, SPRING, WIND }
+const STANCES := ["Liệt Hỏa", "Thanh Tuyền", "Tật Phong"]
+static var stance := Stance.FLAME
 static var experience := 0
 static var gold := 36
 static var sharpened := false
@@ -317,11 +320,16 @@ func defend_hit(attacker: Node3D) -> bool:
 	if _parry_left > 0:
 		_parry_left = 0.0
 		attack_cooldown.stop()
+		if stance == Stance.SPRING:
+			health = mini(max_health, health + 8)
+			health_changed.emit(health, max_health)
 		attacker.call("take_damage", attack_damage, (attacker.global_position - global_position).normalized())
 		feedback.strike(attacker, true)
 		_notice("Phản đòn!")
 		return true
 	if is_rolling and _roll_elapsed < minf(0.12, roll_invulnerability_duration):
+		if stance == Stance.WIND:
+			_special_cooldown = maxf(0.0, _special_cooldown - 3.0)
 		_counter_left = 1.6
 		roll_cooldown.stop()
 		_notice("Né hoàn hảo · Chém x2")
@@ -484,6 +492,8 @@ func _apply_attack_hits() -> void:
 			continue
 		_hit_ids.append(identity)
 		var multiplier: float = 2.5 if _special else [1.0, 1.25, 1.75][_combo - 1]
+		if stance == Stance.FLAME and _combo == 3 and not _special:
+			multiplier += 0.5
 		if _counter_left > 0.0 and not _special:
 			multiplier *= 2.0
 			_counter_left = 0.0

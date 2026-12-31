@@ -124,9 +124,7 @@ func _open(key: int, forge := false) -> void:
 	page = key
 	get_tree().paused = true
 	show()
-	for child in content.get_children():
-		content.remove_child(child)
-		child.queue_free()
+	_clear_content()
 	for id: int in buttons:
 		buttons[id].modulate = GOLD if id == key else Color.WHITE
 	buttons[key].grab_focus()
@@ -174,6 +172,7 @@ func _open(key: int, forge := false) -> void:
 			_label(content, "Đi bộ    %.1f m/s     ·     Chạy    %.1f m/s" % [player.move_speed, player.run_speed])
 			_label(content, "Lăn né    %.1f m/s" % player.roll_speed)
 			_label(content, "Miễn sát thương khi lăn    %.2f giây" % player.roll_invulnerability_duration)
+			_button(content, "Thế kiếm · " + player.STANCES[player.stance] + "    ›    Đổi thế", _stances)
 		KEY_M:
 			landmarks.clear()
 			var chart := Control.new()
@@ -200,6 +199,31 @@ func _open(key: int, forge := false) -> void:
 			volume.value = AudioServer.get_bus_volume_linear(0) * 100
 			volume.value_changed.connect(func(value: float): AudioServer.set_bus_volume_linear(0, value / 100))
 			content.add_child(volume)
+
+
+func _clear_content() -> void:
+	for child in content.get_children():
+		content.remove_child(child)
+		child.queue_free()
+
+
+func _stances() -> void:
+	_clear_content()
+	var player = get_tree().current_scene.get_node("Player")
+	_label(content, "Thế kiếm", 34, GOLD)
+	_label(content, "Chọn một thế kiếm. Bạn có thể đổi miễn phí.", 21)
+	var effects := ["Nhát thứ ba gây 225% thay vì 175% sát thương.",
+		"Đỡ phản đòn thành công hồi 8 sinh lực.",
+		"Né hoàn hảo giảm 3 giây hồi Nguyệt trảm."]
+	for i in player.STANCES.size():
+		var active: bool = player.stance == i
+		var name_text: String = player.STANCES[i] + ("    ·    Đang dùng" if active else "")
+		var choice := _button(content, name_text, func():
+			player.stance = i
+			_open(KEY_C))
+		choice.disabled = active or player.is_dead or player.attack_animation.is_playing() or player.is_rolling
+		_label(content, effects[i], 21, GOLD)
+	_button(content, "Quay lại", _open.bind(KEY_C)).grab_focus()
 
 
 func _toggle_gear(item: String) -> void:
@@ -292,6 +316,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
 		set(flag, data[flag])
+	player.stance = data.stance
 	player.experience = data.experience
 	player.gold = data.gold
 	player.potions = data.potions
