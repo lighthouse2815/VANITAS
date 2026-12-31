@@ -1105,7 +1105,7 @@ func _explode_fireball(center: Vector3) -> void:
 		if enemy.has_method("apply_burn"):
 			enemy.call("apply_burn", FIRE_BURN_DURATION, burn_tick)
 		if is_instance_valid(enemy):
-			enemy.call("take_damage", dmg, push_dir, true, Color("ff9447"))
+			enemy.call("take_damage", dmg, push_dir, true, Color("ff8838"))
 	var vfx := Node3D.new()
 	var shell := MeshInstance3D.new()
 	var blast := SphereMesh.new()
@@ -1158,7 +1158,7 @@ func _cast_ice() -> void:
 		if enemy.has_method("apply_slow"):
 			enemy.call("apply_slow", slow_duration)
 		if is_instance_valid(enemy):
-			enemy.call("take_damage", dmg, push_dir, true, Color("8be8ff"))
+			enemy.call("take_damage", dmg, push_dir, true, Color("4eeaff"))
 	var vfx := Node3D.new()
 	var disc := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
@@ -1285,7 +1285,7 @@ func _cast_lightning() -> void:
 		if target.has_method("apply_shock"):
 			target.call("apply_shock", LIGHTNING_SHOCK_DURATION)
 		if is_instance_valid(target):
-			target.call("take_damage", dmg, Vector3.ZERO, false, Color("c8ecff"))
+			target.call("take_damage", dmg, Vector3.ZERO, false, Color("d69bff"))
 		prev_pos = target_pos
 	var tween := vfx.create_tween()
 	tween.tween_interval(0.32)

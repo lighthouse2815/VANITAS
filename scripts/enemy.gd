@@ -46,7 +46,7 @@ var _burn_damage: int = 0
 var _slow_left: float = 0.0
 var _shock_left: float = 0.0
 var _hit_tween: Tween
-var _popup_tween: Tween
+var _popup_lane := 0
 
 
 func equip_creature(idle: SpriteFrames, attack: SpriteFrames, height: float) -> void:
@@ -309,7 +309,7 @@ func _tick_statuses(delta: float) -> bool:
 		_burn_tick -= delta
 		if _burn_tick <= 0.0:
 			_burn_tick = 0.55
-			take_damage(_burn_damage, Vector3.ZERO, false, Color("ff7b3a"))
+			take_damage(_burn_damage, Vector3.ZERO, false, Color("ff6142"))
 			if state == State.DEAD:
 				return true
 		if _burn_left == 0.0:
@@ -450,16 +450,18 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		windup_duration *= 0.72
 		recover_duration *= 0.7
 		title += " · Cuồng nộ"
-	if is_instance_valid(_popup_tween):
-		_popup_tween.kill()
-	damage_label.text = "−%d" % damage
-	damage_label.modulate = tint
-	damage_label.position.y = 2.65
-	damage_label.show()
-	_popup_tween = create_tween().set_parallel(true)
-	_popup_tween.tween_property(damage_label, "position:y", 3.15, 0.45)
-	_popup_tween.tween_property(damage_label, "modulate:a", 0.0, 0.45)
-	_popup_tween.chain().tween_callback(damage_label.hide)
+	# Separate labels keep burn ticks from erasing simultaneous spell hits.
+	var popup := damage_label.duplicate() as Label3D
+	add_child(popup)
+	popup.text = "−%d" % damage
+	popup.modulate = tint
+	popup.offset.x = [0, -76, 76][_popup_lane]
+	_popup_lane = (_popup_lane + 1) % 3
+	popup.show()
+	var rise := popup.create_tween().set_parallel()
+	rise.tween_property(popup, "position:y", 3.65, 0.72).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	rise.tween_property(popup, "modulate:a", 0.0, 0.34).set_delay(0.38)
+	rise.chain().tween_callback(popup.queue_free)
 	if health == 0:
 		if is_instance_valid(_hit_tween):
 			_hit_tween.kill()
