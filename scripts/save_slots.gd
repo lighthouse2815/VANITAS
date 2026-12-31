@@ -42,6 +42,13 @@ static func read(slot: int) -> Dictionary:
 		return {}
 	if not data.has("wolf_slain"):
 		data.wolf_slain = false
+	if not data.has("talents"):
+		data.talents = [0, 0, 0]
+	if not data.talents is Array or data.talents.size() != 3:
+		return {}
+	for rank in data.talents:
+		if not rank is int or rank < 0 or rank > 3:
+			return {}
 	if not data.has("stance"):
 		data.stance = 0
 	if not data.stance is int or data.stance < 0 or data.stance >= 3:
@@ -84,6 +91,7 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
 		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
 		"stance": player.stance, "experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
+		"talents": player.talents,
 		"altar": area == "Đền Tro" and scene.altar_awakened,
 		"enemy": area == "Đền Tro" and scene.enemy_defeated,
 	}

@@ -183,7 +183,7 @@ func _open(key: int, forge := false) -> void:
 		KEY_J:
 			_journal()
 		KEY_F1:
-			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ     Nguyệt trảm (hồi 6 giây)\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
+			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ     Nguyệt trảm    ·    1–4     Phép [H]    ·    K     Kỹ năng\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
 			var full := get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]
 			_button(content, "F11    Toàn màn hình    ·    " + ("Bật" if full else "Tắt"), _fullscreen)
@@ -321,6 +321,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
 		set(flag, data[flag])
+	player.talents = data.talents.duplicate()
 	player.stance = data.stance
 	player.experience = data.experience
 	player.gold = data.gold

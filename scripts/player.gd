@@ -46,6 +46,29 @@ static var stance := Stance.FLAME
 static var experience := 0
 static var gold := 36
 static var sharpened := false
+static var talents := [0, 0, 0]
+const MAX_TALENT_RANK := 3
+const TALENT_NAMES := ["Cuồng Hỏa", "Hàn Lôi", "Thanh Tâm"]
+const TALENT_EFFECTS := [
+	"+20% phép, +2 bỏng, +2 kiếm/bậc",
+	"−12% hồi, +0,8s chậm, +1 lan/bậc",
+	"+10 máu, +12 hồi, +1 thủ/bậc",
+]
+const TALENT_DAMAGE_PER_RANK := 2
+const TALENT_HP_PER_RANK := 10
+enum Spell { FIRE, ICE, LIGHTNING, HEAL }
+const SPELL_NAMES := ["Hỏa Cầu", "Hàn Băng", "Thiên Lôi", "Cam Lộ"]
+const SPELL_BASE_COOLDOWNS := [4.5, 5.5, 7.0, 10.0]
+const FIRE_RANGE := 9.5
+const FIRE_SPEED := 13.0
+const FIRE_RADIUS := 2.4
+const FIRE_BURN_DURATION := 3.5
+const ICE_RANGE := 7.5
+const ICE_RADIUS := 3.2
+const LIGHTNING_RANGE := 9.0
+const LIGHTNING_CHAIN_RADIUS := 5.5
+const LIGHTNING_SHOCK_DURATION := 0.65
+static var _controls_hinted := false
 const GEAR := {
 	"armor": {"name": "Giáp da", "price": 14, "effect": "−3 sát thương nhận vào"},
 	"fang": {"name": "Nanh Sói", "price": 15, "effect": "Chí mạng ×1,5 → ×2"},
@@ -61,7 +84,7 @@ var critical_multiplier: float:
 		return 2.0 if equipment.get("fang", false) else 1.5
 var defense: int:
 	get:
-		return 3 if equipment.get("armor", false) else 0
+		return (3 if equipment.get("armor", false) else 0) + _talent_rank(2)
 const POTION_HEAL := 35
 var health: int = 0
 var is_dead: bool = false
@@ -91,6 +114,12 @@ var _special_cooldown := 0.0
 var _special := false
 var _counter_left := 0.0
 var _notice_left := 0.0
+var _spell_cooldowns := [0.0, 0.0, 0.0, 0.0]
+var _cast_lock := 0.0
+var _reset_confirm_left := 0.0
+var _projectiles: Array[Dictionary] = []
+var _spell_audio := AudioStreamPlayer.new()
+var _spell_sounds: Dictionary = {}
 var _hit_ids: Array[int] = []
 var _invulnerable_timer: float = 0.0
 var _knockback_velocity := Vector3.ZERO
@@ -116,13 +145,118 @@ func gain_experience(amount: int) -> void:
 	if not is_dead:
 		health += gained * HP_PER_LEVEL
 	health_changed.emit(health, max_health)
-	_notice("Lên cấp %d!" % rank_level(), 2.0)
+	_notice("Lên cấp %d! +%d điểm kỹ năng [K]" % [rank_level(), gained], 2.8)
+
+
+func _sanitize_talents() -> void:
+	if talents.size() != 3:
+		talents = [0, 0, 0]
+		return
+	var budget := maxi(0, rank_level() - 1)
+	var used := 0
+	for i in 3:
+		var value := clampi(int(talents[i]), 0, MAX_TALENT_RANK)
+		value = mini(value, maxi(0, budget - used))
+		talents[i] = value
+		used += value
+
+
+func _talent_rank(branch: int) -> int:
+	if branch < 0 or branch >= 3 or talents.size() != 3:
+		return 0
+	return clampi(int(talents[branch]), 0, MAX_TALENT_RANK)
+
+
+func talent_spent() -> int:
+	return _talent_rank(0) + _talent_rank(1) + _talent_rank(2)
+
+
+func talent_points() -> int:
+	return maxi(0, rank_level() - 1 - talent_spent())
+
+
+func spell_damage_multiplier() -> float:
+	return 1.0 + 0.2 * _talent_rank(0)
+
+
+func spell_cooldown_scale() -> float:
+	return maxf(0.4, 1.0 - 0.12 * _talent_rank(1))
+
+
+func upgrade_talent(branch: int) -> bool:
+	_sanitize_talents()
+	if branch < 0 or branch >= 3:
+		return false
+	if int(talents[branch]) >= MAX_TALENT_RANK:
+		_notice("%s đã đạt tối đa (%d/%d)" % [TALENT_NAMES[branch], MAX_TALENT_RANK, MAX_TALENT_RANK], 1.8)
+		return false
+	if talent_points() <= 0:
+		_notice("Chưa đủ điểm kỹ năng · Cấp %d (%d/%d)" % [rank_level(), talent_spent(), maxi(0, rank_level() - 1)], 2.2)
+		return false
+	talents[branch] = int(talents[branch]) + 1
+	if branch == 0:
+		attack_damage += TALENT_DAMAGE_PER_RANK
+	elif branch == 2:
+		max_health += TALENT_HP_PER_RANK
+		if not is_dead:
+			health += TALENT_HP_PER_RANK
+		health_changed.emit(health, max_health)
+	_play_spell_sound(Spell.HEAL, 1.25)
+	_notice(
+		"%s bậc %d/%d · Còn %d điểm\n%s" % [TALENT_NAMES[branch], int(talents[branch]), MAX_TALENT_RANK, talent_points(), TALENT_EFFECTS[branch]],
+		2.8
+	)
+	return true
+
+
+func reset_talents() -> void:
+	_sanitize_talents()
+	var spent := talent_spent()
+	if spent <= 0:
+		_notice("Chưa có điểm kỹ năng để đặt lại", 1.8)
+		return
+	attack_damage = maxi(1, attack_damage - _talent_rank(0) * TALENT_DAMAGE_PER_RANK)
+	max_health = maxi(1, max_health - _talent_rank(2) * TALENT_HP_PER_RANK)
+	health = mini(health, max_health)
+	if not is_dead and health <= 0:
+		health = 1
+	talents[0] = 0
+	talents[1] = 0
+	talents[2] = 0
+	health_changed.emit(health, max_health)
+	_notice("Đã đặt lại kỹ năng · Hoàn %d điểm [K]" % talent_points(), 2.6)
+
+
+func _show_talent_tree() -> void:
+	_sanitize_talents()
+	var text := "Kỹ năng · Cấp %d · Còn %d điểm\n" % [rank_level(), talent_points()]
+	text += "[Z] %s %d/%d · %s\n" % [TALENT_NAMES[0], _talent_rank(0), MAX_TALENT_RANK, TALENT_EFFECTS[0]]
+	text += "[X] %s %d/%d · %s\n" % [TALENT_NAMES[1], _talent_rank(1), MAX_TALENT_RANK, TALENT_EFFECTS[1]]
+	text += "[G] %s %d/%d · %s\n" % [TALENT_NAMES[2], _talent_rank(2), MAX_TALENT_RANK, TALENT_EFFECTS[2]]
+	text += "[L×2] Đặt lại · [H] Phép & hồi chiêu"
+	_notice(text, 5.5)
+
+
+func _show_spell_guide() -> void:
+	var labels: Array[String] = []
+	for i in 4:
+		var left: float = float(_spell_cooldowns[i])
+		labels.append("sẵn" if left <= 0.0 else "%.1fs" % left)
+	var text := "[1] Hỏa Cầu (%s) · Nổ & bỏng\n" % labels[0]
+	text += "[2] Hàn Băng (%s) · Làm chậm vùng\n" % labels[1]
+	text += "[3] Thiên Lôi (%s) · Sét lan & tê\n" % labels[2]
+	text += "[4] Cam Lộ (%s) · Hồi sinh lực\n" % labels[3]
+	text += "[K] Cây kỹ năng · [Z/X/G] Nâng bậc"
+	_notice(text, 5.5)
 
 
 func _ready() -> void:
-	max_health += (rank_level() - 1) * HP_PER_LEVEL
-	attack_damage += (rank_level() - 1) * DAMAGE_PER_LEVEL
+	_sanitize_talents()
+	max_health += (rank_level() - 1) * HP_PER_LEVEL + _talent_rank(2) * TALENT_HP_PER_RANK
+	attack_damage += (rank_level() - 1) * DAMAGE_PER_LEVEL + _talent_rank(0) * TALENT_DAMAGE_PER_RANK
 	add_child(feedback)
+	add_child(_spell_audio)
+	_build_spell_sounds()
 	add_to_group("players")
 	if GameMenu.lantern_rewarded:
 		max_health += GameMenu.LANTERN_BONUS
@@ -135,6 +269,13 @@ func _ready() -> void:
 	health_changed.emit(health, max_health)
 	_update_sprite()
 	reset_physics_interpolation()
+	if not _controls_hinted:
+		_controls_hinted = true
+		var points := talent_points()
+		if points > 0:
+			_notice("Phép [1-4] · Kỹ năng [K] (%d điểm) · Hướng dẫn [H]" % points, 3.8)
+		else:
+			_notice("Phép [1-4] · Kỹ năng [K] · Hướng dẫn [H]", 3.2)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -169,6 +310,60 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("toggle_weapon"):
 		_toggle_weapon()
 		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo:
+		var key_event := event as InputEventKey
+		if key_event.alt_pressed or key_event.ctrl_pressed or key_event.meta_pressed:
+			return
+		var key: int = key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
+		match key:
+			KEY_1:
+				_cast_spell(Spell.FIRE)
+			KEY_2:
+				_cast_spell(Spell.ICE)
+			KEY_3:
+				_cast_spell(Spell.LIGHTNING)
+			KEY_4:
+				_cast_spell(Spell.HEAL)
+			KEY_K:
+				if not key_event.shift_pressed:
+					_show_talent_tree()
+				else:
+					return
+			KEY_H:
+				if not key_event.shift_pressed:
+					_show_spell_guide()
+				else:
+					return
+			KEY_Z:
+				if not key_event.shift_pressed:
+					upgrade_talent(0)
+				else:
+					return
+			KEY_X:
+				if not key_event.shift_pressed:
+					upgrade_talent(1)
+				else:
+					return
+			KEY_G:
+				if not key_event.shift_pressed:
+					upgrade_talent(2)
+				else:
+					return
+			KEY_L:
+				if not key_event.shift_pressed:
+					if _reset_confirm_left > 0.0:
+						_reset_confirm_left = 0.0
+						reset_talents()
+					elif talent_spent() > 0:
+						_reset_confirm_left = 3.0
+						_notice("Nhấn L lần nữa trong 3 giây để đặt lại kỹ năng", 2.8)
+					else:
+						_notice("Chưa có điểm kỹ năng để đặt lại", 1.8)
+				else:
+					return
+			_:
+				return
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -177,6 +372,11 @@ func _physics_process(delta: float) -> void:
 	_guard_cooldown = maxf(0.0, _guard_cooldown - delta)
 	_special_cooldown = maxf(0.0, _special_cooldown - delta)
 	_counter_left = maxf(0.0, _counter_left - delta)
+	_cast_lock = maxf(0.0, _cast_lock - delta)
+	_reset_confirm_left = maxf(0.0, _reset_confirm_left - delta)
+	for i in _spell_cooldowns.size():
+		_spell_cooldowns[i] = maxf(0.0, float(_spell_cooldowns[i]) - delta)
+	_update_projectiles(delta)
 	_notice_left -= delta
 	$CombatNotice.visible = _notice_left > 0.0 and not is_dead
 	_invulnerable_timer = maxf(_invulnerable_timer - delta, 0.0)
@@ -315,6 +515,7 @@ func cancel_attack(reset_cooldown: bool = true) -> void:
 
 func _notice(message: String, duration := 0.6) -> void:
 	$CombatNotice.text = message
+	$CombatNotice.pixel_size = 0.0068 if message.contains("\n") else 0.009
 	_notice_left = duration
 
 
@@ -453,6 +654,8 @@ func reset_movement() -> void:
 	_parry_left = 0.0
 	_notice_left = 0.0
 	_combo_left = 0.0
+	_cast_lock = 0.0
+	_reset_confirm_left = 0.0
 	cancel_attack()
 	cancel_roll()
 	cancel_jump()
@@ -667,3 +870,581 @@ func _revive_at_spawn() -> void:
 	respawn()
 	reset_physics_interpolation()
 	_invulnerable_timer = 1.0
+
+
+func _effect_root() -> Node:
+	var scene := get_tree().current_scene
+	return scene if is_instance_valid(scene) else get_parent()
+
+
+func _glow_material(color: Color, alpha_fade := false) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = color
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if alpha_fade or color.a < 1.0:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return mat
+
+
+func _ground_point(point: Vector3) -> Vector3:
+	var query := PhysicsRayQueryParameters3D.create(
+		point + Vector3.UP * 3.0, point - Vector3.UP * 4.0, 1
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		var hit_pos: Vector3 = hit["position"]
+		return hit_pos + Vector3.UP * 0.06
+	return Vector3(point.x, global_position.y + 0.06, point.z)
+
+
+func _spell_aim_point(max_range: float) -> Vector3:
+	var direction := _last_direction
+	var distance := max_range * 0.7
+	if is_instance_valid(camera):
+		var mouse_pos := get_viewport().get_mouse_position()
+		var ground := Plane(Vector3.UP, global_position.y)
+		var intersection: Variant = ground.intersects_ray(
+			camera.project_ray_origin(mouse_pos), camera.project_ray_normal(mouse_pos)
+		)
+		if intersection != null:
+			var hit_point: Vector3 = intersection
+			var offset := (hit_point - global_position).slide(Vector3.UP)
+			if not offset.is_zero_approx():
+				direction = offset.normalized()
+				distance = minf(offset.length(), max_range)
+				_set_facing(mouse_pos - camera.unproject_position(global_position))
+	_last_direction = direction
+	var start := global_position + Vector3.UP * 0.85
+	var desired := global_position + direction * distance
+	var query := PhysicsRayQueryParameters3D.create(start, desired + Vector3.UP * 0.85, 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		var wall_pos: Vector3 = hit["position"]
+		return (wall_pos - direction * 0.35).slide(Vector3.UP) + Vector3.UP * global_position.y
+	return desired
+
+
+func _has_clear_line(from: Vector3, to: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(
+		from + Vector3.UP * 0.85, to + Vector3.UP * 0.85, 1
+	)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _enemies_in_radius(center: Vector3, radius: float, check_los := true) -> Array[Node3D]:
+	var shape := SphereShape3D.new()
+	shape.radius = radius
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.transform = Transform3D(Basis.IDENTITY, center + Vector3.UP * 0.8)
+	query.collision_mask = 4
+	var found: Array[Node3D] = []
+	var seen: Array[int] = []
+	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(query, 24):
+		var target := hit.get("collider") as Node3D
+		if not is_instance_valid(target) or not target.has_method("take_damage"):
+			continue
+		var id := target.get_instance_id()
+		if seen.has(id) or int(target.get("health")) <= 0:
+			continue
+		if absf(target.global_position.y - center.y) > 2.4:
+			continue
+		if check_los and not _has_clear_line(center, target.global_position):
+			continue
+		seen.append(id)
+		found.append(target)
+	return found
+
+
+func _cast_spell(spell: int) -> void:
+	if is_dead or _parry_left > 0.0 or is_rolling or attack_animation.is_playing() or not is_on_floor():
+		return
+	var remaining := float(_spell_cooldowns[spell])
+	if remaining > 0.0:
+		_notice("%s · %.1f s" % [SPELL_NAMES[spell], remaining], 0.8)
+		return
+	if _cast_lock > 0.0:
+		return
+	if spell == Spell.HEAL and health >= max_health:
+		_notice("Sinh lực đã đầy", 0.9)
+		return
+	var cooldown: float = float(SPELL_BASE_COOLDOWNS[spell]) * spell_cooldown_scale()
+	_spell_cooldowns[spell] = cooldown
+	_cast_lock = 0.18
+	match spell:
+		Spell.FIRE:
+			_cast_fireball()
+		Spell.ICE:
+			_cast_ice()
+		Spell.LIGHTNING:
+			_cast_lightning()
+		Spell.HEAL:
+			_cast_heal()
+
+
+func _cast_fireball() -> void:
+	var target_point := _spell_aim_point(FIRE_RANGE)
+	var direction := (target_point - global_position).slide(Vector3.UP)
+	if direction.is_zero_approx():
+		direction = _last_direction
+	else:
+		direction = direction.normalized()
+	_last_direction = direction
+	var root := Node3D.new()
+	var outer := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.28
+	sphere.height = 0.56
+	sphere.material = _glow_material(Color(1.0, 0.42, 0.14, 0.72), true)
+	outer.mesh = sphere
+	outer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(outer)
+	var core := MeshInstance3D.new()
+	var core_sphere := SphereMesh.new()
+	core_sphere.radius = 0.15
+	core_sphere.height = 0.3
+	core_sphere.material = _glow_material(Color("ffe078"))
+	core.mesh = core_sphere
+	core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(core)
+	var light := OmniLight3D.new()
+	light.light_color = Color("ff8030")
+	light.light_energy = 1.8
+	light.omni_range = 4.2
+	root.add_child(light)
+	var trail := CPUParticles3D.new()
+	var ember := BoxMesh.new()
+	ember.size = Vector3(0.08, 0.08, 0.08)
+	ember.material = _glow_material(Color("ffae42"))
+	trail.mesh = ember
+	trail.amount = 14
+	trail.lifetime = 0.24
+	trail.direction = -direction
+	trail.spread = 35.0
+	trail.gravity = Vector3.UP * 1.6
+	trail.initial_velocity_min = 0.8
+	trail.initial_velocity_max = 2.0
+	trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(trail)
+	var spawn := global_position + Vector3.UP * 0.95 + direction * 0.65
+	_effect_root().add_child(root)
+	root.global_position = spawn
+	_projectiles.append({
+		"node": root,
+		"pos": spawn,
+		"dir": direction,
+		"traveled": 0.0,
+		"life": 0.95,
+	})
+	_play_spell_sound(Spell.FIRE)
+	_notice("Hỏa Cầu", 0.65)
+
+
+func _update_projectiles(delta: float) -> void:
+	if _projectiles.is_empty():
+		return
+	var space := get_world_3d().direct_space_state
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.55
+	var index := _projectiles.size() - 1
+	while index >= 0:
+		var proj := _projectiles[index]
+		var node := proj["node"] as Node3D
+		if not is_instance_valid(node):
+			_projectiles.remove_at(index)
+			index -= 1
+			continue
+		var pos: Vector3 = proj["pos"]
+		var dir: Vector3 = proj["dir"]
+		var step := FIRE_SPEED * delta
+		var next_pos := pos + dir * step
+		var traveled: float = float(proj["traveled"]) + step
+		var life: float = float(proj["life"]) - delta
+		var explode := false
+		var explode_pos := next_pos
+		var wall_hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(pos, next_pos, 1))
+		if not wall_hit.is_empty():
+			var hit_pos: Vector3 = wall_hit["position"]
+			explode_pos = hit_pos - dir * 0.25
+			explode = true
+		if not explode:
+			var query := PhysicsShapeQueryParameters3D.new()
+			query.shape = sphere
+			query.transform = Transform3D(Basis.IDENTITY, pos.lerp(next_pos, 0.5))
+			query.collision_mask = 4
+			for hit: Dictionary in space.intersect_shape(query, 8):
+				var target := hit.get("collider") as Node3D
+				if is_instance_valid(target) and target.has_method("take_damage") and int(target.get("health")) > 0:
+					explode_pos = next_pos
+					explode = true
+					break
+		if explode or traveled >= FIRE_RANGE or life <= 0.0:
+			_explode_fireball(explode_pos)
+			node.queue_free()
+			_projectiles.remove_at(index)
+		else:
+			proj["pos"] = next_pos
+			proj["traveled"] = traveled
+			proj["life"] = life
+			node.global_position = next_pos
+		index -= 1
+
+
+func _explode_fireball(center: Vector3) -> void:
+	var dmg := roundi((attack_damage * 1.15 + 10.0) * spell_damage_multiplier())
+	var burn_tick := 4 + _talent_rank(0) * 2
+	var ground_center := _ground_point(center)
+	for enemy in _enemies_in_radius(ground_center, FIRE_RADIUS, true):
+		var push := (enemy.global_position - ground_center).slide(Vector3.UP)
+		var push_dir := push.normalized() if not push.is_zero_approx() else _last_direction
+		if enemy.has_method("apply_burn"):
+			enemy.call("apply_burn", FIRE_BURN_DURATION, burn_tick)
+		if is_instance_valid(enemy):
+			enemy.call("take_damage", dmg, push_dir, true, Color("ff9447"))
+	var vfx := Node3D.new()
+	var shell := MeshInstance3D.new()
+	var blast := SphereMesh.new()
+	blast.radius = 0.5
+	blast.height = 1.0
+	var blast_mat := _glow_material(Color(1.0, 0.44, 0.12, 0.85), true)
+	blast.material = blast_mat
+	shell.mesh = blast
+	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	vfx.add_child(shell)
+	var light := OmniLight3D.new()
+	light.light_color = Color("ff7828")
+	light.light_energy = 3.2
+	light.omni_range = 6.0
+	vfx.add_child(light)
+	var sparks := CPUParticles3D.new()
+	var shard := BoxMesh.new()
+	shard.size = Vector3(0.09, 0.09, 0.09)
+	shard.material = _glow_material(Color("ffd058"))
+	sparks.mesh = shard
+	sparks.one_shot = true
+	sparks.amount = 22
+	sparks.lifetime = 0.36
+	sparks.explosiveness = 1.0
+	sparks.direction = Vector3.UP
+	sparks.spread = 140.0
+	sparks.initial_velocity_min = 2.8
+	sparks.initial_velocity_max = 6.5
+	sparks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	vfx.add_child(sparks)
+	_effect_root().add_child(vfx)
+	vfx.global_position = center
+	sparks.restart()
+	var tween := vfx.create_tween().set_parallel(true)
+	tween.tween_property(shell, "scale", Vector3.ONE * (FIRE_RADIUS * 1.9), 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(blast_mat, "albedo_color:a", 0.0, 0.28)
+	tween.tween_property(light, "light_energy", 0.0, 0.32)
+	tween.chain().tween_interval(0.15)
+	tween.chain().tween_callback(vfx.queue_free)
+	_shake_camera(0.075)
+
+
+func _cast_ice() -> void:
+	var center := _ground_point(_spell_aim_point(ICE_RANGE))
+	var dmg := roundi((attack_damage * 0.9 + 6.0) * spell_damage_multiplier())
+	var slow_duration := 3.0 + _talent_rank(1) * 0.8
+	for enemy in _enemies_in_radius(center, ICE_RADIUS, true):
+		var push := (enemy.global_position - center).slide(Vector3.UP)
+		var push_dir := push.normalized() if not push.is_zero_approx() else _last_direction
+		if enemy.has_method("apply_slow"):
+			enemy.call("apply_slow", slow_duration)
+		if is_instance_valid(enemy):
+			enemy.call("take_damage", dmg, push_dir, true, Color("8be8ff"))
+	var vfx := Node3D.new()
+	var disc := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 1.0
+	cyl.bottom_radius = 1.0
+	cyl.height = 0.05
+	var disc_mat := _glow_material(Color(0.45, 0.88, 1.0, 0.58), true)
+	cyl.material = disc_mat
+	disc.mesh = cyl
+	disc.scale = Vector3(0.25, 1.0, 0.25)
+	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	vfx.add_child(disc)
+	var shard_mat := _glow_material(Color(0.75, 0.96, 1.0, 0.92), true)
+	for i in 8:
+		var angle := float(i) * TAU / 8.0 + randf_range(-0.18, 0.18)
+		var radius := randf_range(0.65, ICE_RADIUS * 0.82)
+		var spike := MeshInstance3D.new()
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = 0.18
+		cone.height = randf_range(0.9, 1.5)
+		cone.radial_segments = 5
+		cone.material = shard_mat
+		spike.mesh = cone
+		spike.position = Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+		spike.rotation = Vector3(randf_range(-0.22, 0.22), angle, randf_range(-0.22, 0.22))
+		spike.scale = Vector3(1.0, 0.1, 1.0)
+		spike.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		vfx.add_child(spike)
+		var spike_tween := vfx.create_tween()
+		spike_tween.tween_property(spike, "scale:y", 1.0, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		spike_tween.tween_property(spike, "position:y", 0.35, 0.14)
+	var light := OmniLight3D.new()
+	light.light_color = Color("7ce8ff")
+	light.light_energy = 2.4
+	light.omni_range = 5.5
+	light.position.y = 0.8
+	vfx.add_child(light)
+	var frost := CPUParticles3D.new()
+	var flake := BoxMesh.new()
+	flake.size = Vector3(0.07, 0.07, 0.07)
+	flake.material = _glow_material(Color("d6f8ff"))
+	frost.mesh = flake
+	frost.one_shot = true
+	frost.amount = 24
+	frost.lifetime = 0.55
+	frost.explosiveness = 0.9
+	frost.direction = Vector3.UP
+	frost.spread = 80.0
+	frost.gravity = Vector3(0.0, -2.5, 0.0)
+	frost.initial_velocity_min = 1.6
+	frost.initial_velocity_max = 4.2
+	frost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	vfx.add_child(frost)
+	_effect_root().add_child(vfx)
+	vfx.global_position = center
+	frost.restart()
+	var tween := vfx.create_tween().set_parallel(true)
+	tween.tween_property(disc, "scale", Vector3(ICE_RADIUS, 1.0, ICE_RADIUS), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(disc_mat, "albedo_color:a", 0.0, 0.62).set_delay(0.12)
+	tween.tween_property(shard_mat, "albedo_color:a", 0.0, 0.42).set_delay(0.28)
+	tween.tween_property(light, "light_energy", 0.0, 0.55)
+	tween.chain().tween_callback(vfx.queue_free)
+	_play_spell_sound(Spell.ICE)
+	_notice("Hàn Băng", 0.65)
+
+
+func _cast_lightning() -> void:
+	var aim_point := _ground_point(_spell_aim_point(LIGHTNING_RANGE))
+	var primary: Node3D = null
+	var best_distance := INF
+	for enemy in _enemies_in_radius(aim_point, 4.0, false):
+		if not _has_clear_line(global_position, enemy.global_position):
+			continue
+		var d := (enemy.global_position - aim_point).slide(Vector3.UP).length()
+		if d < best_distance:
+			best_distance = d
+			primary = enemy
+	var vfx := Node3D.new()
+	_effect_root().add_child(vfx)
+	if primary == null:
+		_spawn_bolt(vfx, aim_point + Vector3.UP * 7.5, aim_point, Color("d8f0ff"), 0.14)
+		_spawn_bolt_flash(vfx, aim_point, Color("7cc4ff"))
+		_play_spell_sound(Spell.LIGHTNING)
+		_notice("Thiên Lôi", 0.65)
+		_shake_camera(0.06)
+		var empty_tween := vfx.create_tween()
+		empty_tween.tween_interval(0.32)
+		empty_tween.tween_callback(vfx.queue_free)
+		return
+	var max_chains := 2 + _talent_rank(1)
+	var base_dmg := (attack_damage * 1.35 + 12.0) * spell_damage_multiplier()
+	var targets: Array[Node3D] = [primary]
+	var used_ids: Array[int] = [primary.get_instance_id()]
+	var current := primary
+	for _hop in max_chains:
+		var next_target: Node3D = null
+		var next_distance := INF
+		for candidate in _enemies_in_radius(current.global_position, LIGHTNING_CHAIN_RADIUS, true):
+			var cid := candidate.get_instance_id()
+			if used_ids.has(cid):
+				continue
+			var d := (candidate.global_position - current.global_position).slide(Vector3.UP).length()
+			if d < next_distance:
+				next_distance = d
+				next_target = candidate
+		if next_target == null:
+			break
+		targets.append(next_target)
+		used_ids.append(next_target.get_instance_id())
+		current = next_target
+	var prev_pos := primary.global_position + Vector3.UP * 0.9
+	_spawn_bolt(vfx, _ground_point(primary.global_position) + Vector3.UP * 7.5, prev_pos, Color("eef7ff"), 0.16)
+	_spawn_bolt_flash(vfx, _ground_point(primary.global_position), Color("7ec8ff"))
+	for i in targets.size():
+		var target := targets[i]
+		if not is_instance_valid(target):
+			continue
+		var target_pos := target.global_position + Vector3.UP * 0.9
+		if i > 0:
+			_spawn_bolt(vfx, prev_pos, target_pos, Color("8cd2ff"), 0.11)
+			_spawn_bolt_flash(vfx, _ground_point(target.global_position), Color("7ec8ff"))
+		var dmg := roundi(base_dmg * pow(0.82, i))
+		if target.has_method("apply_shock"):
+			target.call("apply_shock", LIGHTNING_SHOCK_DURATION)
+		if is_instance_valid(target):
+			target.call("take_damage", dmg, Vector3.ZERO, false, Color("c8ecff"))
+		prev_pos = target_pos
+	var tween := vfx.create_tween()
+	tween.tween_interval(0.32)
+	tween.tween_callback(vfx.queue_free)
+	_play_spell_sound(Spell.LIGHTNING)
+	_shake_camera(0.095)
+	_notice("Thiên Lôi" if targets.size() == 1 else "Thiên Lôi · %d mục tiêu" % targets.size(), 0.75)
+
+
+func _spawn_bolt(parent: Node3D, from: Vector3, to: Vector3, color: Color, thickness: float) -> void:
+	var segments := 5
+	var prev := from
+	for i in range(1, segments + 1):
+		var t := float(i) / float(segments)
+		var point := from.lerp(to, t)
+		if i < segments:
+			point += Vector3(randf_range(-0.35, 0.35), randf_range(-0.12, 0.12), randf_range(-0.35, 0.35))
+		_bolt_segment(parent, prev, point, thickness, color)
+		prev = point
+
+
+func _bolt_segment(parent: Node3D, a: Vector3, b: Vector3, thickness: float, color: Color) -> void:
+	var delta := b - a
+	var length := delta.length()
+	if length < 0.01:
+		return
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(thickness, thickness, length)
+	var mat := _glow_material(color, true)
+	mesh.material = mat
+	var seg := MeshInstance3D.new()
+	seg.mesh = mesh
+	seg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(seg)
+	var dir := delta / length
+	var up := Vector3.FORWARD if absf(dir.dot(Vector3.UP)) > 0.99 else Vector3.UP
+	seg.global_transform = Transform3D(Basis.looking_at(dir, up), (a + b) * 0.5)
+	var tween := seg.create_tween()
+	tween.tween_property(mat, "albedo_color:a", 0.0, 0.24)
+
+
+func _spawn_bolt_flash(parent: Node3D, center: Vector3, color: Color) -> void:
+	var light := OmniLight3D.new()
+	light.light_color = color
+	light.light_energy = 3.2
+	light.omni_range = 5.5
+	parent.add_child(light)
+	light.global_position = center + Vector3.UP * 0.7
+	var ring := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.85
+	cyl.bottom_radius = 0.85
+	cyl.height = 0.04
+	var mat := _glow_material(Color(color.r, color.g, color.b, 0.75), true)
+	cyl.material = mat
+	ring.mesh = cyl
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(ring)
+	ring.global_position = center
+	var tween := ring.create_tween().set_parallel(true)
+	tween.tween_property(ring, "scale", Vector3(1.9, 1.0, 1.9), 0.22)
+	tween.tween_property(mat, "albedo_color:a", 0.0, 0.22)
+	tween.tween_property(light, "light_energy", 0.0, 0.2)
+
+
+func _cast_heal() -> void:
+	var heal_amount := 28 + _talent_rank(2) * 12 + (rank_level() - 1) * 4
+	var before := health
+	health = mini(health + heal_amount, max_health)
+	var restored := health - before
+	health_changed.emit(health, max_health)
+	var vfx := Node3D.new()
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.62
+	torus.outer_radius = 0.74
+	var ring_mat := _glow_material(Color(0.42, 0.96, 0.66, 0.9), true)
+	torus.material = ring_mat
+	ring.mesh = torus
+	ring.position.y = 0.15
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	vfx.add_child(ring)
+	var light := OmniLight3D.new()
+	light.light_color = Color("6ff2a8")
+	light.light_energy = 2.0
+	light.omni_range = 4.2
+	light.position.y = 1.0
+	vfx.add_child(light)
+	var motes := CPUParticles3D.new()
+	var dot := BoxMesh.new()
+	dot.size = Vector3(0.08, 0.08, 0.08)
+	dot.material = _glow_material(Color("b6ffd2"))
+	motes.mesh = dot
+	motes.one_shot = true
+	motes.amount = 18
+	motes.lifetime = 0.68
+	motes.explosiveness = 0.55
+	motes.direction = Vector3.UP
+	motes.spread = 28.0
+	motes.gravity = Vector3(0.0, 0.8, 0.0)
+	motes.initial_velocity_min = 1.4
+	motes.initial_velocity_max = 2.8
+	motes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	vfx.add_child(motes)
+	add_child(vfx)
+	motes.restart()
+	var tween := vfx.create_tween().set_parallel(true)
+	tween.tween_property(ring, "position:y", 1.85, 0.62).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(ring, "scale", Vector3(1.3, 1.0, 1.3), 0.62)
+	tween.tween_property(ring_mat, "albedo_color:a", 0.0, 0.62)
+	tween.tween_property(light, "light_energy", 0.0, 0.65)
+	tween.chain().tween_interval(0.35)
+	tween.chain().tween_callback(vfx.queue_free)
+	_play_spell_sound(Spell.HEAL)
+	_notice("Cam Lộ · +%d sinh lực" % restored, 1.1)
+
+
+func _shake_camera(kick: float) -> void:
+	if not is_instance_valid(camera) or not GameMenu.camera_shake:
+		return
+	var tween := create_tween()
+	tween.tween_property(camera, "h_offset", kick, 0.025)
+	tween.tween_property(camera, "h_offset", -kick * 0.5, 0.035)
+	tween.tween_property(camera, "h_offset", 0.0, 0.06)
+
+
+func _build_spell_sounds() -> void:
+	var rate := 22050
+	for spell in 4:
+		var stream := AudioStreamWAV.new()
+		stream.format = AudioStreamWAV.FORMAT_16_BITS
+		stream.mix_rate = rate
+		var duration := 0.42 if spell == Spell.HEAL else 0.34
+		var count := int(rate * duration)
+		var pcm := PackedByteArray()
+		pcm.resize(count * 2)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 100 + spell
+		var low := 0.0
+		for i in count:
+			var t := float(i) / float(rate)
+			var noise := rng.randf_range(-1.0, 1.0)
+			low += (noise - low) * 0.14
+			var sample := 0.0
+			match spell:
+				Spell.FIRE:
+					sample = (low * 0.9 + noise * 0.25) * exp(-5.0 * t) * (1.0 - exp(-45.0 * t))
+				Spell.ICE:
+					sample = (sin(TAU * 1120.0 * t) + 0.6 * sin(TAU * 1680.0 * t)) * 0.28 * exp(-9.0 * t) + noise * 0.22 * exp(-22.0 * t)
+				Spell.LIGHTNING:
+					sample = noise * 0.55 * exp(-18.0 * t) + low * 0.65 * exp(-4.8 * t) + 0.2 * sin(TAU * 110.0 * t) * exp(-9.0 * t)
+				Spell.HEAL:
+					var freq := 523.25 if t < 0.13 else (659.25 if t < 0.26 else 783.99)
+					var local_t := t - 0.26 if t >= 0.26 else (t - 0.13 if t >= 0.13 else t)
+					sample = (sin(TAU * freq * t) + 0.35 * sin(TAU * freq * 2.0 * t)) * 0.24 * exp(-5.2 * local_t)
+			pcm.encode_s16(i * 2, int(clampf(sample, -1.0, 1.0) * 32767.0))
+		stream.data = pcm
+		_spell_sounds[spell] = stream
+
+
+func _play_spell_sound(spell: int, pitch := 1.0) -> void:
+	if not _spell_sounds.has(spell):
+		return
+	_spell_audio.stream = _spell_sounds[spell]
+	_spell_audio.pitch_scale = pitch
+	_spell_audio.play()

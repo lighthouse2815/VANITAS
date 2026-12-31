@@ -40,6 +40,11 @@ var _locked_direction := Vector3.FORWARD
 var _did_hit_this_attack: bool = false
 var _recover_with_return_margin: bool = false
 var _recoil_velocity := Vector3.ZERO
+var _burn_left: float = 0.0
+var _burn_tick: float = 0.0
+var _burn_damage: int = 0
+var _slow_left: float = 0.0
+var _shock_left: float = 0.0
 var _hit_tween: Tween
 var _popup_tween: Tween
 
@@ -71,6 +76,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
+	if _tick_statuses(delta):
+		return
+	var speed_scale := 0.45 if _slow_left > 0.0 else 1.0
+	var action_delta := delta * (0.7 if _slow_left > 0.0 else 1.0)
 	velocity.x = 0.0
 	velocity.z = 0.0
 	if not is_on_floor():
@@ -95,7 +104,7 @@ func _physics_process(delta: float) -> void:
 				var target_x := _spawn_position.x + patrol_side * patrol_radius
 				if absf(global_position.x - target_x) < 0.1 or is_on_wall():
 					patrol_side *= -1
-				velocity.x = patrol_side * chase_speed * 0.38
+				velocity.x = patrol_side * chase_speed * 0.38 * speed_scale
 				sprite.play(&"move")
 		State.CHASE:
 			var offset := (player.global_position - global_position).slide(Vector3.UP)
@@ -104,14 +113,14 @@ func _physics_process(delta: float) -> void:
 				_set_state(State.WINDUP)
 			else:
 				var direction := offset.normalized()
-				velocity.x = direction.x * chase_speed
-				velocity.z = direction.z * chase_speed
+				velocity.x = direction.x * chase_speed * speed_scale
+				velocity.z = direction.z * chase_speed * speed_scale
 		State.WINDUP:
-			_state_timer -= delta
+			_state_timer -= action_delta
 			if _state_timer <= 0.0:
 				_set_state(State.ATTACK)
 		State.ATTACK:
-			_state_timer -= delta
+			_state_timer -= action_delta
 			if _state_timer <= 0.0:
 				_set_state(State.RECOVER)
 		State.RECOVER:
@@ -134,7 +143,7 @@ func _physics_process(delta: float) -> void:
 					_return_path.pop_back()
 				var target: Vector3 = _spawn_position if _return_path.is_empty() else _return_path.back()
 				var offset := (target - global_position).slide(Vector3.UP)
-				var movement := offset.normalized() * minf(chase_speed * 0.75, offset.length() / delta)
+				var movement := offset.normalized() * minf(chase_speed * 0.75 * speed_scale, offset.length() / delta)
 				velocity.x = movement.x
 				velocity.z = movement.z
 	if patrol_radius > 0 and absf(velocity.x) > 0.05:
@@ -176,12 +185,18 @@ func _set_state(next_state: State) -> void:
 		State.DEAD:
 			_recover_with_return_margin = false
 			_return_path.clear()
+			_burn_left = 0.0
+			_burn_tick = 0.0
+			_burn_damage = 0
+			_slow_left = 0.0
+			_shock_left = 0.0
 			velocity = Vector3.ZERO
 			_recoil_velocity = Vector3.ZERO
 			$IdleAnimation.stop()
 			model.position = Vector3.ZERO
 			model.scale = Vector3.ONE
 			sprite.position = Vector3(0, 1, 0)
+			sprite.speed_scale = 1.0
 			sprite.modulate = Color.WHITE
 			if sprite.sprite_frames.has_animation(&"death"):
 				sprite.play(&"death")
@@ -207,7 +222,15 @@ func _on_sprite_animation_finished() -> void:
 
 
 func _update_health_label() -> void:
-	health_label.text = "%s · %d/%d" % [title, health, max_health]
+	var tags: Array[String] = []
+	if _burn_left > 0.0:
+		tags.append("Cháy")
+	if _slow_left > 0.0:
+		tags.append("Chậm")
+	if _shock_left > 0.0:
+		tags.append("Tê")
+	var suffix := " [%s]" % "/".join(tags) if not tags.is_empty() else ""
+	health_label.text = "%s%s · %d/%d" % [title, suffix, health, max_health]
 	health_label.modulate = Color(0.95, 0.87, 0.74, 1)
 	if state == State.WINDUP:
 		health_label.text += "\nChuẩn bị đánh!"
@@ -215,6 +238,86 @@ func _update_health_label() -> void:
 	elif state == State.ATTACK:
 		health_label.text += "\nTấn công!"
 		health_label.modulate = Color(1, 0.3, 0.2, 1)
+
+
+func apply_burn(duration: float, tick_damage: int) -> void:
+	if state == State.DEAD or health <= 0 or duration <= 0.0 or tick_damage <= 0:
+		return
+	var was_active := _burn_left > 0.0
+	_burn_left = maxf(_burn_left, duration)
+	_burn_damage = maxi(_burn_damage, tick_damage)
+	if not was_active:
+		_burn_tick = 0.55
+		_refresh_status_visuals()
+
+
+func apply_slow(duration: float) -> void:
+	if state == State.DEAD or health <= 0 or duration <= 0.0:
+		return
+	var was_active := _slow_left > 0.0
+	_slow_left = maxf(_slow_left, duration)
+	if not was_active:
+		_refresh_status_visuals()
+
+
+func apply_shock(duration: float) -> void:
+	if state == State.DEAD or health <= 0 or duration <= 0.0:
+		return
+	var was_active := _shock_left > 0.0
+	_shock_left = maxf(_shock_left, duration)
+	if not boss or state not in [State.WINDUP, State.ATTACK]:
+		_set_state(State.RECOVER)
+		_state_timer = maxf(_state_timer, duration)
+	if not was_active:
+		_refresh_status_visuals()
+
+
+func _status_tint() -> Color:
+	if _shock_left > 0.0:
+		return Color(1.15, 1.25, 1.75, 1.0)
+	if _slow_left > 0.0:
+		return Color(0.65, 0.9, 1.3, 1.0)
+	if _burn_left > 0.0:
+		return Color(1.25, 0.72, 0.48, 1.0)
+	return Color.WHITE
+
+
+func _refresh_status_visuals() -> void:
+	sprite.speed_scale = 0.55 if _slow_left > 0.0 else 1.0
+	if not (is_instance_valid(_hit_tween) and _hit_tween.is_running()):
+		sprite.modulate = _status_tint()
+	_update_health_label()
+
+
+func _tick_statuses(delta: float) -> bool:
+	var changed := false
+	if _slow_left > 0.0:
+		_slow_left = maxf(0.0, _slow_left - delta)
+		if _slow_left == 0.0:
+			changed = true
+	if _shock_left > 0.0:
+		_shock_left = maxf(0.0, _shock_left - delta)
+		if _shock_left > 0.0:
+			if not (is_instance_valid(_hit_tween) and _hit_tween.is_running()):
+				model.position.x = sin(_shock_left * 70.0) * 0.055
+		else:
+			if not (is_instance_valid(_hit_tween) and _hit_tween.is_running()):
+				model.position = Vector3.ZERO
+			changed = true
+	if _burn_left > 0.0:
+		_burn_left = maxf(0.0, _burn_left - delta)
+		_burn_tick -= delta
+		if _burn_tick <= 0.0:
+			_burn_tick = 0.55
+			take_damage(_burn_damage, Vector3.ZERO, false, Color("ff7b3a"))
+			if state == State.DEAD:
+				return true
+		if _burn_left == 0.0:
+			_burn_damage = 0
+			changed = true
+	if changed:
+		_refresh_status_visuals()
+	return false
 
 
 func _get_living_player() -> Node3D:
@@ -337,7 +440,7 @@ func _try_apply_attack_hit() -> void:
 	_did_hit_this_attack = int(player.get("health")) < health_before
 
 
-func take_damage(amount: int, direction: Vector3) -> void:
+func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Color = Color(1, 0.84, 0.55, 1)) -> void:
 	if health <= 0 or amount <= 0:
 		return
 	var damage := mini(amount, health)
@@ -350,16 +453,16 @@ func take_damage(amount: int, direction: Vector3) -> void:
 	if is_instance_valid(_popup_tween):
 		_popup_tween.kill()
 	damage_label.text = "−%d" % damage
-	damage_label.modulate = Color(1, 0.84, 0.55, 1)
+	damage_label.modulate = tint
 	damage_label.position.y = 2.65
 	damage_label.show()
 	_popup_tween = create_tween().set_parallel(true)
 	_popup_tween.tween_property(damage_label, "position:y", 3.15, 0.45)
 	_popup_tween.tween_property(damage_label, "modulate:a", 0.0, 0.45)
 	_popup_tween.chain().tween_callback(damage_label.hide)
-	if is_instance_valid(_hit_tween):
-		_hit_tween.kill()
 	if health == 0:
+		if is_instance_valid(_hit_tween):
+			_hit_tween.kill()
 		_set_state(State.DEAD)
 		set_deferred("collision_layer", 0)
 		set_deferred("collision_mask", 0)
@@ -368,6 +471,15 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		died.emit()
 		return
 	_update_health_label()
+	if not stagger:
+		sprite.modulate = tint.lerp(Color.WHITE, 0.25) * 1.4
+		if is_instance_valid(_hit_tween):
+			_hit_tween.kill()
+		_hit_tween = create_tween()
+		_hit_tween.tween_property(sprite, "modulate", _status_tint(), 0.14)
+		return
+	if is_instance_valid(_hit_tween):
+		_hit_tween.kill()
 	if not boss or state not in [State.WINDUP, State.ATTACK]:
 		_set_state(State.RECOVER)
 		_state_timer = hit_recover_duration
@@ -378,6 +490,6 @@ func take_damage(amount: int, direction: Vector3) -> void:
 	model.scale = Vector3(0.9, 0.96, 0.9)
 	model.position = direction * 0.12
 	_hit_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_hit_tween.tween_property(sprite, "modulate", Color.WHITE, 0.18)
+	_hit_tween.tween_property(sprite, "modulate", _status_tint(), 0.18)
 	_hit_tween.tween_property(model, "scale", Vector3.ONE, 0.18)
 	_hit_tween.tween_property(model, "position", Vector3.ZERO, 0.18)
