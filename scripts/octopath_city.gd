@@ -66,6 +66,7 @@ var puddles := ShaderMaterial.new()
 var splash_timer := 0.0
 var splashes: Array[CPUParticles3D] = []
 var wind_time := 0.0
+var street_wind := preload("res://scripts/weather/street_wind.gd").new()
 @onready var rain: CPUParticles2D = $Rain
 var downpour: CPUParticles2D
 var rooms := {}
@@ -140,6 +141,7 @@ func _ready() -> void:
 	_floor_height = player.position.y
 	_setup_sky()
 	_setup_puddles()
+	map.add_child(street_wind)
 	_snap_camera()
 	# Fade in a second layer so density changes never restart active drops.
 	downpour = rain.duplicate() as CPUParticles2D
@@ -278,6 +280,7 @@ func _update_streets(delta: float) -> void:
 	wind_time += delta
 	if indoor_id:
 		return
+	street_wind.drift(player.position, wind_time, rain_strength, wetness)
 	# Bend from the trunk base. Spatial phase carries gusts down the street.
 	for tree: Node3D in map.tree_bases:
 		var phase := wind_time * 2.1 - tree.position.z * 0.32 + tree.position.x * 0.12
