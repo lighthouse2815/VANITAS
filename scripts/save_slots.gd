@@ -60,6 +60,8 @@ static func read(slot: int) -> Dictionary:
 			data.supplies[key] = 0
 		if not data.supplies[key] is int or data.supplies[key] < 0:
 			return {}
+	if data.supplies.dragon > 1 or data.supplies.gull > 1:
+		return {}
 	if data.supplies.energy > 100:
 		return {}
 	if data.supplies.depth > 10 or data.supplies.slain > 7 or data.supplies.looted > 1 or data.supplies.layout > 4294967295:
@@ -101,6 +103,8 @@ static func read(slot: int) -> Dictionary:
 	for flag in QUEST_FLAGS + [&"sharpened", &"altar", &"enemy", &"paused"]:
 		if not data.get(flag) is bool:
 			return {}
+	if data.supplies.gull and not data.sea_slain:
+		return {}
 	if data.twin_hook and (not data.sea_slain or data.supplies.bond != 3):
 		return {}
 	# Earlier version 1 slots predate the keeper's road.

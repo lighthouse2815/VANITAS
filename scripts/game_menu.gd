@@ -21,7 +21,7 @@ enum Job { NONE, HUNT, FISH }
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
 	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0,
 	"rank": 0, "job": 0, "kills": 0, "tokens": 0, "cores": 0, "sigil": 0,
-	"energy": 0, "depth": 0, "layout": 0, "slain": 0, "looted": 0}
+	"energy": 0, "depth": 0, "layout": 0, "slain": 0, "looted": 0, "dragon": 0, "gull": 0}
 var sea_slain := false
 var twin_hook := false
 var wolf_slain := false
@@ -165,7 +165,16 @@ func open_guild() -> void:
 	_button(content, "Đổi 2 huy hiệu lấy 1 thép", _guild_action.bind(-1)).disabled = not board or supplies.tokens < 2
 	var sigil := "Ấn Tinh Anh · +8% chí mạng" if supplies.sigil else "Đổi 3 lõi lấy Ấn Tinh Anh · +8% chí mạng"
 	_button(content, "%s    ·    Có %d lõi" % [sigil, supplies.cores], _guild_action.bind(-2)).disabled = not board or supplies.cores < 3 or supplies.sigil > 0
-	_label(content, "Bảng hội ở Quán Sóng, phía tây bắc Cảng Lam.  [O] Xem tiến độ", 20)
+	var dragon := "Đã hạ" if supplies.dragon else "Đỉnh Tuyết · 18–6h"
+	var gull := "Đã hạ" if supplies.gull else "Cảng Lam · Mưa sau Vua Triều"
+	if scene.has_node("Mouth"):
+		var road = scene.frontier
+		if not supplies.dragon and (road.hunters.has(road.PEAK) or road.night_hunt()):
+			dragon = "Có mặt ở Đỉnh Tuyết"
+		if not supplies.gull and (road.hunters.has(road.PORT) or (road.raining and sea_slain and road.sea_recovery <= 0)):
+			gull = "Có mặt ở Cảng Lam"
+	_label(content, "Băng Long · %s     /     Hải Ưng · %s" % [dragon, gull], 18, GOLD)
+	_label(content, "Bảng hội ở Quán Sóng, phía tây bắc Cảng Lam.  [O] Xem tiến độ", 19)
 	_button(content, "Trở lại", _close).grab_focus()
 
 

@@ -37,6 +37,10 @@ var fisher := preload("res://scripts/city_resident.gd").new()
 var rain := CPUParticles2D.new()
 var weather_time := 0.0
 var raining := false
+var hunters := {}
+var sea_recovery := 0.0
+const DRAGON := "Băng Long"
+const GULL := "Hải Ưng"
 var dialogue := PanelContainer.new()
 var speech := Label.new()
 var talking := 0.0
@@ -258,6 +262,8 @@ func nearby() -> String:
 	if region == KEEP and hero.position.z < -3 and absf(hero.position.x - CENTERS[KEEP]) < 1.6:
 		return TUNNEL
 	for title: String in stops[region]:
+		if title in [DRAGON, GULL]:
+			continue
 		if hero.position.distance_to(stops[region][title]) < 2.0:
 			return title
 	return ""
@@ -461,6 +467,7 @@ func interact(stop: String) -> void:
 
 func _victory() -> void:
 	GameMenu.sea_slain = true
+	sea_recovery = 20.0
 	GameMenu.supplies.renown += 3
 	hero.equipment["tide"] = true
 	hero.gold += 40
@@ -472,6 +479,8 @@ func _victory() -> void:
 
 func _process(delta: float) -> void:
 	_port_life(delta)
+	sea_recovery = maxf(0.0, sea_recovery - delta)
+	_world_hunts()
 	caravan_wait = maxf(0.0, caravan_wait - delta)
 	for key in regrow.keys():
 		regrow[key] -= delta
@@ -678,3 +687,60 @@ func _end_event() -> void:
 	caravan_wait = 60
 	trader.hide()
 	wagon.hide()
+
+
+func night_hunt() -> bool:
+	return WorldClock.hour >= 18 or WorldClock.hour < 6
+
+
+func _world_hunts() -> void:
+	if hero.is_dead:
+		return
+	var region := area()
+	if region != PORT and region != PEAK:
+		return
+	var mountain := region == PEAK
+	var name_tag := DRAGON if mountain else GULL
+	if hunters.has(region):
+		var current: CharacterBody3D = hunters[region]
+		stops[region][name_tag] = current.position
+		if GameMenu.destination == name_tag:
+			GameMenu.target = Vector2(current.position.x, current.position.z)
+		return
+	var s := GameMenu.supplies
+	if mountain:
+		if s.dragon or not night_hunt():
+			return
+	elif s.gull or not raining or not GameMenu.sea_slain or sea_recovery > 0:
+		return
+	# Once encountered, keep the fight active through sunrise or a break in rain.
+	var spot := Vector3(271, 0, -1) if mountain else Vector3(339, 0, 5)
+	var folder := "0965_DraSnw_M_A" if mountain else "0370_BrdSea_M_A"
+	var boss: CharacterBody3D = world._spawn_enemy(name_tag, folder, spot, 3.2, 360 if mountain else 310, 2.7 if mountain else 3.6)
+	boss.boss = true
+	boss.attack_damage = 29 if mountain else 24
+	boss.detect_range = 6.5
+	boss.leash_range = 10
+	boss.died.connect(_hunt_reward.bind(region, name_tag))
+	hunters[region] = boss
+	if not mountain:
+		stops[PORT].erase(SEA)
+	stops[region][name_tag] = spot
+	world.message = "%s xuất hiện ở phía đông · Nhấn M để ghim" % name_tag
+	world.message_time = 4
+
+
+func _hunt_reward(region: String, name_tag: String) -> void:
+	var s := GameMenu.supplies
+	s["dragon" if region == PEAK else "gull"] = 1
+	s.tokens += 4
+	s.cores += 2
+	s.renown += 3
+	hunters.erase(region)
+	stops[region].erase(name_tag)
+	if region == PORT:
+		stops[PORT][SEA] = Vector3(338, 0, 5)
+	if GameMenu.destination == name_tag:
+		GameMenu.destination = ""
+	world.message = "%s đã gục · +4 huy hiệu · +2 lõi · +3 danh tiếng" % name_tag
+	world.message_time = 4
