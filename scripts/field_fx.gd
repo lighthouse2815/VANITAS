@@ -336,6 +336,7 @@ func _process(delta: float) -> void:
 		else:
 			_update_boss_cinematic(delta)
 	_update_boss_ui()
+	_update_boss_health()
 
 	_minimap_redraw_timer -= delta
 	var show_map := not loading and _cine_state == CineState.NONE and not GameMenu.visible
@@ -1063,7 +1064,50 @@ func _update_footprints(delta: float) -> void:
 # 3. CAMERA ĐIỆN ẢNH LÚC GẶP BOSS & TRẢ CAMERA
 # ==============================================================================
 
+var _boss_panel := VBoxContainer.new()
+var _boss_caption := Label.new()
+var _boss_health := ProgressBar.new()
+var _hud_boss: CharacterBody3D
+
+
+func _update_boss_health() -> void:
+	_boss_panel.hide()
+	if not is_instance_valid(_hud_boss) or _player.is_dead or _hud_boss.health <= 0:
+		return
+	if not _hud_boss.is_visible_in_tree() or _player.global_position.distance_to(_hud_boss.global_position) > 16:
+		_hud_boss = null
+		return
+	_boss_caption.text = "%s     %d / %d" % [_hud_boss.title, _hud_boss.health, _hud_boss.max_health]
+	_boss_health.max_value = _hud_boss.max_health
+	_boss_health.value = _hud_boss.health
+	_boss_health.self_modulate = Color("ff754d") if _boss_health.ratio <= 0.5 else Color("ce3a57")
+	_boss_panel.show()
+
+
 func _setup_boss_ui() -> void:
+	_minimap_layer.add_child(_boss_panel)
+	_boss_panel.anchor_left = 0.27
+	_boss_panel.anchor_right = 0.73
+	_boss_panel.offset_top = 20
+	_boss_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boss_caption.add_theme_font_size_override("font_size", 25)
+	_boss_caption.add_theme_constant_override("outline_size", 7)
+	_boss_caption.modulate = GOLD
+	_boss_panel.add_child(_boss_caption)
+	_boss_health.show_percentage = false
+	_boss_health.custom_minimum_size.y = 19
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color("100d19ea")
+	track.set_corner_radius_all(7)
+	track.set_content_margin_all(3)
+	_boss_health.add_theme_stylebox_override("background", track)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color.WHITE
+	fill.set_corner_radius_all(5)
+	_boss_health.add_theme_stylebox_override("fill", fill)
+	_boss_panel.add_child(_boss_health)
+	_boss_panel.hide()
+
 	_cine_layer = CanvasLayer.new()
 	_cine_layer.name = "BossCinematicLayer"
 	_cine_layer.layer = 8
@@ -1135,8 +1179,6 @@ func _check_boss_encounter() -> void:
 		if hp_val != null and int(hp_val) <= 0:
 			continue
 		var id := enemy.get_instance_id()
-		if _seen_bosses.has(id):
-			continue
 		var bpos := enemy.global_position
 		if not _same_zone(ppos, bpos) or absf(ppos.y - bpos.y) > 4.5:
 			continue
@@ -1144,7 +1186,9 @@ func _check_boss_encounter() -> void:
 		var trigger_dist := maxf((float(detect_var) if detect_var != null else 6.5) + 2.5, 8.5)
 		var flat_dist := Vector2(ppos.x - bpos.x, ppos.z - bpos.z).length()
 		if flat_dist <= trigger_dist:
-			_start_boss_cinematic(enemy)
+			_hud_boss = enemy
+			if not _seen_bosses.has(id):
+				_start_boss_cinematic(enemy)
 			return
 
 
