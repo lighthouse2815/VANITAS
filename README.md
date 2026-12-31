@@ -70,6 +70,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
 - **C** xem cấp và kinh nghiệm tích lũy. Hạ quái để tăng từ cấp 1 đến 6. Mỗi cấp thêm 8 sinh lực tối đa và 2 sát thương kiếm. F5 lưu kinh nghiệm.
 - Trong **C → Đổi thế**, chọn Liệt Hỏa để tăng sát thương nhát cuối, Thanh Tuyền để hồi 8 sinh lực khi phản đòn hoặc Tật Phong để giảm 3 giây hồi Q khi né hoàn hảo. F5 lưu thế kiếm.
+- **Săn Bạch Lang** (đề nghị cấp 3) — Trong Rừng Bạc, nhấn M để ghim Bạch Lang ở phía tây nam. Nhấn E bên đèn xanh để gọi hai sói canh đèn. Hạ cả hai để đối đầu Bạch Lang. Khi còn nửa máu nó sẽ tăng tốc. Thắng trận nhận thêm 25 vàng và 2 bình thuốc. F5 lưu kết quả chiến thắng. Nếu tải lại giữa chừng, bạn cần bắt đầu lại cuộc săn.
 - **F5** mở ba ô lưu thủ công trên máy. Chọn Lưu hoặc Tải ở ô tương ứng. Khi tải, bạn bắt đầu ở điểm an toàn của khu vực với sinh lực, vàng, thuốc, nâng cấp, giờ và tiến độ nhiệm vụ đã lưu. Quái thường xuất hiện lại. Hãy lưu trước khi thoát.
 - **Lò rèn Làng Đèn** mở từ 6 giờ đến trước 21 giờ. Nhấn **E** gần thợ rèn để chọn mài kiếm (+5 sát thương, 16 vàng), Giáp da (giảm 3 sát thương mỗi đòn, tối thiểu vẫn nhận 1, giá 14 vàng) hoặc Nhẫn Ưng (18 vàng). Mỗi món chỉ mua một lần và tự trang bị. Nhấn **I** để tháo hoặc đeo lại, **C** để xem chỉ số và **F5** để lưu.
 - **I** mở túi đồ, **C** xem chỉ số. Mỗi phiên có 3 bình thuốc, mỗi bình hồi tối đa 35 sinh lực. Số bình được giữ khi chuyển cảnh.

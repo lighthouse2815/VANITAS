@@ -39,6 +39,11 @@ var merchants: Array[Resident] = []
 const CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Close.gltf")
 const OPEN_CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Open_Coin.gltf")
 var chest: Node3D
+const HUNT := Vector3(-19, 0, 10)
+const WOLF := "0600_WlfSnw_S_A"
+var hunt_lamp: Node3D
+var hunt_started := false
+var wolves_left := 0
 var road_lamps: Array[Node3D] = []
 var beacon := OmniLight3D.new()
 var message := ""
@@ -213,6 +218,9 @@ func _ready() -> void:
 			continue
 		var tree := _place(TREE if i % 4 == 0 and z < -5 else CANOPY, Vector3(x, 0, z), rng.randf_range(0.52, 0.95))
 		tree.rotation.y = rng.randf_range(0, TAU)
+		if Vector2(x - HUNT.x, z - HUNT.z).length() < 5.0:
+			tree.queue_free()
+			continue
 		if z > 5:
 			tree.scale *= 0.3
 		_block(Vector3(x, 0.8, z), Vector3(0.45, 2, 0.45), null)
@@ -237,7 +245,9 @@ func _ready() -> void:
 		_place(POT, Vector3(x + 1.2, 0, z + 2.9), 0.8).rotation.y = PI / 2
 		_open_house(i, Vector3(x, _height(x, z), z + 3.55))
 	_furnish_trail(rng)
-	_spawn_enemy("Sói rừng", "0600_WlfSnw_S_A", Vector3(-15, 0, 3), 1.45, 45, 3.5)
+	hunt_lamp = _place(LAMP, HUNT, 1.15)
+	_light(HUNT + Vector3.UP * 2, Color("94dbff"))
+	_spawn_enemy("Sói rừng", WOLF, Vector3(-15, 0, 3), 1.45, 45, 3.5)
 	_spawn_enemy("Slime suối", "1170_SlmRvr_M_A", Vector3(-7, 0, 6), 1.15, 30, 1.8)
 	if not GameMenu.skeleton_slain:
 		var guard := _spawn_enemy("Lính xương", "1310_SklDng_M_A", Vector3(105, 0, 2.5), 1.95, 75, 2.4)
@@ -319,6 +329,46 @@ func _ready() -> void:
 		label.no_depth_test = true
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.add_child(label)
+
+
+func _near_hunt() -> bool:
+	return not GameMenu.wolf_slain and not hunt_started and player.position.distance_to(hunt_lamp.position) < 2.5
+
+
+func _start_hunt() -> void:
+	hunt_started = true
+	wolves_left = 2
+	message = "Săn Bạch Lang · Đợt 1/2 · Hạ hai sói canh đèn"
+	message_time = 3.0
+	for side in [-1, 1]:
+		var wolf := _spawn_enemy("Sói canh đèn", WOLF, HUNT + Vector3(side * 3, 0, 1), 1.3, 50, 3.2)
+		wolf.detect_range = 7.0
+		wolf.died.connect(_wolf_down)
+
+
+func _wolf_down() -> void:
+	wolves_left -= 1
+	if wolves_left == 0:
+		_summon_alpha.call_deferred()
+
+
+func _summon_alpha() -> void:
+	var alpha := _spawn_enemy("Bạch Lang", WOLF, HUNT + Vector3(0, 0, 3), 2.1, 140, 3.4)
+	alpha.boss = true
+	alpha.attack_damage = 20
+	alpha.detect_range = 8.0
+	alpha.leash_range = 10.0
+	alpha.died.connect(_finish_hunt)
+	message = "Săn Bạch Lang · Đợt 2/2 · Coi chừng khi nó còn nửa máu!"
+	message_time = 3.0
+
+
+func _finish_hunt() -> void:
+	GameMenu.wolf_slain = true
+	player.gold += 25
+	player.potions += 2
+	message = "Hạ Bạch Lang · Thưởng thêm 25 vàng và 2 bình thuốc"
+	message_time = 4.0
 
 
 func _spawn_enemy(title: String, folder: String, point: Vector3, height: float, hp: int, speed: float) -> CharacterBody3D:
@@ -638,6 +688,10 @@ func _process(_delta: float) -> void:
 		zone = "Hang Tro · Đã hạ Chúa Tro" if GameMenu.boss_slain else "Hang Tro · Chúa Tro ở phía bắc"
 		if not GameMenu.chest_open and player.position.distance_to(chest.position) < 2:
 			zone = "E · Mở rương bí mật"
+	if _near_hunt():
+		zone = "E · Săn Bạch Lang · Hai đợt · Đề nghị cấp 3"
+	elif hunt_started and not GameMenu.wolf_slain and player.position.distance_to(hunt_lamp.position) < 10:
+		zone = "Sói canh đèn còn lại · %d" % wolves_left if wolves_left else "Bạch Lang · Đợt cuối"
 	if _near_road_lamp():
 		zone = "E · Thắp đèn  ·  %02d giờ  ·  %s" % [int(WorldClock.hour), GameMenu.road_objective()]
 	if guide.position.distance_to(player.position) < 2.5:
@@ -688,6 +742,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 		elif door >= 0:
 			player.position = Vector3(150 + 40 * door, 0.1, 3.5)
+		elif _near_hunt():
+			_start_hunt()
+			return
 		elif _near_road_lamp():
 			_light_road()
 			return

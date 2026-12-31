@@ -15,6 +15,7 @@ const ROAD_NAMES := ["Bờ tây Suối Bạc", "Đồi Rừng Bạc", "Cổng Ne
 var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
+var wolf_slain := false
 var pending_save := {}
 var save_notice := ""
 var landmarks := {}
@@ -442,10 +443,13 @@ func _draw_map(chart: Control) -> void:
 					places["Chúa Tro"] = "Wraith"
 			else:
 				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave", "Dạ Lâm": "DaLam"}
+				if not wolf_slain:
+					points["Bạch Lang"] = Vector2(scene.HUNT.x, scene.HUNT.z)
+					places.erase("Suối Bạc")
 				if road_stage in [Road.BRIDGE, Road.HILL, Road.GATE]:
 					var lamp: Vector3 = scene.road_lamps[road_stage - 1].position
 					points["Đèn cần thắp"] = Vector2(lamp.x, lamp.z)
-					places.erase("Suối Bạc")
+					places.erase("Suối Bạc" if wolf_slain else "Làng Đèn")
 				points["Bà lão"] = Vector2(scene.guide.position.x, scene.guide.position.z)
 				for i in scene.doors.size():
 					var entry: Vector3 = scene.doors[i]

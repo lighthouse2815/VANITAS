@@ -8,7 +8,7 @@ const AREAS := {
 	"Đền Tro": "res://scenes/main.tscn",
 }
 const QUEST_FLAGS := [&"temple_completed", &"lantern_started", &"lantern_rewarded",
-	&"chest_open", &"skeleton_slain", &"boss_slain"]
+	&"chest_open", &"skeleton_slain", &"boss_slain", &"wolf_slain"]
 const FILE := "user://vanitas_slot_%d.cfg"
 
 
@@ -33,6 +33,8 @@ static func read(slot: int) -> Dictionary:
 		return {}
 	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:
 		return {}
+	if not data.has("wolf_slain"):
+		data.wolf_slain = false
 	if not data.has("stance"):
 		data.stance = 0
 	if not data.stance is int or data.stance < 0 or data.stance >= 3:
