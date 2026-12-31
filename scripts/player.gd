@@ -121,6 +121,7 @@ var _special := false
 var _counter_left := 0.0
 var _notice_left := 0.0
 var _spell_cooldowns := [0.0, 0.0, 0.0, 0.0]
+var shamak_left := 0.0
 var _cast_lock := 0.0
 var _reset_confirm_left := 0.0
 var _projectiles: Array[Dictionary] = []
@@ -389,6 +390,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	shamak_left = maxf(0.0, shamak_left - delta)
 	_combo_left = maxf(0.0, _combo_left - delta)
 	_parry_left = maxf(0.0, _parry_left - delta)
 	_guard_cooldown = maxf(0.0, _guard_cooldown - delta)
@@ -569,6 +571,12 @@ func defend_hit(attacker: Node3D) -> bool:
 	return false
 
 
+func _aim_direction(direction: Vector3) -> Vector3:
+	if shamak_left <= 0.0:
+		return direction
+	return direction.rotated(Vector3.UP, deg_to_rad(35.0) * sin(shamak_left * 8.0))
+
+
 func _start_attack(mouse_position: Vector2, special := false) -> void:
 	if _parry_left > 0:
 		return
@@ -585,7 +593,7 @@ func _start_attack(mouse_position: Vector2, special := false) -> void:
 	if direction.is_zero_approx():
 		return
 	cancel_jump()
-	attack_direction = direction.normalized()
+	attack_direction = _aim_direction(direction.normalized())
 	_last_direction = attack_direction
 	attack_pivot.rotation.y = atan2(-attack_direction.x, -attack_direction.z)
 	_set_facing(mouse_position - camera.unproject_position(global_position))
@@ -677,6 +685,7 @@ func cancel_jump() -> void:
 
 
 func reset_movement() -> void:
+	shamak_left = 0.0
 	_counter_left = 0.0
 	_parry_left = 0.0
 	_notice_left = 0.0
@@ -943,6 +952,7 @@ func _spell_aim_point(max_range: float) -> Vector3:
 				distance = minf(offset.length(), max_range)
 				_set_facing(mouse_pos - camera.unproject_position(global_position))
 	_last_direction = direction
+	direction = _aim_direction(direction)
 	var start := global_position + Vector3.UP * 0.85
 	var desired := global_position + direction * distance
 	var query := PhysicsRayQueryParameters3D.create(start, desired + Vector3.UP * 0.85, 1)

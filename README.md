@@ -168,6 +168,10 @@ lùi lại để lấy tầm dùng tay bóng tối. Boss kiểm tra vật cản 
 không được miễn sát thương và không thể né khi đang hồi thế. Thời gian chờ
 giữa hai lần né là 2,6 giây, giảm còn 1,9 giây khi cuồng nộ.
 
+**Shamak** kích hoạt khi Subaru đuổi tới trong vòng 2,5 mét, hồi chiêu 15 giây.
+Trong 3 giây, sương đen che ngoại vi và hướng chém, hướng ngắm phép dao động
+tối đa 35°. Lăn né và hồi máu không bị lệch hướng.
+
 Ở khoảng cách 3–7 mét, Subaru có thể dùng **Invisible Providence** mỗi 6 giây.
 Vệt đen viền tím rộng 1,4 mét khóa hướng trong 0,9 giây trước khi cánh tay
 vươn ra. Mỗi lần chạm một mốc máu mới từ 900 xuống 100, Subaru mở thêm

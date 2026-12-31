@@ -14,6 +14,7 @@ const SourceCity = preload("res://scripts/octopath_city.gd")
 @onready var beacon: MeshInstance3D = $Room/Altar/Beacon
 @onready var beacon_light: OmniLight3D = $Room/Altar/BeaconLight
 @onready var interaction_hint: Label = $Interface/HUD/InteractionHint
+@onready var shamak: ColorRect = $Interface/Shamak
 @onready var subtitle: Label = $Interface/HUD/TitlePanel/Labels/Subtitle
 @onready var roll_status: Label = $Interface/HUD/RollStatus
 @onready var roll_cooldown: Timer = $Player/RollCooldown
@@ -61,6 +62,12 @@ func _process(delta: float) -> void:
 		clampf(follow.z + initial_view.z - spawn_transform.origin.z, camera_bounds.position.y, camera_bounds.end.y)
 	)
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-camera_follow_speed * delta))
+	var remaining: float = player.shamak_left
+	shamak.visible = remaining > 0.0 and player.is_physics_processing()
+	if shamak.visible:
+		var focus: Vector2 = player.camera.unproject_position(player.global_position + Vector3.UP * 0.8)
+		shamak.material.set_shader_parameter("center", focus / get_viewport().get_visible_rect().size)
+		shamak.material.set_shader_parameter("intensity", clampf(minf(3.0 - remaining, remaining) * 4.0, 0.0, 1.0))
 	city_hint.visible = city_exit.overlaps_body(player)
 	if player.get("is_rolling"):
 		roll_status.text = "Ctrl · Đang lăn"
@@ -105,6 +112,7 @@ func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
 
 
 func _on_enemy_died() -> void:
+	player.shamak_left = 0.0
 	player.gain_experience(45)
 	enemy_defeated = true
 	_update_objective()

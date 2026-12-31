@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://scripts/subaru.gd" id="subaru_ai"]
 [ext_resource type="Texture2D" path="res://assets/characters/invisible_providence.png" id="hand"]
@@ -28,6 +28,22 @@ radius = 0.96
 height = 2.6
 radial_segments = 12
 rings = 6
+
+[sub_resource type="Shader" id="ShamakShader"]
+code = "shader_type canvas_item;
+uniform vec2 center;
+uniform float intensity;
+
+void fragment() {
+	vec2 delta = (SCREEN_UV - center) / SCREEN_PIXEL_SIZE;
+	float radius = length(delta) * SCREEN_PIXEL_SIZE.y;
+	float fog = smoothstep(0.075, 0.235, radius);
+	COLOR = vec4(0.025, 0.009, 0.055, fog * intensity * 0.98);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShamakMaterial"]
+shader = SubResource("ShamakShader")
 
 [sub_resource type="Shader" id="ProvidenceShader"]
 code = "shader_type spatial;
@@ -427,6 +443,16 @@ collision_mask = 2
 shape = SubResource("Shape_city_exit")
 
 [node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Shamak" type="ColorRect" parent="Interface"]
+visible = false
+material = SubResource("ShamakMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="HUD" type="Control" parent="Interface"]
 layout_mode = 3
