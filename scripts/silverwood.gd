@@ -19,7 +19,47 @@ const Resident := preload("res://scripts/city_resident.gd")
 @onready var guide := Resident.new()
 
 
+# Keep the river crossing, village foundations and spawn on level ground.
+func _height(x: float, z: float) -> float:
+	if x > 55.0:
+		return 0.0
+	var inland := smoothstep(3.1, 8.0, absf(x))
+	var ridge := 3.4 * smoothstep(10.0, 19.0, -z)
+	if x > 0:
+		return inland * (1.25 + ridge + smoothstep(20.0, 26.0, x) * smoothstep(0.0, 7.0, -z))
+	var hill := smoothstep(-23.0, -15.0, x) * (1.35 + 0.56 * sin(z * 0.45))
+	return inland * (hill + ridge + 1.6 * smoothstep(5.0, 13.0, z))
+
+
+func _terrain(side: int, ground: Material) -> void:
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(44, 90)
+	plane.subdivide_width = 87
+	plane.subdivide_depth = 179
+	plane.center_offset = Vector3(25 * side, 0, -5)
+	var arrays := plane.get_mesh_arrays()
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for i in vertices.size():
+		var v := vertices[i]
+		vertices[i].y = _height(v.x, v.z)
+		normals[i] = Vector3(_height(v.x - 0.5, v.z) - _height(v.x + 0.5, v.z),
+			1, _height(v.x, v.z - 0.5) - _height(v.x, v.z + 0.5)).normalized()
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var bank := MeshInstance3D.new()
+	bank.mesh = mesh
+	bank.material_override = ground
+	add_child(bank)
+	bank.create_trimesh_collision()
+
+
 func _ready() -> void:
+	for marker in [$Village, $Cave, $CityExit]:
+		marker.position.y = _height(marker.position.x, marker.position.z)
+	player.floor_snap_length = 0.35
 	$CameraRig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 371
@@ -35,9 +75,9 @@ func _ready() -> void:
 		_place(CANOPY, edge, rng.randf_range(1.4, 2.7)).rotation.y = rng.randf_range(0, TAU)
 		_rock(edge, rng.randf_range(1.4, 2.0))
 	for side in [-1, 1]:
-		_block(Vector3(25 * side, -1, -5), Vector3(44, 2, 90), ground)
-		_block(Vector3(29 * side, 1, 0), Vector3(1, 5, 34), null)
-		_block(Vector3(0, 1, 16 * side), Vector3(60, 5, 1), null)
+		_terrain(side, ground)
+		_block(Vector3(29 * side, 3, 0), Vector3(1, 12, 34), null)
+		_block(Vector3(0, 3, 16 * side), Vector3(60, 12, 1), null)
 		_block(Vector3(3 * side, 1, -7.5), Vector3(0.25, 5, 18), null)
 		_block(Vector3(3 * side, 1, 10.5), Vector3(0.25, 5, 12), null)
 		_block(Vector3(0, 0.27, 3 + side * 1.6), Vector3(6.2, 0.62, 0.25), null)
@@ -64,6 +104,10 @@ func _ready() -> void:
 		if z > 5:
 			tree.scale *= 0.3
 		_block(Vector3(x, 0.8, z), Vector3(0.45, 2, 0.45), null)
+	for i in 14:
+		var ledge := Vector3(-27 + i * 1.55, -0.8, -12 + 1.5 * sin(i * 0.65))
+		_rock(ledge, 1.1 + 0.25 * cos(i))
+		_block(ledge + Vector3.UP * 2, Vector3(2, 5, 2.3), null)
 	for i in 200:
 		var x := rng.randf_range(-28, 28)
 		var z := rng.randf_range(-13, 13)
@@ -72,6 +116,7 @@ func _ready() -> void:
 	for i in 3:
 		var x := 7 + i * 6
 		var z := -6.0 - i % 2 * 1.6
+		_block(Vector3(x, -0.62, z), Vector3(5.3, 1.24, 5.1), rock)
 		_place(HOUSES[i], Vector3(x, 0, z), 0.94).rotation.y = PI / 2
 		_place(ENTRANCE, Vector3(x, 0, z + 2.45), 0.94).rotation.y = PI / 2
 		_block(Vector3(x, 2, z), Vector3(5, 5, 4.5), null)
@@ -118,7 +163,7 @@ func _rock(point: Vector3, size: float) -> void:
 
 func _place(scene: PackedScene, point: Vector3, size: float) -> Node3D:
 	var model := scene.instantiate() as Node3D
-	model.position = point
+	model.position = point + Vector3.UP * _height(point.x, point.z)
 	model.scale = Vector3.ONE * size
 	add_child(model)
 	return model
@@ -126,7 +171,7 @@ func _place(scene: PackedScene, point: Vector3, size: float) -> Node3D:
 
 func _block(point: Vector3, size: Vector3, material: Material, solid := true) -> void:
 	var block := StaticBody3D.new()
-	block.position = point
+	block.position = point + Vector3.UP * _height(point.x, point.z)
 	add_child(block)
 	if material:
 		var visual := MeshInstance3D.new()
@@ -144,7 +189,7 @@ func _block(point: Vector3, size: Vector3, material: Material, solid := true) ->
 
 func _light(point: Vector3, tint: Color) -> void:
 	var lamp := OmniLight3D.new()
-	lamp.position = point
+	lamp.position = point + Vector3.UP * _height(point.x, point.z)
 	lamp.light_color = tint
 	lamp.omni_range = 9
 	lamp.light_energy = 6 if point.x > 60 else 1.2
@@ -164,7 +209,7 @@ func _process(_delta: float) -> void:
 	if cave:
 		focus.x = clampf(focus.x, 87, 93)
 		focus.z = clampf(focus.z, -4, 5)
-	focus.y = 0.9
+	focus.y = 0.9 + _height(focus.x, focus.z)
 	$WorldEnvironment.environment.background_color = Color("10101c") if cave else Color("405c61")
 	$WorldEnvironment.environment.fog_enabled = not cave
 	$CameraRig.position = focus
