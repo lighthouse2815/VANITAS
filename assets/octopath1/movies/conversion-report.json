@@ -1,0 +1,9 @@
+[
+  {
+    "source": "movie01_op.usm",
+    "file": "movie01_op.ogv",
+    "video_bitrate": "2000k",
+    "frames": 1464,
+    "fps": "30000/1000"
+  }
+]
