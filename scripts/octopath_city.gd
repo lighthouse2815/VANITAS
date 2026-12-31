@@ -111,6 +111,7 @@ func _ready() -> void:
 	health.offset_top = -90.0
 	health.offset_bottom = -38.0
 	_populate_streets()
+	_populate_rooms()
 	add_child(player)
 	_player_model = player.get_node("Model")
 	player.get_global_transform_interpolated()
@@ -215,25 +216,66 @@ func _populate_streets() -> void:
 		"Nếu nghe tiếng chuông sau lưng, cứ đi tiếp. Đừng quay lại."], 4, 1.15)
 
 
+func _populate_rooms() -> void:
+	# X/Z measured from each room mesh origin, on the ground floor.
+	_add_resident("2250_CtySf001_Fml", Vector3(5.3, 0, 1.6), "Bà Liên · Thợ dệt", [
+		"Cháu đứng nép sang bên cho bà lấy chút nắng nhé. Sợi chỉ này mảnh lắm.",
+		"Khăn trên bàn là của người giữ đền. Ông ấy đặt từ mùa đông năm ngoái."], 0.65, 0.5, 4847)
+	_add_resident("2201_CtyYm002_Mle", Vector3(6.2, 0, 4), "Duy · Người chép sách", [
+		"Tờ giấy trên bàn còn ướt mực. Cô cẩn thận tay áo.",
+		"Tôi chép sổ khách trọ cũ. Đêm nào cũng có người ký tên bằng một dấu tro."], 1.3, 0.75, 4848)
+	_add_resident("2210_CtyYf001_Fml", Vector3(5.2, 0, 3.4), "An · Chủ nhà trọ", [
+		"Phòng cuối hành lang có cửa sổ nhìn thẳng lên đền.",
+		"Khách cứ trả phòng trước bình minh. Họ bảo có người gõ vào kính."], 0.65, 0.6, 4849)
+	_add_resident("2200_CtyYm001_Mle", Vector3(4.5, 0, 9.5), "Kha · Lữ khách", [
+		"Tôi đã đi ba ngày để tới đây. Đêm nay chỉ mong ngủ được một giấc."], 1.4, 0.9, 4849)
+	_add_resident("2240_CtySm001_Mle", Vector3(3.4, 0, 3.2), "Bác Lâm · Thợ rèn", [
+		"Lưỡi kiếm này từng qua lửa đền, phải không?",
+		"Nhìn đường vân sát sống kiếm này. Chỉ có tro ở đó mới để lại màu xanh ấy."], 0.55, 0.55, 4851)
+	_add_resident("2250_CtySf001_Fml", Vector3(4.1, 0, 6.2), "Cô Mộc · Chủ tiệm", [
+		"Lá bạc hà bên trái, hoa khô bên phải. Đừng nhầm hai túi giống nhau nhé!"], 0.45, 0.65, 4850)
+	_add_resident("2201_CtyYm002_Mle", Vector3(11.8, 0, 7.15), "Vinh · Chủ quán", [
+		"Cô tìm người giữ đền à? Hỏi người ngồi bên bàn gần cửa ấy."], 0.55, 0.8, 4846)
+	_add_resident("2210_CtyYf001_Fml", Vector3(6.1, 0, 6.5), "Mai · Phục vụ", [
+		"Nhường đường một chút nhé, súp còn nóng đấy!"], 2.6, 1.2, 4846)
+	# Chair on the right of the table by the entrance.
+	var seat: Vector3 = map.component_transform(4504).origin
+	_spawn_resident(rooms[4846], seat, "2200_CtyYm001_Mle", "Hải · Khách quen", [
+		"Tôi từng uống cùng ông giữ đền ngay bàn này.",
+		"Hôm qua có người trả hết nợ cho ông ấy. Một đứa bé mang theo cả túi tiền cổ."], 0, 0, true)
+
+
 func _add_resident(folder: String, point: Vector3, title: String, lines: PackedStringArray,
-		radius := 0.0, speed := 0.0) -> void:
+		radius := 0.0, speed := 0.0, room_id := 0) -> void:
+	if room_id:
+		var location: Vector3 = map.component_transform(room_id).origin + point
+		location.y = DOORS[room_id].y
+		_spawn_resident(rooms[room_id], location, folder, title, lines, radius, speed)
+		return
 	var hit := _find_floor(point)
 	if hit.is_empty():
 		push_warning("Không tìm thấy mặt đường cho " + title)
 		return
+	_spawn_resident(map, hit.position, folder, title, lines, radius, speed)
+
+
+func _spawn_resident(parent: Node3D, location: Vector3, folder: String, title: String,
+		lines: PackedStringArray, radius: float, speed: float, seated := false) -> void:
 	var resident := Resident.new()
-	resident.position = hit.position
+	resident.position = location
 	resident.title = title
 	resident.lines = lines
-	resident.setup(player, folder, radius, speed)
-	map.add_child(resident)
+	resident.setup(player, folder, radius, speed, seated)
+	parent.add_child(resident)
 	residents.append(resident)
 
 
 func _nearby() -> Resident:
 	var closest: Resident
-	var distance := 2.0
+	var distance := 2.6 if indoor_id else 2.0
 	for resident in residents:
+		if not resident.is_visible_in_tree():
+			continue
 		var gap := player.position.distance_to(resident.position)
 		if gap < distance:
 			closest = resident
@@ -253,11 +295,10 @@ func _at_exit() -> bool:
 
 
 func _interact() -> void:
-	if indoor_id:
-		if _at_exit():
-			_switch_room(0)
+	if indoor_id and _at_exit() and not speaker:
+		_switch_room(0)
 		return
-	var door := _nearby_door()
+	var door := 0 if indoor_id else _nearby_door()
 	if door and not speaker:
 		_switch_room(door)
 		return
@@ -343,21 +384,24 @@ func _process(_delta: float) -> void:
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
-	if indoor_id:
-		status.text = ROOM_NAMES[indoor_id] + (" · E · Ra phố" if _at_exit() else " · Về cửa để ra phố")
-		return
-	if speaker and (not _can_travel() or player.position.distance_to(speaker.position) > 2.5):
+	if speaker and (not _can_travel() or player.position.distance_to(speaker.position) > (3.1 if indoor_id else 2.5)):
 		_end_dialogue()
 	if speaker:
 		status.text = "E · Tiếp tục" if line_index + 1 < speaker.lines.size() else "E · Kết thúc"
 		return
-	var door := _nearby_door()
+	if indoor_id and _at_exit():
+		status.text = ROOM_NAMES[indoor_id] + " · E · Ra phố"
+		return
+	var door := 0 if indoor_id else _nearby_door()
 	if door and _can_travel():
 		status.text = "E · Vào " + ROOM_NAMES[door]
 		return
 	var nearby := _nearby()
 	if nearby and _can_travel():
 		status.text = "E · Trò chuyện với " + nearby.title
+		return
+	if indoor_id:
+		status.text = ROOM_NAMES[indoor_id] + " · Về cửa để ra phố"
 		return
 	var point := Vector2(follow.x, follow.z)
 	if TEMPLE_GATE.has_point(point):

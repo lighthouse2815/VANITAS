@@ -115,3 +115,14 @@ và độ cao mặt sàn, cần đối chiếu lại nếu xuất lại map. Loa
 các model con theo chuỗi parent. Khi đổi khu vực, Godot ẩn và ngừng xử lý
 nhánh không dùng để tắt cả va chạm, giữ nguyên thành phố trong bộ nhớ.
 Camera gần và ánh đèn trong nhà là cấu hình riêng của VANITAS.
+
+### Cư dân trong nhà
+
+Chín NPC dùng chung hội thoại với cư dân ngoài phố. Hai nhà dân có thợ dệt
+và người chép sách. Nhà trọ có chủ trọ và lữ khách. Hai tiệm có người bán.
+Quán rượu có chủ quán, nhân viên phục vụ và khách ngồi ở ghế 4504.
+
+Khi đứng sát cửa, E đưa người chơi ra phố. Trong phòng, đến cách NPC tối đa
+2,6 m để trò chuyện. Đi xa hơn 3,1 m sẽ đóng hội thoại. Chỉ cư dân trong khu
+vực đang hiển thị mới nhận tương tác. NPC di chuyển trên đoạn ngắn, dừng khi
+người chơi đến gần và quay đầu nếu gặp vật cản. Chưa có giao dịch hoặc thuê phòng.

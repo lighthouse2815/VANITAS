@@ -16,17 +16,20 @@ var _pause := 0.0
 var _speed := 0.0
 
 
-func setup(player: CharacterBody3D, folder: String, radius: float, speed: float) -> void:
+func setup(player: CharacterBody3D, folder: String, radius: float, speed: float, seated := false) -> void:
 	_player = player
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	pixel_size = 0.019
+	pixel_size = 0.019 if folder == "6008_Cat_A" else 0.0215
 	if folder == "6008_Cat_A":
 		_idle = preload("res://assets/octopath/animations/Character/Resource/Animal/6008_Cat_A/ChrAnimTX_Cat_A_Nidl.tres")
 	else:
 		var prefix := "ChrEvcTX" if folder.begins_with("2840_") else "ChrNpcTX"
 		var base := LIBRARY + "NPC/%s/%s_%s_" % [folder, prefix, folder.substr(5)]
+		if seated:
+			_show_clip(load(base + "Esit_LS.tres"))
+			return
 		_idle = load(base + "Nidl_FR.tres")
 		_side = load(base + "Nidl_LS.tres")
 		_back = load(base + "Nidl_BK.tres")
@@ -36,6 +39,9 @@ func setup(player: CharacterBody3D, folder: String, radius: float, speed: float)
 	_speed = speed
 	_pause = randf_range(0.2, 2.0)
 	_show_clip(_idle)
+
+
+func _ready() -> void:
 	set_physics_process(_side != null)
 
 
