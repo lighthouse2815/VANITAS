@@ -57,6 +57,8 @@ var weather := -1
 var weather_seconds := 0.0
 var rain_strength := 0.0
 var fog_strength := 0.0
+var wetness := 0.0
+var wind_time := 0.0
 @onready var rain: CPUParticles2D = $Rain
 var rooms := {}
 var indoor_environment: Environment
@@ -176,6 +178,27 @@ func _update_weather(delta: float) -> void:
 	sky.fog_depth_begin = 39.0 - 10.0 * rain_strength - 19.0 * fog_strength
 	sky.fog_depth_end = 105.0 - 25.0 * rain_strength - 44.0 * fog_strength
 	sky.fog_density = 0.68 + 0.25 * fog_strength
+
+
+func _update_streets(delta: float) -> void:
+	if WorldClock.paused:
+		return
+	var moisture := move_toward(wetness, rain_strength, delta / (6.0 if rain_strength > wetness else 24.0))
+	if moisture != wetness:
+		wetness = moisture
+		for surface: StandardMaterial3D in map.street_materials:
+			surface.albedo_color = Color.WHITE.lerp(Color("abbacb"), wetness)
+			surface.roughness = lerpf(0.9, 0.24, wetness)
+			surface.metallic_specular = lerpf(0.5, 0.85, wetness)
+
+	wind_time += delta
+	if indoor_id:
+		return
+	# Bend from the trunk base. Spatial phase carries gusts down the street.
+	for tree: Node3D in map.tree_bases:
+		var phase := wind_time * 2.1 - tree.position.z * 0.32 + tree.position.x * 0.12
+		var sway := sin(phase) + 0.35 * sin(phase * 2.3)
+		tree.basis = Basis(Vector3.RIGHT, sway * lerpf(0.006, 0.027, rain_strength)) * map.tree_bases[tree]
 
 
 func _update_time() -> void:
@@ -494,6 +517,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	_update_weather(delta)
+	_update_streets(delta)
 	_update_time()
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())

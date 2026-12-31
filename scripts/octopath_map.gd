@@ -6,6 +6,8 @@ signal loading_progress(loaded: int, total: int)
 var data: Dictionary
 var transforms: Dictionary = {}
 var materials: Dictionary = {}
+var street_materials: Array[StandardMaterial3D] = []
+var tree_bases: Dictionary[Node3D, Basis] = {}
 var hidden_surfaces := 0
 var collision_shapes: Dictionary = {}
 var bounds := AABB()
@@ -102,6 +104,8 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 			ancestor = int(data.nodes[str(ancestor)].parent)
 		parent.add_child(model)
 		model.transform = component_transform(int(entry.node)) * model.transform
+		if parent == self and "_Tree_" in entry.model:
+			tree_bases[model] = model.basis
 		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 			var visible_surfaces: Array[int] = []
 			for surface in mesh.mesh.get_surface_count():
@@ -122,7 +126,10 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 					visible_surfaces.append(surface)
 					var active := mesh.get_active_material(surface) as StandardMaterial3D
 					if active != null:
-						mesh.set_surface_override_material(surface, _world_material(active))
+						var filtered := _world_material(active)
+						mesh.set_surface_override_material(surface, filtered)
+						if parent == self and active.uv1_world_triplanar and filtered not in street_materials:
+							street_materials.append(filtered)
 			if create_collisions and not visible_surfaces.is_empty():
 				# Bake mirrored/nonuniform scale into vertices; physics bodies stay unscaled.
 				var local := global_transform.affine_inverse() * mesh.global_transform
