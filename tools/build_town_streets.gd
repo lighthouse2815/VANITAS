@@ -26,15 +26,19 @@ func ribbon(points: Array, width: float, lift: float, material: Material) -> Arr
 		var to := Vector2(points[segment + 1][0], points[segment + 1][1])
 		var direction := (to - from).normalized()
 		var side := Vector2(-direction.y, direction.x) * width * 0.5
-		var count := maxi(1, ceili(from.distance_to(to) / 0.75))
+		var count := maxi(1, ceili(from.distance_to(to) / 0.5))
+		var across := maxi(1, ceili(width / 0.5))
 		for index in range(count):
 			var a := from.lerp(to, float(index) / count)
 			var b := from.lerp(to, float(index + 1) / count)
-			var corners := [a - side, a + side, b - side, b + side]
-			for corner in [0, 2, 1, 1, 2, 3]:
-				var p: Vector2 = corners[corner]
-				surface.set_uv(p * 0.25)
-				surface.add_vertex(Vector3(p.x, height_at(p.x, p.y) + lift, p.y))
+			for strip in range(across):
+				var left := -1.0 + 2.0 * float(strip) / across
+				var right := -1.0 + 2.0 * float(strip + 1) / across
+				var corners := [a + side * left, a + side * right, b + side * left, b + side * right]
+				for corner in [0, 2, 1, 1, 2, 3]:
+					var p: Vector2 = corners[corner]
+					surface.set_uv(p * 0.25)
+					surface.add_vertex(Vector3(p.x, height_at(p.x, p.y) + lift, p.y))
 	surface.generate_normals()
 	return surface.commit()
 
