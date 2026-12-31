@@ -5,6 +5,9 @@ const LIBRARY := "res://assets/octopath/animations/Character/Resource/"
 var title: String
 var lines: PackedStringArray
 var talking := false
+var bubble: Label3D
+var chat_time := 0.0
+var replies := false
 var _idle: SpriteFrames
 var _side: SpriteFrames
 var _back: SpriteFrames
@@ -53,7 +56,39 @@ func _show_clip(clip: SpriteFrames) -> void:
 	play()
 
 
+func chat(target: Vector3, line: String, reply: bool) -> void:
+	if not bubble:
+		bubble = Label3D.new()
+		bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		bubble.position.y = 2.25
+		bubble.pixel_size = 0.008
+		bubble.font_size = 30
+		bubble.outline_size = 8
+		add_child(bubble)
+	bubble.text = line
+	bubble.visible = not reply
+	replies = reply
+	chat_time = 5.0
+	if _side:
+		flip_h = target.z > position.z
+		_show_clip(_side)
+	set_physics_process(true)
+
+
+func stop_chat() -> void:
+	chat_time = 0.0
+	if bubble:
+		bubble.hide()
+	set_physics_process(_side != null)
+
+
 func _physics_process(delta: float) -> void:
+	if chat_time > 0:
+		chat_time -= delta
+		bubble.visible = replies == (chat_time < 2.5)
+		if chat_time <= 0:
+			stop_chat()
+		return
 	var toward := _player.global_position - global_position
 	if talking or toward.length_squared() < 1.5 * 1.5:
 		if absf(toward.z) > absf(toward.x):

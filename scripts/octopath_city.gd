@@ -76,6 +76,8 @@ var indoor_id := 0
 var street_return := Vector3.ZERO
 var residents: Array[Resident] = []
 var schedules: Dictionary[Resident, Vector2i] = {}
+var rain_shelters: Dictionary[Resident, Resident] = {}
+var chat_delay := 3.0
 var speaker: Resident
 var line_index := 0
 @onready var dialogue: Label = $Interface/Dialogue/Line
@@ -136,6 +138,12 @@ func _ready() -> void:
 	health.offset_bottom = -38.0
 	_populate_streets()
 	_populate_rooms()
+	for worker: Resident in schedules:
+		if worker.get_parent() != map:
+			continue
+		for host: Resident in schedules:
+			if host.get_parent() != map and host.title == worker.title and schedules[host].x == schedules[worker].y:
+				rain_shelters[worker] = host
 	add_child(player)
 	_player_model = player.get_node("Model")
 	player.get_global_transform_interpolated()
@@ -332,7 +340,14 @@ func _apply_schedules() -> void:
 		var hours := schedules[resident]
 		# Modular time also covers shifts that cross midnight.
 		var active := fposmod(WorldClock.hour - hours.x, 24.0) < posmod(hours.y - hours.x, 24)
+		if weather in [Weather.HEAVY_RAIN, Weather.STORM]:
+			if resident in rain_shelters:
+				active = false
+			elif rain_shelters.values().has(resident):
+				var shift := schedules[rain_shelters.find_key(resident)]
+				active = active or (WorldClock.hour >= shift.x and WorldClock.hour < shift.y)
 		if resident.visible != active:
+			resident.stop_chat()
 			_set_active(resident, active)
 			resident.reset_physics_interpolation()
 
@@ -458,13 +473,15 @@ func _populate_rooms() -> void:
 	_add_resident("2210_CtyYf001_Fml", Vector3(6.1, 0, 6.5), "Mai · Phục vụ", [
 		"Nhường đường một chút nhé, súp còn nóng đấy!"], 2.6, 1.2, 4846, Vector2i(12, 2))
 	_add_resident("2210_CtyYf001_Fml", Vector3(3.2, 0, 5.3), "Mira · Người bán hoa", [
-		"Tôi mang hoa còn lại đến nhà trọ. Mùi oải hương giúp khách dễ ngủ."], 0, 0, 4849, Vector2i(18, 23))
+		"Tôi mang hoa còn lại đến nhà trọ. Mùi oải hương giúp khách dễ ngủ."], 0, 0, 4849, Vector2i(18, 6))
 	_add_resident("2200_CtyYm001_Mle", Vector3(7.8, 0, 4.0), "Tân · Người đưa thư", [
-		"Hết giờ phát thư rồi. Tôi vẫn chưa tìm được ai nhận lá thư gửi lên đền."], 0, 0, 4846, Vector2i(19, 1))
+		"Tôi vẫn chưa tìm được ai nhận lá thư gửi lên đền."], 0, 0, 4846, Vector2i(19, 1))
+	_add_resident("2200_CtyYm001_Mle", Vector3(4.1, 0, 2.3), "Tân · Người đưa thư", [
+		"Tôi về nhà nghỉ một chút. Sáu giờ sáng lại phải đi phát thư rồi."], 0, 0, 4848, Vector2i(1, 6))
 	_add_resident("2260_CtyCm001_Cld", Vector3(2.6, 0, 3.5), "Sóc", [
-		"Bà Liên bảo em cuộn chỉ cho xong rồi mới được nghe chuyện ma!"], 0.55, 0.75, 4847, Vector2i(18, 21))
+		"Bà Liên bảo em cuộn chỉ cho xong rồi mới được nghe chuyện ma!"], 0.55, 0.75, 4847, Vector2i(18, 8))
 	_add_resident("2240_CtySm001_Mle", Vector3(3.6, 0, 4.1), "Ông thợ đồng hồ", [
-		"Duy đang tra sổ cũ giúp tôi. Có lẽ chiếc đồng hồ đầu tiên bị hỏng cũng từng ở đền."], 0, 0, 4848, Vector2i(20, 24))
+		"Duy đang tra sổ cũ giúp tôi. Có lẽ chiếc đồng hồ đầu tiên bị hỏng cũng từng ở đền."], 0, 0, 4848, Vector2i(20, 9))
 	# Chair on the right of the table by the entrance.
 	var seat: Vector3 = map.component_transform(4504).origin
 	_spawn_resident(rooms[4846], seat, "2200_CtyYm001_Mle", "Hải · Khách quen", [
@@ -497,6 +514,32 @@ func _spawn_resident(parent: Node3D, location: Vector3, folder: String, title: S
 	residents.append(resident)
 	if hours != Vector2i.ZERO:
 		schedules[resident] = hours
+
+
+func _street_chat(delta: float) -> void:
+	if speaker:
+		return
+	chat_delay -= delta
+	if chat_delay > 0.0:
+		return
+	chat_delay = 3.0
+	for first in residents:
+		if not first.is_visible_in_tree() or first.title == "Mèo mướp" or first.position.distance_to(player.position) > 10:
+			continue
+		for other in residents:
+			if other == first or not other.is_visible_in_tree() or other.title == "Mèo mướp":
+				continue
+			if first.position.distance_to(other.position) > 5 or absf(first.position.y - other.position.y) > 1:
+				continue
+			var eye := Vector3.UP * 1.1
+			var ray := PhysicsRayQueryParameters3D.create(first.position + eye, other.position + eye, 1)
+			if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+				continue
+			var exchange := ["Đường còn trơn đấy.", "Ừ, đi chậm thôi."] if wetness > 0.2 else ["Có nghe chuông đền không?", "Từ sáng vẫn im ắng."]
+			first.chat(other.position, exchange[0], false)
+			other.chat(first.position, exchange[1], true)
+			chat_delay = randf_range(18, 32)
+			return
 
 
 func _nearby() -> Resident:
@@ -541,6 +584,8 @@ func _interact() -> void:
 		speaker = _nearby()
 		if not speaker:
 			return
+		for resident in residents:
+			resident.stop_chat()
 		speaker.talking = true
 		line_index = 0
 	dialogue.text = speaker.title + "\n" + speaker.lines[line_index]
@@ -585,6 +630,7 @@ func _physics_process(delta: float) -> void:
 	if player.global_position.y < map.bounds.position.y - 4.0:
 		_restore_player(_safe_position)
 		return
+	_street_chat(delta)
 	_splash(delta)
 	_previous_floor_height = _floor_height
 	var point := Vector2(player.position.x, player.position.z)
