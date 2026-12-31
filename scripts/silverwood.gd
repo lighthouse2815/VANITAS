@@ -9,6 +9,14 @@ const STONE := preload("res://assets/octopath/Environment/Resource/Landscape/Env
 const BRIDGE := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_A.gltf")
 const ENTRANCE := preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Outdoor_Entrance_A.gltf")
 const LAMP := preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Snow_Seidoukikan_A/StaticMesh/EnvBdgMD_Snow_Seidoukikan_A_LampPost_A.gltf")
+const FLOWER := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_A_Purple_C.gltf")
+const POT := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_BigYellow.gltf")
+const WAGON := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Carriagge/StaticMesh/EnvObjMD_Carriage_Wagon.gltf")
+const FENCE := preload("res://assets/octopath/Environment/Resource/Modular/EnvMdr_Forest_A/StaticMesh/EnvMdrMD_Forest_A_Fence_A_Loop_A.gltf")
+const POST := preload("res://assets/octopath/Environment/Resource/Modular/EnvMdr_Forest_A/StaticMesh/EnvMdrMD_Forest_A_Fence_A_Post_A.gltf")
+const BARREL := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Barrel/StaticMesh/EnvObjMD_Barrel_A.gltf")
+const CRATE := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Box/StaticMesh/EnvObjMD_Box_A.gltf")
+const SIGN := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Bulletinboard/StaticMesh/EnvObjMD_Bulletinboard_A_brown.gltf")
 const HOUSES := [
 	preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Outdoor_House_A.gltf"),
 	preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Outdoor_House_B.gltf"),
@@ -139,6 +147,8 @@ func _ready() -> void:
 		_block(Vector3(x, 2, z), Vector3(5, 5, 4.5), null)
 		_place(LAMP, Vector3(x - 2, 0, -2), 0.8)
 		_light(Vector3(x - 2, 2.4, -2), Color("ffb566"))
+		_place(POT, Vector3(x + 1.2, 0, z + 2.9), 0.8).rotation.y = PI / 2
+	_furnish_trail(rng)
 	guide.position = $Village.position
 	guide.setup(player, "2250_CtySf001_Fml", 1.2, 0.65)
 	add_child(guide)
@@ -170,6 +180,63 @@ func _ready() -> void:
 		label.no_depth_test = true
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.add_child(label)
+
+
+func _furnish_trail(rng: RandomNumberGenerator) -> void:
+	for start in [Vector3(-21, 0, 0), Vector3(-11, 0, 0), Vector3(9, 0, 5.6), Vector3(17, 0, 5.6)]:
+		for i in 4:
+			var point: Vector3 = start + Vector3.RIGHT * i
+			_place(POST, point, 0.85)
+			if i < 3:
+				_place(FENCE, point, 1.0).rotation.y = PI / 2
+				_block(point + Vector3(0.5, 0.52, 0), Vector3(1, 1.1, 0.2), null)
+	_place(WAGON, Vector3(17, 0, -0.55), 0.63).rotation.y = 1.3
+	_block(Vector3(17, 1, -0.55), Vector3(3.1, 2, 1.65), null)
+	for point in [Vector3(9, 0, -3), Vector3(14.7, 0, -3.8), Vector3(21, 0, -2.8)]:
+		_place(BARREL, point, 0.83)
+		_place(CRATE, point + Vector3.LEFT * 0.8, 0.72).rotation.y = 0.22
+		_block(point + Vector3(-0.4, 0.47, 0), Vector3(1.55, 1.0, 0.85), null)
+	for x in [-25, -5, 22]:
+		_place(SIGN, Vector3(x, 0, 0.6), 0.85).rotation.y = PI / 2
+		_block(Vector3(x, 0.85, 0.6), Vector3(1.4, 1.8, 0.26), null)
+		var label := Label3D.new()
+		label.text = "← New Delsta    ·    Làng Đèn →" if x < 0 else "↑ Hang Tro"
+		label.position = Vector3(x, _height(x, 0.6) + 2.15, 0.6)
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.pixel_size = 0.007
+		add_child(label)
+	for i in 36:
+		var x := rng.randf_range(-27, 26)
+		if absf(x) < 4:
+			continue
+		var z := rng.randf_range(5.5, 8.0) if i % 2 else rng.randf_range(-1.0, 0.5)
+		for j in 4:
+			var point := Vector3(x + rng.randf_range(-0.65, 0.65), 0, z + rng.randf_range(-0.4, 0.4))
+			_place(FLOWER, point, rng.randf_range(0.7, 1.6)).rotation.y = PI / 2
+	# Small caps grow in clusters along the shaded edge of the path.
+	var stem := CylinderMesh.new()
+	stem.top_radius = 0.035
+	stem.bottom_radius = 0.055
+	stem.height = 0.2
+	stem.radial_segments = 6
+	var cap := SphereMesh.new()
+	cap.is_hemisphere = true
+	cap.radius = 0.16
+	cap.height = 0.135
+	cap.radial_segments = 8
+	cap.rings = 3
+	cap.material = StandardMaterial3D.new()
+	cap.material.albedo_color = Color("be4827")
+	for x in [-22, -16, -9, -6]:
+		for i in 5:
+			var point := Vector3(x + rng.randf_range(-0.6, 0.6), 0, rng.randf_range(0, 1))
+			var size := rng.randf_range(0.55, 1.4)
+			for part in [stem, cap]:
+				var piece := MeshInstance3D.new()
+				piece.mesh = part
+				piece.position = point + Vector3.UP * (_height(point.x, point.z) + size * (0.1 if part == stem else 0.2))
+				piece.scale = Vector3.ONE * size
+				add_child(piece)
 
 
 func _rock(point: Vector3, size: float) -> void:
