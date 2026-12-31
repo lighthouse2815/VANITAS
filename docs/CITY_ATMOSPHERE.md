@@ -42,3 +42,29 @@ và material bằng Godot Editor.
 Đã kiểm tra import, cú pháp generator và render quảng trường/chợ/vườn/phố,
 ban ngày và ban đêm trên Compatibility. Không chạy test tự động. Chưa đo
 FPS đa thiết bị; mức hiệu ứng dùng lượng hạt cố định và không thêm viewport.
+
+## Hậu cảnh và khung hình
+
+`assets/data/city_backdrop.json` đặt ba vùng rừng ở sườn tây, sườn đông và
+sườn núi phía bắc. Generator lấy cao độ từ lưới địa hình hiện có, dùng seed
+cố định, tránh mặt nước, dốc đứng và cây quá sát nhau. `count` là giới hạn
+sinh tối đa trong vùng; chỉ lưu những vị trí hợp lệ. Lượt hiện tại thêm
+75 cây, tổng 203 cây rừng, cùng 203 collider thân theo một danh sách.
+Các vùng mới nằm phía bắc các đường mòn chính; cây dùng lại MultiMesh theo
+ô 24 m của city_forest.gd, không thêm bộ dựng rừng thứ hai.
+
+Khung hình cơ sở và cửa sổ mặc định là 1920 × 1080. Canvas mở rộng theo
+kích thước cửa sổ để không ép về khung 16:10. Camera thành phố vẫn nhìn
+chếch 25°, FOV mặc định 24° để thấy thêm kiến trúc và cảnh quan; cuộn chuột
+vẫn dùng giới hạn 16–38°. Hậu kỳ làm mềm tiền/hậu cảnh ở mép khung, giữ vùng
+nét quanh người chơi. Đây là blur tạo hình theo vị trí màn hình, không phải
+bokeh DOF dựa trên depth của mọi vật thể.
+
+Đã render viewport riêng cố định 1920 × 1080 để ảnh không phụ thuộc việc
+trình quản lý cửa sổ desktop chia ô; đã kiểm tra quảng trường/vườn/chợ/phố,
+15:36 và 22:00. Ảnh toàn cảnh dùng camera quan sát riêng, khác camera chơi.
+
+- [Khung nhìn chơi](screenshots/city-atmosphere/plaza.png).
+- [Vườn và bụi nắng](screenshots/city-atmosphere/garden.png).
+- [Đêm](screenshots/city-atmosphere/night.png).
+- [Hậu cảnh rừng và sương](screenshots/city-atmosphere/background.png).

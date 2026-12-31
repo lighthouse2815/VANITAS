@@ -1,5 +1,7 @@
 # Map thành phố và địa hình tự nhiên
 
+Hậu cảnh rừng, hiệu ứng không khí và khung hình hiện tại: [CITY_ATMOSPHERE.md](CITY_ATMOSPHERE.md).
+
 **ĐÃ TÍCH HỢP** — người dùng yêu cầu triển khai trực tiếp, “ko can duyet”
 ngày 30/12/2026. Runtime tải asset từ `assets/`, không phụ thuộc proposal.
 Nguồn và prompt: [`art_source/city_style/natural_map/`](../art_source/city_style/natural_map/README.md).

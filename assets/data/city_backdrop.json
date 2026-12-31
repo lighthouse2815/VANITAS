@@ -1,0 +1,40 @@
+{
+  "seed": 281512,
+  "minimum_spacing": 4.6,
+  "scale_range": [
+    0.85,
+    1.45
+  ],
+  "forest_regions": [
+    {
+      "name": "WestRidge",
+      "bounds_xz": [
+        -78,
+        -38,
+        -77,
+        -36
+      ],
+      "count": 44
+    },
+    {
+      "name": "EastRidge",
+      "bounds_xz": [
+        38,
+        78,
+        -80,
+        -34
+      ],
+      "count": 48
+    },
+    {
+      "name": "FarRidge",
+      "bounds_xz": [
+        -32,
+        18,
+        -78,
+        -52
+      ],
+      "count": 26
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 """Write the editable city scene using the models exported by build_city.py."""
 
 from pathlib import Path
-from math import atan2, ceil, degrees, hypot
+from math import atan2, ceil, degrees, hypot, tau
+from random import Random
 import re
 import json
 
@@ -25,7 +26,6 @@ def tree_outside_town(tree):
     return True
 
 forest = [tree for tree in terrain_layout["tree_placements"] if tree_outside_town(tree)]
-(ROOT / "assets/data/city_forest.json").write_text(json.dumps(forest, separators=(",", ":")) + "\n")
 
 
 def ground_height(x, z):
@@ -37,6 +37,27 @@ def ground_height(x, z):
     a = samples[j][i] * (1 - ix + i) + samples[j][i + 1] * (ix - i)
     b = samples[j + 1][i] * (1 - ix + i) + samples[j + 1][i + 1] * (ix - i)
     return round(a * (1 - iz + j) + b * (iz - j), 4)
+
+
+# Distant forest belts reuse the existing batched tree renderer and colliders.
+backdrop = json.loads((ROOT / "assets/data/city_backdrop.json").read_text())
+backdrop_random = Random(backdrop["seed"])
+for region in backdrop["forest_regions"]:
+    left, right, north, south = region["bounds_xz"]
+    added = 0
+    for _ in range(region["count"] * 30):
+        if added == region["count"]:
+            break
+        x, z = backdrop_random.uniform(left, right), backdrop_random.uniform(north, south)
+        y = ground_height(x, z)
+        if y < 1.0 or max(abs(ground_height(x + 1, z) - ground_height(x - 1, z)), abs(ground_height(x, z + 1) - ground_height(x, z - 1))) > 2.4:
+            continue
+        if any(hypot(x - tree[0], z - tree[2]) < backdrop["minimum_spacing"] for tree in forest):
+            continue
+        forest.append([round(x, 3), y, round(z, 3), round(backdrop_random.uniform(*backdrop["scale_range"]), 3), round(backdrop_random.uniform(0, tau), 4)])
+        added += 1
+    print(f"Backdrop {region['name']}: {added} trees")
+(ROOT / "assets/data/city_forest.json").write_text(json.dumps(forest, separators=(",", ":")) + "\n")
 
 
 def external(kind, path, identity):
@@ -190,7 +211,7 @@ node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResou
 node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.78, 0.52, 1)\nlight_energy = 0.86\nshadow_enabled = true\nshadow_opacity = 0.68\nshadow_blur = 1.8\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
 node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-25, 0, 0)\n')
-node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 32.5)\ncurrent = true\nfov = 18.0\nfar = 340.0\nscript = ExtResource("game_camera")\n')
+node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 32.5)\ncurrent = true\nfov = 24.0\nfar = 340.0\nscript = ExtResource("game_camera")\n')
 
 model("NaturalLandscape", "natural_terrain", 0, 0)
 node("Forest", "Node3D", "NaturalLandscape", 'script = ExtResource("forest")\n')

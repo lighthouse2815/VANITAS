@@ -3,7 +3,7 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 
 uniform sampler2D shaft_mask : repeat_disable, filter_linear;
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
-uniform vec4 light_tint : source_color = vec4(1.0, 0.88, 0.62, 0.10);
+uniform vec4 light_tint : source_color = vec4(1.0, 0.88, 0.62, 0.16);
 uniform float strength = 0.0;
 
 void fragment() {

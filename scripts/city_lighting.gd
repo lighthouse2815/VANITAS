@@ -62,7 +62,7 @@ func _apply_style_mode() -> void:
 		sun.shadow_blur = 1.0
 	else:
 		mat.set_shader_parameter("enabled", true)
-		mat.set_shader_parameter("blur_strength", 1.0 if style_mode == 0 else 0.65)
+		mat.set_shader_parameter("blur_strength", 1.0 if style_mode == 0 else 0.90)
 		mat.set_shader_parameter("vignette_strength", 0.28 if style_mode == 0 else 0.16)
 		sun.shadow_opacity = 0.78
 		sun.shadow_blur = 2.1

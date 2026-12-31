@@ -74,11 +74,11 @@ void fragment() {
 		vec3 col = texture(screen_tex, uv).rgb;
 
 		if (blur_strength > 0.001) {
-			float top_mask = smoothstep(0.20, 0.0, SCREEN_UV.y);
+			float top_mask = 1.0 - smoothstep(0.0, 0.22, SCREEN_UV.y);
 			float bot_mask = smoothstep(0.84, 1.0, SCREEN_UV.y);
 			float dof = clamp(max(top_mask, bot_mask * 0.70), 0.0, 1.0) * blur_strength * (1.0 - actor_mask);
 			if (dof > 0.01) {
-				vec3 blurred = sample_soft_blur(uv, SCREEN_PIXEL_SIZE, 1.8 + 2.4 * dof);
+				vec3 blurred = sample_soft_blur(uv, SCREEN_PIXEL_SIZE, 1.8 + 5.4 * dof);
 				col = mix(col, blurred, dof * 0.72);
 			}
 		}

@@ -23,6 +23,9 @@ nearest; các góc quay lưng vẫn để tóc che mặt. Kích thước nhân v
 giới không đổi. Nguồn chỉnh sửa và bản so sánh đủ 88 clip ở
 [`art_source/ronin/face-motion/`](art_source/ronin/face-motion/README.md).
 
+Hiệu ứng không khí mới có bụi bay, tia nắng, sương thung lũng và rừng hậu cảnh.
+Khung hình mặc định 1080p ngang; xem [ảnh và cấu hình cảnh quan](docs/CITY_ATMOSPHERE.md).
+
 ## Chạy game
 
 Từ thư mục dự án:
@@ -35,7 +38,7 @@ godot --path .
 - **Cuộn chuột:** phóng/thu góc nhìn. Camera nhìn chính diện theo trục đường,
   chếch xuống 25° để thấy mặt đứng công trình và sàn; cả thành phố và đền
   dùng cùng góc nghiêng và cách điều chỉnh zoom.
-  Mức zoom mặc định gần hơn để thấy rõ nhân vật; hậu kỳ thành phố giữ nét
+  Mức zoom mặc định nhìn rộng để thấy kiến trúc và hậu cảnh; hậu kỳ thành phố giữ nét
   sprite quanh người chơi khi nhân vật di chuyển hoặc nhảy.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
   nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;
