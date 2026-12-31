@@ -26,6 +26,8 @@ const Resident := preload("res://scripts/city_resident.gd")
 @onready var player: CharacterBody3D = $Player
 @onready var guide := Resident.new()
 var sunbeams := ShaderMaterial.new()
+var stream := preload("res://assets/materials/natural_map/stream.tres").duplicate() as ShaderMaterial
+var falls := preload("res://assets/materials/natural_map/waterfall.tres").duplicate() as ShaderMaterial
 
 
 func _light_shafts() -> void:
@@ -55,20 +57,77 @@ func _height(x: float, z: float) -> float:
 	return inland * (hill + ridge + 1.6 * smoothstep(5.0, 13.0, z))
 
 
+func _bend(z: float) -> float:
+	return smoothstep(1.7, 6.0, absf(z - 3.0)) * (1.1 * sin(z * 0.42) - 0.45)
+
+
+func _waterfall() -> void:
+	var curtain := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(4.8, 5.2)
+	quad.flip_faces = true
+	quad.material = falls
+	curtain.mesh = quad
+	curtain.position = Vector3(_bend(-13), 2.0, -11.75)
+	curtain.rotation.x = PI
+	curtain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(curtain)
+	var spray := CPUParticles3D.new()
+	var foam := SphereMesh.new()
+	foam.radius = 0.085
+	foam.height = 0.12
+	foam.radial_segments = 5
+	foam.rings = 2
+	foam.material = StandardMaterial3D.new()
+	foam.material.albedo_color = Color("b4e4db")
+	spray.mesh = foam
+	spray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	spray.position = Vector3(curtain.position.x, -0.27, curtain.position.z + 0.2)
+	spray.amount = 180
+	spray.lifetime = 0.65
+	spray.preprocess = 0.65
+	spray.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	spray.emission_box_extents = Vector3(1.95, 0.04, 0.4)
+	spray.direction = Vector3(0, 1, 0.6)
+	spray.spread = 35
+	spray.initial_velocity_min = 0.8
+	spray.initial_velocity_max = 2.7
+	add_child(spray)
+	for i in 7:
+		_rock(Vector3(i * 1.7 - 5, -0.4, -17), 1.9 + 0.15 * sin(i))
+	for side in [-1, 1]:
+		_rock(Vector3(_bend(-13) + side * 4.05, -0.65, -14.1), 1.45)
+		_rock(Vector3(_bend(-13) + side * 1.8, -0.82, -12.2), 0.44)
+
+
 func _terrain(side: int, ground: Material) -> void:
+	# Side zero is the water ribbon. The banks share its bend and bridge alignment.
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(44, 90)
-	plane.subdivide_width = 87
+	plane.size = Vector2(44 if side else 6.6, 90)
+	plane.subdivide_width = 87 if side else 1
 	plane.subdivide_depth = 179
 	plane.center_offset = Vector3(25 * side, 0, -5)
 	var arrays := plane.get_mesh_arrays()
 	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	for i in vertices.size():
 		var v := vertices[i]
+		if not side:
+			vertices[i] = Vector3(v.x + _bend(v.z), -0.3, v.z)
+			uv[i].y = -v.z * 0.13
+			continue
+		var shore := absf(v.x) < 3.01
+		v.x += _bend(v.z) * (1.0 - smoothstep(3.0, 8.0, absf(v.x)))
+		vertices[i] = v
+		if shore:
+			vertices[i].x -= side * 0.22
+			vertices[i].y = -0.8
+			continue
 		vertices[i].y = _height(v.x, v.z)
 		normals[i] = Vector3(_height(v.x - 0.5, v.z) - _height(v.x + 0.5, v.z),
 			1, _height(v.x, v.z - 0.5) - _height(v.x, v.z + 0.5)).normalized()
+	arrays[Mesh.ARRAY_TEX_UV] = uv
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	var mesh := ArrayMesh.new()
@@ -77,7 +136,10 @@ func _terrain(side: int, ground: Material) -> void:
 	bank.mesh = mesh
 	bank.material_override = ground
 	add_child(bank)
-	bank.create_trimesh_collision()
+	if side:
+		bank.create_trimesh_collision()
+	else:
+		bank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _ready() -> void:
@@ -103,26 +165,26 @@ func _ready() -> void:
 		_terrain(side, ground)
 		_block(Vector3(29 * side, 3, 0), Vector3(1, 12, 34), null)
 		_block(Vector3(0, 3, 16 * side), Vector3(60, 12, 1), null)
-		_block(Vector3(3 * side, 1, -7.5), Vector3(0.25, 5, 18), null)
-		_block(Vector3(3 * side, 1, 10.5), Vector3(0.25, 5, 12), null)
-		_block(Vector3(0, 0.27, 3 + side * 1.6), Vector3(6.2, 0.62, 0.25), null)
-	_block(Vector3(0, -0.3, 3), Vector3(6.1, 0.62, 3.2), null)
+		for row in range(-32, 32):
+			var z := row * 0.5 + 0.25
+			if absf(z - 3) > 1.5:
+				_block(Vector3(_bend(z) + 3.28 * side, 1, z), Vector3(0.25, 5, 0.55), null)
+		_block(Vector3(0, 1, 3 + side * 1.6), Vector3(6.6, 5, 0.25), null)
+	_block(Vector3(0, -0.3, 3), Vector3(7.1, 0.62, 3.2), null)
 	_place(BRIDGE, Vector3(0, 0, 3), 0.83).rotation.y = PI / 2
-	var water := ShaderMaterial.new()
-	water.shader = preload("res://assets/shaders/natural_stream.gdshader")
-	water.set_shader_parameter("fade_uv_edges", false)
-	_block(Vector3(0, -0.63, 0), Vector3(6.1, 0.5, 90), water, false)
+	_terrain(0, stream)
+	_waterfall()
 	for i in 80:
 		var z := rng.randf_range(-23, 17)
 		if absf(z - 3) < 2.0:
 			continue
-		var bank := Vector3(3.2 if i % 2 else -3.2, -0.45, z)
+		var bank := Vector3(_bend(z) + (3.32 if i % 2 else -3.32), -0.45, z)
 		_rock(bank, rng.randf_range(0.16, 0.45))
 		_place(BRUSH, Vector3(bank.x, 0, z), rng.randf_range(0.5, 1.0))
 	for i in 130:
 		var x := rng.randf_range(-31, 31)
 		var z := rng.randf_range(-20, 18)
-		if absf(x) < 3.6 or absf(z - 3) < 2.6 or (x > 0 and z > -13 and z < 9):
+		if absf(x - _bend(z)) < 3.7 or absf(z - 3) < 2.6 or (x > 0 and z > -13 and z < 9):
 			continue
 		var tree := _place(TREE if i % 4 == 0 and z < -5 else CANOPY, Vector3(x, 0, z), rng.randf_range(0.52, 0.95))
 		tree.rotation.y = rng.randf_range(0, TAU)
@@ -136,7 +198,7 @@ func _ready() -> void:
 	for i in 200:
 		var x := rng.randf_range(-28, 28)
 		var z := rng.randf_range(-13, 13)
-		if absf(x) > 3.1 and absf(z - 3) > 1.6 and (x < 0 or z > 5 or x > 21):
+		if absf(x - _bend(z)) > 3.5 and absf(z - 3) > 1.6 and (x < 0 or z > 5 or x > 21):
 			_place(BRUSH, Vector3(x, 0, z), rng.randf_range(0.5, 1.3)).rotation.y = rng.randf_range(0, TAU)
 	for i in 3:
 		var x := 7 + i * 6
@@ -297,6 +359,8 @@ func _process(_delta: float) -> void:
 	$WorldEnvironment.environment.background_color = Color("10101c") if cave else Color("405c61")
 	$WorldEnvironment.environment.fog_enabled = not cave
 	$CameraRig.position = focus
+	stream.set_shader_parameter("daylight", day)
+	falls.set_shader_parameter("daylight", day)
 	sunbeams.set_shader_parameter("strength", 0.0 if cave else day * 1.5)
 	var center: Vector2 = $CameraRig/Camera3D.unproject_position(player.get_global_transform_interpolated().origin + Vector3.UP)
 	center /= get_viewport().get_visible_rect().size
