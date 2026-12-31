@@ -117,5 +117,56 @@ bộ với 8 địa chỉ từ manifest hiện có, xuất đủ 8 listing; 6 li
 khoảng exception entry, 2 getter dùng heuristic leaf. Tìm được 3 binding
 ứng viên cho hai tên `GetTimeZoneType` và `SetLevelLightParam`. Script Java
 biên dịch thành công với JDK 21 và các JAR của Ghidra 11.4.2 đã có trên máy.
-Chưa chạy script Java trong Ghidra để xác nhận pseudocode đầu ra. Không thêm
+Script Java sau đó đã được chạy thực tế; xem kết quả bên dưới. Không thêm
 hoặc chạy test tự động; không thay asset hay logic runtime của Godot.
+
+
+## Kết quả chạy Ghidra thực tế (31/12/2026)
+
+Đã import executable cục bộ vào project Ghidra riêng với `-noanalysis`,
+`-max-cpu 2`, rồi chạy `ExportOctopathFunctions.java`. Ghidra 11.4.2/JDK 21
+kết thúc với mã 0, lưu project thành công; `status.tsv` ghi `decompiled`
+cho cả 8 hàm, đủ 8 file `.c` có nội dung. Đã đọc từng file đầu ra. SHA-256
+executable khớp báo cáo assembly trước đó:
+
+`409648e864ceec5ca0e57a493b39d808b54bef1e183c674f7f40cededacfdbcf`
+
+Project, manifest, log và pseudocode được giữ ngoài Git tại thư mục cache
+cục bộ; không đưa mã game đã dịch vào repository:
+
+- Project: `~/.cache/vanitas-octopath-tools/render-inspection/ghidra-native-1q_ndm5r/OctopathRender.gpr`.
+- Pseudocode và trạng thái: thư mục `decompiled/` cạnh project.
+- Manifest: `~/.cache/vanitas-octopath-tools/render-inspection/native-targets.tsv`.
+- Log: `headless.log` cạnh project.
+
+| Nhãn do người phân tích đặt | VA | Kết quả đọc/giới hạn |
+| --- | --- | --- |
+| `LightStage_ClassRegistry` | `0x141082630` | Có nhánh khởi tạo registry khi con trỏ global bằng 0; decompiler cảnh báo các symbol global chồng lấn. |
+| `LightStage_Constructor` | `0x140ee01d0` | Ghi vtable và default; bit float tại offset `0x248`/`0x24c` tương ứng 10000 và khoảng 0,2. |
+| `TimeZoneChangeValue_Wrapper` | `0x1410f0a00` | Gọi getter ở `0x140f637d0`, ghi kết quả 4 byte; prototype lời gọi chưa đầy đủ. |
+| `TimeZoneChangeValue_Getter` | `0x140f637d0` | Đọc 4 byte tại `this + 0x64`; riêng pseudocode chưa xác định được kiểu float. |
+| `TimeZoneType_Wrapper` | `0x1410f0a60` | Gọi getter ở `0x140f63e80`, ghi kết quả 1 byte; prototype lời gọi chưa đầy đủ. |
+| `TimeZoneType_Getter` | `0x140f63e80` | Nếu con trỏ ở `this + 0x230` bằng 0 thì trả 0; nếu có thì đọc byte ở con trỏ đó + `0x54`. |
+| `ChangeTimeZoneSequencer_Wrapper` | `0x1410efa00` | Đọc tham số từ VM rồi gọi native ở `0x140f5d2c0`. |
+| `ChangeTimeZoneSequencer_Native` | `0x140f5d2c0` | Có các điều kiện con trỏ/đối tượng khác nhau trước chuỗi lời gọi; chưa đặt tên ngữ nghĩa cho các callee. |
+
+Đối chiếu trực tiếp byte executable bằng Capstone cho cả hai getter xác nhận
+các offset và nhánh nêu trên. Giải mã hai bit pattern constructor theo IEEE
+754 xác nhận giá trị float. Listing leaf cũ của `TimeZoneType_Getter` chỉ có
+13 byte vì dừng ở `ret` đầu tiên; nhánh `jne` còn đi tới phần đọc byte và
+`ret` thứ hai, tổng 18 byte ở hàm này. Vì vậy `covers_exception_range=false`
+và heuristic dừng tại `ret` không bảo đảm listing đầy đủ; dùng đầu ra Ghidra
+và đối chiếu control flow khi phân tích nhánh này.
+
+Các DLL Windows không có trong project trên Linux được loader báo thiếu.
+Không phân tích toàn bộ chương trình nên prototype/type của callee vẫn có
+thể thiếu: chẳng hạn wrapper getter hiện được in như lời gọi không tham số,
+trong khi getter dùng `rcx` làm con trỏ đối tượng theo assembly. Không dùng
+pseudocode đó như mã có thể compile hoặc bằng chứng đã phục hồi API C++.
+Chưa phục hồi thuật toán nội suy ngày đêm, đầy đủ LightStage hay ngữ nghĩa
+các hàm con của sequencer; kết quả này chưa thay đổi hành vi game Godot.
+
+Bộ Ghidra giải nén ban đầu thiếu quyền thực thi. Đã cấp quyền thực thi cho
+`support/analyzeHeadless`, `support/launch.sh` và hai binary `decompile`,
+`sleigh` dưới `Ghidra/Features/Decompiler/os/linux_x86_64/` trong cache.
+Không thay cấu hình Ghidra toàn cục hoặc thêm dependency runtime cho game.
