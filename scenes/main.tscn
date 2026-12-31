@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3]
+[gd_scene load_steps=48 format=3]
 
 [ext_resource type="Script" path="res://scripts/subaru.gd" id="subaru_ai"]
 [ext_resource type="Texture2D" path="res://assets/characters/invisible_providence.png" id="hand"]
@@ -16,6 +16,21 @@
 [ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Statue/StaticMesh/EnvObjMD_Statue_C_Sage_R.gltf" id="R"]
 [ext_resource type="PackedScene" path="res://scenes/brazier.tscn" id="5_brazier"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="9_enemy"]
+
+[sub_resource type="StandardMaterial3D" id="CrystalMaterial"]
+transparency = 1
+albedo_color = Color(0.54, 0.32, 1, 0.72)
+emission_enabled = true
+emission = Color(0.38, 0.18, 0.8, 1)
+metallic = 0.55
+roughness = 0.12
+
+[sub_resource type="SphereMesh" id="MinyaCrystal"]
+material = SubResource("CrystalMaterial")
+radius = 0.22
+height = 0.94
+radial_segments = 5
+rings = 1
 
 [sub_resource type="StandardMaterial3D" id="BarrierMaterial"]
 transparency = 1
@@ -416,6 +431,11 @@ text = "Subaru"
 
 [node name="IdleAnimation" parent="Enemies/AshWraith" index="5"]
 autoplay = ""
+
+[node name="Minya" type="MeshInstance3D" parent="Enemies/AshWraith"]
+visible = false
+cast_shadow = 0
+mesh = SubResource("MinyaCrystal")
 
 [node name="Barrier" type="MeshInstance3D" parent="Enemies/AshWraith"]
 visible = false

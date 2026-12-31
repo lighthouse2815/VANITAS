@@ -121,6 +121,8 @@ var _special := false
 var _counter_left := 0.0
 var _notice_left := 0.0
 var _spell_cooldowns := [0.0, 0.0, 0.0, 0.0]
+var _crystal_left := 0.0
+var _crystal_shell: MeshInstance3D
 var shamak_left := 0.0
 var _cast_lock := 0.0
 var _reset_confirm_left := 0.0
@@ -291,7 +293,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_dead:
+	if is_dead or _crystal_left > 0.0:
 		return
 	if event.is_action_pressed("fire_spirit", false, true):
 		_spirit_active = not _spirit_active
@@ -390,6 +392,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _crystal_left > 0.0:
+		_crystal_left = maxf(0.0, _crystal_left - delta)
+		if _crystal_left == 0.0:
+			_crystal_shell.hide()
 	shamak_left = maxf(0.0, shamak_left - delta)
 	_combo_left = maxf(0.0, _combo_left - delta)
 	_parry_left = maxf(0.0, _parry_left - delta)
@@ -418,7 +424,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	if attack_animation.is_playing() or is_rolling or _parry_left > 0:
+	if _crystal_left > 0.0 or attack_animation.is_playing() or is_rolling or _parry_left > 0:
 		input = Vector2.ZERO
 	var direction := _camera_direction(input)
 	var speed := run_speed if Input.is_action_pressed("sprint") else move_speed
@@ -685,6 +691,9 @@ func cancel_jump() -> void:
 
 
 func reset_movement() -> void:
+	_crystal_left = 0.0
+	if _crystal_shell:
+		_crystal_shell.hide()
 	shamak_left = 0.0
 	_counter_left = 0.0
 	_parry_left = 0.0
@@ -846,13 +855,32 @@ func _show_sprite_time(action: String, elapsed: float) -> void:
 		elapsed -= duration
 
 
-func take_damage(amount: int, direction: Vector3) -> void:
+func hit_by_minya(direction: Vector3, crystal: Mesh) -> void:
+	var before := health
+	take_damage(16, direction, true)
+	if health >= before or is_dead:
+		return
+	_crystal_left = 0.85
+	velocity.x = 0.0
+	velocity.z = 0.0
+	_knockback_velocity = Vector3.ZERO
+	if not _crystal_shell:
+		_crystal_shell = MeshInstance3D.new()
+		_crystal_shell.mesh = crystal
+		_crystal_shell.position.y = 0.9
+		_crystal_shell.scale = Vector3(3.6, 2.6, 3.6)
+		add_child(_crystal_shell)
+	_crystal_shell.show()
+	_notice("Minya · Hóa tinh thể", _crystal_left)
+
+
+func take_damage(amount: int, direction: Vector3, magic := false) -> void:
 	if is_dead or amount <= 0 or _invulnerable_timer > 0.0:
 		return
 	if is_rolling and _roll_elapsed < roll_invulnerability_duration:
 		return
 	_combo_left = 0.0
-	health = maxi(health - maxi(1, amount - defense), 0)
+	health = maxi(health - maxi(1, amount - (0 if magic else defense)), 0)
 	health_changed.emit(health, max_health)
 	cancel_attack(false)
 	cancel_roll(false)

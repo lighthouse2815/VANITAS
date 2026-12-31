@@ -172,6 +172,12 @@ giữa hai lần né là 2,6 giây, giảm còn 1,9 giây khi cuồng nộ.
 Trong 3 giây, sương đen che ngoại vi và hướng chém, hướng ngắm phép dao động
 tối đa 35°. Lăn né và hồi máu không bị lệch hướng.
 
+**Minya** bắn một mũi tinh thể khi người chơi ở cách 3–8 mét và Invisible
+Providence đang hồi hoặc ngoài tầm. Đạn bay thẳng 9 m/s theo hướng đã khóa,
+gây 16 sát thương phép xuyên giáp và hóa tinh thể trong 0,85 giây, khóa
+di chuyển và thao tác chiến đấu. Có thể lăn né, phản đòn hoặc nấp sau
+vật cản. Minya hồi chiêu sau 5 giây.
+
 Ở khoảng cách 3–7 mét, Subaru có thể dùng **Invisible Providence** mỗi 6 giây.
 Vệt đen viền tím rộng 1,4 mét khóa hướng trong 0,9 giây trước khi cánh tay
 vươn ra. Mỗi lần chạm một mốc máu mới từ 900 xuống 100, Subaru mở thêm

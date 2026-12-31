@@ -1,7 +1,11 @@
 extends "res://scripts/enemy.gd"
 
 @onready var barrier: MeshInstance3D = $Barrier
+@onready var minya: MeshInstance3D = $Minya
 
+var _minya_cooldown := 0.0
+var _casting_minya := false
+var _bolt_velocity := Vector3.ZERO
 var _shamak_cooldown := 0.0
 var _emm_damage := 0
 var _emm_left := 0.0
@@ -16,13 +20,68 @@ func _physics_process(delta: float) -> void:
 			barrier.hide()
 			_update_health_label()
 	_shamak_cooldown = maxf(0.0, _shamak_cooldown - delta)
-	if state == State.CHASE and _shamak_cooldown <= 0.0:
+	_minya_cooldown = maxf(0.0, _minya_cooldown - delta)
+	if not _bolt_velocity.is_zero_approx():
+		_move_minya(delta)
+	if state == State.CHASE:
 		var player := _get_living_player()
-		if _can_detect(player) and _horizontal_distance(global_position, player.global_position) <= 2.5:
+		if not _can_detect(player):
+			super(delta)
+			return
+		var offset := (player.global_position - global_position).slide(Vector3.UP)
+		var distance := offset.length()
+		if _shamak_cooldown <= 0.0 and distance <= 2.5:
 			player.shamak_left = 3.0
 			player._notice("Shamak · Mù và lệch hướng", 1.2)
 			_shamak_cooldown = 15.0
+		elif _minya_cooldown <= 0.0 and distance >= 3.0 and (_providence_cooldown > 0.0 or distance > _providence.scale.z):
+			_locked_direction = offset.normalized()
+			_casting_minya = true
+			_minya_cooldown = 5.0
+			minya.top_level = false
+			minya.position = Vector3.UP * 1.45
+			minya.rotation = Vector3.ZERO
+			minya.show()
+			_set_state(State.WINDUP)
 	super(delta)
+
+
+func _set_state(next_state: State, stagger := false) -> void:
+	if next_state in [State.RETURN, State.DEAD]:
+		_bolt_velocity = Vector3.ZERO
+		minya.hide()
+	if _casting_minya and next_state not in [State.WINDUP, State.ATTACK]:
+		_casting_minya = false
+		if _bolt_velocity.is_zero_approx():
+			minya.hide()
+	super(next_state, stagger)
+
+
+func _try_apply_attack_hit() -> void:
+	if not _casting_minya:
+		super()
+	elif not _did_hit_this_attack:
+		_did_hit_this_attack = true
+		_bolt_velocity = _locked_direction * 9.0
+		minya.top_level = true
+		minya.global_position = global_position + Vector3.UP * 0.9
+		minya.look_at(minya.global_position + _locked_direction)
+		minya.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+
+
+func _move_minya(delta: float) -> void:
+	var start := minya.global_position
+	var end := start + _bolt_velocity * delta
+	var query := PhysicsRayQueryParameters3D.create(start, end, 3, [get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() and _horizontal_distance(end, global_position) <= detect_range + 1.0:
+		minya.global_position = end
+		return
+	var target := hit.get("collider") as Node3D
+	if target and target.is_in_group("players") and not target.defend_hit(self):
+		target.hit_by_minya(_bolt_velocity.normalized(), minya.mesh)
+	_bolt_velocity = Vector3.ZERO
+	minya.hide()
 
 
 func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Color = Color(1, 0.84, 0.55, 1)) -> void:
@@ -43,5 +102,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 
 func _update_health_label() -> void:
 	super()
+	if _casting_minya and state == State.WINDUP:
+		health_label.text = health_label.text.get_slice("\n", 0) + "\nMinya"
 	if _emm_left > 0.0:
 		health_label.text += " · E.M.M"
