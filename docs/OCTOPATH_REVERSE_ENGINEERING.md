@@ -65,3 +65,57 @@ người phân tích đặt sau khi đối chiếu call site, không phải symb
 Kiểm tra đã làm: build/chạy helper .NET trên ba asset thực, đối chiếu kích
 thước bytecode; chạy công cụ listing và đọc kết quả/các thống kê opcode.
 Không chạy hoặc thêm test tự động theo hướng dẫn dự án.
+
+## Công cụ native ngoại tuyến
+
+`tools/inspect_octopath_native.py` dùng `pefile` và Capstone trong môi trường
+riêng `~/.cache/vanitas-octopath-tools/native-inspection-env/`, không thêm
+thư viện cho game. Công cụ chỉ đọc PE x86-64, ghi SHA-256 nguồn, section,
+địa chỉ lời gọi trực tiếp và các cặp reflection ứng viên vào `report.json`.
+Mỗi hàm có listing `.asm` riêng; nhãn do người phân tích cung cấp.
+
+```bash
+~/.cache/vanitas-octopath-tools/native-inspection-env/bin/python \
+  tools/inspect_octopath_native.py /duong/dan/game.exe \
+  /tmp/vanitas-native-listing-NEW \
+  --function TimeZoneType_Getter=0x140f63e80 \
+  --binding GetTimeZoneType
+```
+
+Địa chỉ ví dụ chỉ áp dụng cho executable đã đọc ở phiên này; đối chiếu
+SHA-256 trong báo cáo trước khi dùng lại. Thư mục đầu ra phải mới và nằm
+ngoài repository. Khi địa chỉ trùng đầu một entry trong PE exception table,
+listing dùng đúng khoảng byte entry đó. Với leaf/candidate, công cụ dừng ở
+`ret`, `jmp` hoặc `int3`, giới hạn 4096 byte và không vượt phần section có dữ
+liệu trong file, cuối entry chứa địa chỉ hoặc đầu entry tiếp theo. Đây là
+heuristic, không chứng minh đã tìm đủ control flow hoặc toàn bộ hàm.
+
+`tools/ExportOctopathFunctions.java` là script Ghidra headless để xuất
+pseudocode C cho danh sách hàm đã chọn. Manifest UTF-8 có hai cột phân cách
+bằng tab: `LABEL` và địa chỉ VA hex; cho phép dòng trống/comment bắt đầu bằng
+`#`. Nhãn phải duy nhất và chỉ chứa chữ ASCII, số, dấu gạch dưới, bắt đầu
+bằng chữ. Script kiểm tra manifest trước khi tạo thư mục đầu ra, chỉ xử lý
+địa chỉ trong executable memory và ghi trạng thái từng hàm vào `status.tsv`.
+Nhãn được gán vào project Ghidra; dùng project phân tích riêng.
+
+Sau khi đã import executable vào project Ghidra riêng:
+
+```bash
+/path/to/ghidra/support/analyzeHeadless /path/to/projects OctopathRender \
+  -process Octopath_Traveler2-Win64-Shipping.exe -noanalysis \
+  -scriptPath "$PWD/tools" \
+  -postScript ExportOctopathFunctions.java /path/to/native-targets.tsv \
+  /tmp/vanitas-native-decompiled-NEW
+```
+
+`-noanalysis` bỏ qua phân tích toàn bộ khi mở project; decompiler vẫn có thể
+suy luận sai type hoặc thiếu function boundary. Không coi pseudocode là C++
+gốc, không dùng nhãn suy đoán làm bằng chứng về ngữ nghĩa.
+
+Kiểm tra thực tế ở bước hoàn thiện công cụ: chạy Python trên executable cục
+bộ với 8 địa chỉ từ manifest hiện có, xuất đủ 8 listing; 6 listing phủ đủ
+khoảng exception entry, 2 getter dùng heuristic leaf. Tìm được 3 binding
+ứng viên cho hai tên `GetTimeZoneType` và `SetLevelLightParam`. Script Java
+biên dịch thành công với JDK 21 và các JAR của Ghidra 11.4.2 đã có trên máy.
+Chưa chạy script Java trong Ghidra để xác nhận pseudocode đầu ra. Không thêm
+hoặc chạy test tự động; không thay asset hay logic runtime của Godot.
