@@ -87,6 +87,7 @@ func _on_enemy_died() -> void:
 
 func _update_objective() -> void:
 	if enemy_defeated and altar_awakened:
+		GameMenu.temple_completed = true
 		subtitle.text = "Đền tro · Hoàn thành"
 	elif enemy_defeated:
 		subtitle.text = "Đền tro · Quỷ tro đã bị hạ"

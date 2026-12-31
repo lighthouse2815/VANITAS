@@ -1,7 +1,8 @@
 extends CanvasLayer
 
 const GOLD := Color("efce89")
-const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
+const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_J: "Nhật ký", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
+var temple_completed := false
 var page := 0
 var content := VBoxContainer.new()
 var buttons := {}
@@ -135,6 +136,8 @@ func _open(key: int) -> void:
 			chart.draw.connect(_draw_map.bind(chart))
 			content.add_child(chart)
 			_label(content, "Chấm xanh    ·    Vị trí của bạn", 21, Color("82e7ca"))
+		KEY_J:
+			_journal()
 		KEY_F1:
 			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né\nChuột trái     Chém kiếm\nF     Rút hoặc tra kiếm\nE     Tương tác\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
@@ -157,6 +160,28 @@ func _fullscreen() -> void:
 	window.mode = Window.MODE_WINDOWED if full else Window.MODE_FULLSCREEN
 	if visible and page == KEY_F2:
 		_open(KEY_F2)
+
+
+func _journal() -> void:
+	var scene = get_tree().current_scene
+	var in_temple := scene.has_node("Room/Altar")
+	var slain: bool = scene.enemy_defeated if in_temple else temple_completed
+	var lit: bool = scene.altar_awakened if in_temple else temple_completed
+	_label(content, "Ngọn lửa đã tắt", 30, GOLD)
+	_label(content, "Đền Tro    ·    " + ("Hoàn thành" if slain and lit else "Đang thực hiện"))
+	_label(content, ("✓    " if slain else "○    ") + "Hạ Quỷ Tro")
+	_label(content, ("✓    " if lit else "○    ") + "Khơi lại đài lửa")
+	content.add_child(HSeparator.new())
+	if slain and lit:
+		_label(content, "Ngọn lửa đã thức. Quỷ Tro đã bị đánh bại.")
+	elif in_temple:
+		_label(content, "Chém bằng chuột trái, lăn né bằng Ctrl.\nĐến gần đài lửa và nhấn E.")
+	elif scene.has_node("TempleGate"):
+		_label(content, "Tới cổng đền và nhấn E để vào.")
+	else:
+		_label(content, "Đi qua cổng ở đầu cầu thang quảng trường.\nNhấn M để xem đường tới Đền Tro.")
+	if in_temple:
+		_label(content, "E tại lối ra để trở về thành phố.", 21, GOLD)
 
 
 func _draw_map(chart: Control) -> void:
