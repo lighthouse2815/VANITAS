@@ -20,7 +20,8 @@ const RANKS := ["F", "E", "D", "C", "B", "A", "S"]
 enum Job { NONE, HUNT, FISH }
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
 	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0,
-	"rank": 0, "job": 0, "kills": 0, "tokens": 0, "cores": 0, "sigil": 0}
+	"rank": 0, "job": 0, "kills": 0, "tokens": 0, "cores": 0, "sigil": 0,
+	"depth": 0, "layout": 0, "slain": 0, "looted": 0}
 var sea_slain := false
 var twin_hook := false
 var wolf_slain := false

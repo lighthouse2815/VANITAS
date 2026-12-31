@@ -709,6 +709,8 @@ func _draw_minimap() -> void:
 		if pos.x >= 240:
 			var cx: float = _scene.frontier.CENTERS.get(_scene.frontier.area(), pos.x)
 			var bounds := Rect2(cx - 4, -5, 8, 10) if pos.x >= 520 else Rect2(cx - 16, -10, 32, 20)
+			if pos.x >= 790:
+				bounds = Rect2(cx - 11, -7, 22, 14)
 			var snow_rect := _world_rect_to_poly(bounds, here, center, scale_px)
 			_minimap_canvas.draw_colored_polygon(snow_rect, Color(0.56, 0.68, 0.78, 0.48))
 			snow_rect.append(snow_rect[0])

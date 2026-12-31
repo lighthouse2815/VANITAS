@@ -661,7 +661,7 @@ func _place(scene: PackedScene, point: Vector3, size: float) -> Node3D:
 	return model
 
 
-func _block(point: Vector3, size: Vector3, material: Material, solid := true) -> void:
+func _block(point: Vector3, size: Vector3, material: Material, solid := true) -> StaticBody3D:
 	var block := StaticBody3D.new()
 	block.position = point + Vector3.UP * _height(point.x, point.z)
 	add_child(block)
@@ -677,6 +677,7 @@ func _block(point: Vector3, size: Vector3, material: Material, solid := true) ->
 		shape.shape = BoxShape3D.new()
 		shape.shape.size = size
 		block.add_child(shape)
+	return block
 
 
 func _light(point: Vector3, tint: Color) -> void:
@@ -702,8 +703,12 @@ func _process(_delta: float) -> void:
 	var day := smoothstep(-0.15, 0.3, sin((WorldClock.hour - 6) * PI / 12))
 	$Sun.light_energy = 0.0 if cave or indoor else 0.1 + day
 	$WorldEnvironment.environment.ambient_light_energy = 0.52 if cave else 0.35 + day * 0.4
+	var region := frontier.area()
 	var focus := player.get_global_transform_interpolated().origin
-	if player.position.x >= 520:
+	if region == frontier.depths.NAME:
+		focus.x = clampf(focus.x, frontier.depths.CENTER.x - 2, frontier.depths.CENTER.x + 2)
+		focus.z = clampf(focus.z, -1.5, 1.5)
+	elif player.position.x >= 520:
 		focus = Vector3(frontier.CENTERS[frontier.area()], 0, 0)
 	elif room >= 0:
 		focus = Vector3(150 + 40 * room, 0, 0)
@@ -712,7 +717,6 @@ func _process(_delta: float) -> void:
 		focus.z = clampf(focus.z, -4, 5)
 	focus.y = 0.9 + _height(focus.x, focus.z)
 	$WorldEnvironment.environment.background_color = Color("10101c") if cave or indoor else Color("405c61")
-	var region := frontier.area()
 	var env: Environment = $WorldEnvironment.environment
 	env.fog_enabled = not cave and not indoor
 	if env.fog_enabled:
@@ -770,7 +774,7 @@ func _process(_delta: float) -> void:
 		elif player.position.distance_to(merchants[room].position) < 2.5:
 			zone = "E · " + OFFERS[room] + " · Bạn có %d vàng" % player.gold
 	if region:
-		zone = region + " · M xem bản đồ"
+		zone = frontier.depths.hint("") if region == frontier.depths.NAME else region + " · M xem bản đồ"
 	var stop := frontier.nearby()
 	if stop:
 		zone = frontier.prompt(stop)

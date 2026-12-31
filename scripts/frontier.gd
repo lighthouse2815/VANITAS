@@ -10,7 +10,9 @@ const INN := "Quán Sóng"
 const LIBRARY := "Thư viện"
 const KEEP := "Lâu đài"
 const TUNNEL := "Địa đạo"
-const CENTERS := {PORT: 330, PEAK: 260, SANDS: 400, RUINS: 470,
+const Depths := preload("res://scripts/depths.gd")
+var depths := Depths.new()
+const CENTERS := {Depths.NAME: 810, PORT: 330, PEAK: 260, SANDS: 400, RUINS: 470,
 	HOME: 540, INN: 590, LIBRARY: 640, KEEP: 690, TUNNEL: 740}
 const EXITS := {HOME: PORT, INN: PORT, LIBRARY: PEAK, KEEP: RUINS, TUNNEL: KEEP}
 const TABLE := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Table/StaticMesh/EnvObjMD_Table_A.gltf")
@@ -56,6 +58,8 @@ var danger: MeshInstance3D
 
 func _ready() -> void:
 	for title: String in CENTERS:
+		if title == Depths.NAME:
+			continue
 		var center := Vector3(CENTERS[title], 0, 0)
 		if EXITS.has(title):
 			_interior(title, center)
@@ -92,6 +96,8 @@ func _ready() -> void:
 	add_child(trader)
 	trader.hide()
 	wagon.hide()
+	_station(RUINS, Depths.NAME, Vector3(11, 0, 5), world.SIGN)
+	add_child(depths)
 	_setup_fisher()
 	_sign(Vector3(17, world._height(17, 1), 1), "Xe đi Cảng Lam")
 
@@ -227,7 +233,9 @@ func area() -> String:
 
 func visit(title: String) -> void:
 	hero.reset_movement()
-	if EXITS.has(title):
+	if title == Depths.NAME:
+		depths.enter()
+	elif EXITS.has(title):
 		hero.position = Vector3(CENTERS[title], 0.1, 1.6)
 	elif title == "Làng Đèn":
 		hero.position = Vector3(17, world._height(17, 2) + 0.1, 2)
@@ -256,6 +264,8 @@ func nearby() -> String:
 
 
 func prompt(stop: String) -> String:
+	if area() == Depths.NAME:
+		return depths.hint(stop)
 	if stop == GUILD:
 		return "E · Hội mạo hiểm · Nhận hợp đồng hoặc đổi huy hiệu"
 	var stock := GameMenu.supplies
@@ -312,6 +322,9 @@ func prompt(stop: String) -> String:
 
 
 func interact(stop: String) -> void:
+	if area() == Depths.NAME:
+		depths.interact(stop)
+		return
 	if stop == GUILD:
 		GameMenu.open_guild()
 		return

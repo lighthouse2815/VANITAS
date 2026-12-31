@@ -1,6 +1,7 @@
 extends RefCounted
 
 const AREAS := {
+	"Hầm Vọng": "res://scenes/silverwood.tscn",
 	"Nhà ven biển": "res://scenes/silverwood.tscn",
 	"Quán Sóng": "res://scenes/silverwood.tscn",
 	"Thư viện": "res://scenes/silverwood.tscn",
@@ -59,6 +60,8 @@ static func read(slot: int) -> Dictionary:
 			data.supplies[key] = 0
 		if not data.supplies[key] is int or data.supplies[key] < 0:
 			return {}
+	if data.supplies.depth > 10 or data.supplies.slain > 7 or data.supplies.looted > 1 or data.supplies.layout > 4294967295:
+		return {}
 	if data.supplies.sigil > 1:
 		return {}
 	if data.supplies.rank >= GameMenu.RANKS.size() or data.supplies.job > GameMenu.Job.FISH:
