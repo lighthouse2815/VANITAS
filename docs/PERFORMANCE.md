@@ -71,8 +71,8 @@ Map chính mới cập nhật camera trong `_physics_process`, sau nhân vật
 (`process_physics_priority = 100`), rồi dùng physics interpolation của Godot
 cho camera và nhân vật. Vị trí bám, độ cao mặt sàn và logic hồi vị trí cùng
 đọc trạng thái physics hiện tại; không trộn vị trí đã nội suy với trạng thái
-chạm sàn của tick mới. Giữ độ cao camera khi nhảy, bỏ qua chênh lệch sàn
-nhỏ dưới 4 cm và reset bộ đệm nội suy khi đặt lại vị trí. Cách này áp dụng
+chạm sàn của tick mới. Giữ độ cao camera khi nhảy, làm mượt liên tục độ cao
+mặt sàn và reset bộ đệm nội suy khi đặt lại vị trí. Cách này áp dụng
 cho New Delsta; rig ở thành phố cũ/đền vẫn dùng cách thủ công nêu trên.
 
 Texture albedo của thư viện nguồn hiện tắt mipmap trong thiết lập import.
@@ -85,3 +85,29 @@ không áp bộ lọc này lên sprite nhân vật hay HUD; không thêm depende
 `--print-fps`: mẫu ngắn sau tải ghi khoảng 59–61 FPS với VSync. Không coi
 đây là benchmark toàn map hoặc bằng chứng không còn giật ở mọi vị trí.
 Không thêm/chạy test tự động.
+
+
+### Dao động camera theo độ cao chân
+
+Phản hồi tiếp theo xác nhận cả khung cảnh còn rung, không chỉ texture. Lượt
+chẩn đoán ghi vị trí nhân vật, camera physics/render và thời điểm từng frame
+trong khi điều khiển trực tiếp. Ngưỡng 4 cm trước đó gán cứng cao độ chân
+vào target, biến va chạm chi tiết/bậc thành các xung dọc của toàn camera.
+Cơ chế bước bậc cũng có thể nâng khi bị chặn ngang rồi snap xuống ở tick
+tiếp theo. FPS trung bình 60 không chứng minh chuyển động đã hết rung.
+
+Đã bỏ ngưỡng gán cứng, lọc cao độ mặt sàn liên tục với tốc độ riêng 3/s
+trước lớp bám camera; giữ nguyên pitch/FOV và không cập nhật theo cú nhảy.
+Bước bậc bị chặn ngang được trả về độ cao cũ; không cộng thêm khoảng nâng
+`safe_margin`, không snap khi đã rời mép, và tầm snap không vượt chiều cao
+bước. Tia dò mép không vượt quãng di chuyển trong tick, chỉ nhận mặt đỡ
+tĩnh hợp lệ.
+
+Quan sát ngắn ở đoạn đường x từ -19 đến -3 m, cùng tuyến đi bộ tiến thẳng:
+vận tốc Y camera suy từ transform render/engine delta trước sửa có khoảng
+-0,28 đến +0,82 m/s; sau sửa khoảng +0,21 đến +0,62 m/s, không còn đổi chiều
+Y trong đoạn mẫu đang lên dốc. Đây là số liệu chẩn đoán từ hai lượt điều
+khiển tay, không phải benchmark hoặc test tự động. Dữ liệu CSV và công cụ
+quan sát tạm chỉ nằm trong `.godot/`. Đã đi lên rồi xuống cầu thang lớn sau
+thay đổi; chưa xác nhận mọi góc chéo, vật cản hoặc cảm nhận rung trên mọi
+thiết bị.

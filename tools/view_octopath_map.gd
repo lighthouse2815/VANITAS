@@ -124,7 +124,7 @@ func open_map() -> void:
 		player = load("res://scenes/player.tscn").instantiate() as CharacterBody3D
 		player.camera = camera
 		player.max_step_height = 0.35
-		player.floor_snap_length = 0.4
+		player.floor_snap_length = player.max_step_height
 		player.position = spawn_position
 		world.add_child(player)
 		camera.position = spawn_position + Basis(Vector3.UP, -PI * 0.5) * EXPLORATION_CAMERA.FOLLOW_OFFSET

@@ -126,9 +126,14 @@ func _physics_process(delta: float) -> void:
 	velocity.z += _knockback_velocity.z
 
 	var before_move := global_position
-	var stepped := _step_up(Vector3(velocity.x, 0.0, velocity.z) * delta)
+	var was_on_floor := is_on_floor()
+	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
+	var stepped := _step_up(motion)
 	move_and_slide()
-	if stepped or (max_step_height > 0.0 and not is_jumping and velocity.y <= 0.0):
+	if stepped and (global_position - before_move).dot(motion.normalized()) <= safe_margin:
+		# A rejected horizontal step must not leave the body lifted against a wall.
+		global_position.y = before_move.y
+	if max_step_height > 0.0 and (stepped or was_on_floor) and not is_jumping and velocity.y <= 0.0:
 		apply_floor_snap()
 	var distance := (global_position - before_move).slide(Vector3.UP).length()
 	_gait_phase = fmod(_gait_phase + distance / (3.0 if Input.is_action_pressed("sprint") else 3.6), 1.0)
@@ -177,15 +182,15 @@ func _step_up(motion: Vector3) -> bool:
 	if landing.get_normal().y < floor_cos:
 		# A capsule can touch the tread edge with a steep contact normal.
 		# Check the actual tread just past that edge, rather than treating a wall as floor.
-		var point := landing.get_position() + motion.normalized() * 0.03
+		var point := landing.get_position() + motion.normalized() * minf(0.03, motion.length())
 		var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * max_step_height, point - Vector3.UP * max_step_height, 1)
 		var tread := get_world_3d().direct_space_state.intersect_ray(query)
-		if tread.is_empty() or tread.normal.y < floor_cos:
+		if tread.is_empty() or not tread.collider is StaticBody3D or tread.normal.y < floor_cos:
 			return false
 		height = tread.position.y - global_position.y
 	if height <= 0.01 or height > max_step_height:
 		return false
-	global_position.y += height + safe_margin
+	global_position.y += height
 	return true
 
 

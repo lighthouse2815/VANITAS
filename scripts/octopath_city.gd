@@ -53,7 +53,7 @@ func _ready() -> void:
 	player.name = "Player"
 	player.camera = camera
 	player.max_step_height = 0.35
-	player.floor_snap_length = 0.4
+	player.floor_snap_length = player.max_step_height
 	player.position = _safe_position
 	var health: Control = player.get_node("HealthHUD/Health")
 	health.anchor_top = 1.0
@@ -87,8 +87,9 @@ func _physics_process(delta: float) -> void:
 		_restore_player(_safe_position)
 		return
 	if player.is_on_floor():
-		if absf(player.global_position.y - _floor_height) > 0.04:
-			_floor_height = player.global_position.y
+		if not player.get("is_jumping"):
+			# Ground detail must not become a sequence of hard jumps in the camera target.
+			_floor_height = lerpf(_floor_height, player.global_position.y, 1.0 - exp(-3.0 * delta))
 		_safe_elapsed += delta
 		if _safe_elapsed >= 0.5 and not player.get("is_jumping") and not player.get("is_rolling"):
 			var ground: RayCast3D = player.get_node("GroundProbe")
