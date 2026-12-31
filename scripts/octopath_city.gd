@@ -1,0 +1,144 @@
+extends Node3D
+## Main city, using the approved source layout and VANITAS controls.
+
+const EXPLORATION_CAMERA = preload("res://scripts/game_camera.gd")
+const PLAYER_SCENE = preload("res://scenes/player.tscn")
+const CAMERA_YAW := -PI * 0.5
+static var temple_return_position := Vector3.INF
+
+@onready var map: Node3D = $Map
+@onready var camera: Camera3D = $Camera3D
+@onready var loading: Control = $Interface/Loading
+@onready var loading_label: Label = $Interface/Loading/Message
+@onready var hud: Control = $Interface/HUD
+@onready var status: Label = $Interface/HUD/Content/Status
+
+var player: CharacterBody3D
+var spawn_position := Vector3.ZERO
+var _safe_position := Vector3.ZERO
+var _floor_height := 0.0
+var _safe_elapsed := 0.0
+var _changing_scene := false
+
+
+func _ready() -> void:
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var yaw := Basis(Vector3.UP, CAMERA_YAW)
+	camera.basis = yaw * Basis(Vector3.RIGHT, deg_to_rad(EXPLORATION_CAMERA.PITCH_DEGREES))
+	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(EXPLORATION_CAMERA.HORIZONTAL_FOV) * 0.5) / EXPLORATION_CAMERA.ASPECT_RATIO))
+	map.loading_progress.connect(_show_loading_progress)
+	if not await map.load_map("res://assets/data/octopath_city.json", true):
+		loading_label.text = "Không thể tải thành phố.\nEsc · Thoát"
+		return
+	if not map.data.has("spawn"):
+		loading_label.text = "Không tìm thấy điểm xuất phát.\nEsc · Thoát"
+		return
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var start: Vector3 = map.component_transform(int(map.data.spawn)).origin
+	var floor_hit := _find_floor(start)
+	if floor_hit.is_empty():
+		loading_label.text = "Không tìm thấy sàn tại điểm xuất phát.\nEsc · Thoát"
+		return
+	spawn_position = floor_hit.position + Vector3.UP * 0.1
+	_safe_position = spawn_position
+	if temple_return_position.is_finite():
+		var return_hit := _find_floor(temple_return_position)
+		if not return_hit.is_empty():
+			_safe_position = return_hit.position + Vector3.UP * 0.1
+		temple_return_position = Vector3.INF
+	player = PLAYER_SCENE.instantiate() as CharacterBody3D
+	player.name = "Player"
+	player.camera = camera
+	player.position = _safe_position
+	var health: Control = player.get_node("HealthHUD/Health")
+	health.anchor_top = 1.0
+	health.anchor_bottom = 1.0
+	health.offset_top = -90.0
+	health.offset_bottom = -38.0
+	add_child(player)
+	_floor_height = player.position.y
+	_snap_camera()
+	loading.hide()
+	hud.show()
+	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
+
+
+func _show_loading_progress(loaded: int, total: int) -> void:
+	loading_label.text = "Đang tải thành phố… %d%%" % roundi(100.0 * loaded / maxi(total, 1))
+
+
+func _find_floor(point: Vector3) -> Dictionary:
+	var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 0.5, point - Vector3.UP * 30.0, 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty() and hit.normal.y < cos(player.floor_max_angle if is_instance_valid(player) else PI / 4.0):
+		return {}
+	return hit
+
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(player):
+		return
+	if player.global_position.y < map.bounds.position.y - 4.0:
+		_restore_player(_safe_position)
+		return
+	if player.is_on_floor():
+		_floor_height = player.get_global_transform_interpolated().origin.y
+		_safe_elapsed += delta
+		if _safe_elapsed >= 0.5 and not player.get("is_jumping") and not player.get("is_rolling"):
+			var ground: RayCast3D = player.get_node("GroundProbe")
+			if ground.is_colliding() and ground.get_collision_normal().y >= cos(player.floor_max_angle):
+				_safe_position = player.global_position + Vector3.UP * 0.05
+			_safe_elapsed = 0.0
+	else:
+		_safe_elapsed = 0.0
+	var follow := player.get_global_transform_interpolated().origin
+	follow.y = _floor_height
+	camera.position = camera.position.lerp(follow + _camera_offset(), 1.0 - exp(-8.0 * delta))
+	var cooldown: Timer = player.get_node("RollCooldown")
+	status.text = "Đang lăn" if player.get("is_rolling") else (
+		"Lăn · hồi %.1f s" % cooldown.time_left if not cooldown.is_stopped() else "Lăn · sẵn sàng")
+
+
+func _camera_offset() -> Vector3:
+	return Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
+
+
+func _snap_camera() -> void:
+	camera.position = Vector3(player.position.x, _floor_height, player.position.z) + _camera_offset()
+	camera.reset_physics_interpolation()
+
+
+func _restore_player(point: Vector3) -> void:
+	player.call("reset_movement")
+	player.global_position = point
+	player.reset_physics_interpolation()
+	_floor_height = point.y
+	_safe_elapsed = 0.0
+	_snap_camera()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("quit_game"):
+		get_tree().quit()
+		get_viewport().set_input_as_handled()
+	elif is_instance_valid(player) and not player.get("is_dead"):
+		if event.is_action_pressed("reset_player"):
+			_safe_position = spawn_position
+			_restore_player(spawn_position)
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("interact") and player.is_on_floor() and not player.get("is_rolling") and not player.get_node("AttackAnimation").is_playing() and not _changing_scene:
+			_changing_scene = true
+			var floor_hit := _find_floor(player.global_position)
+			temple_return_position = floor_hit.position + Vector3.UP * 0.1 if not floor_hit.is_empty() else _safe_position
+			_enter_temple.call_deferred()
+			get_viewport().set_input_as_handled()
+
+
+func _enter_temple() -> void:
+	var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
+	if error != OK:
+		_changing_scene = false
+		temple_return_position = Vector3.INF
+		status.text = "Không thể đến Đền Tro"
+		push_error("Không thể vào đền: " + error_string(error))

@@ -1,0 +1,58 @@
+# Map thành phố chính
+
+Người dùng đã duyệt đưa bản đi bộ `octopath-original-city-view-v6` thành map
+chính trong chat. Manifest được chuyển nguyên bản sang
+`assets/data/octopath_city.json`; model/texture tiếp tục dùng thư viện runtime
+đã có. Không cần file trong proposal, cache, .NET hay game Unreal để chạy.
+
+`project.godot` mở `scenes/octopath_city.tscn`. Script `octopath_city.gd` tải
+map qua `octopath_map.gd`, dùng chung loader với viewer để tránh hai cách đọc
+transform/material khác nhau. Giao diện hiển thị tiến độ tải; chỉ tạo nhân
+vật sau khi có dữ liệu va chạm và tìm được sàn dưới điểm xuất phát.
+
+- 2.394 instance, 379 model riêng; 237 mesh kế thừa từ Blueprint đã phục hồi.
+- Giữ hình học và transform của bản v6 đã duyệt; camera default Blueprint
+  đổi sang hướng UE +X, tỉ lệ 16:9, góc/FOV cố định.
+- WASD/mũi tên đi, Shift chạy, Ctrl lăn, Space nhảy, chuột trái chém, F rút
+  hoặc tra kiếm; dùng lại nhân vật, máu, animation và điều khiển hiện có.
+- R đặt về điểm xuất phát đã tìm trên sàn, hủy hành động và đặt camera ngay
+  tại vị trí đó. Khi rơi xuống dưới giới hạn
+  map, tự trở về điểm đứng ổn định gần nhất. Camera giữ độ cao mặt sàn khi
+  nhảy, tránh giật theo từng frame nhảy.
+- E khi chạm sàn đi nhanh đến Đền Tro. Đây là thao tác đi đến khu vực chơi
+  có sẵn, chưa có cửa/nội thất được dựng giả trong bố cục nguồn. Tại lối ra
+  đền, E về thành phố chính và khôi phục điểm đứng đã lưu trước đó.
+
+Scene Bình Minh cũ vẫn mở riêng được từ `scenes/city.tscn`; không ghi đè bố
+cục hay các model `.glb` đang có thay đổi riêng. Bộ hình/proposal chưa duyệt
+khác vẫn giữ nguyên.
+
+## Giới hạn
+
+Đây là bản game VANITAS dùng map đã duyệt, chưa phải bản sao hoàn chỉnh
+Octopath. Va chạm hiện suy từ mesh hiển thị, chưa chuyển profile/hull Unreal;
+71 component vẫn bị bỏ qua và 26 bề mặt thiếu shader được ẩn. Chưa có đủ
+landscape, foliage instance, FX, NPC hoặc sublevel. Ánh sáng chính hiện cố
+định ban ngày như bản duyệt; N/P vẫn dành cho đồng hồ/khu vực cũ. Chưa thêm
+nội thất hay mua bán. Tự hồi vị trí giúp xử lý vùng rơi, không thay thế việc
+chuyển đủ sàn và collision nguồn. Chưa xác nhận mọi ngõ và mép cầu thang.
+
+## Sửa lỗi đi kèm và kiểm tra
+
+Loader dùng chung bake góc xoay/scale vào đỉnh collision, đảo winding khi
+model bị mirror; `StaticBody3D` không kế thừa scale âm hoặc không đều. Cache
+shape phân biệt basis và các surface đang hiển thị. Mesh có một surface
+chưa đọc được shader vẫn giữ collision của các surface hợp lệ còn lại.
+
+Đã chạy editor import Godot thành công, mở scene khởi động trên NVIDIA và
+chụp [ảnh game chính](screenshots/main-city/start.png). Đã dùng thao tác bàn
+phím trên cửa sổ game để vào Đền Tro và trở lại thành phố mới; log ghi lại
+hai lượt `CITY_READY`, không có lỗi script. Scene đền cũng mở được trong
+Godot headless với project/autoload đầy đủ. Không thêm/chạy test tự động.
+Chế độ `--check-only` riêng script `main.gd` thiếu autoload `WorldClock` của
+project cũ, vì vậy kiểm chứng compile phần này bằng cách mở scene thật.
+
+Review agy chỉ đọc đã trả về các phát hiện về HUD, điểm quay lại, ngưỡng
+rơi và collision; CLI hết hạn 120 giây nên không coi là review hoàn chỉnh.
+Các phát hiện áp dụng được đã được đối chiếu và sửa trong mã. Chưa kiểm
+chứng mọi ngõ, cầu thang, mọi tỉ lệ cửa sổ hay xuất bản build đóng gói.

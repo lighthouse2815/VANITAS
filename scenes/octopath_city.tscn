@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/octopath_city.gd" id="city"]
+[ext_resource type="Script" path="res://scripts/octopath_map.gd" id="map"]
+
+[sub_resource type="Environment" id="Environment_city"]
+background_mode = 1
+background_color = Color(0.443, 0.525, 0.6, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.851, 0.902, 0.961, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="StyleBoxFlat" id="HUD_background"]
+bg_color = Color(0.035, 0.04, 0.05, 0.82)
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="NewDelsta" type="Node3D"]
+script = ExtResource("city")
+
+[node name="Map" type="Node3D" parent="."]
+script = ExtResource("map")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_city")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -30, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 110.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+far = 340.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Loading" type="ColorRect" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.04, 0.05, 1)
+
+[node name="Message" type="Label" parent="Interface/Loading"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Đang tải thành phố…"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 26
+
+[node name="HUD" type="PanelContainer" parent="Interface"]
+visible = false
+offset_left = 24.0
+offset_top = 20.0
+theme_override_styles/panel = SubResource("HUD_background")
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Interface/HUD"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Interface/HUD/Content"]
+layout_mode = 2
+text = "VANITAS · New Delsta"
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="Interface/HUD/Content"]
+layout_mode = 2
+text = "WASD · Đi   Shift · Chạy   Space · Nhảy   Ctrl · Lăn\nChuột trái · Chém   F · Rút/tra kiếm   E · Đến Đền Tro   R · Về đầu   Esc · Thoát"
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="Interface/HUD/Content"]
+layout_mode = 2
+mouse_filter = 2

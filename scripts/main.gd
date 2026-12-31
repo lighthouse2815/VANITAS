@@ -1,6 +1,7 @@
 extends Node3D
 
 const City = preload("res://scripts/city.gd")
+const SourceCity = preload("res://scripts/octopath_city.gd")
 
 @export var camera_bounds := Rect2(-5.5, -5.5, 11.0, 17.5)
 @export_range(1.0, 20.0, 0.5) var camera_follow_speed: float = 8.0
@@ -94,9 +95,12 @@ func _update_objective() -> void:
 
 
 func _return_to_city() -> void:
-	var error := get_tree().change_scene_to_file("res://scenes/city.tscn")
+	var destination: String = "res://scenes/octopath_city.tscn" if SourceCity.temple_return_position.is_finite() else ProjectSettings.get_setting("application/run/main_scene")
+	if destination == scene_file_path:
+		destination = "res://scenes/octopath_city.tscn"
+	var error := get_tree().change_scene_to_file(destination)
 	if error == OK:
-		City.returning_from_temple = true
+		City.returning_from_temple = destination == "res://scenes/city.tscn"
 	else:
 		_changing_scene = false
 		push_error("Không thể về thành phố: %s" % error_string(error))

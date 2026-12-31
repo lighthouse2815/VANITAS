@@ -7,8 +7,8 @@ Dùng Godot Standard
 Thư viện chuyển đổi từ bản OCTOPATH TRAVELER II cục bộ nằm tại
 [`assets/octopath/`](assets/octopath/README.md), gồm texture, mô hình, hoạt ảnh
 sprite, âm thanh và video. Mở `scenes/octopath_library_gallery.tscn` để xem
-mẫu trong Godot. Đây là tài nguyên để chọn dùng; map và logic Unreal không
-được thay vào game hiện tại. Công cụ chuyển đổi ngoại tuyến có dependency
+mẫu trong Godot. Map khởi động hiện dùng bố cục `Twn_Cty_1_1_A` đã được duyệt,
+nhân vật và gameplay dùng implementation VANITAS. Công cụ chuyển đổi ngoại tuyến có dependency
 riêng, không cần chúng khi chạy game.
 
 Nhân vật điều khiển là nữ kiếm sĩ ronin tóc cam đã được duyệt, dùng 88 clip
@@ -43,8 +43,8 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Camera cố định:** không phóng/thu bằng cuộn chuột. Thành phố và đền dùng
   cấu hình camera khám phá mặc định đọc từ bản Octopath II cục bộ: nghiêng
   khoảng 16°, FOV ngang khoảng 40°, khung hình 16:9 có viền đen khi cần.
-  Camera bám nhân vật; hậu kỳ thành phố giữ nét
-  sprite quanh người chơi khi nhân vật di chuyển hoặc nhảy.
+  Camera bám nhân vật, giữ độ cao mặt sàn khi nhảy. Hậu kỳ ở map
+  thành phố cũ giữ nét sprite quanh người chơi.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
   nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;
   đi/chạy dùng hai chu kỳ riêng với kiếm trong vỏ, tiến frame theo quãng
@@ -54,15 +54,29 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
-- **E:** qua cửa nhà thờ để vào đền hoặc từ lối vào đền trở ra sân nhà thờ.
-  Khi đứng gần đài lửa, nhấn E để khơi lại lửa.
-- **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
-- **P:** dừng/tiếp tục đồng hồ ngày đêm.
+- **E:** từ thành phố mới, đến Đền Tro khi đang đứng trên sàn. Trong đền,
+  đứng gần lối ra rồi nhấn E để về thành phố; tại đài lửa, E khơi lại lửa.
+- **N:** đổi buổi ở map thành phố cũ; map New Delsta hiện giữ ánh sáng ban ngày.
+- **P:** dừng/tiếp tục đồng hồ ngày đêm của các khu vực cũ.
 - **Đồ họa cố định:** một kiểu hiển thị, không có phím V chuyển style hoặc tắt hậu kỳ.
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 
-Game bắt đầu tại **thành phố Bình Minh**: quảng trường có đài phun nước,
+Game bắt đầu tại **New Delsta**, dùng 2.394 mesh từ bố cục gốc đã được duyệt,
+bao gồm 237 mesh Blueprint được khôi phục. Camera giữ đúng trục map và thông
+số khám phá Blueprint. Game có màn hình tải, HUD điều khiển và chế độ đi bộ
+bình thường; không cần mở viewer hay truy cập thư mục proposal. R về điểm
+đầu; nếu rơi khỏi phần sàn đã chuyển, game đưa nhân vật về điểm đứng an toàn
+gần nhất. E đến Đền Tro và lối ra đền đưa về thành phố mới.
+Xem [cấu trúc và giới hạn map chính](docs/MAIN_CITY.md).
+
+Bố cục và asset từ map nguồn đã được tích hợp; ánh sáng/shader vẫn là bản
+Godot, chưa có đủ landscape, foliage, hiệu ứng, NPC hoặc các sublevel. Nhà
+chưa có nội thất/mua bán. Không coi bản này là phục dựng Octopath đầy đủ.
+
+### Thành phố Bình Minh cũ
+
+Mở riêng bằng `./tools/run_game.sh res://scenes/city.tscn`. Map này có: quảng trường có đài phun nước,
 nhà đá mái ngói theo bộ Octopath, chợ phía tây có quầy hàng/xe hàng, vườn nghỉ
 phía đông, kênh nước và hai cây cầu đi qua được. Xem [phố ven kênh, sân giếng và ảnh mới](docs/OCTOPATH_STREET_COMPOSITION.md).
 Đi lên một trong hai tuyến cầu thang ở hai bên quảng trường để tới sân
@@ -421,7 +435,10 @@ Cầu có collider chia theo độ cong, cầu thang dùng ramp. Camera nhìn ch
 
 ## Cấu trúc
 
-- `scenes/city.tscn`: thành phố, cầu/kênh, camera, ánh sáng và giao diện mở đầu.
+- `scenes/octopath_city.tscn`: thành phố khởi động với bố cục New Delsta đã duyệt.
+- `scripts/octopath_city.gd`, `scripts/octopath_map.gd`: tải map, camera, đặt lại và đi/đến đền.
+- `assets/data/octopath_city.json`: manifest runtime từ proposal v6 đã duyệt.
+- `scenes/city.tscn`: thành phố Bình Minh cũ, cầu/kênh và chu kỳ ngày đêm.
 - `scenes/main.tscn`: khu đền, camera, ánh sáng và giao diện.
 - `scenes/player.tscn`: hình dáng và va chạm của nhân vật.
 - `scenes/enemy.tscn`: sprite, va chạm và phản hồi trúng đòn của quỷ tro.

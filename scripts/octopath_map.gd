@@ -1,0 +1,120 @@
+extends Node3D
+## Shared loader for approved runtime maps and the independent review viewer.
+
+signal loading_progress(loaded: int, total: int)
+
+var data: Dictionary
+var transforms: Dictionary = {}
+var materials: Dictionary = {}
+var hidden_surfaces := 0
+var collision_shapes: Dictionary = {}
+var bounds := AABB()
+
+
+func component_transform(index: int) -> Transform3D:
+	if index <= 0:
+		return Transform3D.IDENTITY
+	if transforms.has(index):
+		return transforms[index]
+	var node: Dictionary = data.nodes[str(index)]
+	var p: Dictionary = node.position
+	var r: Dictionary = node.rotation
+	var s: Dictionary = node.scale
+	var pitch := deg_to_rad(float(r.get("Pitch", 0)))
+	var yaw := deg_to_rad(float(r.get("Yaw", 0)))
+	var roll := deg_to_rad(float(r.get("Roll", 0)))
+	# UE Viewer swaps Y/Z and converts centimetres to metres in ExportGLTF.cpp.
+	var basis := Basis(Vector3.UP, -yaw) * Basis(Vector3.BACK, pitch) * Basis(Vector3.RIGHT, roll)
+	basis = basis * Basis.from_scale(Vector3(float(s.get("X", 1)), float(s.get("Z", 1)), float(s.get("Y", 1))))
+	var local := Transform3D(basis, Vector3(float(p.get("X", 0)), float(p.get("Z", 0)), float(p.get("Y", 0))) * 0.01)
+	var result := component_transform(int(node.parent)) * local
+	transforms[index] = result
+	return result
+
+
+func load_map(manifest_path: String, create_collisions: bool = false) -> bool:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+	if not parsed is Dictionary or not parsed.has("models") or not parsed.has("nodes"):
+		push_error("Invalid map manifest: " + manifest_path)
+		return false
+	data = parsed
+	for key: String in data.get("materials", {}):
+		var spec: Dictionary = data.materials[key]
+		var material := StandardMaterial3D.new()
+		material.albedo_texture = load(str(spec.texture))
+		material.roughness = 0.9
+		if spec.ground:
+			material.uv1_triplanar = true
+			material.uv1_world_triplanar = true
+			material.uv1_scale = Vector3.ONE * 0.25
+		if spec.two_sided:
+			material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		if "Masked" in spec.blend:
+			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			material.alpha_scissor_threshold = float(spec.cutoff)
+		elif "Translucent" in spec.blend:
+			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		materials[key] = material
+	var first := true
+	var loaded := 0
+	for entry: Dictionary in data.models:
+		var scene := load(str(entry.model)) as PackedScene
+		if scene == null:
+			push_error("Cannot load map model: " + str(entry.model))
+			return false
+		var model := scene.instantiate() as Node3D
+		add_child(model)
+		model.transform = component_transform(int(entry.node)) * model.transform
+		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			var visible_surfaces: Array[int] = []
+			for surface in mesh.mesh.get_surface_count():
+				var surface_visible := true
+				var original := mesh.mesh.surface_get_material(surface)
+				if original != null and entry.get("materials", {}).has(original.resource_name):
+					mesh.set_surface_override_material(surface, materials[entry.materials[original.resource_name]])
+				elif original is StandardMaterial3D and original.albedo_texture != null:
+					var texture_path: String = original.albedo_texture.resource_path
+					if "Dummy" in texture_path or "Placeholder" in texture_path or "BlankWhite" in texture_path or "Default_Material" in texture_path:
+						var hidden := StandardMaterial3D.new()
+						hidden.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+						hidden.albedo_color.a = 0.0
+						mesh.set_surface_override_material(surface, hidden)
+						hidden_surfaces += 1
+						surface_visible = false
+				if surface_visible:
+					visible_surfaces.append(surface)
+			if create_collisions and not visible_surfaces.is_empty():
+				# Bake mirrored/nonuniform scale into vertices; physics bodies stay unscaled.
+				var local := global_transform.affine_inverse() * mesh.global_transform
+				var key := [mesh.mesh.get_rid(), local.basis, visible_surfaces]
+				if not collision_shapes.has(key):
+					var collision_mesh: Mesh = mesh.mesh
+					if visible_surfaces.size() != mesh.mesh.get_surface_count():
+						var filtered := ArrayMesh.new()
+						for surface in visible_surfaces:
+							filtered.add_surface_from_arrays(mesh.mesh.surface_get_primitive_type(surface), mesh.mesh.surface_get_arrays(surface))
+						collision_mesh = filtered
+					var faces := Transform3D(local.basis, Vector3.ZERO) * collision_mesh.get_faces()
+					if local.basis.determinant() < 0.0:
+						for index in range(0, faces.size(), 3):
+							var vertex := faces[index + 1]
+							faces[index + 1] = faces[index + 2]
+							faces[index + 2] = vertex
+					var baked := ConcavePolygonShape3D.new()
+					baked.set_faces(faces)
+					collision_shapes[key] = baked
+				var body := StaticBody3D.new()
+				body.position = local.origin
+				var shape := CollisionShape3D.new()
+				shape.shape = collision_shapes[key]
+				add_child(body)
+				body.add_child(shape)
+			var box := mesh.global_transform * mesh.get_aabb()
+			bounds = box if first else bounds.merge(box)
+			first = false
+		loaded += 1
+		if loaded % 100 == 0:
+			loading_progress.emit(loaded, data.models.size())
+			await get_tree().process_frame
+	loading_progress.emit(loaded, data.models.size())
+	return true

@@ -1,22 +1,19 @@
 extends SceneTree
 ## Review a local map manifest with an independent free camera.
 
-var world := Node3D.new()
+var world := preload("res://scripts/octopath_map.gd").new()
 var camera := Camera3D.new()
 var data: Dictionary
-var transforms: Dictionary = {}
 var speed := 12.0
 var overview := Transform3D.IDENTITY
 var street := Transform3D.IDENTITY
 var at_street := false
 var capture_path := ""
-var materials: Dictionary = {}
 var hidden_surfaces := 0
 var reference_camera := false
 var walk_mode := false
 var player: CharacterBody3D
 var spawn_position := Vector3.ZERO
-var collision_shapes: Dictionary = {}
 const EXPLORATION_CAMERA = preload("res://scripts/game_camera.gd")
 
 
@@ -29,27 +26,6 @@ class MapInput extends Node:
 
 func _initialize() -> void:
 	call_deferred("open_map")
-
-
-func component_transform(index: int) -> Transform3D:
-	if index <= 0:
-		return Transform3D.IDENTITY
-	if transforms.has(index):
-		return transforms[index]
-	var node: Dictionary = data.nodes[str(index)]
-	var p: Dictionary = node.position
-	var r: Dictionary = node.rotation
-	var s: Dictionary = node.scale
-	var pitch := deg_to_rad(float(r.get("Pitch", 0)))
-	var yaw := deg_to_rad(float(r.get("Yaw", 0)))
-	var roll := deg_to_rad(float(r.get("Roll", 0)))
-	# UE Viewer swaps Y/Z and converts centimetres to metres in ExportGLTF.cpp.
-	var basis := Basis(Vector3.UP, -yaw) * Basis(Vector3.BACK, pitch) * Basis(Vector3.RIGHT, roll)
-	basis = basis * Basis.from_scale(Vector3(float(s.get("X", 1)), float(s.get("Z", 1)), float(s.get("Y", 1))))
-	var local := Transform3D(basis, Vector3(float(p.get("X", 0)), float(p.get("Z", 0)), float(p.get("Y", 0))) * 0.01)
-	var result := component_transform(int(node.parent)) * local
-	transforms[index] = result
-	return result
 
 
 func open_map() -> void:
@@ -82,66 +58,13 @@ func open_map() -> void:
 	var input := MapInput.new()
 	input.viewer = self
 	root.add_child(input)
-	var bounds := AABB()
-	for key: String in data.get("materials", {}):
-		var spec: Dictionary = data.materials[key]
-		var material := StandardMaterial3D.new()
-		material.albedo_texture = load(str(spec.texture))
-		material.roughness = 0.9
-		if spec.ground:
-			material.uv1_triplanar = true
-			material.uv1_world_triplanar = true
-			material.uv1_scale = Vector3.ONE * 0.25
-		if spec.two_sided:
-			material.cull_mode = BaseMaterial3D.CULL_DISABLED
-		if "Masked" in spec.blend:
-			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-			material.alpha_scissor_threshold = float(spec.cutoff)
-		elif "Translucent" in spec.blend:
-			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		materials[key] = material
-	var first := true
-	var loaded := 0
-	for entry: Dictionary in data.models:
-		var scene := load(str(entry.model)) as PackedScene
-		if scene == null:
-			push_error("Cannot load map model: " + str(entry.model))
-			quit(1)
-			return
-		var model := scene.instantiate() as Node3D
-		world.add_child(model)
-		model.transform = component_transform(int(entry.node)) * model.transform
-		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-			var hidden_before := hidden_surfaces
-			for surface in mesh.mesh.get_surface_count():
-				var original := mesh.mesh.surface_get_material(surface)
-				if original != null and entry.get("materials", {}).has(original.resource_name):
-					mesh.set_surface_override_material(surface, materials[entry.materials[original.resource_name]])
-				elif original is StandardMaterial3D and original.albedo_texture != null:
-					var texture_path: String = original.albedo_texture.resource_path
-					if "Dummy" in texture_path or "Placeholder" in texture_path or "BlankWhite" in texture_path or "Default_Material" in texture_path:
-						var hidden := StandardMaterial3D.new()
-						hidden.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-						hidden.albedo_color.a = 0.0
-						mesh.set_surface_override_material(surface, hidden)
-						hidden_surfaces += 1
-			if walk_mode and hidden_surfaces == hidden_before:
-				# Reuse Godot's mesh collision builder; this is not Unreal collision data.
-				var key := mesh.mesh.get_rid()
-				if not collision_shapes.has(key):
-					collision_shapes[key] = mesh.mesh.create_trimesh_shape()
-				var body := StaticBody3D.new()
-				var shape := CollisionShape3D.new()
-				shape.shape = collision_shapes[key]
-				mesh.add_child(body)
-				body.add_child(shape)
-			var box := mesh.global_transform * mesh.get_aabb()
-			bounds = box if first else bounds.merge(box)
-			first = false
-		loaded += 1
-		if loaded % 100 == 0:
-			print("Map loading: ", loaded, "/", data.models.size())
-			await process_frame
+	if not await world.load_map(args[0], walk_mode):
+		quit(1)
+		return
+	data = world.data
+	hidden_surfaces = world.hidden_surfaces
+	var bounds: AABB = world.bounds
+	var loaded: int = data.models.size()
 	var environment := WorldEnvironment.new()
 	environment.environment = Environment.new()
 	environment.environment.background_mode = Environment.BG_COLOR
@@ -156,6 +79,7 @@ func open_map() -> void:
 	sun.shadow_enabled = reference_camera
 	sun.directional_shadow_max_distance = 110.0
 	world.add_child(sun)
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	world.add_child(camera)
 	camera.far = 3000.0
 	camera.fov = 60.0
@@ -167,14 +91,14 @@ func open_map() -> void:
 	street = overview
 	# Use the map's player start when present; otherwise remain above its center.
 	if data.has("spawn"):
-		street.origin = component_transform(int(data.spawn)).origin + Vector3(0, 2.0, 0)
+		street.origin = world.component_transform(int(data.spawn)).origin + Vector3(0, 2.0, 0)
 	else:
 		street.origin = center + Vector3(0, 5, extent * 0.15)
 	street.basis = Basis.from_euler(Vector3(-0.15, 0, 0))
 	if reference_camera:
 		# The source camera looks along UE +X, unlike the VANITAS street axis.
 		var source_yaw := Basis(Vector3.UP, -PI * 0.5)
-		var focus := component_transform(int(data.spawn)).origin if data.has("spawn") else center
+		var focus := world.component_transform(int(data.spawn)).origin if data.has("spawn") else center
 		street.origin = focus + source_yaw * EXPLORATION_CAMERA.FOLLOW_OFFSET
 		street.basis = source_yaw * Basis(Vector3.RIGHT, deg_to_rad(EXPLORATION_CAMERA.PITCH_DEGREES))
 		camera.keep_aspect = Camera3D.KEEP_HEIGHT
@@ -186,7 +110,7 @@ func open_map() -> void:
 			push_error("Walk mode requires a source player start; no replacement floor/spawn is generated")
 			quit(1)
 			return
-		spawn_position = component_transform(int(data.spawn)).origin
+		spawn_position = world.component_transform(int(data.spawn)).origin
 		await physics_frame
 		await physics_frame
 		var query := PhysicsRayQueryParameters3D.create(spawn_position + Vector3.UP * 0.5, spawn_position - Vector3.UP * 30.0, 1)
@@ -196,7 +120,7 @@ func open_map() -> void:
 			quit(1)
 			return
 		spawn_position = floor_hit.position + Vector3.UP * 0.1
-		print("WALK_SPAWN ", spawn_position, " collision_meshes=", collision_shapes.size())
+		print("WALK_SPAWN ", spawn_position, " collision_meshes=", world.collision_shapes.size())
 		player = load("res://scenes/player.tscn").instantiate() as CharacterBody3D
 		player.camera = camera
 		player.position = spawn_position
@@ -258,6 +182,7 @@ func handle_input(event: InputEvent) -> void:
 			quit()
 		elif event.physical_keycode == KEY_R:
 			camera.transform = street if reference_camera else overview
+			camera.reset_physics_interpolation()
 			if is_instance_valid(player):
 				player.call("reset_movement")
 				player.position = spawn_position
