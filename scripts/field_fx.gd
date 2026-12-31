@@ -1190,6 +1190,8 @@ func _update_boss_health() -> void:
 	if not _hud_boss.is_visible_in_tree() or _player.global_position.distance_to(_hud_boss.global_position) > 16:
 		_hud_boss = null
 		return
+	if _hud_boss.get("hide_health"):
+		return
 	_boss_caption.text = "%s     %d / %d" % [_hud_boss.title, _hud_boss.health, _hud_boss.max_health]
 	_boss_health.max_value = _hud_boss.max_health
 	_boss_health.value = _hud_boss.health

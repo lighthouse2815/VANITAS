@@ -13,6 +13,7 @@ const MAX_RETURN_WAYPOINTS: int = 64
 @export_range(1, 1000, 1) var attack_damage: int = 20
 @export var title := "Quỷ tro"
 @export var boss := false
+@export var hide_health := false
 @export var directional_sprite := false
 @export var detect_range: float = 8.0
 @export var chase_speed: float = 2.6
@@ -257,7 +258,9 @@ func _update_health_label() -> void:
 	if _shock_left > 0.0:
 		tags.append("Tê")
 	var suffix := " [%s]" % "/".join(tags) if not tags.is_empty() else ""
-	health_label.text = "%s%s · %d/%d" % [title, suffix, health, max_health]
+	health_label.text = title + suffix
+	if not hide_health:
+		health_label.text += " · %d/%d" % [health, max_health]
 	health_label.modulate = Color(0.95, 0.87, 0.74, 1)
 	if state == State.WINDUP:
 		health_label.text += "\nInvisible Providence" if _casting_providence else "\nChuẩn bị đánh!"

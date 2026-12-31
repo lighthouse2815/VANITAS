@@ -368,6 +368,8 @@ position = Vector3(12, 0, 8)
 [node name="AshWraith" parent="Enemies" instance=ExtResource("9_enemy")]
 position = Vector3(0, 0, -2)
 title = "Subaru"
+max_health = 1000
+hide_health = true
 boss = true
 directional_sprite = true
 leash_range = 21.0
