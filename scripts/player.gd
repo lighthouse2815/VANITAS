@@ -257,6 +257,7 @@ func _ready() -> void:
 	attack_damage += (rank_level() - 1) * DAMAGE_PER_LEVEL + _talent_rank(0) * TALENT_DAMAGE_PER_RANK
 	attack_damage += GameMenu.supplies.quality * 2 + GameMenu.supplies.temper
 	add_child(preload("res://scripts/field_fx.gd").new())
+	add_child(preload("res://scripts/companions.gd").new())
 	add_child(feedback)
 	add_child(_spell_audio)
 	_build_spell_sounds()

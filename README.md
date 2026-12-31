@@ -68,6 +68,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** mở hoặc đóng menu tạm dừng, chọn Thoát trò chơi để thoát.
 - **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
+- **Đồng hành** — B đổi hộ vệ hoặc sói, Shift+B đổi thú cưng, V lên và xuống ngựa. Xem [đội hình](docs/DONGHANH.md), [phép 1–4 và kỹ năng K](docs/PHEP.md), [minimap và camera](docs/HIEUUNG.md).
 - **Viễn du** — Tại Làng Đèn, nhấn E cạnh xe giữa nhà trọ và lò rèn để đi Cảng Lam. Ba bảng phía bắc cảng dẫn tới Đỉnh Tuyết, Cồn Hổ Phách và Thành Cổ. Nhấn M để ghim đường và E cạnh xe phía tây nam để về. F5 lưu vùng hiện tại.
 - **Bến câu** — Nhấn E ở bờ nam Cảng Lam, đợi cá cắn rồi nhấn E trong 1,2 giây. Dâng 2 cá ở cụm pha lê phía đông để gọi Vua Triều. Né vòng sóng đỏ và coi chừng rắn biển khi boss còn nửa máu. Chiến thắng nhận 40 vàng thưởng thêm và Ấn Triều huyền thoại giảm 20% thời gian hồi phép. F5 lưu cá và chiến thắng, không lưu trận đánh đang diễn ra.
 - **Rèn kiếm** — Hái thuốc trên Đỉnh Tuyết, đào quặng ở Cồn Hổ Phách. Luyện 2 quặng thành 1 thép tại Thành Cổ. Dùng thép ở đe Cảng Lam để rèn kiếm Tinh xảo, Hiếm hoặc Sử thi (+2, +4 hoặc +6 sát thương ngẫu nhiên). Sau đó mỗi thép tăng 1 sát thương, tối đa 5 lần.
