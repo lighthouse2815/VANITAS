@@ -1,16 +1,18 @@
 extends Camera3D
 
-@export_range(12.0, 60.0, 1.0) var closest_fov: float = 16.0
-@export_range(20.0, 80.0, 1.0) var widest_fov: float = 38.0
+# Local KSPlayerCharacter: CineCamera + SpringArm, centimetres -> metres.
+# This is the default exploration camera; map/cutscene overrides are separate.
+const PITCH_DEGREES := -16.015960693359375
+const HORIZONTAL_FOV := 39.995975494384766
+const ASPECT_RATIO := 16.0 / 9.0
+const FOLLOW_OFFSET := Vector3(-0.01, 10.15, 32.86)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is not InputEventMouseButton or not event.pressed:
-		return
-	if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-		fov = clampf(fov - 2.0, closest_fov, widest_fov)
-	elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-		fov = clampf(fov + 2.0, closest_fov, widest_fov)
-	else:
-		return
-	get_viewport().set_input_as_handled()
+func _ready() -> void:
+	var rig := get_parent() as Node3D
+	rig.rotation_degrees = Vector3(PITCH_DEGREES, 0, 0)
+	rotation = Vector3.ZERO
+	position = rig.basis.inverse() * FOLLOW_OFFSET
+	keep_aspect = Camera3D.KEEP_HEIGHT
+	# Unreal stores horizontal FOV; Godot KEEP_HEIGHT takes vertical FOV.
+	fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(HORIZONTAL_FOV) * 0.5) / ASPECT_RATIO))

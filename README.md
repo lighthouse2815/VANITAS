@@ -40,10 +40,10 @@ thể dùng Intel tích hợp và làm giảm FPS đáng kể ở khung 1080p.
 Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
-- **Cuộn chuột:** phóng/thu góc nhìn. Camera nhìn chính diện theo trục đường,
-  chếch xuống 25° để thấy mặt đứng công trình và sàn; cả thành phố và đền
-  dùng cùng góc nghiêng và cách điều chỉnh zoom.
-  Mức zoom mặc định nhìn rộng để thấy kiến trúc và hậu cảnh; hậu kỳ thành phố giữ nét
+- **Camera cố định:** không phóng/thu bằng cuộn chuột. Thành phố và đền dùng
+  cấu hình camera khám phá mặc định đọc từ bản Octopath II cục bộ: nghiêng
+  khoảng 16°, FOV ngang khoảng 40°, khung hình 16:9 có viền đen khi cần.
+  Camera bám nhân vật; hậu kỳ thành phố giữ nét
   sprite quanh người chơi khi nhân vật di chuyển hoặc nhảy.
 - **Giữ Shift + hướng di chuyển:** chạy nhanh 7,5 m/s (đi bộ 4,5 m/s);
   nhả Shift trở lại đi bộ. Hãm nhanh hơn khi thả phím hoặc quay đầu;

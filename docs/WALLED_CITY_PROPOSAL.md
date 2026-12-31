@@ -13,8 +13,11 @@ collider, địa hình, nhân vật, camera, ánh sáng ngày/đêm và module t
   sân giếng và các tuyến sát thành. Hai cầu hiện có nối qua kênh.
 - Vòng thành khoảng 80 × 119 m, bốn tháp góc và hai tháp cạnh cổng nam.
   Tường có collider; chân tường lấy cao độ địa hình, nền nhà dùng móng đá.
-- Camera chơi cố định nghiêng 30°, khoảng cách 38 m, FOV 24°, bám nhân vật
-  với nội suy đang có. Ánh sáng mặc định 16 giờ: nắng ấm, bóng mềm, hậu cảnh
+- Camera chơi dùng cấu hình khám phá mặc định đọc từ `KSPlayerCharacter`
+  cục bộ: nghiêng 16,016°, FOV ngang 39,996°, khung 16:9, không có zoom.
+  Offset gồm CineCamera và SpringArm; vẫn bám nhân vật với nội suy đang có.
+  Đây là thông số mặc định Blueprint, chưa phải mọi override từng map.
+  Ánh sáng mặc định 16 giờ: nắng ấm, bóng mềm, hậu cảnh
   mờ; dùng hậu kỳ HD-2D và đèn phố/cửa sổ ban đêm hiện có.
   Đây là cách dựng tương ứng trong Godot, chưa khớp từng pixel/shader Unreal.
 
@@ -35,7 +38,7 @@ ra của bản đang làm. Chạy generator không có `--proposal` vẫn dùng 
 đường dẫn runtime hiện tại. `city_forest.gd` cho phép scene chỉ định danh sách
 cây riêng; mặc định giữ `assets/data/city_forest.json`.
 
-Đi bộ bằng WASD, Shift chạy, Space nhảy, Ctrl lăn, cuộn chuột zoom, N đổi
+Đi bộ bằng WASD, Shift chạy, Space nhảy, Ctrl lăn, N đổi
 buổi, P dừng giờ, V đổi hậu kỳ, R về quảng trường, Esc đóng. Cửa vào đền
 được tắt trong proposal để tránh quay lại map runtime khi đi xem.
 

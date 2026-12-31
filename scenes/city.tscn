@@ -7262,7 +7262,7 @@ theme_override_styles/panel = SubResource("panel")
 
 [node name="Hint" type="Label" parent="Interface/HUD/Controls"]
 layout_mode = 2
-text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn · Chuột trái: chém\nLăn chuột: zoom · E: vào đền · N: đổi buổi · P: dừng giờ · V: đổi kiểu HD-2D · R: về quảng trường · Esc: thoát"
+text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn · Chuột trái: chém\nE: vào đền · N: đổi buổi · P: dừng giờ · V: đổi kiểu HD-2D · R: về quảng trường · Esc: thoát"
 horizontal_alignment = 1
 
 
