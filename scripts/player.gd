@@ -256,6 +256,7 @@ func _ready() -> void:
 	max_health += (rank_level() - 1) * HP_PER_LEVEL + _talent_rank(2) * TALENT_HP_PER_RANK
 	attack_damage += (rank_level() - 1) * DAMAGE_PER_LEVEL + _talent_rank(0) * TALENT_DAMAGE_PER_RANK
 	attack_damage += GameMenu.supplies.quality * 2 + GameMenu.supplies.temper
+	add_child(preload("res://scripts/field_fx.gd").new())
 	add_child(feedback)
 	add_child(_spell_audio)
 	_build_spell_sounds()
