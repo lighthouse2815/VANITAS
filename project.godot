@@ -65,6 +65,14 @@ attack={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,"button_index":1)]
 }
+parry={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":2)]
+}
+special_attack={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":81)]
+}
 toggle_weapon={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":70)]

@@ -139,7 +139,7 @@ func _open(key: int) -> void:
 		KEY_J:
 			_journal()
 		KEY_F1:
-			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né\nChuột trái     Chém kiếm\nF     Rút hoặc tra kiếm\nE     Tương tác\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
+			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ     Nguyệt trảm (hồi 6 giây)\nF     Rút hoặc tra kiếm\nE     Tương tác\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
 			var full := get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]
 			_button(content, "F11    Toàn màn hình    ·    " + ("Bật" if full else "Tắt"), _fullscreen)

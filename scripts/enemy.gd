@@ -297,6 +297,9 @@ func _try_apply_attack_hit() -> void:
 		return
 	if not _has_line_of_sight(player):
 		return
+	if player.has_method("defend_hit") and player.call("defend_hit", self):
+		_did_hit_this_attack = true
+		return
 	var health_before := int(player.get("health"))
 	player.call("take_damage", attack_damage, _locked_direction)
 	_did_hit_this_attack = int(player.get("health")) < health_before

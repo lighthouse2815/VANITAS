@@ -57,6 +57,14 @@ var _weapon_drawn: bool = false
 var _weapon_transition: StringName = &""
 var _weapon_elapsed: float = 0.0
 var _sheathe_remaining: float = -1.0
+var _combo := 0
+var _combo_left := 0.0
+var _parry_left := 0.0
+var _guard_cooldown := 0.0
+var _special_cooldown := 0.0
+var _special := false
+var _counter_left := 0.0
+var _notice_left := 0.0
 var _hit_ids: Array[int] = []
 var _invulnerable_timer: float = 0.0
 var _knockback_velocity := Vector3.ZERO
@@ -84,6 +92,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("jump"):
 		_start_jump()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("parry"):
+		if _guard_cooldown <= 0 and is_on_floor() and not is_rolling and not is_jumping and not attack_animation.is_playing():
+			_parry_left = 0.22
+			_guard_cooldown = 0.85
+			_weapon_drawn = true
+			_weapon_transition = &""
+			_sheathe_remaining = 1.0
+			_notice("Đỡ kiếm", 0.22)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("special_attack"):
+		if _special_cooldown <= 0:
+			_start_attack(get_viewport().get_mouse_position(), true)
+		else:
+			_notice("Nguyệt trảm · %.1f s" % _special_cooldown)
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("attack"):
 		var mouse_event := event as InputEventMouseButton
 		var mouse_position := mouse_event.position if mouse_event != null else get_viewport().get_mouse_position()
@@ -95,6 +118,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_combo_left = maxf(0.0, _combo_left - delta)
+	_parry_left = maxf(0.0, _parry_left - delta)
+	_guard_cooldown = maxf(0.0, _guard_cooldown - delta)
+	_special_cooldown = maxf(0.0, _special_cooldown - delta)
+	_counter_left = maxf(0.0, _counter_left - delta)
+	_notice_left -= delta
+	$CombatNotice.visible = _notice_left > 0.0 and not is_dead
 	_invulnerable_timer = maxf(_invulnerable_timer - delta, 0.0)
 	_hurt_remaining = maxf(_hurt_remaining - delta, 0.0)
 	_landing_remaining = maxf(_landing_remaining - delta, 0.0)
@@ -106,7 +136,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	if attack_animation.is_playing() or is_rolling:
+	if attack_animation.is_playing() or is_rolling or _parry_left > 0:
 		input = Vector2.ZERO
 	var direction := _camera_direction(input)
 	var speed := run_speed if Input.is_action_pressed("sprint") else move_speed
@@ -229,7 +259,31 @@ func cancel_attack(reset_cooldown: bool = true) -> void:
 	_update_sprite()
 
 
-func _start_attack(mouse_position: Vector2) -> void:
+func _notice(message: String, duration := 0.6) -> void:
+	$CombatNotice.text = message
+	_notice_left = duration
+
+
+func defend_hit(attacker: Node3D) -> bool:
+	if is_dead or _invulnerable_timer > 0:
+		return false
+	if _parry_left > 0:
+		_parry_left = 0.0
+		attack_cooldown.stop()
+		attacker.call("take_damage", attack_damage, (attacker.global_position - global_position).normalized())
+		_notice("Phản đòn!")
+		return true
+	if is_rolling and _roll_elapsed < minf(0.12, roll_invulnerability_duration):
+		_counter_left = 1.6
+		roll_cooldown.stop()
+		_notice("Né hoàn hảo · Chém x2")
+		return true
+	return false
+
+
+func _start_attack(mouse_position: Vector2, special := false) -> void:
+	if _parry_left > 0:
+		return
 	if is_rolling or is_jumping or not is_on_floor() or not is_instance_valid(camera) or not attack_cooldown.is_stopped() or attack_animation.is_playing():
 		return
 	var ground := Plane(Vector3.UP, global_position.y)
@@ -251,6 +305,17 @@ func _start_attack(mouse_position: Vector2) -> void:
 	velocity.z = 0.0
 	_hit_ids.clear()
 	attack_active = false
+	_special = special
+	attack_pivot.scale = Vector3.ONE * (1.65 if special else 1.0)
+	if special:
+		_special_cooldown = 6.0
+		_combo_left = 0.0
+		_notice("Nguyệt trảm")
+	else:
+		_combo = _combo % 3 + 1 if _combo_left > 0 else 1
+		_combo_left = 1.05
+		if _combo > 1:
+			_notice("Liên trảm · %d" % _combo, 0.45)
 	attack_cooldown.start()
 	attack_animation.play("slash")
 	attack_animation.advance(0.0)
@@ -268,6 +333,8 @@ func cancel_roll(reset_cooldown: bool = true) -> void:
 
 
 func _start_roll() -> void:
+	if _parry_left > 0:
+		return
 	if is_rolling or is_jumping or not roll_cooldown.is_stopped() or not is_on_floor() or not is_instance_valid(camera):
 		return
 	cancel_jump()
@@ -299,6 +366,8 @@ func _finish_roll() -> void:
 
 
 func _start_jump() -> void:
+	if _parry_left > 0:
+		return
 	if is_jumping or is_rolling or attack_animation.is_playing() or not is_on_floor():
 		return
 	is_jumping = true
@@ -319,6 +388,10 @@ func cancel_jump() -> void:
 
 
 func reset_movement() -> void:
+	_counter_left = 0.0
+	_parry_left = 0.0
+	_notice_left = 0.0
+	_combo_left = 0.0
 	cancel_attack()
 	cancel_roll()
 	cancel_jump()
@@ -353,7 +426,7 @@ func _apply_attack_hits() -> void:
 		if _hit_ids.has(identity):
 			continue
 		var offset := (target.global_position - global_position).slide(Vector3.UP)
-		if not offset.is_zero_approx() and offset.normalized().dot(attack_direction) < cos(deg_to_rad(65.0)):
+		if not offset.is_zero_approx() and offset.normalized().dot(attack_direction) < cos(deg_to_rad(90.0 if _special else 65.0)):
 			continue
 		var line := PhysicsRayQueryParameters3D.create(
 			global_position + Vector3.UP * 0.8, target.global_position + Vector3.UP * 0.8, 1
@@ -361,7 +434,11 @@ func _apply_attack_hits() -> void:
 		if not get_world_3d().direct_space_state.intersect_ray(line).is_empty():
 			continue
 		_hit_ids.append(identity)
-		target.call("take_damage", attack_damage, attack_direction)
+		var multiplier: float = 2.5 if _special else [1.0, 1.25, 1.75][_combo - 1]
+		if _counter_left > 0.0 and not _special:
+			multiplier *= 2.0
+			_counter_left = 0.0
+		target.call("take_damage", roundi(attack_damage * multiplier), attack_direction)
 
 
 func _set_facing(input: Vector2) -> void:
@@ -466,6 +543,7 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		return
 	if is_rolling and _roll_elapsed < roll_invulnerability_duration:
 		return
+	_combo_left = 0.0
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	cancel_attack(false)

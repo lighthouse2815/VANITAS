@@ -50,6 +50,10 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   đi/chạy dùng hai chu kỳ riêng với kiếm trong vỏ, tiến frame theo quãng
   đường thực sự di chuyển; khi bị chặn không tiếp tục bước tại chỗ.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
+- **Liên trảm:** nhấn chuột trái ba lần cách nhau 0,5–1,05 giây để chém với sát thương lần lượt 100%, 125%, 175%.
+- **Chuột phải:** đỡ trong 0,22 giây, tự phản đòn nếu đúng lúc. Hồi sau 0,85 giây.
+- **Q:** Nguyệt trảm theo hướng chuột, tầm rộng và sát thương 250%, hồi sau 6 giây.
+- **Né hoàn hảo:** nếu đòn địch chạm trong 0,12 giây đầu khi lăn, hồi lăn ngay và nhân đôi một đòn thường trúng đích trong 1,6 giây.
 - **F khi đứng yên:** rút hoặc tra kiếm; sau khi rút có thể giữ thế cầm kiếm.
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.

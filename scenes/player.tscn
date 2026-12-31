@@ -161,6 +161,16 @@ collision_mask = 1
 [node name="JumpAnimation" type="AnimationPlayer" parent="."]
 libraries = {&"": SubResource("Library_jump")}
 
+[node name="CombatNotice" type="Label3D" parent="."]
+visible = false
+position = Vector3(0, 2.25, 0)
+billboard = 1
+no_depth_test = true
+pixel_size = 0.009
+modulate = Color(1, 0.84, 0.48, 1)
+font_size = 32
+outline_size = 9
+
 [node name="AttackPivot" type="Node3D" parent="."]
 visible = false
 position = Vector3(0, 0.8, 0)
