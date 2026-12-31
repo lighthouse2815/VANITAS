@@ -160,7 +160,7 @@ func _terrain(side: int, ground: Material) -> void:
 
 
 func _ready() -> void:
-	for marker in [$Village, $Cave, $CityExit]:
+	for marker in [$Village, $Cave, $CityExit, $DaLam]:
 		marker.position.y = _height(marker.position.x, marker.position.z)
 	match GameMenu.pending_save.get("area", ""):
 		"Làng Đèn":
@@ -249,6 +249,9 @@ func _ready() -> void:
 	beacon.light_energy = 5
 	beacon.visible = GameMenu.lantern_rewarded
 	lantern.add_child(beacon)
+	var glow := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	glow.tween_property($DaLam/Lantern, "light_energy", 1.8, 0.65)
+	glow.tween_property($DaLam/Lantern, "light_energy", 0.85, 0.95)
 	guide.position = $Village.position
 	guide.setup(player, "2250_CtySf001_Fml", 1.2, 0.65)
 	add_child(guide)
@@ -321,6 +324,16 @@ func _collect_flint() -> void:
 	GameMenu.skeleton_slain = true
 	message = "Nhặt được đá lửa · +5 vàng"
 	message_time = 3.0
+
+
+func _talk_to_keeper() -> void:
+	message_time = 5.0
+	if GameMenu.lantern_rewarded:
+		message = "Dạ Lâm · Từ đêm nay, đứng bên kia suối cũng thấy đường về nhà."
+	elif not GameMenu.lantern_started:
+		message = "Dạ Lâm · Đèn đầu cầu tắt ba đêm rồi. Cô hỏi bà lão trước nhà trọ xem sao."
+	else:
+		message = "Dạ Lâm · " + GameMenu.lantern_objective()
 
 
 func _talk_to_elder() -> void:
@@ -575,6 +588,8 @@ func _process(_delta: float) -> void:
 			zone = "E · Mở rương bí mật"
 	if guide.position.distance_to(player.position) < 2.5:
 		zone = "E · Bà lão  ·  Đèn soi lối về"
+	if player.position.distance_to($DaLam.position) < 2.25:
+		zone = "E · Dạ Lâm  ·  Người giữ đèn"
 	var door := _door_index()
 	if door >= 0:
 		zone = "E · Vào " + SHOPS[door]
@@ -608,6 +623,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 		elif door >= 0:
 			player.position = Vector3(150 + 40 * door, 0.1, 3.5)
+		elif player.position.distance_to($DaLam.position) < 2.25:
+			_talk_to_keeper()
+			return
 		elif player.position.distance_to(guide.position) < 2.5:
 			_talk_to_elder()
 			return

@@ -335,7 +335,7 @@ func _draw_map(chart: Control) -> void:
 				if scene.has_node("Wraith"):
 					places["Chúa Tro"] = "Wraith"
 			else:
-				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave"}
+				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave", "Dạ Lâm": "DaLam"}
 				points["Bà lão"] = Vector2(scene.guide.position.x, scene.guide.position.z)
 				for i in scene.doors.size():
 					var entry: Vector3 = scene.doors[i]
