@@ -127,3 +127,20 @@ Khi đứng sát cửa, E đưa người chơi ra phố. Trong phòng, đến c�
 2,6 m để trò chuyện. Đi xa hơn 3,1 m sẽ đóng hội thoại. Chỉ cư dân trong khu
 vực đang hiển thị mới nhận tương tác. NPC di chuyển trên đoạn ngắn, dừng khi
 người chơi đến gần và quay đầu nếu gặp vật cản. Chưa có giao dịch hoặc thuê phòng.
+
+### Lịch sinh hoạt
+
+Giờ bắt đầu được tính vào ca, giờ kết thúc thuộc ca tiếp theo. NPC đổi
+vị trí trực tiếp theo đồng hồ. Đang hội thoại thì lịch chờ đến khi đóng
+lời thoại. P dừng giờ nhưng cư dân vẫn đi lại trên tuyến hiện tại.
+
+| Cư dân | Ban ngày | Buổi tối |
+| --- | --- | --- |
+| Mira | Bán hoa 06–18 | Nhà trọ 18–23 |
+| Tân | Phát thư 06–19 | Quán rượu 19–01 |
+| Sóc | Ngoài phố 08–18 | Nhà bà Liên 18–21 |
+| Ông thợ đồng hồ | Ngoài phố 09–20 | Nhà Duy 20–24 |
+| Lính tuần thành | Quảng trường 06–20 | Phố dưới 20–06 |
+
+Bà bán trà có mặt từ 06–17, thợ rèn từ 07–20, cô Mộc từ 06–21 và
+Mai phục vụ từ 12–02. Cửa nhà vẫn mở khi chủ tiệm vắng mặt.

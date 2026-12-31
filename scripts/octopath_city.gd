@@ -56,6 +56,7 @@ var indoor_environment: Environment
 var indoor_id := 0
 var street_return := Vector3.ZERO
 var residents: Array[Resident] = []
+var schedules: Dictionary[Resident, Vector2i] = {}
 var speaker: Resident
 var line_index := 0
 @onready var dialogue: Label = $Interface/Dialogue/Line
@@ -147,6 +148,7 @@ func _update_time() -> void:
 	var minute := int(WorldClock.hour * 60)
 	if minute == displayed_minute and clock_paused == WorldClock.paused:
 		return
+	_apply_schedules()
 	displayed_minute = minute
 	clock_paused = WorldClock.paused
 	var elevation := sin((WorldClock.hour - 6.0) * PI / 12.0)
@@ -170,6 +172,18 @@ func _update_time() -> void:
 	for lamp in street_lamps:
 		lamp.visible = daylight < 1.0
 		lamp.light_energy = (1.0 - daylight) * 5.0
+
+
+func _apply_schedules() -> void:
+	if speaker:
+		return
+	for resident: Resident in schedules:
+		var hours := schedules[resident]
+		# Modular time also covers shifts that cross midnight.
+		var active := fposmod(WorldClock.hour - hours.x, 24.0) < posmod(hours.y - hours.x, 24)
+		if resident.visible != active:
+			_set_active(resident, active)
+			resident.reset_physics_interpolation()
 
 
 func _build_rooms() -> Dictionary:
@@ -251,19 +265,22 @@ func _switch_room(id: int) -> void:
 func _populate_streets() -> void:
 	_add_resident("2210_CtyYf001_Fml", Vector3(-23, 2.8, 23.5), "Mira · Người bán hoa", [
 		"Hôm nay cô cũng mang hoa lên Đền Tro à?",
-		"Lạ thật. Sáng nào tôi cũng thấy một bó hoa mới trước cổng, dù đền đã đóng cửa cả năm."])
+		"Lạ thật. Sáng nào tôi cũng thấy một bó hoa mới trước cổng, dù đền đã đóng cửa cả năm."], 0, 0, 0, Vector2i(6, 18))
 	_add_resident("2200_CtyYm001_Mle", Vector3(-27, 2.8, 28), "Tân · Người đưa thư", [
-		"Tôi có một lá thư gửi cho người giữ đền. Cô có gặp ông ấy thì nhắn ông ghé qua nhé."], 5, 1.5)
+		"Tôi có một lá thư gửi cho người giữ đền. Cô có gặp ông ấy thì nhắn ông ghé qua nhé."], 5, 1.5, 0, Vector2i(6, 19))
 	_add_resident("6008_Cat_A", Vector3(-23.5, 2.8, 22.5), "Mèo mướp", ["Meo…", "Nó dụi đầu vào vỏ kiếm rồi lại ngáp dài."])
 	_add_resident("2240_CtySm001_Mle", Vector3(-21, 2.8, 29), "Ông thợ đồng hồ", [
-		"Đồng hồ nhà tôi cứ đến nửa đêm là ngừng chạy. Cả ba chiếc cùng một lúc."])
+		"Đồng hồ nhà tôi cứ đến nửa đêm là ngừng chạy. Cả ba chiếc cùng một lúc."], 0, 0, 0, Vector2i(9, 20))
 	_add_resident("2260_CtyCm001_Cld", Vector3(-19, 2.8, 26), "Sóc", [
-		"Chị thấy con mèo của em đâu không? Nó thích ngủ cạnh cô bán hoa lắm!"], 3, 1.8)
+		"Chị thấy con mèo của em đâu không? Nó thích ngủ cạnh cô bán hoa lắm!"], 3, 1.8, 0, Vector2i(8, 18))
 	_add_resident("2250_CtySf001_Fml", Vector3(13, 4, 25), "Bà bán trà", [
-		"Ngồi nghỉ một chút đi, con. Qua mấy bậc thang này ai cũng thở dốc."], 2, 0.65)
+		"Ngồi nghỉ một chút đi, con. Qua mấy bậc thang này ai cũng thở dốc."], 2, 0.65, 0, Vector2i(6, 17))
 	_add_resident("2840_KenKuSoldier_Mle", Vector3(20, 4, 28), "Lính tuần thành", [
 		"Cứ theo trục giữa quảng trường là tới Đền Tro.",
-		"Nếu nghe tiếng chuông sau lưng, cứ đi tiếp. Đừng quay lại."], 4, 1.15)
+		"Nếu nghe tiếng chuông sau lưng, cứ đi tiếp. Đừng quay lại."], 4, 1.15, 0, Vector2i(6, 20))
+
+	_add_resident("2840_KenKuSoldier_Mle", Vector3(-27, 2.8, 29), "Lính tuần thành", [
+		"Ca đêm tôi tuần tra phố dưới. Sáng ra tôi lại lên quảng trường."], 4, 0.9, 0, Vector2i(20, 6))
 
 
 func _populate_rooms() -> void:
@@ -281,36 +298,44 @@ func _populate_rooms() -> void:
 		"Tôi đã đi ba ngày để tới đây. Đêm nay chỉ mong ngủ được một giấc."], 1.4, 0.9, 4849)
 	_add_resident("2240_CtySm001_Mle", Vector3(3.4, 0, 3.2), "Bác Lâm · Thợ rèn", [
 		"Lưỡi kiếm này từng qua lửa đền, phải không?",
-		"Nhìn đường vân sát sống kiếm này. Chỉ có tro ở đó mới để lại màu xanh ấy."], 0.55, 0.55, 4851)
+		"Nhìn đường vân sát sống kiếm này. Chỉ có tro ở đó mới để lại màu xanh ấy."], 0.55, 0.55, 4851, Vector2i(7, 20))
 	_add_resident("2250_CtySf001_Fml", Vector3(4.1, 0, 6.2), "Cô Mộc · Chủ tiệm", [
-		"Lá bạc hà bên trái, hoa khô bên phải. Đừng nhầm hai túi giống nhau nhé!"], 0.45, 0.65, 4850)
+		"Lá bạc hà bên trái, hoa khô bên phải. Đừng nhầm hai túi giống nhau nhé!"], 0.45, 0.65, 4850, Vector2i(6, 21))
 	_add_resident("2201_CtyYm002_Mle", Vector3(11.8, 0, 7.15), "Vinh · Chủ quán", [
 		"Cô tìm người giữ đền à? Hỏi người ngồi bên bàn gần cửa ấy."], 0.55, 0.8, 4846)
 	_add_resident("2210_CtyYf001_Fml", Vector3(6.1, 0, 6.5), "Mai · Phục vụ", [
-		"Nhường đường một chút nhé, súp còn nóng đấy!"], 2.6, 1.2, 4846)
+		"Nhường đường một chút nhé, súp còn nóng đấy!"], 2.6, 1.2, 4846, Vector2i(12, 2))
+	_add_resident("2210_CtyYf001_Fml", Vector3(3.2, 0, 5.3), "Mira · Người bán hoa", [
+		"Tôi mang hoa còn lại đến nhà trọ. Mùi oải hương giúp khách dễ ngủ."], 0, 0, 4849, Vector2i(18, 23))
+	_add_resident("2200_CtyYm001_Mle", Vector3(7.8, 0, 4.0), "Tân · Người đưa thư", [
+		"Hết giờ phát thư rồi. Tôi vẫn chưa tìm được ai nhận lá thư gửi lên đền."], 0, 0, 4846, Vector2i(19, 1))
+	_add_resident("2260_CtyCm001_Cld", Vector3(2.6, 0, 3.5), "Sóc", [
+		"Bà Liên bảo em cuộn chỉ cho xong rồi mới được nghe chuyện ma!"], 0.55, 0.75, 4847, Vector2i(18, 21))
+	_add_resident("2240_CtySm001_Mle", Vector3(3.6, 0, 4.1), "Ông thợ đồng hồ", [
+		"Duy đang tra sổ cũ giúp tôi. Có lẽ chiếc đồng hồ đầu tiên bị hỏng cũng từng ở đền."], 0, 0, 4848, Vector2i(20, 24))
 	# Chair on the right of the table by the entrance.
 	var seat: Vector3 = map.component_transform(4504).origin
 	_spawn_resident(rooms[4846], seat, "2200_CtyYm001_Mle", "Hải · Khách quen", [
 		"Tôi từng uống cùng ông giữ đền ngay bàn này.",
-		"Hôm qua có người trả hết nợ cho ông ấy. Một đứa bé mang theo cả túi tiền cổ."], 0, 0, true)
+		"Hôm qua có người trả hết nợ cho ông ấy. Một đứa bé mang theo cả túi tiền cổ."], 0, 0, Vector2i.ZERO, true)
 
 
 func _add_resident(folder: String, point: Vector3, title: String, lines: PackedStringArray,
-		radius := 0.0, speed := 0.0, room_id := 0) -> void:
+		radius := 0.0, speed := 0.0, room_id := 0, hours := Vector2i.ZERO) -> void:
 	if room_id:
 		var location: Vector3 = map.component_transform(room_id).origin + point
 		location.y = DOORS[room_id].y
-		_spawn_resident(rooms[room_id], location, folder, title, lines, radius, speed)
+		_spawn_resident(rooms[room_id], location, folder, title, lines, radius, speed, hours)
 		return
 	var hit := _find_floor(point)
 	if hit.is_empty():
 		push_warning("Không tìm thấy mặt đường cho " + title)
 		return
-	_spawn_resident(map, hit.position, folder, title, lines, radius, speed)
+	_spawn_resident(map, hit.position, folder, title, lines, radius, speed, hours)
 
 
 func _spawn_resident(parent: Node3D, location: Vector3, folder: String, title: String,
-		lines: PackedStringArray, radius: float, speed: float, seated := false) -> void:
+		lines: PackedStringArray, radius: float, speed: float, hours: Vector2i, seated := false) -> void:
 	var resident := Resident.new()
 	resident.position = location
 	resident.title = title
@@ -318,6 +343,8 @@ func _spawn_resident(parent: Node3D, location: Vector3, folder: String, title: S
 	resident.setup(player, folder, radius, speed, seated)
 	parent.add_child(resident)
 	residents.append(resident)
+	if hours != Vector2i.ZERO:
+		schedules[resident] = hours
 
 
 func _nearby() -> Resident:
@@ -337,6 +364,7 @@ func _end_dialogue() -> void:
 	if speaker:
 		speaker.talking = false
 		speaker = null
+		_apply_schedules()
 		dialogue.get_parent().hide()
 
 
