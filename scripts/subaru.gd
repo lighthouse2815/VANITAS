@@ -15,6 +15,12 @@ var _despair_cooldown := 0.0
 var _feint_cooldown := 0.0
 var _feinting := false
 var _riposte := false
+var _attacks := {}
+var _rolls := {}
+var _rolling := false
+var _range_bias := 0.0
+var _drank := false
+var _potion_window := 0.0
 var _last_attack: StringName
 var _repeats := 0
 var _adapt_pending := false
@@ -29,13 +35,55 @@ var _emm_left := 0.0
 var _emm_cooldown := 0.0
 
 
+func remember_fight() -> void:
+	if _attacks.is_empty() and _rolls.is_empty() and not _drank and is_zero_approx(_range_bias):
+		return
+	var memory := GameMenu.subaru_memory
+	if not _attacks.is_empty():
+		memory.attack = String(_attacks.find_key(_attacks.values().max()))
+	elif not memory.has("attack"):
+		memory.attack = ""
+	if not _rolls.is_empty():
+		memory.roll = _rolls.find_key(_rolls.values().max())
+	elif not memory.has("roll"):
+		memory.roll = Vector3.ZERO
+	memory.close = _range_bias > 0.0
+	memory.potion = _drank
+	_attacks.clear()
+	_rolls.clear()
+	_range_bias = 0.0
+	_drank = false
+	_repeats = 0
+
+
+func _observe(player: CharacterBody3D, delta: float) -> void:
+	var close := _horizontal_distance(global_position, player.global_position) <= 3.0
+	_range_bias += delta if close else -delta
+	if player.is_rolling and not _rolling:
+		var direction: Vector3 = player.roll_direction.snapped(Vector3.ONE * 0.1)
+		_rolls[direction] = _rolls.get(direction, 0) + 1
+	_rolling = player.is_rolling
+
+
+func _on_potion_used() -> void:
+	if state not in [State.DEAD, State.IDLE, State.RETURN]:
+		_drank = true
+		if GameMenu.subaru_memory.get("potion", false):
+			_potion_window = 1.5
+
+
+func _repeat_limit() -> int:
+	return 3 if GameMenu.subaru_memory.get("attack", "") == String(_last_attack) else 4
+
+
 func _on_attack_started(kind: StringName) -> void:
 	if state in [State.DEAD, State.RETURN, State.IDLE]:
 		return
+	_attacks[kind] = _attacks.get(kind, 0) + 1
 	_repeats = _repeats + 1 if kind == _last_attack else 1
 	_last_attack = kind
-	_adapt_pending = _repeats >= 4 and _adapt_cooldown <= 0.0
-	if _repeats in [1, 3]:
+	_adapt_pending = _repeats >= _repeat_limit() and _adapt_cooldown <= 0.0
+	if _repeats in [1, _repeat_limit() - 1]:
 		_update_health_label()
 
 
@@ -74,6 +122,7 @@ func _physics_process(delta: float) -> void:
 	_minya_cooldown = maxf(0.0, _minya_cooldown - delta)
 	if not _bolt_velocity.is_zero_approx():
 		_move_minya(delta)
+	_potion_window = maxf(0.0, _potion_window - delta)
 	_grip_cooldown = maxf(0.0, _grip_cooldown - delta)
 	_despair_cooldown = maxf(0.0, _despair_cooldown - delta)
 	var player := _get_living_player() as CharacterBody3D
@@ -86,6 +135,8 @@ func _physics_process(delta: float) -> void:
 		if running.dot(away) < 2.0 or player.is_rolling:
 			running = Vector3.ZERO
 	_still_time = _still_time + delta if stationary else 0.0
+	if player and state not in [State.DEAD, State.IDLE, State.RETURN]:
+		_observe(player, delta)
 	_flee_time = 0.0 if running.is_zero_approx() else _flee_time + delta
 	if state == State.CHASE:
 		if not _can_detect(player):
@@ -96,7 +147,7 @@ func _physics_process(delta: float) -> void:
 		if _counter_pending:
 			_counter_pending = false
 			_start_minya(offset)
-		elif _still_time >= 2.0 and _grip_cooldown <= 0.0 and distance >= 1.5 and _bolt_velocity.is_zero_approx():
+		elif (_still_time >= 2.0 or _potion_window > 0.0) and _grip_cooldown <= 0.0 and distance >= 1.5 and _bolt_velocity.is_zero_approx():
 			_grabbing = true
 			_grip_cooldown = 10.0
 			_start_mark(global_position + offset, 0.8)
@@ -111,7 +162,7 @@ func _physics_process(delta: float) -> void:
 			_set_state(State.WINDUP)
 			_state_timer = 1.4
 			_play_timed_animation(&"hurt", 0.4)
-		elif _shamak_cooldown <= 0.0 and distance <= 2.5:
+		elif _shamak_cooldown <= 0.0 and distance <= (3.0 if GameMenu.subaru_memory.get("close", false) else 2.5):
 			player.shamak_left = 3.0
 			player._notice("Shamak · Mù và lệch hướng", 1.2)
 			_shamak_cooldown = 15.0
@@ -159,7 +210,8 @@ func _resolve_mark() -> void:
 
 
 func _start_minya(offset: Vector3) -> void:
-	_locked_direction = offset.normalized()
+	var roll: Vector3 = GameMenu.subaru_memory.get("roll", Vector3.ZERO)
+	_locked_direction = (offset + roll.normalized() * minf(0.85, offset.length() * 0.2)).normalized()
 	_casting_minya = true
 	_minya_cooldown = 5.0
 	minya.top_level = false
@@ -258,7 +310,7 @@ func _update_health_label() -> void:
 		health_label.text = health_label.text.get_slice("\n", 0) + "\nMinya"
 	if _counter_pending:
 		health_label.text += " · Deadly Adaptation"
-	elif _repeats >= 3 and _adapt_cooldown <= 0.0:
+	elif _repeats >= _repeat_limit() - 1 and _adapt_cooldown <= 0.0:
 		health_label.text += " · Đã đọc chiêu"
 	if _emm_left > 0.0:
 		health_label.text += " · E.M.M"

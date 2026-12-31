@@ -168,6 +168,11 @@ lùi lại để lấy tầm dùng tay bóng tối. Boss kiểm tra vật cản 
 không được miễn sát thương và không thể né khi đang hồi thế. Thời gian chờ
 giữa hai lần né là 2,6 giây, giảm còn 1,9 giây khi cuồng nộ.
 
+Khi một bên gục ngã, Subaru nhớ thói quen trong trận vừa qua. Hắn có thể
+đọc đòn ưa thích sớm hơn một lần, ngắm Minya lệch về hướng lăn thường gặp,
+dùng Shamak từ 3 mét với người thích áp sát hoặc dùng Unseen Grip khi thấy
+bạn uống thuốc lần nữa. Ký ức được lưu theo ô lưu game.
+
 **Deadly Adaptation** báo “Đã đọc chiêu” sau ba đòn cùng loại. Nếu lặp lại
 khi Subaru đang đuổi hoặc mới lấy đà đấm, hắn tìm đường né rồi phản công bằng
 Minya. Đổi đòn để phá chuỗi. Phản công này hồi sau 8 giây.

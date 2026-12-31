@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal health_changed(current: int, maximum: int)
 signal died
 signal attack_started(kind: StringName)
+signal potion_used
 signal ultimate_cast
 signal footstep
 signal spell_impact(element: StringName, point: Vector3)
@@ -933,6 +934,7 @@ func drink_potion() -> void:
 	if is_dead or health >= max_health or potions <= 0:
 		return
 	potions -= 1
+	potion_used.emit()
 	health = mini(health + POTION_HEAL, max_health)
 	health_changed.emit(health, max_health)
 

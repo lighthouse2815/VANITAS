@@ -125,6 +125,14 @@ static func read(slot: int) -> Dictionary:
 	for item in data.equipment:
 		if item not in ["armor", "ring", "fang", "tide"] or not data.equipment[item] is bool:
 			return {}
+	var memory: Variant = data.get("subaru_memory", {})
+	if not memory is Dictionary:
+		return {}
+	if not memory.is_empty():
+		if not memory.get("attack") is String or not memory.get("roll") is Vector3 or not memory.roll.is_finite():
+			return {}
+		if not memory.get("close") is bool or not memory.get("potion") is bool:
+			return {}
 	if data.health < 1:
 		return {}
 	return data
@@ -139,7 +147,7 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
 		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
 		"supplies": menu.supplies, "stance": player.stance, "experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
-		"talents": player.talents,
+		"talents": player.talents, "subaru_memory": menu.subaru_memory,
 		"altar": area == "Đền Tro" and scene.altar_awakened,
 		"enemy": area == "Đền Tro" and scene.enemy_defeated,
 	}

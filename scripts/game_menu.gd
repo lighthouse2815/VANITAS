@@ -12,6 +12,7 @@ var stats := Label.new()
 var stats_timer := Timer.new()
 var camera_shake := true
 var temple_completed := false
+var subaru_memory := {}
 var lantern_started := false
 var lantern_rewarded := false
 enum Road { LOCKED, BRIDGE, HILL, GATE, RETURN, OPEN }
@@ -453,6 +454,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 		_open(KEY_F5)
 		return
 	pending_save = data
+	subaru_memory = data.get("subaru_memory", {}).duplicate()
 	supplies = data.supplies.duplicate()
 	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
