@@ -181,6 +181,10 @@ Minya. Đổi đòn để phá chuỗi. Phản công này hồi sau 8 giây.
 3 mét. Vòng đỏ báo trước 0,5 giây nơi hắn dịch chuyển chặn đường. Đổi hướng
 để tránh. Hắn phải hồi thế sau khi dịch chuyển. Hồi chiêu 12 giây.
 
+**Unseen Grip** đánh dấu chân người đứng yên 2 giây ở cách boss ít nhất
+1,5 mét. Sau 0,8 giây, tay trồi lên trong bán kính 1 mét, gây 10 sát thương
+cơ bản và kéo mục tiêu về phía Subaru. Hồi chiêu 10 giây.
+
 **Shamak** kích hoạt khi Subaru đuổi tới trong vòng 2,5 mét, hồi chiêu 15 giây.
 Trong 3 giây, sương đen che ngoại vi và hướng chém, hướng ngắm phép dao động
 tối đa 35°. Lăn né và hồi máu không bị lệch hướng.

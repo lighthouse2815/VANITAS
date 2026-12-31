@@ -5,6 +5,11 @@ extends "res://scripts/enemy.gd"
 
 @onready var mark: MeshInstance3D = $TargetMark
 
+@onready var grip: Sprite3D = $Grip
+
+var _grabbing := false
+var _still_time := 0.0
+var _grip_cooldown := 0.0
 var _flee_time := 0.0
 var _despair_cooldown := 0.0
 var _feint_cooldown := 0.0
@@ -69,14 +74,18 @@ func _physics_process(delta: float) -> void:
 	_minya_cooldown = maxf(0.0, _minya_cooldown - delta)
 	if not _bolt_velocity.is_zero_approx():
 		_move_minya(delta)
+	_grip_cooldown = maxf(0.0, _grip_cooldown - delta)
 	_despair_cooldown = maxf(0.0, _despair_cooldown - delta)
 	var player := _get_living_player() as CharacterBody3D
 	var running := Vector3.ZERO
+	var stationary := false
 	if player and state not in [State.DEAD, State.IDLE, State.RETURN]:
 		running = player.velocity.slide(Vector3.UP)
+		stationary = running.length() < 0.15 and player.is_on_floor()
 		var away := (player.global_position - global_position).slide(Vector3.UP).normalized()
 		if running.dot(away) < 2.0 or player.is_rolling:
 			running = Vector3.ZERO
+	_still_time = _still_time + delta if stationary else 0.0
 	_flee_time = 0.0 if running.is_zero_approx() else _flee_time + delta
 	if state == State.CHASE:
 		if not _can_detect(player):
@@ -87,6 +96,10 @@ func _physics_process(delta: float) -> void:
 		if _counter_pending:
 			_counter_pending = false
 			_start_minya(offset)
+		elif _still_time >= 2.0 and _grip_cooldown <= 0.0 and distance >= 1.5 and _bolt_velocity.is_zero_approx():
+			_grabbing = true
+			_grip_cooldown = 10.0
+			_start_mark(global_position + offset, 0.8)
 		elif _despair_cooldown <= 0.0 and _flee_time >= 0.55 and distance >= 3.0 and _bolt_velocity.is_zero_approx():
 			var destination := global_position + offset + running.normalized() * (running.length() * 0.5 + 1.6)
 			if _can_intercept(destination, player):
@@ -130,7 +143,17 @@ func _start_mark(point: Vector3, duration: float) -> void:
 func _resolve_mark() -> void:
 	var player := _get_living_player()
 	var destination := mark.global_position - Vector3.UP * 0.06
-	if player and _can_intercept(destination, player):
+	if _grabbing:
+		grip.global_position = destination
+		grip.show()
+		var rise := grip.create_tween()
+		rise.tween_property(grip, "global_position:y", destination.y + 1.2, 0.12)
+		rise.tween_interval(0.2)
+		rise.tween_callback(grip.hide)
+		if player and _horizontal_distance(player.global_position, destination) <= 1.0 and _has_line_of_sight(player):
+			if player.global_position.y - destination.y < 1.0 and not player.defend_hit(self):
+				player.pull_to(global_position)
+	elif player and _can_intercept(destination, player):
 		global_position = destination
 		reset_physics_interpolation()
 
@@ -153,10 +176,13 @@ func _try_evade(player: Node3D) -> void:
 
 func _set_state(next_state: State, stagger := false) -> void:
 	if mark.visible and next_state != State.WINDUP:
+		mark.hide()
 		if next_state == State.ATTACK:
 			_resolve_mark()
+			if state == State.DEAD:
+				return
 			next_state = State.RECOVER
-		mark.hide()
+		_grabbing = false
 		_adapt_pending = false
 	if _feinting and next_state == State.ATTACK:
 		next_state = State.RECOVER
@@ -222,7 +248,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 func _update_health_label() -> void:
 	super()
 	if mark.visible:
-		health_label.text = health_label.text.get_slice("\n", 0) + "\nDespair"
+		health_label.text = health_label.text.get_slice("\n", 0) + ("\nUnseen Grip" if _grabbing else "\nDespair")
 	elif _feinting:
 		health_label.text = health_label.text.get_slice("\n", 0) + "\nChoáng…"
 		health_label.modulate = Color("cba1ec")

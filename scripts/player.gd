@@ -122,6 +122,8 @@ var _special := false
 var _counter_left := 0.0
 var _notice_left := 0.0
 var _spell_cooldowns := [0.0, 0.0, 0.0, 0.0]
+var _pull_left := 0.0
+var _pull_target := Vector3.ZERO
 var _crystal_left := 0.0
 var _crystal_shell: MeshInstance3D
 var shamak_left := 0.0
@@ -448,6 +450,13 @@ func _physics_process(delta: float) -> void:
 	velocity.x += _knockback_velocity.x
 	velocity.z += _knockback_velocity.z
 
+	if _pull_left > 0.0:
+		_pull_left = maxf(0.0, _pull_left - delta)
+		var pull := (_pull_target - global_position).slide(Vector3.UP)
+		var speed_limit := maxf(0.0, pull.length() - 1.1) / delta
+		var travel_to_boss := pull.normalized() * minf(17.0, speed_limit)
+		velocity.x = travel_to_boss.x
+		velocity.z = travel_to_boss.z
 	var before_move := global_position
 	var was_on_floor := is_on_floor()
 	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
@@ -693,6 +702,7 @@ func cancel_jump() -> void:
 
 
 func reset_movement() -> void:
+	_pull_left = 0.0
 	_crystal_left = 0.0
 	if _crystal_shell:
 		_crystal_shell.hide()
@@ -855,6 +865,15 @@ func _show_sprite_time(action: String, elapsed: float) -> void:
 			_show_sprite_frame(action, index, clampf(elapsed / duration, 0.0, 1.0))
 			return
 		elapsed -= duration
+
+
+func pull_to(point: Vector3) -> void:
+	var before := health
+	take_damage(10, Vector3.ZERO)
+	if health < before and not is_dead:
+		_pull_target = point
+		_pull_left = 0.4
+		_notice("Unseen Grip", 0.5)
 
 
 func hit_by_minya(direction: Vector3, crystal: Mesh) -> void:
