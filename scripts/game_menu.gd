@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const GOLD := Color("efce89")
-const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
+const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
 var page := 0
 var content := VBoxContainer.new()
 var buttons := {}
@@ -129,6 +129,12 @@ func _open(key: int) -> void:
 			_label(content, "Đi bộ    %.1f m/s     ·     Chạy    %.1f m/s" % [player.move_speed, player.run_speed])
 			_label(content, "Lăn né    %.1f m/s" % player.roll_speed)
 			_label(content, "Miễn sát thương khi lăn    %.2f giây" % player.roll_invulnerability_duration)
+		KEY_M:
+			var chart := Control.new()
+			chart.custom_minimum_size = Vector2(660, 422)
+			chart.draw.connect(_draw_map.bind(chart))
+			content.add_child(chart)
+			_label(content, "Chấm xanh    ·    Vị trí của bạn", 21, Color("82e7ca"))
 		KEY_F1:
 			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né\nChuột trái     Chém kiếm\nF     Rút hoặc tra kiếm\nE     Tương tác\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
@@ -151,3 +157,53 @@ func _fullscreen() -> void:
 	window.mode = Window.MODE_WINDOWED if full else Window.MODE_FULLSCREEN
 	if visible and page == KEY_F2:
 		_open(KEY_F2)
+
+
+func _draw_map(chart: Control) -> void:
+	var scene = get_tree().current_scene
+	var player_pos: Vector3 = scene.get_node("Player").position
+	var city := scene.has_node("Outskirts")
+	var temple := scene.has_node("Room/Altar")
+	var points := {}
+	var origin := Vector2(55, 180)
+	var scale_factor := 3.45
+	var here := Vector2(player_pos.x, player_pos.z)
+	if city:
+		var outline := PackedVector2Array()
+		for corner: Vector2 in scene.STREET_EDGE:
+			outline.append(origin + Vector2(corner.y, -corner.x) * scale_factor)
+		chart.draw_colored_polygon(outline, Color("343e49"))
+		outline.append(outline[0])
+		chart.draw_polyline(outline, Color("9c896a"), 2, true)
+		points["Đền Tro"] = scene.TEMPLE_GATE.get_center()
+		for id in [4851, 4850, 4846, 4848, 4847, 4849]:
+			var door: Vector3 = scene.DOORS[id]
+			points[scene.ROOM_NAMES[id]] = Vector2(door.x, door.z)
+		if scene.indoor_id:
+			var entrance: Vector3 = scene.DOORS[scene.indoor_id]
+			here = Vector2(entrance.x, entrance.z)
+			chart.draw_string(ThemeDB.fallback_font, Vector2(12, 410), scene.ROOM_NAMES[scene.indoor_id], 0, -1, 20, GOLD)
+	else:
+		var places := {"Đài lửa": "Room/Altar", "Ra phố": "CityExit"} if temple else {
+			"Đền Tro": "TempleGate", "Đài phun nước": "Fountain", "Chợ": "Market0"}
+		for title in places:
+			var point: Vector3 = scene.get_node(places[title]).global_position
+			points[title] = Vector2(point.x, point.z)
+		var bounds := Rect2(here, Vector2.ZERO)
+		for point: Vector2 in points.values():
+			bounds = bounds.expand(point)
+		scale_factor = 320.0 / maxf(bounds.size.x, bounds.size.y)
+		origin = Vector2(202, 205) - bounds.get_center() * scale_factor
+		chart.draw_rect(Rect2(15, 15, 375, 382), Color("343e49"))
+	var row := 0
+	for title: String in points:
+		var point: Vector2 = points[title]
+		var marker := origin + (Vector2(point.y, -point.x) if city else point) * scale_factor
+		var label_pos := Vector2(448, 45 + row * 53)
+		chart.draw_line(marker, label_pos - Vector2(12, 7), Color("988460"), 1.3, true)
+		chart.draw_circle(marker, 4, GOLD)
+		chart.draw_string(ThemeDB.fallback_font, label_pos, title, 0, -1, 21, GOLD)
+		row += 1
+	var dot := origin + (Vector2(here.y, -here.x) if city else here) * scale_factor
+	chart.draw_circle(dot, 10, Color("10212a"))
+	chart.draw_circle(dot, 7, Color("82e7ca"))
