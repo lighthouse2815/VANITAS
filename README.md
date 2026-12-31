@@ -51,7 +51,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   đường thực sự di chuyển; khi bị chặn không tiếp tục bước tại chỗ.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
 - **Liên trảm:** nhấn chuột trái ba lần cách nhau 0,5–1,05 giây để chém với sát thương lần lượt 100%, 125%, 175%.
-- **Chí mạng:** mỗi mục tiêu trúng kiếm có 15% cơ hội nhận 150% sát thương. Vào F2 để bật hoặc tắt rung camera.
+- **Chí mạng:** mỗi mục tiêu trúng kiếm có 15% cơ hội nhận 150% sát thương (25% khi đeo Nhẫn Ưng). Vào F2 để bật hoặc tắt rung camera.
 - **Chuột phải:** đỡ trong 0,22 giây, tự phản đòn nếu đúng lúc. Hồi sau 0,85 giây.
 - **Q:** Nguyệt trảm theo hướng chuột, tầm rộng và sát thương 250%, hồi sau 6 giây.
 - **Né hoàn hảo:** nếu đòn địch chạm trong 0,12 giây đầu khi lăn, hồi lăn ngay và nhân đôi một đòn thường trúng đích trong 1,6 giây.
@@ -69,6 +69,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Esc:** mở hoặc đóng menu tạm dừng, chọn Thoát trò chơi để thoát.
 - **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
 - **F5** mở ba ô lưu thủ công trên máy. Chọn Lưu hoặc Tải ở ô tương ứng. Khi tải, bạn bắt đầu ở điểm an toàn của khu vực với sinh lực, vàng, thuốc, nâng cấp, giờ và tiến độ nhiệm vụ đã lưu. Quái thường xuất hiện lại. Hãy lưu trước khi thoát.
+- **Lò rèn Làng Đèn** mở từ 6 giờ đến trước 21 giờ. Nhấn **E** gần thợ rèn để chọn mài kiếm (+5 sát thương, 16 vàng), Giáp da (giảm 3 sát thương mỗi đòn, tối thiểu vẫn nhận 1, giá 14 vàng) hoặc Nhẫn Ưng (18 vàng). Mỗi món chỉ mua một lần và tự trang bị. Nhấn **I** để tháo hoặc đeo lại, **C** để xem chỉ số và **F5** để lưu.
 - **I** mở túi đồ, **C** xem chỉ số. Mỗi phiên có 3 bình thuốc, mỗi bình hồi tối đa 35 sinh lực. Số bình được giữ khi chuyển cảnh.
 - **M** mở sơ đồ khu vực. Nhấn số cạnh địa danh để ghim hướng và khoảng cách đường thẳng, nhấn 0 trong bản đồ để bỏ ghim. Trong nhà, chấm xanh đánh dấu cửa trên phố.
 - **J** xem hai mục tiêu ở Đền Tro. Tiến độ từng mục tiêu theo lượt vào đền. Hoàn thành cả hai sẽ được ghi nhận khi về phố trong phiên chơi hiện tại.

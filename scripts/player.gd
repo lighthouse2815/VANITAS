@@ -39,6 +39,18 @@ const JUMP_FRAME_LIFT := [0.0, 6.4, 25.6, 16.0, 0.0, 0.0]
 static var potions := 3
 static var gold := 36
 static var sharpened := false
+const GEAR := {
+	"armor": {"name": "Giáp da", "price": 14, "effect": "−3 sát thương nhận vào"},
+	"ring": {"name": "Nhẫn Ưng", "price": 18, "effect": "Chí mạng 15% → 25%"},
+}
+# Missing keys are unowned. A false value keeps an unequipped item in the bag.
+static var equipment := {}
+var critical_chance: float:
+	get:
+		return 0.25 if equipment.get("ring", false) else 0.15
+var defense: int:
+	get:
+		return 3 if equipment.get("armor", false) else 0
 const POTION_HEAL := 35
 var health: int = 0
 var is_dead: bool = false
@@ -448,7 +460,7 @@ func _apply_attack_hits() -> void:
 		if _counter_left > 0.0 and not _special:
 			multiplier *= 2.0
 			_counter_left = 0.0
-		var critical := randf() < 0.15
+		var critical := randf() < critical_chance
 		if critical:
 			multiplier *= 1.5
 			_notice("Chí mạng!")
@@ -559,7 +571,7 @@ func take_damage(amount: int, direction: Vector3) -> void:
 	if is_rolling and _roll_elapsed < roll_invulnerability_duration:
 		return
 	_combo_left = 0.0
-	health = maxi(health - amount, 0)
+	health = maxi(health - maxi(1, amount - defense), 0)
 	health_changed.emit(health, max_health)
 	cancel_attack(false)
 	cancel_roll(false)

@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const SHARPEN_PRICE := 16
 const LANTERN_BONUS := 15
 const GOLD := Color("efce89")
 const Slots := preload("res://scripts/save_slots.gd")
@@ -115,7 +116,11 @@ func _close() -> void:
 	get_tree().paused = false
 
 
-func _open(key: int) -> void:
+func open_forge() -> void:
+	_open(KEY_I, true)
+
+
+func _open(key: int, forge := false) -> void:
 	page = key
 	get_tree().paused = true
 	show()
@@ -125,20 +130,27 @@ func _open(key: int) -> void:
 	for id: int in buttons:
 		buttons[id].modulate = GOLD if id == key else Color.WHITE
 	buttons[key].grab_focus()
-	_label(content, PAGES[key], 34, GOLD)
+	_label(content, "Lò rèn · Làng Đèn" if forge else PAGES[key], 34, GOLD)
 	content.add_child(HSeparator.new())
 	var player = get_tree().current_scene.get_node("Player")
+	if forge:
+		_forge(player)
+		return
 	match key:
 		KEY_F5:
 			_save_page(player)
 		KEY_I:
-			_label(content, "TRANG BỊ", 20, GOLD)
-			_label(content, "Kiếm ronin    ·    Đang trang bị")
+			_label(content, "Kiếm ronin%s    ·    %d sát thương" % [" đã mài" if player.sharpened else "", player.attack_damage])
 			if lantern_rewarded:
 				_label(content, "Bùa Đèn    ·    +15 sinh lực tối đa", 21, GOLD)
-			_label(content, "Sát thương mỗi đòn    %d" % player.attack_damage)
+			for item: String in player.GEAR:
+				if player.equipment.has(item):
+					var gear: Dictionary = player.GEAR[item]
+					var action := "Đang đeo · Tháo" if player.equipment[item] else "Đeo"
+					var toggle := _button(content, "%s %s    ·    %s" % [action, gear.name, gear.effect], _toggle_gear.bind(item))
+					toggle.disabled = player.is_dead or player.attack_animation.is_playing()
+
 			content.add_child(HSeparator.new())
-			_label(content, "VẬT PHẨM TIÊU HAO", 20, GOLD)
 			_label(content, "Vàng    %d" % player.gold, 24, GOLD)
 			_label(content, "Thuốc hồi sức    × %d" % player.potions)
 			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
@@ -155,7 +167,8 @@ func _open(key: int) -> void:
 			bar.show_percentage = false
 			bar.custom_minimum_size.y = 18
 			content.add_child(bar)
-			_label(content, "Sát thương    %d" % player.attack_damage)
+			_label(content, "Sát thương    %d     ·     Chí mạng    %d%%" % [player.attack_damage, roundi(player.critical_chance * 100)])
+			_label(content, "Giảm sát thương mỗi đòn    %d" % player.defense)
 			_label(content, "Đi bộ    %.1f m/s     ·     Chạy    %.1f m/s" % [player.move_speed, player.run_speed])
 			_label(content, "Lăn né    %.1f m/s" % player.roll_speed)
 			_label(content, "Miễn sát thương khi lăn    %.2f giây" % player.roll_invulnerability_duration)
@@ -185,6 +198,44 @@ func _open(key: int) -> void:
 			volume.value = AudioServer.get_bus_volume_linear(0) * 100
 			volume.value_changed.connect(func(value: float): AudioServer.set_bus_volume_linear(0, value / 100))
 			content.add_child(volume)
+
+
+func _toggle_gear(item: String) -> void:
+	var player = get_tree().current_scene.get_node("Player")
+	if player.equipment.has(item) and not player.is_dead and not player.attack_animation.is_playing():
+		player.equipment[item] = not player.equipment[item]
+	_open(KEY_I)
+
+
+func _forge(player: Node) -> void:
+	_label(content, "Bạn có %d vàng" % player.gold, 26, GOLD)
+	var offer := "Mài kiếm    ·    +5 sát thương    ·    %d vàng" % SHARPEN_PRICE
+	var blade := _button(content, "Kiếm đã mài" if player.sharpened else offer, _purchase.bind("blade"))
+	blade.disabled = player.sharpened or player.gold < SHARPEN_PRICE
+	for item: String in player.GEAR:
+		var gear: Dictionary = player.GEAR[item]
+		var owned: bool = player.equipment.has(item)
+		var price := "Đã mua" if owned else "%d vàng" % gear.price
+		var buy := _button(content, "%s    ·    %s    ·    %s" % [gear.name, gear.effect, price], _purchase.bind(item))
+		buy.disabled = owned or player.gold < gear.price
+	_label(content, "Mua xong sẽ tự đeo. Mở túi đồ để thay trang bị.", 21)
+	_button(content, "Xem túi đồ", _open.bind(KEY_I))
+
+
+func _purchase(item: String) -> void:
+	var player = get_tree().current_scene.get_node("Player")
+	if player.is_dead or (player.sharpened if item == "blade" else player.equipment.has(item)):
+		return
+	var price: int = SHARPEN_PRICE if item == "blade" else player.GEAR[item].price
+	if player.gold < price:
+		return
+	player.gold -= price
+	if item == "blade":
+		player.sharpened = true
+		player.attack_damage += 5
+	else:
+		player.equipment[item] = true
+	open_forge()
 
 
 func _save_page(player: Node) -> void:
@@ -242,6 +293,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 	player.gold = data.gold
 	player.potions = data.potions
 	player.sharpened = data.sharpened
+	player.equipment = data.equipment.duplicate()
 	WorldClock.hour = data.hour
 	WorldClock.paused = data.paused
 	_close()

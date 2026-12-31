@@ -28,7 +28,7 @@ const Resident := preload("res://scripts/city_resident.gd")
 const ENEMY := preload("res://scenes/enemy.tscn")
 const CREATURES := "res://assets/octopath/animations/Enemy/Resource/KS/"
 const SHOPS := ["Tiệm thuốc", "Nhà trọ", "Lò rèn"]
-const OFFERS := ["Mua một bình thuốc · 4 vàng", "Nghỉ 6 giờ và hồi đầy máu · 3 vàng", "Mài kiếm +5 sát thương · 16 vàng"]
+const OFFERS := ["Mua một bình thuốc · 4 vàng", "Nghỉ 6 giờ và hồi đầy máu · 3 vàng", "Xem trang bị và mài kiếm"]
 const GOODS := [
 	preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_Red.gltf"),
 	preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Bed/StaticMesh/EnvObjMD_Bed_A.gltf"),
@@ -478,14 +478,15 @@ func _closed(i: int) -> bool:
 
 
 func _trade(i: int) -> void:
-	var price: int = [4, 3, 16][i]
 	message_time = 2.0
 	if _closed(i):
 		message = "Đã đóng cửa · Mở từ 6 đến 21 giờ"
 		return
-	if i == 2 and player.sharpened:
-		message = "Kiếm đã được mài."
+	if i == 2:
+		message_time = 0.0
+		GameMenu.open_forge()
 		return
+	var price: int = [4, 3][i]
 	if player.gold < price:
 		message = "Bạn không đủ vàng."
 		return
@@ -499,10 +500,6 @@ func _trade(i: int) -> void:
 			player.health = player.max_health
 			player.health_changed.emit(player.health, player.max_health)
 			message = "Đã hồi đầy sinh lực · %02d giờ" % int(WorldClock.hour)
-		2:
-			player.sharpened = true
-			player.attack_damage += 5
-			message = "Đã mài kiếm · Sát thương %d" % player.attack_damage
 
 
 func _furnish_trail(rng: RandomNumberGenerator) -> void:

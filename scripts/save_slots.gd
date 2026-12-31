@@ -46,6 +46,13 @@ static func read(slot: int) -> Dictionary:
 		return {}
 	if data.road_stage > 0 and not data.lantern_rewarded:
 		return {}
+	if not data.has("equipment"):
+		data.equipment = {}
+	if not data.equipment is Dictionary:
+		return {}
+	for item in data.equipment:
+		if item not in ["armor", "ring"] or not data.equipment[item] is bool:
+			return {}
 	if data.health < 1:
 		return {}
 	return data
@@ -59,7 +66,7 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 	var data := {
 		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
 		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
-		"health": player.health, "sharpened": player.sharpened,
+		"health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
 		"altar": area == "Đền Tro" and scene.altar_awakened,
 		"enemy": area == "Đền Tro" and scene.enemy_defeated,
 	}
