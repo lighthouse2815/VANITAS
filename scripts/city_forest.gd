@@ -1,10 +1,11 @@
 extends Node3D
 
 const TREE := preload("res://assets/models/city/broadleaf_tree.glb")
+@export_file("*.json") var placements_path: String = "res://assets/data/city_forest.json"
 
 
 func _ready() -> void:
-	var placements: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/city_forest.json"))
+	var placements: Array = JSON.parse_string(FileAccess.get_file_as_string(placements_path))
 	# Older terrain imports baked colliders from a previous placement list.
 	# Build both visuals and collision from the current data, even with that cache.
 	for previous in get_parent().find_children("ForestTrunks", "StaticBody3D", true, false):

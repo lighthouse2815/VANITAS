@@ -1,16 +1,28 @@
 """Write the editable city scene using the models exported by build_city.py."""
 
 from pathlib import Path
+import argparse
 from math import atan2, ceil, degrees, hypot, tau
 from random import Random
 import re
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--proposal", type=Path, help="Build from layout.json and streets.tscn in a proposal directory")
+args = parser.parse_args()
+proposal = args.proposal.resolve() if args.proposal else None
+if proposal and not proposal.is_relative_to(ROOT / "art_source/proposals"):
+    parser.error("Proposal output must stay under art_source/proposals")
+if proposal and not (proposal / "streets.tscn").is_file():
+    parser.error("Build proposal streets.tscn first with tools/build_town_streets.gd")
+scene_path = proposal / "city.tscn" if proposal else ROOT / "scenes/city.tscn"
+forest_path = proposal / "forest.json" if proposal else ROOT / "assets/data/city_forest.json"
+streets_path = (proposal / "streets.tscn").relative_to(ROOT).as_posix() if proposal else "assets/models/octopath_town/streets.tscn"
 resources = []
 nodes = []
 terrain_layout = json.loads((ROOT / "art_source/natural_city_geometry.json").read_text())
-city_blocks = json.loads((ROOT / "assets/data/city_blocks.json").read_text())
+city_blocks = json.loads((proposal / "layout.json" if proposal else ROOT / "assets/data/city_blocks.json").read_text())
 # Use the unfiltered source placements, so moving a street restores eligible trees.
 def tree_outside_town(tree):
     x, z = tree[0], tree[2]
@@ -39,6 +51,10 @@ def ground_height(x, z):
     return round(a * (1 - iz + j) + b * (iz - j), 4)
 
 
+spawn_x, spawn_z = (0, 65.5) if proposal else (0, 7)
+spawn_y = ground_height(spawn_x, spawn_z) if proposal else 0.0
+
+
 # Distant forest belts reuse the existing batched tree renderer and colliders.
 backdrop = json.loads((ROOT / "assets/data/city_backdrop.json").read_text())
 backdrop_random = Random(backdrop["seed"])
@@ -57,7 +73,7 @@ for region in backdrop["forest_regions"]:
         forest.append([round(x, 3), y, round(z, 3), round(backdrop_random.uniform(*backdrop["scale_range"]), 3), round(backdrop_random.uniform(0, tau), 4)])
         added += 1
     print(f"Backdrop {region['name']}: {added} trees")
-(ROOT / "assets/data/city_forest.json").write_text(json.dumps(forest, separators=(",", ":")) + "\n")
+forest_path.write_text(json.dumps(forest, separators=(",", ":")) + "\n")
 
 
 def external(kind, path, identity):
@@ -150,7 +166,11 @@ external("Material", "assets/materials/court/cobbles.tres", "road_material")
 external("Material", "assets/materials/court/flagstones.tres", "plaza_material")
 external("PackedScene", "assets/models/city/cathedral_court.glb", "cathedral_court")
 external("PackedScene", "assets/models/city/natural_city_terrain.glb", "natural_terrain")
-external("PackedScene", "assets/models/octopath_town/streets.tscn", "town_streets")
+external("PackedScene", streets_path, "town_streets")
+wall_source = "assets/octopath/Environment/Resource/Modular/EnvMdr_Castle_A/StaticMesh/EnvMdrMD_Castle_A_Wall_A_Loop.gltf"
+if "walls" in city_blocks:
+    external("PackedScene", wall_source, "castle_wall")
+    external("Texture2D", "assets/materials/city_limestone.png", "fortress_texture")
 external("Shader", "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
 for asset in ["cypress", "cathedral", "broadleaf_tree"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
@@ -210,11 +230,11 @@ node("Lighting", "Node3D", ".", 'script = ExtResource("lighting")\n')
 node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResource("environment")\n')
 node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.78, 0.52, 1)\nlight_energy = 0.86\nshadow_enabled = true\nshadow_opacity = 0.68\nshadow_blur = 1.8\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
-node("CameraRig", "Node3D", ".", 'position = Vector3(0, 0.8, 7)\nrotation_degrees = Vector3(-25, 0, 0)\n')
-node("Camera3D", "Camera3D", "CameraRig", 'position = Vector3(0, 0, 32.5)\ncurrent = true\nfov = 24.0\nfar = 340.0\nscript = ExtResource("game_camera")\n')
+node("CameraRig", "Node3D", ".", f'position = Vector3({spawn_x}, {spawn_y + 0.8}, {spawn_z})\nrotation_degrees = Vector3({-30 if proposal else -25}, 0, 0)\n')
+node("Camera3D", "Camera3D", "CameraRig", f'position = Vector3(0, 0, {38.0 if proposal else 32.5})\ncurrent = true\nfov = 24.0\nfar = 340.0\nscript = ExtResource("game_camera")\n')
 
 model("NaturalLandscape", "natural_terrain", 0, 0)
-node("Forest", "Node3D", "NaturalLandscape", 'script = ExtResource("forest")\n')
+node("Forest", "Node3D", "NaturalLandscape", f'script = ExtResource("forest")\nplacements_path = "res://{forest_path.relative_to(ROOT).as_posix()}"\n')
 node("Atmosphere", None, ".", instance="atmosphere")
 box("NorthAvenue", "0, 0.02, -8.75", "6.5, 0.04, 40.5", "road", collision=True)
 node("TownStreets", None, ".", instance="town_streets")
@@ -305,12 +325,19 @@ for x in [-3.9, 3.9]:
 # The continuous landscape supplies the stream and waterfall geometry.
 node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.2, -9.6)\namount = 52\nlifetime = 1.35\npreprocess = 1.35\ncolor_ramp = SubResource("spray_fade")\nemission_shape = 1\nemission_box_extents = Vector3(1.4, 0.15, 0.55)\nmesh = SubResource("drop")\ndirection = Vector3(0, 1, 0)\nspread = 55.0\ngravity = Vector3(0, -0.5, 0)\ninitial_velocity_min = 0.35\ninitial_velocity_max = 0.85\ncast_shadow = 0\n')
 node("TempleReturn", "Marker3D", ".", f'position = Vector3(0, {court_height + 0.05:.2f}, -18)\n')
-node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
+node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = {0 if proposal else 2}\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')
 
 # New three-district plan: market west, civic garden east, canal homes south.
 for name, kind, x, z, yaw in city_blocks["buildings"]:
-    model(name, "ot_" + kind, x, z, yaw, y=ground_height(x, z))
+    floor = ground_height(x, z)
+    if proposal:
+        width, _, depth = town_dimensions[kind]
+        heights = [ground_height(x + dx, z + dz) for dx in (-width / 2, width / 2) for dz in (-depth / 2, depth / 2)]
+        floor = max(floor, *heights)
+        height = floor - min(heights) + 0.2
+        box(name + "Foundation", f"{x}, {floor - height / 2}, {z}", f"{width * 0.94}, {height}, {depth * 0.94}", "stone", collision=True)
+    model(name, "ot_" + kind, x, z, yaw, y=floor)
     nodes[-2] = nodes[-2].rstrip() + '\nscript = ExtResource("building_visibility")\n\n'
     porch_z = town_dimensions[kind][2] / 2 + 0.2
     node("PorchLight", "OmniLight3D", name,
@@ -365,6 +392,8 @@ for index, (x, z, yaw) in enumerate([(-5.2, 33, 90), (5.2, 33, -90), (-24, 19, 0
     model("StreetBench" + str(index), "ot_bench", x, z, yaw, y=ground_height(x, z))
 # Outer trees frame the settlement, leaving central views and walking lanes open.
 for index, (x, z) in enumerate([(-29,-15),(29,-15),(-32,3),(32,7),(-22,41),(34,45)]):
+    if proposal and not tree_outside_town([x, 0, z]):
+        continue
     model("Broadleaf" + str(index), "broadleaf_tree", x, z, rotation=index * 73, collision=(1.55, 2, 1.55), y=ground_height(x, z))
 for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-15, -8), (-14, 7), (-8, -16), (8, -16), (-4.5, 19), (4.5, 19), (-4.5, 29.5), (4.5, 29.5), (-22, 8), (19, 7), (-22, 20), (22, 20), (-2.75, 14), (2.75, 14), (-33, 31.5), (33, 31.5), (-20, 40), (28, 43.5), (-5, 43.5), (5, 43.5), (-25, 65.3), (-8, 65.3), (8, 61.8)]):
     lamp_y = 1.09 if z == 14 else (court_height if z <= -15.6 and abs(x) < 11 else ground_height(x, z))
@@ -373,7 +402,65 @@ for index, (x, z) in enumerate([(-4.5, 8), (4.5, 8), (-15, -8), (-14, 7), (-8, -
     node("Light", "OmniLight3D", "Lamp" + str(index), 'position = Vector3(0.48, 2.55, 0)\nlight_color = Color(1, 0.53, 0.2, 1)\nlight_energy = 0.0\nomni_range = 5.8\nomni_attenuation = 1.25\nshadow_enabled = true\nshadow_opacity = 0.88\nshadow_normal_bias = 0.6\nomni_shadow_mode = 1\ndistance_fade_enabled = true\ndistance_fade_begin = 34.0\ndistance_fade_length = 10.0\ndistance_fade_shadow = 26.0\n')
     nodes[-1] = nodes[-1].replace('type="OmniLight3D"', 'type="OmniLight3D" groups=["city_lamps"]')
 
-node("Player", None, ".", 'position = Vector3(0, 0.05, 7)\ncamera = NodePath("../CameraRig/Camera3D")\n', "player")
+# Optional fortifications reuse the imported castle wall, source UVs and texture.
+if "walls" in city_blocks:
+    wall = city_blocks["walls"]
+    resource("StandardMaterial3D", "fortress_stone", 'albedo_texture = ExtResource("fortress_texture")\nalbedo_color = Color(0.38, 0.36, 0.31, 1)\nroughness = 0.92\nuv1_triplanar = true\nuv1_world_triplanar = true\nuv1_scale = Vector3(0.6, 0.6, 0.6)\n')
+    document = json.loads((ROOT / wall_source).read_text())
+    accessors = [document["accessors"][p["attributes"]["POSITION"]] for mesh in document["meshes"] for p in mesh["primitives"]]
+    low = [min(a["min"][axis] for a in accessors) for axis in range(3)]
+    high = [max(a["max"][axis] for a in accessors) for axis in range(3)]
+
+    def wall_panel(name, x, z, base, top, length, yaw, thickness=1.5):
+        sx, sy, sz = thickness / (high[0] - low[0]), (top - base) / (high[1] - low[1]), length / (high[2] - low[2])
+        node(name, "Node3D", ".", f'position = Vector3({x}, {base}, {z})\nrotation_degrees = Vector3(0, {yaw}, 0)\nscript = ExtResource("building_visibility")\n')
+        node("Model", None, name,
+             f'scale = Vector3({sx}, {sy}, {sz})\nposition = Vector3({-(low[0] + high[0]) * sx / 2}, {-low[1] * sy}, {-(low[2] + high[2]) * sz / 2})\n', "castle_wall")
+        shape = name + "Shape"
+        resource("BoxShape3D", shape, f'size = Vector3({thickness}, {top - base}, {length})\n')
+        node("Body", "StaticBody3D", name)
+        node("Shape", "CollisionShape3D", name + "/Body", f'position = Vector3(0, {(top - base) / 2}, 0)\nshape = SubResource("{shape}")\n')
+        wall_trim("Core", name, f"0, {(top - base) / 2}, 0", f"{thickness * 0.8}, {top - base}, {length}")
+
+    def wall_trim(name, parent, position, size):
+        identity = parent + name + "Mesh"
+        resource("BoxMesh", identity, f'size = Vector3({size})\nmaterial = SubResource("fortress_stone")\n')
+        node(name, "MeshInstance3D", parent, f'position = Vector3({position})\nmesh = SubResource("{identity}")\n')
+
+    points = wall["outline"]
+    for side, (a, b) in enumerate(zip(points, points[1:] + points[:1])):
+        distance = hypot(b[0] - a[0], b[1] - a[1])
+        count = ceil(distance / 2.0)
+        length = distance / count
+        yaw = degrees(atan2(b[0] - a[0], b[1] - a[1]))
+        for index in range(count):
+            t = (index + 0.5) / count
+            x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+            if side == wall["gate_side"] and abs(x) < wall["gate_width"] / 2 + length / 2:
+                continue
+            ground = [ground_height(x, z), ground_height(x - 0.8, z), ground_height(x + 0.8, z), ground_height(x, z - 1), ground_height(x, z + 1)]
+            base, top = min(ground) - 0.5, max(ground) + wall["height"]
+            panel = f"CityWall{side}_{index}"
+            wall_panel(panel, x, z, base, top, length + 0.08, yaw)
+            # Coping and crenels use the existing limestone material.
+            wall_trim("Coping", panel, f"0, {top - base}, 0", f"1.9, 0.25, {length + 0.12}")
+            wall_trim("Merlon", panel, f"0, {top - base + 0.65}, 0", "1.65, 1.2, 1.0")
+
+    # Four corner towers and two gate towers; the gate opening has no collider.
+    towers = points + [[-wall["gate_width"] / 2 - 2, points[2][1]], [wall["gate_width"] / 2 + 2, points[2][1]]]
+    for index, (x, z) in enumerate(towers):
+        floor = max(ground_height(x + dx, z + dz) for dx in (-3, 3) for dz in (-3, 3))
+        top = floor + wall["height"] + 4
+        for side, (dx, dz, yaw) in enumerate([(-3, 0, 0), (3, 0, 0), (0, -3, 90), (0, 3, 90)]):
+            wall_panel(f"Watchtower{index}_{side}", x + dx, z + dz, floor - 2, top, 6.4, yaw)
+        box(f"TowerDeck{index}", f"{x}, {top}, {z}", "7.3, 0.4, 7.3", "fortress_stone")
+        for dx, dz in [(-3, -3), (-3, 0), (-3, 3), (0, -3), (0, 3), (3, -3), (3, 0), (3, 3)]:
+            box(f"TowerCrenel{index}_{dx}_{dz}", f"{x + dx}, {top + 0.85}, {z + dz}", "1.35, 1.5, 1.35", "fortress_stone")
+    gate_z = points[2][1]
+    gate_y = ground_height(0, gate_z)
+    box("GateLintel", f"0, {gate_y + 7.7}, {gate_z}", f"{wall['gate_width'] + 5}, 2.2, 2.4", "fortress_stone", collision=True)
+
+node("Player", None, ".", f'position = Vector3({spawn_x}, {spawn_y + 0.05}, {spawn_z})\ncamera = NodePath("../CameraRig/Camera3D")\n', "player")
 nodes[-1] = nodes[-1].replace('parent="." instance=', 'parent="." node_paths=PackedStringArray("camera") instance=')
 node("HD2DPostLayer", "CanvasLayer", ".", 'layer = 1\n')
 node("PostRect", "ColorRect", "HD2DPostLayer", 'anchors_preset = 15\nanchor_right = 1.0\nanchor_bottom = 1.0\ngrow_horizontal = 2\ngrow_vertical = 2\nmouse_filter = 2\nmaterial = SubResource("hd2d_post")\n')
@@ -390,6 +477,9 @@ node("Hint", "Label", "Interface/HUD/Controls", 'layout_mode = 2\ntext = "WASD: 
 node("GateHint", "Label", "Interface/HUD", 'visible = false\nanchor_left = 0.5\nanchor_right = 0.5\nanchor_top = 1.0\nanchor_bottom = 1.0\noffset_left = -300.0\noffset_right = 300.0\noffset_top = -138.0\noffset_bottom = -102.0\ntheme_override_font_sizes/font_size = 20\ntheme_override_colors/font_color = Color(1, 0.83, 0.48, 1)\ntext = "E · Vào Đền Tro"\nhorizontal_alignment = 1\nmouse_filter = 2\n')
 
 body = "\n".join(resources) + "\n" + "\n".join(nodes)
+if proposal:
+    body = body.replace("Thành phố Bình Minh · Quảng trường", city_blocks.get("title", "Đô thị mới · Bản đề xuất"))
+    body = body.replace("E: vào đền · ", "")
 steps = body.count("[ext_resource ") + body.count("[sub_resource ") + 1
-(ROOT / "scenes" / "city.tscn").write_text(f"[gd_scene load_steps={steps} format=3]\n\n" + body.rstrip() + "\n")
-print("City scene written:", len(nodes), "nodes")
+scene_path.write_text(f"[gd_scene load_steps={steps} format=3]\n\n" + body.rstrip() + "\n")
+print("City scene written:", len(nodes), "nodes", scene_path)
