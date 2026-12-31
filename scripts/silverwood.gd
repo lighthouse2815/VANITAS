@@ -25,6 +25,8 @@ const HOUSES := [
 const Resident := preload("res://scripts/city_resident.gd")
 @onready var player: CharacterBody3D = $Player
 @onready var guide := Resident.new()
+const ENEMY := preload("res://scenes/enemy.tscn")
+const CREATURES := "res://assets/octopath/animations/Enemy/Resource/KS/"
 const SHOPS := ["Tiệm thuốc", "Nhà trọ", "Lò rèn"]
 const OFFERS := ["Mua một bình thuốc · 4 vàng", "Nghỉ 6 giờ và hồi đầy máu · 3 vàng", "Mài kiếm +5 sát thương · 16 vàng"]
 const GOODS := [
@@ -228,6 +230,9 @@ func _ready() -> void:
 		_place(POT, Vector3(x + 1.2, 0, z + 2.9), 0.8).rotation.y = PI / 2
 		_open_house(i, Vector3(x, _height(x, z), z + 3.55))
 	_furnish_trail(rng)
+	_spawn_enemy("Sói rừng", "0600_WlfSnw_S_A", Vector3(-15, 0, 3), 1.45, 45, 3.5)
+	_spawn_enemy("Slime suối", "1170_SlmRvr_M_A", Vector3(-7, 0, 6), 1.15, 30, 1.8)
+	_spawn_enemy("Lính xương", "1310_SklDng_M_A", Vector3(105, 0, 2.5), 1.95, 75, 2.4)
 	guide.position = $Village.position
 	guide.setup(player, "2250_CtySf001_Fml", 1.2, 0.65)
 	add_child(guide)
@@ -276,6 +281,23 @@ func _ready() -> void:
 		label.no_depth_test = true
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.add_child(label)
+
+
+func _spawn_enemy(title: String, folder: String, point: Vector3, height: float, hp: int, speed: float) -> void:
+	var enemy := ENEMY.instantiate() as CharacterBody3D
+	var prefix := CREATURES + folder + "/EnmTX_" + folder.substr(5)
+	enemy.equip_creature(load(prefix + "_Bidl_RS.tres"), load(prefix + "_Batk_RS.tres"), height)
+	enemy.title = title
+	enemy.max_health = hp
+	enemy.chase_speed = speed
+	enemy.attack_damage = roundi(hp * 0.25)
+	enemy.detect_range = 5.0
+	enemy.leash_range = 7.0
+	enemy.patrol_radius = 1.8
+	enemy.floor_snap_length = 0.35
+	enemy.position = point + Vector3.UP * (_height(point.x, point.z) + 0.08)
+	enemy.died.connect(func(): player.gold += 5)
+	add_child(enemy)
 
 
 func _crystals(point: Vector3, tint: Color) -> void:

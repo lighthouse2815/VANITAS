@@ -29,6 +29,8 @@ const MAX_RETURN_WAYPOINTS: int = 64
 @onready var damage_label: Label3D = $DamageLabel
 @onready var body_collision: CollisionShape3D = $CollisionShape3D
 
+var patrol_radius := 0.0
+var patrol_side := 1
 var health: int
 var state: State = State.IDLE
 var _spawn_position: Vector3
@@ -40,6 +42,21 @@ var _recover_with_return_margin: bool = false
 var _recoil_velocity := Vector3.ZERO
 var _hit_tween: Tween
 var _popup_tween: Tween
+
+
+func equip_creature(idle: SpriteFrames, attack: SpriteFrames, height: float) -> void:
+	var frames := SpriteFrames.new()
+	for clip in [&"idle", &"move", &"windup", &"attack"]:
+		var source := attack if clip == &"attack" else idle
+		frames.add_animation(clip)
+		frames.set_animation_loop(clip, clip in [&"idle", &"move"])
+		frames.set_animation_speed(clip, source.get_animation_speed(&"default"))
+		for i in source.get_frame_count(&"default"):
+			frames.add_frame(clip, source.get_frame_texture(&"default", i), source.get_frame_duration(&"default", i))
+	$Model/Sprite.sprite_frames = frames
+	$Model/Sprite.pixel_size = height / idle.get_frame_texture(&"default", 0).get_height()
+	$Model/Sprite.offset.y = (height * 0.5 - 1.0) / $Model/Sprite.pixel_size
+	$HealthLabel.position.y = height + 0.3
 
 
 func _ready() -> void:
@@ -74,6 +91,12 @@ func _physics_process(delta: float) -> void:
 		State.IDLE:
 			if _can_detect(player):
 				_set_state(State.CHASE)
+			elif patrol_radius > 0:
+				var target_x := _spawn_position.x + patrol_side * patrol_radius
+				if absf(global_position.x - target_x) < 0.1 or is_on_wall():
+					patrol_side *= -1
+				velocity.x = patrol_side * chase_speed * 0.38
+				sprite.play(&"move")
 		State.CHASE:
 			var offset := (player.global_position - global_position).slide(Vector3.UP)
 			if offset.length() <= attack_range and _has_line_of_sight(player):
@@ -114,6 +137,8 @@ func _physics_process(delta: float) -> void:
 				var movement := offset.normalized() * minf(chase_speed * 0.75, offset.length() / delta)
 				velocity.x = movement.x
 				velocity.z = movement.z
+	if patrol_radius > 0 and absf(velocity.x) > 0.05:
+		sprite.flip_h = velocity.x < 0
 	_recoil_velocity = _recoil_velocity.move_toward(Vector3.ZERO, 18.0 * delta)
 	velocity.x += _recoil_velocity.x
 	velocity.z += _recoil_velocity.z
@@ -158,7 +183,12 @@ func _set_state(next_state: State) -> void:
 			model.scale = Vector3.ONE
 			sprite.position = Vector3(0, 1, 0)
 			sprite.modulate = Color.WHITE
-			sprite.play(&"death")
+			if sprite.sprite_frames.has_animation(&"death"):
+				sprite.play(&"death")
+			else:
+				var fade := create_tween()
+				fade.tween_property(model, "scale", Vector3.ZERO, 0.32)
+				fade.tween_callback(queue_free)
 	_update_health_label()
 
 
@@ -180,10 +210,10 @@ func _update_health_label() -> void:
 	health_label.text = "%s · %d/%d" % [title, health, max_health]
 	health_label.modulate = Color(0.95, 0.87, 0.74, 1)
 	if state == State.WINDUP:
-		health_label.text += "\nChuẩn bị quét!"
+		health_label.text += "\nChuẩn bị đánh!"
 		health_label.modulate = Color(1, 0.7, 0.25, 1)
 	elif state == State.ATTACK:
-		health_label.text += "\nQuét tro!"
+		health_label.text += "\nTấn công!"
 		health_label.modulate = Color(1, 0.3, 0.2, 1)
 
 
