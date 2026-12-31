@@ -57,6 +57,8 @@ static func read(slot: int) -> Dictionary:
 			data.supplies[key] = 0
 		if not data.supplies[key] is int or data.supplies[key] < 0:
 			return {}
+	if data.supplies.bond > 3:
+		return {}
 	if data.supplies.decor > 3 or data.supplies.home > 1 or data.supplies.cache > 1:
 		return {}
 	if data.area == "Nhà ven biển" and not data.supplies.home:

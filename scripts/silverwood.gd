@@ -47,6 +47,7 @@ var hunt_started := false
 var wolves_left := 0
 var road_lamps: Array[Node3D] = []
 var beacon := OmniLight3D.new()
+var wetness := 0.0
 var message := ""
 var message_time := 0.0
 var sunbeams := ShaderMaterial.new()

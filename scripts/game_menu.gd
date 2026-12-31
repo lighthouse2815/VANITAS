@@ -16,7 +16,7 @@ var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
-	"home": 0, "decor": 0, "cache": 0}
+	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0}
 var sea_slain := false
 var wolf_slain := false
 var pending_save := {}
@@ -178,8 +178,8 @@ func _open(key: int, forge := false) -> void:
 			_label(content, "Sát thương    %d     ·     Chí mạng    %d%%    ×%.1f" % [player.attack_damage, roundi(player.critical_chance * 100), player.critical_multiplier])
 			_label(content, "Giảm sát thương mỗi đòn    %d" % player.defense)
 			_label(content, "Đi bộ    %.1f m/s     ·     Chạy    %.1f m/s" % [player.move_speed, player.run_speed])
-			_label(content, "Lăn né    %.1f m/s" % player.roll_speed)
-			_label(content, "Miễn sát thương khi lăn    %.2f giây" % player.roll_invulnerability_duration)
+			_label(content, "Danh tiếng    %d     ·     Tình bạn với Hải    %d/3" % [supplies.renown, supplies.bond])
+			_label(content, "Lăn né    %.1f m/s     ·     Miễn sát thương    %.2f giây" % [player.roll_speed, player.roll_invulnerability_duration])
 			_button(content, "Thế kiếm · " + player.STANCES[player.stance] + "    ›    Đổi thế", _stances)
 		KEY_M:
 			landmarks.clear()

@@ -29,6 +29,14 @@ const HERB := "Dược thảo"
 const ORE := "Mạch sắt"
 const FORGE := "Lò luyện"
 const ANVIL := "Đe rèn"
+const FISHER := "Hải"
+var fisher := preload("res://scripts/city_resident.gd").new()
+var rain := CPUParticles2D.new()
+var weather_time := 0.0
+var raining := false
+var dialogue := PanelContainer.new()
+var speech := Label.new()
+var talking := 0.0
 var regrow := {}
 var bite := -1.0
 var king: CharacterBody3D
@@ -67,6 +75,7 @@ func _ready() -> void:
 	_station(SANDS, ORE, Vector3(10, 0, -2), world.STONE)
 	_station(RUINS, FORGE, Vector3(10, 0, 0), world.GOODS[2])
 	_station(PORT, ANVIL, Vector3(-5, 0, 1), world.GOODS[2])
+	_setup_fisher()
 	_sign(Vector3(17, world._height(17, 1), 1), "Xe đi Cảng Lam")
 
 
@@ -122,6 +131,7 @@ func _station(region: String, title: String, offset: Vector3, model: PackedScene
 func _sign(point: Vector3, caption: String) -> void:
 	var label := Label3D.new()
 	label.text = caption
+	label.no_depth_test = true
 	label.position = point + Vector3.UP * (1.6 if point.x >= 520 else 2.6)
 	label.pixel_size = 0.011
 	label.modulate = Color("ffe1a1")
@@ -212,6 +222,8 @@ func nearby() -> String:
 	var region := area()
 	if region.is_empty():
 		return PORT if Vector2(hero.position.x, hero.position.z).distance_to(Vector2(17, 1)) < 2 else ""
+	if hero.position.distance_to(fisher.position) < 1.75:
+		return FISHER
 	if region == KEEP and hero.position.z < -3 and absf(hero.position.x - CENTERS[KEEP]) < 1.6:
 		return TUNNEL
 	for title: String in stops[region]:
@@ -223,8 +235,10 @@ func nearby() -> String:
 func prompt(stop: String) -> String:
 	var stock := GameMenu.supplies
 	match stop:
+		FISHER:
+			return "E · Hải · Tình bạn %d/3" % stock.bond
 		HOME:
-			return "E · Về nhà" if stock.home else "E · Mua nhà ven biển · 35 vàng"
+			return "E · Về nhà" if stock.home else "E · Mua nhà ven biển · %d vàng" % _house_price()
 		"Trang trí":
 			return "E · Đổi trang trí · Chậu cây, đèn hoặc hoa"
 		"Nghỉ ngơi":
@@ -267,13 +281,15 @@ func interact(stop: String) -> void:
 	var stock := GameMenu.supplies
 	world.message_time = 0
 	match stop:
+		FISHER:
+			_talk()
 		HOME:
 			if not stock.home:
-				if hero.gold < 35:
-					world.message = "Cần 35 vàng để mua nhà"
+				if hero.gold < _house_price():
+					world.message = "Cần %d vàng để mua nhà" % _house_price()
 					world.message_time = 2
 					return
-				hero.gold -= 35
+				hero.gold -= _house_price()
 				stock.home = 1
 			visit(HOME)
 		"Trang trí":
@@ -372,6 +388,7 @@ func interact(stop: String) -> void:
 
 func _victory() -> void:
 	GameMenu.sea_slain = true
+	GameMenu.supplies.renown += 3
 	hero.equipment["tide"] = true
 	hero.gold += 40
 	if is_instance_valid(danger):
@@ -381,6 +398,7 @@ func _victory() -> void:
 
 
 func _process(delta: float) -> void:
+	_port_life(delta)
 	for key in regrow.keys():
 		regrow[key] -= delta
 		if regrow[key] <= 0:
@@ -428,3 +446,103 @@ func _process(delta: float) -> void:
 			hero.take_damage(24, offset.normalized())
 		danger.queue_free()
 		wave = 3.5 if enraged else 5.5
+
+
+func _house_price() -> int:
+	return 25 if GameMenu.supplies.renown >= 3 else 35
+
+
+func _setup_fisher() -> void:
+	fisher.position = Vector3(330, 0, 6)
+	fisher.setup(hero, "2240_CtySm001_Mle", 0.8, 0.6)
+	add_child(fisher)
+	# Keep rain behind the interface and use the same streak settings as New Delsta.
+	var layer := CanvasLayer.new()
+	layer.layer = 1
+	add_child(layer)
+	layer.add_child(rain)
+	rain.emitting = false
+	rain.position = Vector2(1100, -245)
+	rain.rotation = 0.16
+	rain.scale = Vector2(1.5, 19)
+	rain.amount = 750
+	rain.lifetime = 1.1
+	rain.local_coords = true
+	rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	rain.emission_rect_extents = Vector2(720, 1)
+	rain.direction = Vector2.DOWN
+	rain.spread = 0
+	rain.gravity = Vector2.ZERO
+	rain.initial_velocity_min = 76
+	rain.initial_velocity_max = 115
+	rain.color = Color(0.76, 0.87, 1, 0.32)
+	world.get_node("Interface").add_child(dialogue)
+	dialogue.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	dialogue.position = Vector2(-380, -183) + get_viewport().get_visible_rect().size * Vector2(0.5, 1)
+	dialogue.custom_minimum_size = Vector2(760, 128)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("111827ef")
+	style.set_content_margin_all(12)
+	style.border_color = Color("d2ad70")
+	style.set_border_width_all(2)
+	dialogue.add_theme_stylebox_override("panel", style)
+	var row := HBoxContainer.new()
+	dialogue.add_child(row)
+	var portrait := TextureRect.new()
+	portrait.texture = fisher.sprite_frames.get_frame_texture(&"default", 0)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait.custom_minimum_size = Vector2(100, 96)
+	row.add_child(portrait)
+	speech.add_theme_font_size_override("font_size", 22)
+	speech.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	speech.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(speech)
+	dialogue.hide()
+
+
+func _port_life(delta: float) -> void:
+	if not WorldClock.paused:
+		weather_time -= delta
+		if weather_time <= 0:
+			raining = randf() < 0.35
+			weather_time = randf_range(35, 75)
+	var at_port := absf(hero.position.x - CENTERS[PORT]) < 17
+	rain.emitting = at_port and raining
+	rain.visible = at_port
+	world.wetness = move_toward(world.wetness, 1.0 if rain.emitting else 0.0, delta * 0.35) if at_port else 0.0
+	talking -= delta
+	if hero.is_dead or hero.position.distance_to(fisher.position) > 3:
+		talking = 0
+	dialogue.visible = talking > 0
+	if dialogue.visible:
+		return
+	var shelter := raining or WorldClock.hour >= 18 or WorldClock.hour < 6
+	if shelter != (fisher.position.x > 500):
+		fisher.position = Vector3(592.5, 0, 1.0) if shelter else Vector3(330, 0, 6)
+		fisher.setup(hero, "2240_CtySm001_Mle", 0.6, 0.6)
+		fisher.reset_physics_interpolation()
+
+
+func _talk() -> void:
+	var stock := GameMenu.supplies
+	var line := "Biển êm rồi. Ta thường thả câu ở tấm biển bên trái."
+	if raining:
+		line = "Mưa thế này, đành để lưới mai phơi. Cậu vào trú cùng ta nhé."
+	elif fisher.position.x > 500:
+		line = "Đêm xuống rồi. Quán còn bếp nóng, cậu nấu cá đi."
+	if talking > 0 and stock.fish > 0 and stock.bond < 3:
+		stock.fish -= 1
+		stock.bond += 1
+		stock.renown += 1
+		line = "Cảm ơn cậu! Ta sẽ kể với mọi người trong cảng. Danh tiếng +1."
+		if stock.bond == 3:
+			stock.steel += 2
+			line = "Bạn hiền, nhận hai thỏi thép này nhé! Ta đã xin giảm giá nhà cho cậu."
+	elif stock.bond == 3:
+		line += " Bạn hiền, nhớ ghé đe rèn để nâng kiếm."
+	else:
+		line += "  [E] Tặng 1 cá" if stock.fish else "  Ta đang cần cá cho bữa tối."
+	speech.text = "Hải   ·   Ngư dân   ·   Tình bạn %d/3\n%s" % [stock.bond, line]
+	talking = 6.0
