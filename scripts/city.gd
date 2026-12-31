@@ -15,9 +15,12 @@ var _camera_floor_height: float = 0.0
 
 
 func _ready() -> void:
+	camera_rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	player.get_global_transform_interpolated()
 	if returning_from_temple:
 		returning_from_temple = false
 		player.global_position = $TempleReturn.global_position
+		player.reset_physics_interpolation()
 		_camera_floor_height = player.position.y
 		camera_rig.position = player.position + Vector3.UP * 0.8
 
@@ -25,9 +28,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if player.position.y < -5.0:
 		_reset_player()
+	var follow := to_local(player.get_global_transform_interpolated().origin)
 	if player.is_on_floor():
-		_camera_floor_height = player.position.y
-	var destination := Vector3(clampf(player.position.x, -105.0, 105.0), 0.8 + _camera_floor_height, clampf(player.position.z, -110.0, 105.0))
+		_camera_floor_height = follow.y
+	var destination := Vector3(clampf(follow.x, -105.0, 105.0), 0.8 + _camera_floor_height, clampf(follow.z, -110.0, 105.0))
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-8.0 * delta))
 	gate_hint.visible = gate.overlaps_body(player)
 	var minute := int(WorldClock.hour * 60.0)
@@ -54,6 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _reset_player() -> void:
 	player.call("reset_movement")
 	player.position = Vector3(0, 0.05, 7)
+	player.reset_physics_interpolation()
 	_camera_floor_height = 0.0
 	camera_rig.position = Vector3(0, 0.8, 7)
 

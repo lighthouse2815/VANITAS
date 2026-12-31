@@ -67,6 +67,7 @@ func _ready() -> void:
 	health = max_health
 	health_changed.emit(health, max_health)
 	_update_sprite()
+	reset_physics_interpolation()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -440,4 +441,5 @@ func _revive_at_spawn() -> void:
 		return
 	global_transform = _spawn_transform
 	respawn()
+	reset_physics_interpolation()
 	_invulnerable_timer = 1.0

@@ -19,6 +19,7 @@ var style_mode: int = 1 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_apply_style_mode()
 	# The large landscape still receives every light and casts sunlight shadows.
 	# Local lamp shadow maps only need architecture, props and characters.
@@ -125,7 +126,7 @@ func _process(_delta: float) -> void:
 		mat.set_shader_parameter("highlight_tint", Vector3(1.06, 1.0, 0.89))
 		var camera := get_viewport().get_camera_3d()
 		if camera != null:
-			var center := player.global_position + Vector3.UP
+			var center := player.get_global_transform_interpolated().origin + Vector3.UP
 			var point := camera.unproject_position(center)
 			var edge_x := camera.unproject_position(center + camera.global_basis.x * 1.15)
 			var edge_y := camera.unproject_position(center + camera.global_basis.y * 1.35)

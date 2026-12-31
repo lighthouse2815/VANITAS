@@ -12,6 +12,7 @@ var _lamps: Array[Node] = []
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_lamps = get_tree().get_nodes_in_group("city_lamps")
 
 

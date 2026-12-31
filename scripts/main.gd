@@ -23,11 +23,17 @@ var enemy_defeated: bool = false
 var _changing_scene: bool = false
 
 
+func _ready() -> void:
+	camera_rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	player.get_global_transform_interpolated()
+
+
 func _process(delta: float) -> void:
+	var follow := to_local(player.get_global_transform_interpolated().origin)
 	var destination := Vector3(
-		clampf(player.position.x, camera_bounds.position.x, camera_bounds.end.x),
+		clampf(follow.x, camera_bounds.position.x, camera_bounds.end.x),
 		0.8,
-		clampf(player.position.z, camera_bounds.position.y, camera_bounds.end.y)
+		clampf(follow.z, camera_bounds.position.y, camera_bounds.end.y)
 	)
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-camera_follow_speed * delta))
 	city_hint.visible = city_exit.overlaps_body(player)
@@ -45,6 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset_player"):
 		player.call("reset_movement")
 		player.transform = spawn_transform
+		player.reset_physics_interpolation()
 		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") and city_exit.overlaps_body(player) and not _changing_scene:

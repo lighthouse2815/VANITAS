@@ -46,3 +46,21 @@ bao gồm vẽ lặp trong shadow pass, không phải số tam giác của asset
 Đã kiểm tra cú pháp shell, import Godot và render ngày/đêm trên NVIDIA.
 Không chạy test tự động. Chưa đo nhiều thiết bị hoặc mọi góc đi lại; shader
 chưa có cache có thể làm chậm khung đầu khi mở một kiểu cảnh mới.
+
+## Chuyển động và nhịp camera
+
+Bật physics interpolation có sẵn của Godot, giữ nhịp vật lý 60 Hz và toàn bộ
+vận tốc/va chạm/chiến đấu hiện có. Camera thành phố và đền lấy vị trí
+`get_global_transform_interpolated()` trong `_process`, còn CameraRig tắt
+nội suy tự động để không bị nội suy hai lần. Tham khảo
+[Godot manual camera interpolation](https://docs.godotengine.org/en/4.7/tutorials/physics/interpolation/advanced_physics_interpolation.html).
+
+Đặt lại bộ đệm nội suy khi spawn, R, ngã khỏi map, hồi sinh hoặc trở về từ
+đền để tránh kéo vệt hình từ vị trí cũ. Đèn và trường không khí cập nhật
+mỗi frame nên tắt nội suy vật lý ở riêng hai nhánh này.
+
+Đã import dự án, mở game thật bằng launcher trên NVIDIA, đi thử ngắn và
+nhấn R ở thành phố; đã tải riêng scene đền. Log không có lỗi script/nội suy.
+Game đang focus hiển thị khoảng 60 FPS với VSync ở 1920 × 1080. Đây là kiểm
+tra runtime ngắn; chưa rà mọi khu vực và tình huống chiến đấu/hồi sinh.
+Không thêm hoặc chạy bộ test tự động.
