@@ -161,7 +161,9 @@ Mỗi cú đấm gây 20 sát thương tối đa một lần trong tầm 1,9 mé
 Đòn đánh thường làm Subaru khựng 0,25 giây trừ lúc đang lấy đà hoặc ra đòn.
 Khi còn nửa máu hoặc thấp hơn, Subaru cuồng nộ, chạy nhanh hơn và rút ngắn
 thời gian lấy đà và hồi thế. Subaru không thể bị đánh bại trong cốt truyện.
-Khi hắn gục xuống, **Return by Death** đưa bạn về trước cửa đền, trả lại
+Khi hắn gục xuống, **Return by Death** phát ngược hình ảnh trận vừa chơi
+trong 1–6 giây. Game chỉ giữ trong RAM tối đa 240 khung JPEG 768 × 432,
+ban đầu 8 hình/giây và giảm dần mật độ cho trận dài. Game đưa bạn về cửa đền, trả lại
 trạng thái trước trận và giữ ký ức của Subaru. Không nhận XP hay điểm săn.
 Khi mở thẳng cảnh hoặc tải ô lưu trong đền, mốc khôi phục là lúc vào cảnh.
 

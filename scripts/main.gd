@@ -23,6 +23,10 @@ const SourceCity = preload("res://scripts/octopath_city.gd")
 
 var altar_awakened: bool = false
 var _entry: Dictionary
+var _frames: Array[PackedByteArray] = []
+var _capture_interval := 0.125
+var _capture_left := 0.5
+var _playing_back := false
 var _changing_scene: bool = false
 
 
@@ -54,9 +58,19 @@ func _ready() -> void:
 	if _entry.is_empty():
 		_entry = GameMenu.Slots.capture(self, GameMenu, "New Delsta")
 		_entry.spirit = player._spirit_active
+	if _entry.has("door_frame"):
+		if not _entry.door_frame.is_empty():
+			_frames.append(_entry.door_frame)
+		_entry.erase("door_frame")
 
 
 func _process(delta: float) -> void:
+	if _playing_back:
+		return
+	_capture_left -= delta
+	if _capture_left <= 0.0:
+		_capture_frame()
+		_capture_left = _capture_interval
 	var follow := to_local(player.get_global_transform_interpolated().origin)
 	var destination := Vector3(
 		clampf(follow.x, camera_bounds.position.x, camera_bounds.end.x),
@@ -124,7 +138,61 @@ func _on_enemy_died() -> void:
 	player.set_process_unhandled_input(false)
 	subtitle.text = "Return by Death"
 	await get_tree().create_timer(1.3, false).timeout
+	_capture_frame()
+	if not _frames.is_empty():
+		await _rewind()
 	_return_to_city(true)
+
+
+func _capture_frame() -> void:
+	var frame := GameMenu.capture_temple_frame()
+	if frame.is_empty():
+		return
+	# Giữ khung đầu và toàn bộ khoảng thời gian, giảm mật độ khi trận kéo dài.
+	if _frames.size() >= 240:
+		_frames = _frames.slice(0, _frames.size(), 2)
+		_capture_interval *= 2.0
+	_frames.append(frame)
+
+
+func _rewind() -> void:
+	_playing_back = true
+	var overlay := CanvasLayer.new()
+	overlay.layer = 100
+	add_child(overlay)
+	var screen := TextureRect.new()
+	screen.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	screen.modulate = Color(0.85, 0.8, 1.0)
+	overlay.add_child(screen)
+	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var caption := Label.new()
+	caption.text = "◀◀   RETURN BY DEATH"
+	caption.add_theme_font_size_override("font_size", 36)
+	caption.add_theme_constant_override("outline_size", 8)
+	overlay.add_child(caption)
+	caption.position = Vector2(56, 48)
+	var image := Image.new()
+	var texture: ImageTexture
+	var duration := clampf(_frames.size() / 28.0, 1.0, 6.0)
+	var elapsed := 0.0
+	var previous := -1
+	while true:
+		var index := roundi((_frames.size() - 1) * (1.0 - minf(elapsed / duration, 1.0)))
+		if index != previous and image.load_jpg_from_buffer(_frames[index]) == OK:
+			if texture == null:
+				texture = ImageTexture.create_from_image(image)
+				screen.texture = texture
+			else:
+				texture.update(image)
+			previous = index
+		if index == 0:
+			break
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+	await get_tree().create_timer(0.35, false).timeout
+	_frames.clear()
+	overlay.queue_free()
+	_playing_back = false
 
 
 func _update_objective() -> void:

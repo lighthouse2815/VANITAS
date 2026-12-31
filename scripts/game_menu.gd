@@ -463,9 +463,21 @@ func _use_slot(slot: int, loading: bool) -> void:
 	_close()
 
 
+func capture_temple_frame() -> PackedByteArray:
+	if DisplayServer.get_name() == "headless":
+		return PackedByteArray()
+	var image := get_viewport().get_texture().get_image()
+	if image == null or image.is_empty():
+		return PackedByteArray()
+	image.resize(768, 432, Image.INTERPOLATE_BILINEAR)
+	image.convert(Image.FORMAT_RGB8)
+	return image.save_jpg_to_buffer(0.82)
+
+
 func remember_temple_entry(scene: Node) -> void:
 	temple_entry = Slots.capture(scene, self, "New Delsta")
 	temple_entry.city = scene.scene_file_path
+	temple_entry.door_frame = capture_temple_frame()
 	temple_entry.spirit = scene.get_node("Player")._spirit_active
 
 
