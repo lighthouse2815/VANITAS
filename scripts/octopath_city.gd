@@ -4,6 +4,15 @@ extends Node3D
 const EXPLORATION_CAMERA = preload("res://scripts/game_camera.gd")
 const PLAYER_SCENE = preload("res://scenes/player.tscn")
 const CAMERA_YAW := -PI * 0.5
+# X/Z outline of the supported streets. Roofs and distant scenery extend past it.
+const STREET_EDGE := [
+	Vector2(-47, 5), Vector2(-33, 5), Vector2(-33, 15), Vector2(-25, 15),
+	Vector2(-25, 13), Vector2(15, 13), Vector2(15, 9), Vector2(21, 9),
+	Vector2(21, 11), Vector2(29, 11), Vector2(29, 25), Vector2(34, 25),
+	Vector2(34, 31), Vector2(29, 31), Vector2(29, 46), Vector2(21, 46),
+	Vector2(21, 70), Vector2(16, 70), Vector2(16, 84), Vector2(-7, 84),
+	Vector2(-7, 70), Vector2(-31, 70), Vector2(-31, 68), Vector2(-47, 68),
+]
 static var temple_return_position := Vector3.INF
 
 @onready var map: Node3D = $Map
@@ -37,6 +46,7 @@ func _ready() -> void:
 	if not map.data.has("spawn"):
 		loading_label.text = "Không tìm thấy điểm xuất phát.\nEsc · Thoát"
 		return
+	_build_street_edge()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var start: Vector3 = map.component_transform(int(map.data.spawn)).origin
@@ -70,6 +80,23 @@ func _ready() -> void:
 	loading.hide()
 	hud.show()
 	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
+
+
+func _build_street_edge() -> void:
+	var walls := StaticBody3D.new()
+	walls.name = "StreetEdge"
+	add_child(walls)
+	for i in STREET_EDGE.size():
+		var a: Vector2 = STREET_EDGE[i - 1]
+		var b: Vector2 = STREET_EDGE[i]
+		var center := (a + b) * 0.5
+		var size := (b - a).abs()
+		var box := BoxShape3D.new()
+		box.size = Vector3(size.x + 0.4, 40.0, size.y + 0.4)
+		var collider := CollisionShape3D.new()
+		collider.shape = box
+		collider.position = Vector3(center.x, 5.0, center.y)
+		walls.add_child(collider)
 
 
 func _show_loading_progress(loaded: int, total: int) -> void:
@@ -110,19 +137,24 @@ func _process(_delta: float) -> void:
 		return
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
-	camera.global_position = follow + _camera_offset()
+	camera.global_position = _camera_position(follow)
 	var cooldown: Timer = player.get_node("RollCooldown")
 	status.text = "Đang lăn" if player.get("is_rolling") else (
 		"Lăn · hồi %.1f s" % cooldown.time_left if not cooldown.is_stopped() else "Lăn · sẵn sàng")
 
 
-func _camera_offset() -> Vector3:
-	return Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
+func _camera_position(follow: Vector3) -> Vector3:
+	# Stop tracking before the player reaches the outermost visible paving.
+	var left := lerpf(13.0, 19.0, smoothstep(-37.0, -32.0, follow.x))
+	var right := 61.0 + maxf(follow.z - 70.0, 0.0)
+	follow.x = clampf(follow.x, -40.0, 25.0)
+	follow.z = clampf(follow.z, left, right)
+	return follow + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
 
 
 func _snap_camera() -> void:
 	_previous_floor_height = _floor_height
-	camera.global_position = Vector3(player.global_position.x, _floor_height, player.global_position.z) + _camera_offset()
+	camera.global_position = _camera_position(Vector3(player.global_position.x, _floor_height, player.global_position.z))
 	camera.reset_physics_interpolation()
 
 
