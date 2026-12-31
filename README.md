@@ -67,6 +67,10 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Đồ họa cố định:** một kiểu hiển thị, không có phím V chuyển style hoặc tắt hậu kỳ.
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** mở hoặc đóng menu tạm dừng, chọn Thoát trò chơi để thoát.
+- **F2 → Đồ họa** đổi chất lượng trong phiên chơi. Cao giữ nguyên mặc định.
+  Vừa và Thấp tắt MSAA, render 3D ở 85% và 67%, giữ độ nét giao diện.
+  Tại New Delsta, Vừa giảm tầm bóng nắng xuống 60 m, Thấp tắt bóng nắng.
+  **F3** bật/tắt FPS và số lượt vẽ mỗi khung hình.
 - **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
 - **Hội mạo hiểm** — Vào Quán Sóng ở Cảng Lam, nhấn E tại bảng phía bắc để nhận hợp đồng săn quái hoặc giao cá. Nhấn O xem tiến độ, về bảng trả nhiệm vụ để lên hạng F–S. Đổi hai huy hiệu lấy một thép. F5 lưu tiến độ.
 - **Tinh anh** — Vệ binh Thành Cổ luôn là tinh anh. Sói băng và kỳ đà có 35% cơ hội được nâng cấp. Hào quang đỏ tăng sát thương, xanh tăng tốc, tím tăng máu. Đổi 3 lõi tại bảng hội để tăng vĩnh viễn 8 điểm phần trăm chí mạng.

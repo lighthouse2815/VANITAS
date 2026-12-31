@@ -94,7 +94,15 @@ var _safe_elapsed := 0.0
 var _changing_scene := false
 
 
+func _apply_shadows() -> void:
+	var sun: DirectionalLight3D = $Sun
+	sun.shadow_enabled = GameMenu.quality != 2
+	sun.directional_shadow_max_distance = 110.0 if GameMenu.quality == 0 else 60.0
+
+
 func _ready() -> void:
+	GameMenu.graphics_changed.connect(_apply_shadows)
+	_apply_shadows()
 	# Read floor state after movement; the camera follows the rendered player in _process.
 	process_physics_priority = 100
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF

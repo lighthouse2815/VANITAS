@@ -5,6 +5,11 @@ const LANTERN_BONUS := 15
 const GOLD := Color("efce89")
 const Slots := preload("res://scripts/save_slots.gd")
 const PAGES := {KEY_F5: "Lưu và tải", KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_J: "Nhật ký", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
+signal graphics_changed
+const QUALITY_NAMES := ["Cao", "Vừa", "Thấp"]
+var quality := 0
+var stats := Label.new()
+var stats_timer := Timer.new()
 var camera_shake := true
 var temple_completed := false
 var lantern_started := false
@@ -37,6 +42,17 @@ var buttons := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	var overlay := CanvasLayer.new()
+	overlay.layer = 91
+	add_child(overlay)
+	overlay.add_child(stats)
+	stats.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	stats.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	stats.add_theme_font_size_override("font_size", 22)
+	stats.add_theme_constant_override("outline_size", 6)
+	stats.hide()
+	add_child(stats_timer)
+	stats_timer.timeout.connect(_refresh_stats)
 	layer = 90
 	hide()
 	var shade := ColorRect.new()
@@ -93,6 +109,11 @@ func _button(parent: Control, text: String, action: Callable) -> Button:
 	return button
 
 
+func _refresh_stats() -> void:
+	stats.text = "%d FPS   ·   %d draw calls" % [Engine.get_frames_per_second(),
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)]
+
+
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
@@ -107,6 +128,13 @@ func _input(event: InputEvent) -> void:
 			_close()
 		else:
 			open_guild()
+	elif key == KEY_F3:
+		stats.visible = not stats.visible
+		if stats.visible:
+			_refresh_stats()
+			stats_timer.start(0.5)
+		else:
+			stats_timer.stop()
 	elif key == KEY_F11:
 		_fullscreen()
 	elif visible and page == KEY_M and key >= KEY_0 and key <= KEY_9:
@@ -282,6 +310,12 @@ func _open(key: int, forge := false) -> void:
 		KEY_F1:
 			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
+			_button(content, "Đồ họa    ·    " + QUALITY_NAMES[quality], func():
+				quality = (quality + 1) % QUALITY_NAMES.size()
+				get_viewport().scaling_3d_scale = [1.0, 0.85, 0.67][quality]
+				get_viewport().msaa_3d = Viewport.MSAA_2X if quality == 0 else Viewport.MSAA_DISABLED
+				graphics_changed.emit()
+				_open(KEY_F2))
 			var full := get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]
 			_button(content, "F11    Toàn màn hình    ·    " + ("Bật" if full else "Tắt"), _fullscreen)
 			var sync := DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
