@@ -58,7 +58,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   Khi đứng gần đài lửa, nhấn E để khơi lại lửa.
 - **N:** chuyển nhanh qua sáng, trưa, chiều và đêm.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm.
-- **V:** đổi kiểu hiển thị toàn cảnh thành phố (HD-2D Diorama nét HD → tắt hậu kỳ → HD-2D Pixel 2×).
+- **Đồ họa cố định:** một kiểu hiển thị, không có phím V chuyển style hoặc tắt hậu kỳ.
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** thoát game.
 

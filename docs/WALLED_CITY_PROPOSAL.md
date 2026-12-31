@@ -39,7 +39,7 @@ ra của bản đang làm. Chạy generator không có `--proposal` vẫn dùng 
 cây riêng; mặc định giữ `assets/data/city_forest.json`.
 
 Đi bộ bằng WASD, Shift chạy, Space nhảy, Ctrl lăn, N đổi
-buổi, P dừng giờ, V đổi hậu kỳ, R về quảng trường, Esc đóng. Cửa vào đền
+buổi, P dừng giờ, R về quảng trường, Esc đóng. Không có phím V đổi style. Cửa vào đền
 được tắt trong proposal để tránh quay lại map runtime khi đi xem.
 
 Ảnh trong proposal: `overview.png`, `gate.png`, `street.png`, `night.png`.

@@ -8,7 +8,6 @@ var water_materials: Array[ShaderMaterial] = [
 	preload("res://assets/materials/natural_map/stream.tres"),
 	preload("res://assets/materials/natural_map/waterfall.tres"),
 ]
-var style_mode: int = 1 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 @onready var sun: DirectionalLight3D = $Sun
 @onready var moon: DirectionalLight3D = $Moon
@@ -20,7 +19,7 @@ var style_mode: int = 1 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	_apply_style_mode()
+	_apply_fixed_style()
 	# The large landscape still receives every light and casts sunlight shadows.
 	# Local lamp shadow maps only need architecture, props and characters.
 	for mesh: MeshInstance3D in get_parent().get_node("NaturalLandscape").find_children("LandscapeSurface", "MeshInstance3D", true, false):
@@ -53,37 +52,18 @@ func _ready() -> void:
 				mesh.set_surface_override_material(surface, fountain_water)
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is not InputEventKey or not event.pressed or event.echo:
-		return
-	if event.physical_keycode == KEY_V:
-		style_mode = (style_mode + 1) % 3
-		_apply_style_mode()
-		get_viewport().set_input_as_handled()
-
-
-func _apply_style_mode() -> void:
+func _apply_fixed_style() -> void:
 	if post_rect == null or post_rect.material is not ShaderMaterial:
 		return
 	var mat := post_rect.material as ShaderMaterial
-	if style_mode == 2:
-		mat.set_shader_parameter("enabled", false)
-		sun.shadow_opacity = 0.95
-		sun.shadow_blur = 1.0
-	else:
-		mat.set_shader_parameter("enabled", true)
-		mat.set_shader_parameter("blur_strength", 1.0 if style_mode == 0 else 0.90)
-		mat.set_shader_parameter("vignette_strength", 0.28 if style_mode == 0 else 0.16)
-		sun.shadow_opacity = 0.78
-		sun.shadow_blur = 2.1
-		if style_mode == 0:
-			mat.set_shader_parameter("pixel_size", 2.0)
-			mat.set_shader_parameter("color_levels", 28.0)
-			mat.set_shader_parameter("dither_strength", 0.022)
-		else:
-			mat.set_shader_parameter("pixel_size", 1.0)
-			mat.set_shader_parameter("color_levels", 0.0)
-			mat.set_shader_parameter("dither_strength", 0.0)
+	mat.set_shader_parameter("enabled", true)
+	mat.set_shader_parameter("blur_strength", 0.90)
+	mat.set_shader_parameter("vignette_strength", 0.16)
+	mat.set_shader_parameter("pixel_size", 1.0)
+	mat.set_shader_parameter("color_levels", 0.0)
+	mat.set_shader_parameter("dither_strength", 0.0)
+	sun.shadow_opacity = 0.78
+	sun.shadow_blur = 2.1
 
 
 func _process(_delta: float) -> void:
@@ -91,11 +71,10 @@ func _process(_delta: float) -> void:
 	var elevation := sin(angle)
 	var daylight := smoothstep(-0.12, 0.25, elevation)
 	var high_sun := smoothstep(0.1, 0.75, elevation)
-	var post_active := style_mode != 2
 	for water in water_materials:
 		water.set_shader_parameter("daylight", daylight)
 	sun.rotation = Vector3(-angle, PI - 0.55, 0.0)
-	sun.light_energy = daylight * (lerpf(0.62, 0.94, high_sun) if post_active else lerpf(0.82, 1.1, high_sun))
+	sun.light_energy = daylight * lerpf(0.62, 0.94, high_sun)
 	sun.light_color = Color(1.0, 0.63, 0.36).lerp(Color(1.0, 0.88, 0.70), high_sun)
 	sun.visible = elevation > -0.1
 	moon.rotation = Vector3(-angle - PI, PI - 0.55, 0.0)
@@ -103,14 +82,14 @@ func _process(_delta: float) -> void:
 	moon.light_color = Color(0.58, 0.70, 0.78)
 	moon.visible = daylight < 1.0
 	environment.ambient_light_color = Color(0.34, 0.44, 0.51).lerp(
-		Color(0.52, 0.62, 0.69) if post_active else Color(0.58, 0.68, 0.76), daylight
+		Color(0.52, 0.62, 0.69), daylight
 	)
-	environment.ambient_light_energy = lerpf(0.36, 0.30 if post_active else 0.25, daylight)
-	environment.tonemap_exposure = lerpf(0.90, 0.90 if post_active else 0.96, daylight)
-	environment.adjustment_contrast = 1.10 if post_active else 1.0
-	environment.adjustment_saturation = 0.90 if post_active else 1.0
-	environment.glow_bloom = lerpf(0.10, 0.05, daylight) if post_active else 0.0
-	environment.glow_hdr_threshold = lerpf(0.85, 1.05, daylight) if post_active else 0.9
+	environment.ambient_light_energy = lerpf(0.36, 0.30, daylight)
+	environment.tonemap_exposure = 0.90
+	environment.adjustment_contrast = 1.10
+	environment.adjustment_saturation = 0.90
+	environment.glow_bloom = lerpf(0.10, 0.05, daylight)
+	environment.glow_hdr_threshold = lerpf(0.85, 1.05, daylight)
 	var horizon := Color(0.75, 0.49, 0.31).lerp(Color(0.71, 0.79, 0.80), high_sun)
 	sky_material.sky_top_color = Color(0.008, 0.018, 0.030).lerp(Color(0.32, 0.51, 0.63), daylight)
 	sky_material.sky_horizon_color = Color(0.024, 0.042, 0.054).lerp(horizon, daylight)
@@ -118,7 +97,7 @@ func _process(_delta: float) -> void:
 	environment.fog_light_color = Color(0.055, 0.10, 0.13).lerp(Color(0.57, 0.64, 0.64), daylight)
 	environment.fog_depth_begin = 55.0
 	environment.fog_depth_end = lerpf(170.0, 145.0, daylight)
-	if post_active and post_rect != null and post_rect.material is ShaderMaterial:
+	if post_rect != null and post_rect.material is ShaderMaterial:
 		var mat := post_rect.material as ShaderMaterial
 		mat.set_shader_parameter("bloom_strength", lerpf(0.20, 0.18, daylight))
 		mat.set_shader_parameter("split_tone_amount", lerpf(0.48, 0.75, daylight))
