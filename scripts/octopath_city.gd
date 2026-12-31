@@ -62,6 +62,9 @@ var weather_seconds := 0.0
 var rain_strength := 0.0
 var fog_strength := 0.0
 var wetness := 0.0
+var puddles := ShaderMaterial.new()
+var splash_timer := 0.0
+var splashes: Array[CPUParticles3D] = []
 var wind_time := 0.0
 @onready var rain: CPUParticles2D = $Rain
 var downpour: CPUParticles2D
@@ -136,6 +139,7 @@ func _ready() -> void:
 	player.get_global_transform_interpolated()
 	_floor_height = player.position.y
 	_setup_sky()
+	_setup_puddles()
 	_snap_camera()
 	# Fade in a second layer so density changes never restart active drops.
 	downpour = rain.duplicate() as CPUParticles2D
@@ -203,6 +207,7 @@ func _update_weather(delta: float) -> void:
 		return
 	rain_strength = move_toward(rain_strength, rain_target, delta / 4.0)
 	fog_strength = move_toward(fog_strength, fog_target, delta / 6.0)
+	puddles.set_shader_parameter("rain", rain_strength)
 	rain.emitting = rain_strength > 0.0
 	rain.modulate.a = minf(1.0, rain_strength * 1.6)
 	rain.speed_scale = lerpf(0.75, 1.15, rain_strength)
@@ -215,13 +220,57 @@ func _update_weather(delta: float) -> void:
 	sky.fog_density = 0.68 + 0.25 * fog_strength
 
 
+func _setup_puddles() -> void:
+	puddles.shader = preload("res://scripts/weather/puddles.gdshader")
+	puddles.set_shader_parameter("patches", cloud_material.get_shader_parameter("clouds"))
+	var drop := SphereMesh.new()
+	drop.radius = 0.022
+	drop.height = 0.065
+	drop.radial_segments = 4
+	drop.rings = 1
+	drop.material = StandardMaterial3D.new()
+	drop.material.albedo_color = Color("b7d9f0")
+	for i in 12:
+		var burst := CPUParticles3D.new()
+		burst.emitting = false
+		burst.one_shot = true
+		burst.explosiveness = 1.0
+		burst.amount = 4
+		burst.mesh = drop
+		burst.lifetime = 0.25
+		burst.direction = Vector3.UP
+		burst.spread = 48.0
+		burst.initial_velocity_min = 0.8
+		burst.initial_velocity_max = 1.6
+		map.add_child(burst)
+		splashes.append(burst)
+
+
+func _splash(delta: float) -> void:
+	if indoor_id or rain_strength <= 0.0:
+		return
+	splash_timer -= delta * rain_strength
+	if splash_timer > 0.0:
+		return
+	splash_timer = 0.025
+	var hit := _find_floor(player.position + Vector3(randf_range(-7, 6), 1, randf_range(-10, 10)))
+	if hit.is_empty():
+		return
+	var burst: CPUParticles3D = splashes.pop_front()
+	burst.position = hit.position
+	burst.restart()
+	splashes.append(burst)
+
+
 func _update_streets(delta: float) -> void:
 	if WorldClock.paused:
 		return
 	var moisture := move_toward(wetness, rain_strength, delta / (6.0 if rain_strength > wetness else 24.0))
 	if moisture != wetness:
 		wetness = moisture
+		puddles.set_shader_parameter("wetness", wetness)
 		for surface: StandardMaterial3D in map.street_materials:
+			surface.next_pass = puddles if wetness > 0.0 else null
 			surface.albedo_color = Color.WHITE.lerp(Color("abbacb"), wetness)
 			surface.roughness = lerpf(0.9, 0.24, wetness)
 			surface.metallic_specular = lerpf(0.5, 0.85, wetness)
@@ -525,6 +574,7 @@ func _physics_process(delta: float) -> void:
 	if player.global_position.y < map.bounds.position.y - 4.0:
 		_restore_player(_safe_position)
 		return
+	_splash(delta)
 	_previous_floor_height = _floor_height
 	var point := Vector2(player.position.x, player.position.z)
 	if TEMPLE_GATE.has_point(point) and point.x >= 40.0 and _can_travel():
