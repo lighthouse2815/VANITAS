@@ -6,18 +6,19 @@ const PLAYER_SCENE = preload("res://scenes/player.tscn")
 const CAMERA_YAW := -PI * 0.5
 # X/Z outline of the supported streets. Roofs and distant scenery extend past it.
 const STREET_EDGE := [
-	Vector2(-47, 5), Vector2(-33, 5), Vector2(-33, 15), Vector2(-25, 15),
-	Vector2(-25, 13), Vector2(15, 13), Vector2(15, 9), Vector2(21, 9),
-	Vector2(21, 11), Vector2(29, 11), Vector2(29, 25), Vector2(34, 25),
-	Vector2(34, 31), Vector2(29, 31), Vector2(29, 46), Vector2(21, 46),
-	Vector2(21, 70), Vector2(16, 70), Vector2(16, 84), Vector2(-7, 84),
-	Vector2(-7, 70), Vector2(-31, 70), Vector2(-31, 68), Vector2(-47, 68),
+	Vector2(-53, 1), Vector2(-33, 1), Vector2(-33, 15), Vector2(-25, 15),
+	Vector2(-25, 13), Vector2(15, 13), Vector2(15, 2), Vector2(21, 2),
+	Vector2(21, 11), Vector2(30, 11), Vector2(30, 25), Vector2(34, 25),
+	Vector2(34, 31), Vector2(30, 31), Vector2(30, 48), Vector2(23, 48),
+	Vector2(23, 72), Vector2(16, 72), Vector2(16, 96), Vector2(-8, 96),
+	Vector2(-8, 70), Vector2(-20, 70), Vector2(-20, 73), Vector2(-31, 73),
+	Vector2(-31, 70), Vector2(-53, 70),
 ]
 # VANITAS destinations use the walkable side of each gate.
 const TEMPLE_GATE := Rect2(29.0, 25.0, 5.0, 6.0)
 const CLOSED_ROADS := [
-	Rect2(-47, 52, 3, 12), Rect2(-39, 5, 6, 3), Rect2(-25, 13, 5, 3),
-	Rect2(15, 9, 6, 3), Rect2(13, 58, 4, 5),
+	Rect2(-53, 52, 3, 12), Rect2(-39, 1, 6, 3), Rect2(-25, 13, 5, 3),
+	Rect2(15, 2, 6, 3), Rect2(20, 58, 3, 5),
 ]
 static var temple_return_position := Vector3.INF
 
@@ -169,9 +170,9 @@ func _process(_delta: float) -> void:
 
 func _camera_position(follow: Vector3) -> Vector3:
 	# Stop tracking before the player reaches the outermost visible paving.
-	var left := lerpf(13.0, 19.0, smoothstep(-37.0, -32.0, follow.x))
-	var right := 61.0 + maxf(follow.z - 70.0, 0.0)
-	follow.x = clampf(follow.x, -40.0, 25.0)
+	var left := minf(19.0, follow.z + 8.0)
+	var right := maxf(61.0, follow.z - 9.0)
+	follow.x = clampf(follow.x, -46.0, 25.0)
 	follow.z = clampf(follow.z, left, right)
 	return follow + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
 
