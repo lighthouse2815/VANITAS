@@ -37,6 +37,14 @@ var raining := false
 var dialogue := PanelContainer.new()
 var speech := Label.new()
 var talking := 0.0
+const CARAVAN := "Đoàn xe"
+const STRANGER := "Khách áo xám"
+const ATTACK := "Xe bị cướp"
+var encounter := ""
+var bandits := 0
+var caravan_wait := 0.0
+var trader := preload("res://scripts/city_resident.gd").new()
+var wagon: Node3D
 var regrow := {}
 var bite := -1.0
 var king: CharacterBody3D
@@ -75,6 +83,12 @@ func _ready() -> void:
 	_station(SANDS, ORE, Vector3(10, 0, -2), world.STONE)
 	_station(RUINS, FORGE, Vector3(10, 0, 0), world.GOODS[2])
 	_station(PORT, ANVIL, Vector3(-5, 0, 1), world.GOODS[2])
+	wagon = world._place(world.WAGON, Vector3(396, 0, -2), 0.82)
+	trader.position = Vector3(396, 0, -0.6)
+	trader.setup(hero, "2250_CtySf001_Fml", 0.5, 0.6)
+	add_child(trader)
+	trader.hide()
+	wagon.hide()
 	_setup_fisher()
 	_sign(Vector3(17, world._height(17, 1), 1), "Xe đi Cảng Lam")
 
@@ -216,6 +230,8 @@ func visit(title: String) -> void:
 	GameMenu.destination = ""
 	world.message = title
 	world.message_time = 1.3
+	if title == SANDS:
+		_road_event()
 
 
 func nearby() -> String:
@@ -235,6 +251,12 @@ func nearby() -> String:
 func prompt(stop: String) -> String:
 	var stock := GameMenu.supplies
 	match stop:
+		ATTACK:
+			return "Cứu đoàn xe · Còn %d tên cướp" % bandits
+		CARAVAN:
+			return "E · Giao 1 dược thảo lấy 8 vàng và 1 danh tiếng"
+		STRANGER:
+			return "E · Khắc lại thuộc tính kiếm ngẫu nhiên · 8 vàng" if stock.quality else "Hãy rèn kiếm ở cảng trước khi khắc"
 		FISHER:
 			return "E · Hải · Tình bạn %d/3" % stock.bond
 		HOME:
@@ -281,6 +303,27 @@ func interact(stop: String) -> void:
 	var stock := GameMenu.supplies
 	world.message_time = 0
 	match stop:
+		ATTACK:
+			return
+		CARAVAN:
+			if stock.herb:
+				stock.herb -= 1
+				stock.renown += 1
+				hero.gold += 8
+				world.message = "Đoàn xe đã nhận thuốc · +8 vàng · +1 danh tiếng"
+				_end_event()
+			else:
+				world.message = "Người đánh xe cần dược thảo từ Đỉnh Tuyết."
+			world.message_time = 3
+		STRANGER:
+			if not stock.quality or hero.gold < 8:
+				world.message = "Cần kiếm đã rèn và 8 vàng để khắc lại."
+			else:
+				hero.gold -= 8
+				stock.rune = (stock.rune + randi_range(0, 1)) % 3 + 1
+				world.message = "Khắc thành công · " + GameMenu.RUNES[stock.rune]
+				_end_event()
+			world.message_time = 3
 		FISHER:
 			_talk()
 		HOME:
@@ -352,6 +395,7 @@ func interact(stop: String) -> void:
 			var bonus := 1
 			if not stock.quality:
 				stock.quality = randi_range(1, 3)
+				stock.rune = randi_range(1, 3)
 				bonus = stock.quality * 2
 			else:
 				stock.temper += 1
@@ -399,6 +443,7 @@ func _victory() -> void:
 
 func _process(delta: float) -> void:
 	_port_life(delta)
+	caravan_wait = maxf(0.0, caravan_wait - delta)
 	for key in regrow.keys():
 		regrow[key] -= delta
 		if regrow[key] <= 0:
@@ -546,3 +591,39 @@ func _talk() -> void:
 		line += "  [E] Tặng 1 cá" if stock.fish else "  Ta đang cần cá cho bữa tối."
 	speech.text = "Hải   ·   Ngư dân   ·   Tình bạn %d/3\n%s" % [stock.bond, line]
 	talking = 6.0
+
+
+func _road_event() -> void:
+	if encounter.is_empty() and caravan_wait <= 0:
+		encounter = [CARAVAN, STRANGER, ATTACK].pick_random()
+		stops[SANDS][encounter] = trader.position
+		trader.show()
+		wagon.visible = encounter != STRANGER
+		if encounter == ATTACK:
+			bandits = 2
+			for side in [-1, 1]:
+				var enemy: CharacterBody3D = world._spawn_enemy("Cướp xương", "1310_SklDng_M_A", Vector3(396 + side * 2, 0, 1), 1.7, 68, 2.6)
+				enemy.died.connect(_bandit_down)
+	if encounter:
+		world.message = "Đường sa mạc · %s · M xem vị trí" % encounter
+		world.message_time = 3
+
+
+func _bandit_down() -> void:
+	bandits -= 1
+	if bandits == 0:
+		hero.gold += 16
+		GameMenu.supplies.renown += 2
+		world.message = "Đã cứu đoàn xe · Thưởng 16 vàng và 2 danh tiếng"
+		world.message_time = 3
+		_end_event()
+
+
+func _end_event() -> void:
+	stops[SANDS].erase(encounter)
+	if GameMenu.destination == encounter:
+		GameMenu.destination = ""
+	encounter = ""
+	caravan_wait = 60
+	trader.hide()
+	wagon.hide()

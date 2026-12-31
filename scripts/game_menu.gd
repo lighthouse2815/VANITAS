@@ -15,8 +15,9 @@ const ROAD_NAMES := ["Bờ tây Suối Bạc", "Đồi Rừng Bạc", "Cổng Ne
 var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
+const RUNES := ["", "+5% chí mạng", "+2 thủ", "−10% hồi phép"]
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
-	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0}
+	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0}
 var sea_slain := false
 var wolf_slain := false
 var pending_save := {}
@@ -144,8 +145,8 @@ func _open(key: int, forge := false) -> void:
 		KEY_I:
 			var grade := ""
 			if supplies.quality:
-				grade = " · %s +%d" % [["", "Tinh xảo", "Hiếm", "Sử thi"][supplies.quality], supplies.temper]
-			_label(content, "Kiếm ronin%s    ·    %d sát thương" % [" đã mài" if player.sharpened else "", player.attack_damage] + grade)
+				grade = " · %s +%d · %s" % [["", "Tinh xảo", "Hiếm", "Sử thi"][supplies.quality], supplies.temper, RUNES[supplies.rune]]
+			_label(content, "Ronin%s · %d sát thương" % [" đã mài" if player.sharpened else "", player.attack_damage] + grade, 21)
 			if lantern_rewarded:
 				_label(content, "Bùa Đèn    ·    +15 sinh lực tối đa", 21, GOLD)
 			for item: String in player.GEAR:
@@ -157,10 +158,9 @@ func _open(key: int, forge := false) -> void:
 
 			content.add_child(HSeparator.new())
 			_label(content, "%d vàng    ·    Thuốc hồi sức × %d" % [player.gold, player.potions], 24, GOLD)
-			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
 			_label(content, "Cá × %d   ·   Dược thảo × %d   ·   Quặng × %d   ·   Thép × %d" % [
 				supplies.fish, supplies.herb, supplies.ore, supplies.steel], 20, GOLD)
-			var drink := _button(content, "Dùng thuốc    +%d sinh lực" % player.POTION_HEAL, func():
+			var drink := _button(content, "Dùng thuốc    +%d sinh lực    ·    %d / %d" % [player.POTION_HEAL, player.health, player.max_health], func():
 				player.drink_potion()
 				_open(KEY_I))
 			drink.disabled = player.is_dead or player.potions <= 0 or player.health >= player.max_health

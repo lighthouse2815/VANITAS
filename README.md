@@ -74,6 +74,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Rèn kiếm** — Hái thuốc trên Đỉnh Tuyết, đào quặng ở Cồn Hổ Phách. Luyện 2 quặng thành 1 thép tại Thành Cổ. Dùng thép ở đe Cảng Lam để rèn kiếm Tinh xảo, Hiếm hoặc Sử thi (+2, +4 hoặc +6 sát thương ngẫu nhiên). Sau đó mỗi thép tăng 1 sát thương, tối đa 5 lần.
 - **Nhà và quán** — Mua nhà 35 vàng (25 khi có 3 danh tiếng) ở đông bắc cảng, đổi trang trí phía trái, ngủ bên phải. Quán Sóng ở tây bắc nấu 1 cá và 1 dược thảo để hồi đầy máu, hoặc pha 2 dược thảo thành thuốc. Đi xuống sát cửa rồi nhấn E để ra.
 - **Hải** đi dọc bến ban ngày và trú ở Quán Sóng từ 18 giờ đến 6 giờ hoặc khi mưa. Nhấn E trò chuyện, E lần nữa để tặng 1 cá. Mỗi lần tặng tăng 1 danh tiếng và tình bạn. Đủ 3 lần nhận 2 thép. Hạ Vua Triều cũng tăng 3 danh tiếng. Xem tiến độ bằng C.
+- **Đường sa mạc** — Khi tới Cồn Hổ Phách, bạn có thể gặp cướp, đoàn xe cần thuốc hoặc khách áo xám. Sau khi hoàn thành sự kiện, đợi 60 giây rồi vào lại sa mạc để gặp sự kiện mới. Kiếm rèn lần đầu có một thuộc tính ngẫu nhiên. Trả 8 vàng cho khách áo xám để đổi sang thuộc tính khác.
 - **Bí mật Thành Cổ** — Tìm thư viện phía tây bắc Đỉnh Tuyết. Đọc bản thảo để lần theo dấu người xây lâu đài và tìm lối tắt sang sa mạc.
 - **C** xem cấp và kinh nghiệm tích lũy. Hạ quái để tăng từ cấp 1 đến 6. Mỗi cấp thêm 8 sinh lực tối đa và 2 sát thương kiếm. F5 lưu kinh nghiệm.
 - Trong **C → Đổi thế**, chọn Liệt Hỏa để tăng sát thương nhát cuối, Thanh Tuyền để hồi 8 sinh lực khi phản đòn hoặc Tật Phong để giảm 3 giây hồi Q khi né hoàn hảo. F5 lưu thế kiếm.
