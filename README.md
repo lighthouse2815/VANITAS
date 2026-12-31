@@ -60,7 +60,8 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
 - **E:** đứng trước cửa có chữ E để vào nhà, quay lại ngưỡng cửa và nhấn E để ra phố. Gần cư dân, nhấn để trò chuyện, đọc tiếp hoặc kết thúc. Đi xa để đóng hội thoại. Đi qua cổng quảng trường để tự động vào Đền Tro. Trong đền,
-  đứng gần lối ra rồi nhấn E để về thành phố; tại đài lửa, E khơi lại lửa.
+  đánh Quỷ Tro trên sàn tròn của [đại thánh đường](art_source/proposals/ash-cathedral-a-v1/overview.png).
+  Nhấn E trước bậc thềm dưới cửa kính màu để khơi lại đài lửa hoặc ở lối ra phía nam để về thành phố.
 - **Rừng Bạc:** từ điểm xuất phát New Delsta đi sang trái tới biển Rừng Bạc, nhấn E. Qua cầu tới Làng Đèn, đi sang phải rồi lên Hang Tro. Nhấn E ở cửa hang hoặc biển New Delsta để quay lại.
 - **N:** chuyển lần lượt tới 06:00, 12:00, 18:00 và 22:00.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm dùng chung, kể cả New Delsta. Một ngày dài 8 phút thực.

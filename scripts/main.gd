@@ -3,12 +3,13 @@ extends Node3D
 const City = preload("res://scripts/city.gd")
 const SourceCity = preload("res://scripts/octopath_city.gd")
 
-@export var camera_bounds := Rect2(-5.5, -5.5, 11.0, 17.5)
+@export var camera_bounds := Rect2(-4.5, -5.0, 9.0, 16.0)
 @export_range(1.0, 20.0, 0.5) var camera_follow_speed: float = 8.0
 
 @onready var player: CharacterBody3D = $Player
 @onready var spawn_transform: Transform3D = player.transform
 @onready var camera_rig: Node3D = $CameraRig
+@onready var initial_view := camera_rig.position
 @onready var altar_area: Area3D = $Room/Altar/InteractArea
 @onready var beacon: MeshInstance3D = $Room/Altar/Beacon
 @onready var beacon_light: OmniLight3D = $Room/Altar/BeaconLight
@@ -26,6 +27,21 @@ var _changing_scene: bool = false
 
 func _ready() -> void:
 	camera_rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	for bowl in $Room/Braziers.get_children():
+		var fire: OmniLight3D = bowl.get_node("Firelight")
+		fire.shadow_enabled = false
+		fire.distance_fade_enabled = false
+	for sage in [$Room/SageL, $Room/SageR]:
+		var mesh: MeshInstance3D = sage.get_child(0)
+		var stone := mesh.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
+		stone.cull_mode = BaseMaterial3D.CULL_DISABLED
+		stone.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		mesh.material_override = stone
+	var wraith := $Enemies/AshWraith
+	wraith.sprite.pixel_size *= 1.55
+	wraith.sprite.offset.y = 0.55 / wraith.sprite.pixel_size
+	wraith.health_label.position.y += 1.1
+	wraith.get_node("Shadow").scale *= 1.55
 	player.get_global_transform_interpolated()
 	if not GameMenu.pending_save.is_empty():
 		SourceCity.temple_return_position = Vector3.INF
@@ -36,7 +52,7 @@ func _ready() -> void:
 			$Enemies/AshWraith.queue_free()
 		if altar_awakened:
 			beacon.scale = Vector3.ONE * 1.5
-			beacon.position.y = 1.35
+			beacon.position.y = 2.05
 			beacon_light.light_energy = 4.0
 			beacon_light.omni_range = 8.0
 		_update_objective()
@@ -46,8 +62,8 @@ func _process(delta: float) -> void:
 	var follow := to_local(player.get_global_transform_interpolated().origin)
 	var destination := Vector3(
 		clampf(follow.x, camera_bounds.position.x, camera_bounds.end.x),
-		0.8,
-		clampf(follow.z, camera_bounds.position.y, camera_bounds.end.y)
+		initial_view.y,
+		clampf(follow.z + initial_view.z - spawn_transform.origin.z, camera_bounds.position.y, camera_bounds.end.y)
 	)
 	camera_rig.position = camera_rig.position.lerp(destination, 1.0 - exp(-camera_follow_speed * delta))
 	city_hint.visible = city_exit.overlaps_body(player)
@@ -66,7 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.call("reset_movement")
 		player.transform = spawn_transform
 		player.reset_physics_interpolation()
-		camera_rig.position = Vector3(player.position.x, 0.8, player.position.z)
+		camera_rig.position = initial_view
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") and city_exit.overlaps_body(player) and not _changing_scene:
 		_changing_scene = true
@@ -78,7 +94,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_update_objective()
 		var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tween.tween_property(beacon, "scale", Vector3.ONE * 1.5, 0.6)
-		tween.tween_property(beacon, "position:y", 1.35, 0.6)
+		tween.tween_property(beacon, "position:y", 2.05, 0.6)
 		tween.tween_property(beacon_light, "light_energy", 4.0, 0.6)
 		tween.tween_property(beacon_light, "omni_range", 8.0, 0.6)
 		get_viewport().set_input_as_handled()

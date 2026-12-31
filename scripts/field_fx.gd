@@ -747,7 +747,7 @@ func _draw_minimap() -> void:
 			var bridge := _world_rect_to_poly(Rect2(-3.5, 1.5, 7.0, 3.0), here, center, scale_px)
 			_minimap_canvas.draw_colored_polygon(bridge, Color(0.58, 0.43, 0.26, 0.95))
 	elif _is_temple():
-		for hall in [Rect2(-10.0, -11.0, 20.0, 20.0), Rect2(-3.25, 9.0, 6.5, 12.0)]:
+		for hall in [Rect2(-13.9, -11.4, 27.8, 23.15), Rect2(-8.0, 11.75, 16.0, 6.25)]:
 			var hp := _world_rect_to_poly(hall, here, center, scale_px)
 			_minimap_canvas.draw_colored_polygon(hp, Color(0.18, 0.20, 0.25, 0.92))
 			hp.append(hp[0])
