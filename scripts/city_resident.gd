@@ -6,6 +6,9 @@ var title: String
 var lines: PackedStringArray
 var talking := false
 var _idle: SpriteFrames
+var _side: SpriteFrames
+var _back: SpriteFrames
+var _player: CharacterBody3D
 var _walk: SpriteFrames
 var _ends: Vector2
 var _heading := 1
@@ -13,7 +16,8 @@ var _pause := 0.0
 var _speed := 0.0
 
 
-func setup(folder: String, radius: float, speed: float) -> void:
+func setup(player: CharacterBody3D, folder: String, radius: float, speed: float) -> void:
+	_player = player
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
@@ -24,13 +28,15 @@ func setup(folder: String, radius: float, speed: float) -> void:
 		var prefix := "ChrEvcTX" if folder.begins_with("2840_") else "ChrNpcTX"
 		var base := LIBRARY + "NPC/%s/%s_%s_" % [folder, prefix, folder.substr(5)]
 		_idle = load(base + "Nidl_FR.tres")
+		_side = load(base + "Nidl_LS.tres")
+		_back = load(base + "Nidl_BK.tres")
 		if radius > 0:
 			_walk = load(base + "Nwlk_LS.tres")
 	_ends = Vector2(position.z - radius, position.z + radius)
 	_speed = speed
 	_pause = randf_range(0.2, 2.0)
 	_show_clip(_idle)
-	set_physics_process(radius > 0)
+	set_physics_process(_side != null)
 
 
 func _show_clip(clip: SpriteFrames) -> void:
@@ -42,16 +48,30 @@ func _show_clip(clip: SpriteFrames) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if talking or _pause > 0:
-		_pause -= delta
+	var toward := _player.global_position - global_position
+	if talking or toward.length_squared() < 1.5 * 1.5:
+		if absf(toward.z) > absf(toward.x):
+			flip_h = toward.z > 0
+			_show_clip(_side)
+		else:
+			flip_h = false
+			_show_clip(_back if toward.x > 0 else _idle)
+		return
+	_pause = maxf(0, _pause - delta)
+	if not _walk or _pause > 0:
+		flip_h = false
 		_show_clip(_idle)
 		return
 	var target := _ends.y if _heading > 0 else _ends.x
 	var next := global_position
 	next.z = move_toward(next.z, target, delta * _speed)
 	var ray := PhysicsRayQueryParameters3D.create(next + Vector3.UP * 0.3, next + Vector3.DOWN * 0.3, 1)
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	if hit.is_empty() or hit.normal.y < 0.8 or is_equal_approx(next.z, target):
+	var space := get_world_3d().direct_space_state
+	var hit := space.intersect_ray(ray)
+	# Look ahead at waist height so a clear pavement under a stall isn't a path.
+	var waist := next + Vector3.UP * 0.65
+	var ahead := PhysicsRayQueryParameters3D.create(waist, waist + Vector3.BACK * _heading * 0.42, 1)
+	if hit.is_empty() or hit.normal.y < 0.8 or is_equal_approx(next.z, target) or not space.intersect_ray(ahead).is_empty():
 		_heading *= -1
 		_pause = randf_range(1.5, 3.5)
 		_show_clip(_idle)

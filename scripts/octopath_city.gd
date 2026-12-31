@@ -225,7 +225,7 @@ func _add_resident(folder: String, point: Vector3, title: String, lines: PackedS
 	resident.position = hit.position
 	resident.title = title
 	resident.lines = lines
-	resident.setup(folder, radius, speed)
+	resident.setup(player, folder, radius, speed)
 	map.add_child(resident)
 	residents.append(resident)
 
