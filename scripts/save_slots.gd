@@ -1,0 +1,67 @@
+extends RefCounted
+
+const AREAS := {
+	"New Delsta": "res://scenes/octopath_city.tscn",
+	"Rừng Bạc": "res://scenes/silverwood.tscn",
+	"Làng Đèn": "res://scenes/silverwood.tscn",
+	"Hang Tro": "res://scenes/silverwood.tscn",
+	"Đền Tro": "res://scenes/main.tscn",
+}
+const QUEST_FLAGS := [&"temple_completed", &"lantern_started", &"lantern_rewarded",
+	&"chest_open", &"skeleton_slain", &"boss_slain"]
+const FILE := "user://vanitas_slot_%d.cfg"
+
+
+static func checkpoint(scene: Node, point: Vector3) -> String:
+	if scene.has_node("Mouth"):
+		if scene.room_index() >= 0:
+			return "Làng Đèn"
+		if point.x > 60:
+			return "Hang Tro"
+		return "Làng Đèn" if point.x > 3 else "Rừng Bạc"
+	return AREAS.find_key(scene.scene_file_path) if scene.scene_file_path in AREAS.values() else ""
+
+
+static func read(slot: int) -> Dictionary:
+	var file := ConfigFile.new()
+	if file.load(FILE % slot) != OK:
+		return {}
+	var data: Variant = file.get_value("save", "journey", {})
+	if not data is Dictionary or data.get("version") != 1 or not AREAS.has(data.get("area")):
+		return {}
+	if not data.get("date") is String or not data.get("hour") is float:
+		return {}
+	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:
+		return {}
+	for field in ["health", "gold", "potions"]:
+		if not data.get(field) is int or data[field] < 0:
+			return {}
+	for flag in QUEST_FLAGS + [&"sharpened", &"altar", &"enemy", &"paused"]:
+		if not data.get(flag) is bool:
+			return {}
+	if data.health < 1:
+		return {}
+	return data
+
+
+static func write(slot: int, scene: Node, menu: Node) -> Error:
+	var player = scene.get_node("Player")
+	var area := checkpoint(scene, player.position)
+	if area.is_empty() or player.is_dead:
+		return ERR_UNAVAILABLE
+	var data := {
+		"version": 1, "area": area, "date": Time.get_datetime_string_from_system(false, true),
+		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
+		"health": player.health, "sharpened": player.sharpened,
+		"altar": area == "Đền Tro" and scene.altar_awakened,
+		"enemy": area == "Đền Tro" and scene.enemy_defeated,
+	}
+	for flag in QUEST_FLAGS:
+		data[flag] = menu.get(flag)
+	var file := ConfigFile.new()
+	file.set_value("save", "journey", data)
+	var path := FILE % slot
+	var error := file.save(path + ".tmp")
+	if error != OK:
+		return error
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(path + ".tmp"), ProjectSettings.globalize_path(path))

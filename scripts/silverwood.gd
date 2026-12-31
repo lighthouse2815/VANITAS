@@ -162,6 +162,13 @@ func _terrain(side: int, ground: Material) -> void:
 func _ready() -> void:
 	for marker in [$Village, $Cave, $CityExit]:
 		marker.position.y = _height(marker.position.x, marker.position.z)
+	match GameMenu.pending_save.get("area", ""):
+		"Làng Đèn":
+			player.position = Vector3(12, _height(12, 3) + 0.1, 3)
+		"Hang Tro":
+			player.position = $Mouth.position + Vector3(0, 0.1, -1)
+	GameMenu.pending_save = {}
+	player.reset_physics_interpolation()
 	player.floor_snap_length = 0.35
 	_light_shafts()
 	$CameraRig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF

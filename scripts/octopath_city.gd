@@ -126,6 +126,8 @@ func _ready() -> void:
 	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	map.add_child(sign)
 	_safe_position = spawn_position
+	if not GameMenu.pending_save.is_empty():
+		temple_return_position = Vector3.INF
 	if temple_return_position.is_finite():
 		var return_hit := _find_floor(temple_return_position)
 		if not return_hit.is_empty():
@@ -152,6 +154,7 @@ func _ready() -> void:
 			if host.get_parent() != map and host.title == worker.title and schedules[host].x == schedules[worker].y:
 				rain_shelters[worker] = host
 	add_child(player)
+	GameMenu.pending_save = {}
 	_player_model = player.get_node("Model")
 	player.get_global_transform_interpolated()
 	_floor_height = player.position.y

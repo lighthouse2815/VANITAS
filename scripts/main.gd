@@ -27,6 +27,19 @@ var _changing_scene: bool = false
 func _ready() -> void:
 	camera_rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	player.get_global_transform_interpolated()
+	if not GameMenu.pending_save.is_empty():
+		SourceCity.temple_return_position = Vector3.INF
+		enemy_defeated = GameMenu.pending_save.enemy
+		altar_awakened = GameMenu.pending_save.altar
+		GameMenu.pending_save = {}
+		if enemy_defeated:
+			$Enemies/AshWraith.queue_free()
+		if altar_awakened:
+			beacon.scale = Vector3.ONE * 1.5
+			beacon.position.y = 1.35
+			beacon_light.light_energy = 4.0
+			beacon_light.omni_range = 8.0
+		_update_objective()
 
 
 func _process(delta: float) -> void:

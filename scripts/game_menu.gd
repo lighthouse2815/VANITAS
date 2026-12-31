@@ -2,7 +2,8 @@ extends CanvasLayer
 
 const LANTERN_BONUS := 15
 const GOLD := Color("efce89")
-const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_J: "Nhật ký", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
+const Slots := preload("res://scripts/save_slots.gd")
+const PAGES := {KEY_F5: "Lưu và tải", KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_J: "Nhật ký", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
 var camera_shake := true
 var temple_completed := false
 var lantern_started := false
@@ -10,6 +11,8 @@ var lantern_rewarded := false
 var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
+var pending_save := {}
+var save_notice := ""
 var landmarks := {}
 var destination := ""
 var target := Vector2.ZERO
@@ -123,6 +126,8 @@ func _open(key: int) -> void:
 	content.add_child(HSeparator.new())
 	var player = get_tree().current_scene.get_node("Player")
 	match key:
+		KEY_F5:
+			_save_page(player)
 		KEY_I:
 			_label(content, "TRANG BỊ", 20, GOLD)
 			_label(content, "Kiếm ronin    ·    Đang trang bị")
@@ -177,6 +182,65 @@ func _open(key: int) -> void:
 			volume.value = AudioServer.get_bus_volume_linear(0) * 100
 			volume.value_changed.connect(func(value: float): AudioServer.set_bus_volume_linear(0, value / 100))
 			content.add_child(volume)
+
+
+func _save_page(player: Node) -> void:
+	var area := Slots.checkpoint(get_tree().current_scene, player.position)
+	_label(content, "Điểm tiếp tục · " + area, 22, GOLD)
+	for slot in range(1, 4):
+		var data := Slots.read(slot)
+		var exists := FileAccess.file_exists(Slots.FILE % slot)
+		var info := "Không đọc được" if exists else "Trống"
+		if not data.is_empty():
+			info = "%s   ·   %s   ·   %d vàng" % [data.area, data.date, data.gold]
+		_label(content, "Ô %d     %s" % [slot, info], 20)
+		var row := HBoxContainer.new()
+		content.add_child(row)
+		_button(row, "Lưu vào ô %d" % slot, _confirm_slot.bind(slot, false)).disabled = player.is_dead or area.is_empty()
+		_button(row, "Tải ô %d" % slot, _confirm_slot.bind(slot, true)).disabled = data.is_empty()
+	_label(content, save_notice if save_notice else "Tiến độ được lưu trên máy này.", 20, GOLD)
+	save_notice = ""
+
+
+func _confirm_slot(slot: int, loading: bool) -> void:
+	if not loading and not FileAccess.file_exists(Slots.FILE % slot):
+		_use_slot(slot, false)
+		return
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "Tải ô %d" % slot if loading else "Ghi đè ô %d" % slot
+	dialog.dialog_text = "Tiến độ chưa lưu sẽ mất. Tiếp tục?" if loading else "Thay thế bản lưu cũ trong ô này?"
+	dialog.ok_button_text = "Tải lại" if loading else "Ghi đè"
+	dialog.cancel_button_text = "Hủy"
+	add_child(dialog)
+	dialog.confirmed.connect(_use_slot.bind(slot, loading))
+	dialog.visibility_changed.connect(func():
+		if not dialog.visible:
+			dialog.queue_free())
+	dialog.popup_centered()
+
+
+func _use_slot(slot: int, loading: bool) -> void:
+	var scene := get_tree().current_scene
+	if not loading:
+		var error := Slots.write(slot, scene, self)
+		save_notice = "Đã lưu ô %d" % slot if error == OK else "Không thể lưu · " + error_string(error)
+		_open(KEY_F5)
+		return
+	var data := Slots.read(slot)
+	var player = scene.get_node("Player")
+	if data.is_empty() or get_tree().change_scene_to_file(Slots.AREAS[data.area]) != OK:
+		save_notice = "Không thể tải ô %d" % slot
+		_open(KEY_F5)
+		return
+	pending_save = data
+	for flag in Slots.QUEST_FLAGS:
+		set(flag, data[flag])
+	player.gold = data.gold
+	player.potions = data.potions
+	player.sharpened = data.sharpened
+	WorldClock.hour = data.hour
+	WorldClock.paused = data.paused
+	_close()
 
 
 func _fullscreen() -> void:

@@ -85,7 +85,7 @@ func _ready() -> void:
 	_spawn_transform = global_transform
 	if is_instance_valid(camera):
 		$Model/ReadabilityLight.position = camera.global_basis.z.normalized() * 1.8 + Vector3.UP * 0.8
-	health = max_health
+	health = mini(GameMenu.pending_save.get("health", max_health), max_health)
 	health_changed.emit(health, max_health)
 	_update_sprite()
 	reset_physics_interpolation()
