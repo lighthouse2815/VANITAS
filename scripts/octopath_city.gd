@@ -225,7 +225,9 @@ func _update_weather(delta: float) -> void:
 	var cover_target := maxf(rain_target, fog_target * 0.55)
 	if next_weather == Weather.STORM:
 		cover_target = maxf(cover_target, 1.0 - weather_seconds / 8.0)
-	cloud_cover = move_toward(cloud_cover, cover_target, delta / 8.0)
+	if cloud_cover != cover_target:
+		cloud_cover = move_toward(cloud_cover, cover_target, delta / 8.0)
+		cloud_material.set_shader_parameter("cover", cloud_cover)
 	if rain_strength == rain_target and fog_strength == fog_target:
 		return
 	rain_strength = move_toward(rain_strength, rain_target, delta / 4.0)
@@ -295,23 +297,29 @@ func _update_streets(delta: float) -> void:
 		return
 	var moisture := move_toward(wetness, rain_strength, delta / (6.0 if rain_strength > wetness else 24.0))
 	if moisture != wetness:
+		var was_wet := wetness > 0.0
 		wetness = moisture
 		puddles.set_shader_parameter("wetness", wetness)
+		var tint := Color.WHITE.lerp(Color("abbacb"), wetness)
+		var roughness := lerpf(0.9, 0.24, wetness)
+		var specular := lerpf(0.5, 0.85, wetness)
 		for surface: StandardMaterial3D in map.street_materials:
-			surface.next_pass = puddles if wetness > 0.0 else null
-			surface.albedo_color = Color.WHITE.lerp(Color("abbacb"), wetness)
-			surface.roughness = lerpf(0.9, 0.24, wetness)
-			surface.metallic_specular = lerpf(0.5, 0.85, wetness)
+			if was_wet != (wetness > 0.0):
+				surface.next_pass = puddles if wetness > 0.0 else null
+			surface.albedo_color = tint
+			surface.roughness = roughness
+			surface.metallic_specular = specular
 
 	wind_time += delta
 	if indoor_id:
 		return
 	street_wind.drift(player.position, wind_time, rain_strength, wetness)
 	# Bend from the trunk base. Spatial phase carries gusts down the street.
+	var amplitude := lerpf(0.006, 0.027, rain_strength)
 	for tree: Node3D in map.tree_bases:
 		var phase := wind_time * 2.1 - tree.position.z * 0.32 + tree.position.x * 0.12
 		var sway := sin(phase) + 0.35 * sin(phase * 2.3)
-		tree.basis = Basis(Vector3.RIGHT, sway * lerpf(0.006, 0.027, rain_strength)) * map.tree_bases[tree]
+		tree.basis = Basis(Vector3.RIGHT, sway * amplitude) * map.tree_bases[tree]
 
 
 func _update_time() -> void:
@@ -687,7 +695,6 @@ func _process(delta: float) -> void:
 	var daylight := smoothstep(-0.18, 0.25, sin((WorldClock.hour - 6.0) * PI / 12.0))
 	$Sun.light_energy = lerpf(0.24, 1.1, daylight) * (1.0 - 0.68 * shade)
 	$WorldEnvironment.environment.ambient_light_energy = indoor_environment.ambient_light_energy * (1.0 - 0.22 * shade)
-	cloud_material.set_shader_parameter("cover", cloud_cover)
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
