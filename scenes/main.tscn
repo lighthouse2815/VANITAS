@@ -1,5 +1,6 @@
-[gd_scene load_steps=41 format=3]
+[gd_scene load_steps=44 format=3]
 
+[ext_resource type="Script" path="res://scripts/subaru.gd" id="subaru_ai"]
 [ext_resource type="Texture2D" path="res://assets/characters/invisible_providence.png" id="hand"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/subaru_frames.tres" id="subaru"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
@@ -15,6 +16,18 @@
 [ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Statue/StaticMesh/EnvObjMD_Statue_C_Sage_R.gltf" id="R"]
 [ext_resource type="PackedScene" path="res://scenes/brazier.tscn" id="5_brazier"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="9_enemy"]
+
+[sub_resource type="StandardMaterial3D" id="BarrierMaterial"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.22, 0.84, 1, 0.35)
+
+[sub_resource type="SphereMesh" id="BarrierMesh"]
+material = SubResource("BarrierMaterial")
+radius = 0.96
+height = 2.6
+radial_segments = 12
+rings = 6
 
 [sub_resource type="Shader" id="ProvidenceShader"]
 code = "shader_type spatial;
@@ -367,6 +380,7 @@ position = Vector3(12, 0, 8)
 
 [node name="AshWraith" parent="Enemies" instance=ExtResource("9_enemy")]
 position = Vector3(0, 0, -2)
+script = ExtResource("subaru_ai")
 title = "Subaru"
 max_health = 1000
 regen_per_second = 10
@@ -386,6 +400,12 @@ text = "Subaru"
 
 [node name="IdleAnimation" parent="Enemies/AshWraith" index="5"]
 autoplay = ""
+
+[node name="Barrier" type="MeshInstance3D" parent="Enemies/AshWraith"]
+visible = false
+position = Vector3(0, 1.2, 0)
+cast_shadow = 0
+mesh = SubResource("BarrierMesh")
 
 [node name="InvisibleProvidence" type="MeshInstance3D" parent="Enemies/AshWraith"]
 top_level = true

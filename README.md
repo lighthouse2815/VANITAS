@@ -149,7 +149,10 @@ Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khá
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
 
-Subaru giữ Đền Tro với 1.000 máu và hồi 10 máu mỗi giây khi còn sống.
+Subaru giữ Đền Tro với 1.000 máu. **Dragon Blood** hồi 10 máu mỗi giây khi
+còn sống, tối đa 1.000 máu. Sau khi nhận tổng cộng 250 sát thương, **E.M.M**
+tạo lá chắn xanh miễn sát thương trong 1,5 giây. Sau 12 giây kể từ lúc bật
+khiên, Subaru mới bắt đầu tính lại sát thương cho lần kích hoạt kế tiếp.
 Thanh máu và số máu của Subaru được ẩn trong trận.
 Boss phát hiện người chơi trong 8 mét khi có tầm nhìn
 và đuổi với tốc độ 2,6 m/s trong bán kính 21 mét quanh điểm xuất phát.
