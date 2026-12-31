@@ -32,6 +32,7 @@ var player: CharacterBody3D
 var _player_model: Node3D
 var spawn_position := Vector3.ZERO
 var _safe_position := Vector3.ZERO
+var _footprints: Array[Vector3] = []
 var _floor_height := 0.0
 var _previous_floor_height := 0.0
 var _safe_elapsed := 0.0
@@ -73,6 +74,7 @@ func _ready() -> void:
 	player.max_step_height = 0.35
 	player.floor_snap_length = player.max_step_height
 	player.position = _safe_position
+	_footprints.append(_safe_position)
 	var health: Control = player.get_node("HealthHUD/Health")
 	health.anchor_top = 1.0
 	health.anchor_bottom = 1.0
@@ -137,6 +139,10 @@ func _physics_process(delta: float) -> void:
 			var ground: RayCast3D = player.get_node("GroundProbe")
 			if ground.is_colliding() and ground.get_collision_normal().y >= cos(player.floor_max_angle):
 				_safe_position = player.global_position + Vector3.UP * 0.05
+				if _footprints.is_empty() or _footprints.back().distance_to(_safe_position) >= 2.0:
+					_footprints.append(_safe_position)
+					if _footprints.size() > 12:
+						_footprints.pop_front()
 			_safe_elapsed = 0.0
 	else:
 		_safe_elapsed = 0.0
@@ -192,7 +198,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif is_instance_valid(player) and not player.get("is_dead"):
 		if event.is_action_pressed("reset_player"):
 			_safe_position = spawn_position
-			_restore_player(spawn_position)
+			if event is InputEventKey and event.shift_pressed:
+				# Skip recent points in the same tight corner, even after standing still.
+				while not _footprints.is_empty():
+					var point: Vector3 = _footprints.pop_back()
+					if point.distance_to(player.global_position) >= 3.0:
+						_safe_position = point
+						break
+			else:
+				_footprints.clear()
+			_restore_player(_safe_position)
 			get_viewport().set_input_as_handled()
 		elif event.is_action_pressed("interact") and _can_travel():
 			_travel_to_temple()
