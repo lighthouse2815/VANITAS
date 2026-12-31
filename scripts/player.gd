@@ -34,6 +34,9 @@ const JUMP_FRAME_LIFT := [0.0, 6.4, 25.6, 16.0, 0.0, 0.0]
 @onready var _model_rest: Transform3D = model.transform
 @onready var _sprite_rest: Transform3D = sprite.transform
 
+# The same traveller moves between scenes during one session.
+static var potions := 3
+const POTION_HEAL := 35
 var health: int = 0
 var is_dead: bool = false
 var facing: String = "down"
@@ -485,6 +488,14 @@ func take_damage(amount: int, direction: Vector3) -> void:
 	_invulnerable_timer = 0.7
 	_hurt_remaining = 0.25
 	_update_sprite()
+
+
+func drink_potion() -> void:
+	if is_dead or health >= max_health or potions <= 0:
+		return
+	potions -= 1
+	health = mini(health + POTION_HEAL, max_health)
+	health_changed.emit(health, max_health)
 
 
 func respawn() -> void:

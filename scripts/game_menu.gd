@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const GOLD := Color("efce89")
-const PAGES := {KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
+const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
 var page := 0
 var content := VBoxContainer.new()
 var buttons := {}
@@ -102,7 +102,33 @@ func _open(key: int) -> void:
 	buttons[key].grab_focus()
 	_label(content, PAGES[key], 34, GOLD)
 	content.add_child(HSeparator.new())
+	var player = get_tree().current_scene.get_node("Player")
 	match key:
+		KEY_I:
+			_label(content, "TRANG BỊ", 20, GOLD)
+			_label(content, "Kiếm ronin    ·    Đang trang bị")
+			_label(content, "Sát thương mỗi đòn    %d" % player.attack_damage)
+			content.add_child(HSeparator.new())
+			_label(content, "VẬT PHẨM TIÊU HAO", 20, GOLD)
+			_label(content, "Thuốc hồi sức    × %d" % player.potions)
+			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
+			var drink := _button(content, "Dùng thuốc    +%d sinh lực" % player.POTION_HEAL, func():
+				player.drink_potion()
+				_open(KEY_I))
+			drink.disabled = player.is_dead or player.potions <= 0 or player.health >= player.max_health
+		KEY_C:
+			_label(content, "Ronin    /    Kiếm sĩ", 28, GOLD)
+			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
+			var bar := ProgressBar.new()
+			bar.max_value = player.max_health
+			bar.value = player.health
+			bar.show_percentage = false
+			bar.custom_minimum_size.y = 18
+			content.add_child(bar)
+			_label(content, "Sát thương    %d" % player.attack_damage)
+			_label(content, "Đi bộ    %.1f m/s     ·     Chạy    %.1f m/s" % [player.move_speed, player.run_speed])
+			_label(content, "Lăn né    %.1f m/s" % player.roll_speed)
+			_label(content, "Miễn sát thương khi lăn    %.2f giây" % player.roll_invulnerability_duration)
 		KEY_F1:
 			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né\nChuột trái     Chém kiếm\nF     Rút hoặc tra kiếm\nE     Tương tác\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:

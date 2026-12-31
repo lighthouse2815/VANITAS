@@ -62,6 +62,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** mở hoặc đóng menu tạm dừng, chọn Thoát trò chơi để thoát.
 - **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
+- **I** mở túi đồ, **C** xem chỉ số. Mỗi phiên có 3 bình thuốc, mỗi bình hồi tối đa 35 sinh lực. Số bình được giữ khi chuyển cảnh.
 
 Game bắt đầu tại **New Delsta**, dùng 2.394 mesh từ bố cục gốc đã được duyệt,
 bao gồm 237 mesh Blueprint được khôi phục. Camera giữ đúng trục map và thông
