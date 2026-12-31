@@ -172,6 +172,11 @@ giữa hai lần né là 2,6 giây, giảm còn 1,9 giây khi cuồng nộ.
 khi Subaru đang đuổi hoặc mới lấy đà đấm, hắn tìm đường né rồi phản công bằng
 Minya. Đổi đòn để phá chuỗi. Phản công này hồi sau 8 giây.
 
+**False Opening** có thể xuất hiện dưới 500 HP khi người chơi cách tối đa
+4 mét. Subaru giả choáng trong 1,4 giây với chữ tím. Sau 0,4 giây, nếu bạn
+ở trong tầm 1,9 mét, hắn lấy đà phản đòn trong 0,35 giây. Đứng ngoài tầm
+đến hết lúc giả choáng khiến hắn phải hồi thế. Hồi chiêu 14 giây.
+
 **Shamak** kích hoạt khi Subaru đuổi tới trong vòng 2,5 mét, hồi chiêu 15 giây.
 Trong 3 giây, sương đen che ngoại vi và hướng chém, hướng ngắm phép dao động
 tối đa 35°. Lăn né và hồi máu không bị lệch hướng.

@@ -3,6 +3,9 @@ extends "res://scripts/enemy.gd"
 @onready var barrier: MeshInstance3D = $Barrier
 @onready var minya: MeshInstance3D = $Minya
 
+var _feint_cooldown := 0.0
+var _feinting := false
+var _riposte := false
 var _last_attack: StringName
 var _repeats := 0
 var _adapt_pending := false
@@ -29,11 +32,21 @@ func _on_attack_started(kind: StringName) -> void:
 
 func _physics_process(delta: float) -> void:
 	_adapt_cooldown = maxf(0.0, _adapt_cooldown - delta)
+	_feint_cooldown = maxf(0.0, _feint_cooldown - delta)
+	if _feinting:
+		var bait := _get_living_player()
+		if _state_timer <= 1.0 and _can_detect(bait) and _horizontal_distance(global_position, bait.global_position) <= hit_reach:
+			_feinting = false
+			_riposte = true
+			_locked_direction = (bait.global_position - global_position).slide(Vector3.UP).normalized()
+			_set_state(State.WINDUP)
+			_state_timer = 0.35
+			_play_timed_animation(&"windup", _state_timer)
 	if _adapt_pending:
 		_adapt_pending = false
 		var target := _get_living_player()
 		var can_step := state == State.CHASE or (state == State.WINDUP and _state_timer > windup_duration * 0.5)
-		if can_step and not _casting_minya and not _casting_providence and _can_detect(target) and _bolt_velocity.is_zero_approx():
+		if can_step and not _feinting and not _riposte and not _casting_minya and not _casting_providence and _can_detect(target) and _bolt_velocity.is_zero_approx():
 			var away := (global_position - target.global_position).slide(Vector3.UP).normalized()
 			if not away.is_zero_approx():
 				_evade_step(away, true)
@@ -62,6 +75,12 @@ func _physics_process(delta: float) -> void:
 		if _counter_pending:
 			_counter_pending = false
 			_start_minya(offset)
+		elif health < max_health * 0.5 and _feint_cooldown <= 0.0 and distance <= 4.0 and _emm_left <= 0.0 and _bolt_velocity.is_zero_approx():
+			_feinting = true
+			_feint_cooldown = 14.0
+			_set_state(State.WINDUP)
+			_state_timer = 1.4
+			_play_timed_animation(&"hurt", 0.4)
 		elif _shamak_cooldown <= 0.0 and distance <= 2.5:
 			player.shamak_left = 3.0
 			player._notice("Shamak · Mù và lệch hướng", 1.2)
@@ -82,7 +101,17 @@ func _start_minya(offset: Vector3) -> void:
 	_set_state(State.WINDUP)
 
 
+func _try_evade(player: Node3D) -> void:
+	if not _feinting and not _riposte and not _casting_minya:
+		super(player)
+
+
 func _set_state(next_state: State, stagger := false) -> void:
+	if _feinting and next_state == State.ATTACK:
+		next_state = State.RECOVER
+	if next_state != State.WINDUP:
+		_feinting = false
+		_riposte = false
 	if next_state not in [State.EVADE, State.CHASE]:
 		_counter_pending = false
 	if next_state in [State.RETURN, State.DEAD]:
@@ -141,7 +170,12 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 
 func _update_health_label() -> void:
 	super()
-	if _casting_minya and state == State.WINDUP:
+	if _feinting:
+		health_label.text = health_label.text.get_slice("\n", 0) + "\nChoáng…"
+		health_label.modulate = Color("cba1ec")
+	elif _riposte:
+		health_label.text = health_label.text.get_slice("\n", 0) + "\nFalse Opening!"
+	elif _casting_minya and state == State.WINDUP:
 		health_label.text = health_label.text.get_slice("\n", 0) + "\nMinya"
 	if _counter_pending:
 		health_label.text += " · Deadly Adaptation"
