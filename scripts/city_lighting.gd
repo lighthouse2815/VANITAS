@@ -39,8 +39,8 @@ func _apply_style_mode() -> void:
 		mat.set_shader_parameter("enabled", true)
 		mat.set_shader_parameter("blur_strength", 1.0 if style_mode == 0 else 0.65)
 		mat.set_shader_parameter("vignette_strength", 0.28 if style_mode == 0 else 0.16)
-		sun.shadow_opacity = 0.68
-		sun.shadow_blur = 1.8
+		sun.shadow_opacity = 0.78
+		sun.shadow_blur = 2.1
 		if style_mode == 0:
 			mat.set_shader_parameter("pixel_size", 2.0)
 			mat.set_shader_parameter("color_levels", 28.0)
@@ -58,28 +58,35 @@ func _process(_delta: float) -> void:
 	var high_sun := smoothstep(0.1, 0.75, elevation)
 	var post_active := style_mode != 2
 	sun.rotation = Vector3(-angle, PI - 0.55, 0.0)
-	sun.light_energy = daylight * (lerpf(0.68, 0.84, high_sun) if post_active else lerpf(0.9, 1.15, high_sun))
-	sun.light_color = Color(1.0, 0.50, 0.24).lerp(Color(1.0, 0.80, 0.58), high_sun)
+	sun.light_energy = daylight * (lerpf(0.62, 0.94, high_sun) if post_active else lerpf(0.82, 1.1, high_sun))
+	sun.light_color = Color(1.0, 0.63, 0.36).lerp(Color(1.0, 0.88, 0.70), high_sun)
 	sun.visible = elevation > -0.1
 	moon.rotation = Vector3(-angle - PI, PI - 0.55, 0.0)
-	moon.light_energy = (1.0 - daylight) * 0.16
+	moon.light_energy = (1.0 - daylight) * 0.13
+	moon.light_color = Color(0.58, 0.70, 0.78)
 	moon.visible = daylight < 1.0
-	environment.ambient_light_color = Color(0.42, 0.48, 0.65).lerp(
-		Color(0.50, 0.56, 0.78) if post_active else Color(0.58, 0.68, 0.83), daylight
+	environment.ambient_light_color = Color(0.34, 0.44, 0.51).lerp(
+		Color(0.52, 0.62, 0.69) if post_active else Color(0.58, 0.68, 0.76), daylight
 	)
-	environment.ambient_light_energy = lerpf(0.32, 0.28 if post_active else 0.22, daylight)
-	environment.tonemap_exposure = lerpf(0.84, 0.85 if post_active else 0.92, daylight)
+	environment.ambient_light_energy = lerpf(0.36, 0.30 if post_active else 0.25, daylight)
+	environment.tonemap_exposure = lerpf(0.90, 0.90 if post_active else 0.96, daylight)
+	environment.adjustment_contrast = 1.10 if post_active else 1.0
+	environment.adjustment_saturation = 0.90 if post_active else 1.0
 	environment.glow_bloom = lerpf(0.10, 0.05, daylight) if post_active else 0.0
 	environment.glow_hdr_threshold = lerpf(0.85, 1.05, daylight) if post_active else 0.9
-	var horizon := Color(0.7, 0.34, 0.18).lerp(Color(0.68, 0.79, 0.87), high_sun)
-	sky_material.sky_top_color = Color(0.004, 0.009, 0.025).lerp(Color(0.25, 0.47, 0.7), daylight)
-	sky_material.sky_horizon_color = Color(0.012, 0.02, 0.045).lerp(horizon, daylight)
+	var horizon := Color(0.75, 0.49, 0.31).lerp(Color(0.71, 0.79, 0.80), high_sun)
+	sky_material.sky_top_color = Color(0.008, 0.018, 0.030).lerp(Color(0.32, 0.51, 0.63), daylight)
+	sky_material.sky_horizon_color = Color(0.024, 0.042, 0.054).lerp(horizon, daylight)
 	sky_material.ground_horizon_color = sky_material.sky_horizon_color
-	environment.fog_light_color = sky_material.sky_horizon_color
+	environment.fog_light_color = Color(0.055, 0.10, 0.13).lerp(Color(0.57, 0.64, 0.64), daylight)
+	environment.fog_depth_begin = 55.0
+	environment.fog_depth_end = lerpf(170.0, 145.0, daylight)
 	if post_active and post_rect != null and post_rect.material is ShaderMaterial:
 		var mat := post_rect.material as ShaderMaterial
-		mat.set_shader_parameter("bloom_strength", lerpf(0.22, 0.14, daylight))
-		mat.set_shader_parameter("split_tone_amount", lerpf(0.28, 1.0, daylight))
+		mat.set_shader_parameter("bloom_strength", lerpf(0.20, 0.18, daylight))
+		mat.set_shader_parameter("split_tone_amount", lerpf(0.48, 0.75, daylight))
+		mat.set_shader_parameter("shadow_tint", Vector3(0.055, 0.10, 0.13))
+		mat.set_shader_parameter("highlight_tint", Vector3(1.06, 1.0, 0.89))
 		var camera := get_viewport().get_camera_3d()
 		if camera != null:
 			var center := player.global_position + Vector3.UP

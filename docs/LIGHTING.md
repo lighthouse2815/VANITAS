@@ -1,5 +1,8 @@
 # Ánh sáng thành phố và Đền Tro
 
+Thông số thành phố hiện tại và ảnh mới: [ánh sáng/nước theo tham khảo Octopath II](OCTOPATH_LIGHT_WATER.md).
+Các mục bên dưới ghi lại những lượt chỉnh trước.
+
 Hướng mới tăng tương phản giữa nền lạnh tối và nguồn sáng vàng ấm. Đêm giữ
 các khoảng tối; đường đi được dẫn bằng đèn, cửa sổ và chậu lửa thật trong scene.
 Không đổi renderer Compatibility hoặc thêm dependency.
