@@ -38,6 +38,7 @@ directional_shadow_max_distance = 110.0
 
 [node name="Camera3D" type="Camera3D" parent="."]
 current = true
+near = 0.5
 far = 340.0
 
 [node name="Interface" type="CanvasLayer" parent="."]
