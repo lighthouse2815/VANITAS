@@ -9,6 +9,31 @@ var materials: Dictionary = {}
 var hidden_surfaces := 0
 var collision_shapes: Dictionary = {}
 var bounds := AABB()
+var _filtered_materials: Dictionary = {}
+var _mipmapped_textures: Dictionary = {}
+
+
+func _world_material(source: StandardMaterial3D) -> StandardMaterial3D:
+	var key := source.get_rid()
+	if _filtered_materials.has(key):
+		return _filtered_materials[key]
+	var result := source.duplicate() as StandardMaterial3D
+	result.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
+	var texture := source.albedo_texture
+	if texture != null and not texture.has_mipmaps():
+		var texture_key := texture.get_rid()
+		if not _mipmapped_textures.has(texture_key):
+			var image := texture.get_image()
+			if image != null and not image.is_empty():
+				if image.is_compressed():
+					image.decompress()
+				if image.generate_mipmaps() == OK:
+					_mipmapped_textures[texture_key] = ImageTexture.create_from_image(image)
+			if not _mipmapped_textures.has(texture_key):
+				_mipmapped_textures[texture_key] = texture
+		result.albedo_texture = _mipmapped_textures[texture_key]
+	_filtered_materials[key] = result
+	return result
 
 
 func component_transform(index: int) -> Transform3D:
@@ -83,6 +108,9 @@ func load_map(manifest_path: String, create_collisions: bool = false) -> bool:
 						surface_visible = false
 				if surface_visible:
 					visible_surfaces.append(surface)
+					var active := mesh.get_active_material(surface) as StandardMaterial3D
+					if active != null:
+						mesh.set_surface_override_material(surface, _world_material(active))
 			if create_collisions and not visible_surfaces.is_empty():
 				# Bake mirrored/nonuniform scale into vertices; physics bodies stay unscaled.
 				var local := global_transform.affine_inverse() * mesh.global_transform

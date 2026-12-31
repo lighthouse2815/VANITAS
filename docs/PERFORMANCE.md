@@ -64,3 +64,24 @@ nhấn R ở thành phố; đã tải riêng scene đền. Log không có lỗi 
 Game đang focus hiển thị khoảng 60 FPS với VSync ở 1920 × 1080. Đây là kiểm
 tra runtime ngắn; chưa rà mọi khu vực và tình huống chiến đấu/hồi sinh.
 Không thêm hoặc chạy bộ test tự động.
+
+## Camera và texture của New Delsta
+
+Map chính mới cập nhật camera trong `_physics_process`, sau nhân vật
+(`process_physics_priority = 100`), rồi dùng physics interpolation của Godot
+cho camera và nhân vật. Vị trí bám, độ cao mặt sàn và logic hồi vị trí cùng
+đọc trạng thái physics hiện tại; không trộn vị trí đã nội suy với trạng thái
+chạm sàn của tick mới. Giữ độ cao camera khi nhảy, bỏ qua chênh lệch sàn
+nhỏ dưới 4 cm và reset bộ đệm nội suy khi đặt lại vị trí. Cách này áp dụng
+cho New Delsta; rig ở thành phố cũ/đền vẫn dùng cách thủ công nêu trên.
+
+Texture albedo của thư viện nguồn hiện tắt mipmap trong thiết lập import.
+Loader map tạo chuỗi mip bằng `Image.generate_mipmaps()` và cache texture,
+material trong bộ nhớ; dùng nearest với mipmap và anisotropic cho hình học
+3D để giảm nhấp nháy khi nhìn đường/nhà ở xa hoặc ở góc xiên. Không sửa PNG,
+không áp bộ lọc này lên sprite nhân vật hay HUD; không thêm dependency.
+
+Đã kiểm tra cú pháp hai script, mở map bằng launcher NVIDIA và đọc log
+`--print-fps`: mẫu ngắn sau tải ghi khoảng 59–61 FPS với VSync. Không coi
+đây là benchmark toàn map hoặc bằng chứng không còn giật ở mọi vị trí.
+Không thêm/chạy test tự động.

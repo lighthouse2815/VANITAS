@@ -22,7 +22,9 @@ var _changing_scene := false
 
 
 func _ready() -> void:
-	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	# Follow after CharacterBody3D movement, then interpolate both at render time.
+	process_physics_priority = 100
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	var yaw := Basis(Vector3.UP, CAMERA_YAW)
 	camera.basis = yaw * Basis(Vector3.RIGHT, deg_to_rad(EXPLORATION_CAMERA.PITCH_DEGREES))
 	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(EXPLORATION_CAMERA.HORIZONTAL_FOV) * 0.5) / EXPLORATION_CAMERA.ASPECT_RATIO))
@@ -76,14 +78,15 @@ func _find_floor(point: Vector3) -> Dictionary:
 	return hit
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	if player.global_position.y < map.bounds.position.y - 4.0:
 		_restore_player(_safe_position)
 		return
 	if player.is_on_floor():
-		_floor_height = player.get_global_transform_interpolated().origin.y
+		if absf(player.global_position.y - _floor_height) > 0.04:
+			_floor_height = player.global_position.y
 		_safe_elapsed += delta
 		if _safe_elapsed >= 0.5 and not player.get("is_jumping") and not player.get("is_rolling"):
 			var ground: RayCast3D = player.get_node("GroundProbe")
@@ -92,9 +95,14 @@ func _process(delta: float) -> void:
 			_safe_elapsed = 0.0
 	else:
 		_safe_elapsed = 0.0
-	var follow := player.get_global_transform_interpolated().origin
+	var follow := player.global_position
 	follow.y = _floor_height
 	camera.position = camera.position.lerp(follow + _camera_offset(), 1.0 - exp(-8.0 * delta))
+
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(player):
+		return
 	var cooldown: Timer = player.get_node("RollCooldown")
 	status.text = "Đang lăn" if player.get("is_rolling") else (
 		"Lăn · hồi %.1f s" % cooldown.time_left if not cooldown.is_stopped() else "Lăn · sẵn sàng")
