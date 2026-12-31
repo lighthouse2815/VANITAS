@@ -1,6 +1,11 @@
 extends RefCounted
 
 const AREAS := {
+	"Cảng Lam": "res://scenes/silverwood.tscn",
+	"Đỉnh Tuyết": "res://scenes/silverwood.tscn",
+	"Cồn Hổ Phách": "res://scenes/silverwood.tscn",
+	"Thành Cổ": "res://scenes/silverwood.tscn",
+
 	"New Delsta": "res://scenes/octopath_city.tscn",
 	"Rừng Bạc": "res://scenes/silverwood.tscn",
 	"Làng Đèn": "res://scenes/silverwood.tscn",
@@ -14,6 +19,8 @@ const FILE := "user://vanitas_slot_%d.cfg"
 
 static func checkpoint(scene: Node, point: Vector3) -> String:
 	if scene.has_node("Mouth"):
+		if point.x >= 240:
+			return scene.frontier.area()
 		if scene.room_index() >= 0:
 			return "Làng Đèn"
 		if point.x > 60:

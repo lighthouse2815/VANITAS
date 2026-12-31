@@ -439,7 +439,12 @@ func _draw_map(chart: Control) -> void:
 			if scene.room_index() >= 0:
 				var door: Vector3 = scene.doors[scene.room_index()]
 				here = Vector2(door.x, door.z)
-			if here.x > 60:
+			if here.x >= 240:
+				places = {}
+				for title: String in scene.frontier.stops[scene.frontier.area()]:
+					var pos: Vector3 = scene.frontier.stops[scene.frontier.area()][title]
+					points[title] = Vector2(pos.x, pos.z)
+			elif here.x > 60:
 				places = {"Ra rừng": "Mouth"}
 				points["Nhánh tây"] = Vector2(72, 2)
 				points["Nhánh đông"] = Vector2(108, 2)

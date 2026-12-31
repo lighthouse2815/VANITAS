@@ -34,6 +34,7 @@ const GOODS := [
 	preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Bed/StaticMesh/EnvObjMD_Bed_A.gltf"),
 	preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Kanadoko.gltf"),
 ]
+var frontier := preload("res://scripts/frontier.gd").new()
 var doors: Array[Vector3] = []
 var merchants: Array[Resident] = []
 const CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Close.gltf")
@@ -173,6 +174,7 @@ func _ready() -> void:
 			player.position = Vector3(12, _height(12, 3) + 0.1, 3)
 		"Hang Tro":
 			player.position = $Mouth.position + Vector3(0, 0.1, -1)
+	var saved_area: String = GameMenu.pending_save.get("area", "")
 	GameMenu.pending_save = {}
 	player.reset_physics_interpolation()
 	player.floor_snap_length = 0.35
@@ -329,6 +331,10 @@ func _ready() -> void:
 		label.no_depth_test = true
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.add_child(label)
+
+	add_child(frontier)
+	if frontier.CENTERS.has(saved_area):
+		frontier.visit(saved_area)
 
 
 func _near_hunt() -> bool:
@@ -517,7 +523,7 @@ func _open_house(i: int, door: Vector3) -> void:
 
 
 func room_index() -> int:
-	return roundi((player.position.x - 150) / 40) if player.position.x > 130 else -1
+	return roundi((player.position.x - 150) / 40) if player.position.x > 130 and player.position.x < 240 else -1
 
 
 func _door_index() -> int:
@@ -660,7 +666,7 @@ func _process(_delta: float) -> void:
 		player.position = Vector3(-4, 0.1, 3)
 		player.reset_physics_interpolation()
 	var room := room_index()
-	var cave := player.position.x > 60 and room < 0
+	var cave := player.position.x > 60 and player.position.x < 130
 	message_time -= _delta
 	for i in merchants.size():
 		merchants[i].visible = not _closed(i)
@@ -711,6 +717,12 @@ func _process(_delta: float) -> void:
 			zone = "Đã đóng cửa · Mở từ 6 đến 21 giờ"
 		elif player.position.distance_to(merchants[room].position) < 2.5:
 			zone = "E · " + OFFERS[room] + " · Bạn có %d vàng" % player.gold
+	var region := frontier.area()
+	if region:
+		zone = region + " · M xem bản đồ"
+	var stop := frontier.nearby()
+	if stop:
+		zone = "E · Đi " + stop
 	$Interface/Hint.text = message if message_time > 0 else zone
 
 
@@ -730,6 +742,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.reset_movement()
 		player.position = Vector3(-24, 0.1, 3)
 	elif event.is_action_pressed("interact") and player.is_on_floor() and not player.is_rolling:
+		var stop := frontier.nearby()
+		if stop:
+			frontier.visit(stop)
+			return
 		var room := room_index()
 		var door := _door_index()
 		if room >= 0:

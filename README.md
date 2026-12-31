@@ -68,6 +68,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **R:** đưa nhân vật về điểm xuất phát.
 - **Esc:** mở hoặc đóng menu tạm dừng, chọn Thoát trò chơi để thoát.
 - **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
+- **Viễn du** — Tại Làng Đèn, nhấn E cạnh xe giữa nhà trọ và lò rèn để đi Cảng Lam. Ba bảng phía bắc cảng dẫn tới Đỉnh Tuyết, Cồn Hổ Phách và Thành Cổ. Nhấn M để ghim đường và E cạnh xe phía tây nam để về. F5 lưu vùng hiện tại.
 - **C** xem cấp và kinh nghiệm tích lũy. Hạ quái để tăng từ cấp 1 đến 6. Mỗi cấp thêm 8 sinh lực tối đa và 2 sát thương kiếm. F5 lưu kinh nghiệm.
 - Trong **C → Đổi thế**, chọn Liệt Hỏa để tăng sát thương nhát cuối, Thanh Tuyền để hồi 8 sinh lực khi phản đòn hoặc Tật Phong để giảm 3 giây hồi Q khi né hoàn hảo. F5 lưu thế kiếm.
 - **Săn Bạch Lang** (đề nghị cấp 3) — Trong Rừng Bạc, nhấn M để ghim Bạch Lang ở phía tây nam. Nhấn E bên đèn xanh để gọi hai sói canh đèn. Hạ cả hai để đối đầu Bạch Lang. Khi còn nửa máu nó sẽ tăng tốc. Thắng trận nhận thêm 25 vàng và 2 bình thuốc. F5 lưu kết quả chiến thắng. Nếu tải lại giữa chừng, bạn cần bắt đầu lại cuộc săn.
