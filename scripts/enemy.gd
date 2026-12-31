@@ -13,6 +13,7 @@ const MAX_RETURN_WAYPOINTS: int = 64
 @export_range(1, 1000, 1) var attack_damage: int = 20
 @export var title := "Quỷ tro"
 @export var boss := false
+@export var regen_per_second := 0
 @export var hide_health := false
 @export var directional_sprite := false
 @export var detect_range: float = 8.0
@@ -36,6 +37,8 @@ const MAX_RETURN_WAYPOINTS: int = 64
 var patrol_radius := 0.0
 var patrol_side := 1
 var health: int
+var _regen_elapsed := 0.0
+var _enraged := false
 var state: State = State.IDLE
 var _spawn_position: Vector3
 var _return_path: Array[Vector3] = []
@@ -84,6 +87,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if _tick_statuses(delta):
 		return
+	if regen_per_second > 0 and health < max_health:
+		_regen_elapsed += delta
+		if _regen_elapsed >= 1.0:
+			_regen_elapsed -= 1.0
+			health = mini(max_health, health + regen_per_second)
+			_update_health_label()
 	var speed_scale := 0.45 if _slow_left > 0.0 else 1.0
 	var action_delta := delta * (0.7 if _slow_left > 0.0 else 1.0)
 	velocity.x = 0.0
@@ -487,7 +496,8 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		return
 	var damage := mini(amount, health)
 	health -= damage
-	if boss and health <= max_health / 2 and health + damage > max_health / 2:
+	if boss and not _enraged and health <= max_health / 2:
+		_enraged = true
 		chase_speed *= 1.35
 		windup_duration *= 0.72
 		recover_duration *= 0.7

@@ -149,7 +149,8 @@ Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khá
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
 
-Subaru giữ Đền Tro với 1.000 máu, ẩn thanh và số máu khi chiến đấu.
+Subaru giữ Đền Tro với 1.000 máu và hồi 10 máu mỗi giây khi còn sống.
+Thanh máu và số máu của Subaru được ẩn trong trận.
 Boss phát hiện người chơi trong 8 mét khi có tầm nhìn
 và đuổi với tốc độ 2,6 m/s trong bán kính 21 mét quanh điểm xuất phát.
 Boss khóa hướng khi lấy đà 0,65 giây, đấm trong 0,18 giây rồi hồi thế 0,85 giây.
