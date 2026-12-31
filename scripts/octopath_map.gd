@@ -57,7 +57,7 @@ func component_transform(index: int) -> Transform3D:
 	return result
 
 
-func load_map(manifest_path: String, create_collisions: bool = false) -> bool:
+func load_map(manifest_path: String, create_collisions: bool = false, branches: Dictionary = {}) -> bool:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
 	if not parsed is Dictionary or not parsed.has("models") or not parsed.has("nodes"):
 		push_error("Invalid map manifest: " + manifest_path)
@@ -88,7 +88,15 @@ func load_map(manifest_path: String, create_collisions: bool = false) -> bool:
 			push_error("Cannot load map model: " + str(entry.model))
 			return false
 		var model := scene.instantiate() as Node3D
-		add_child(model)
+		# The manifest flattens attached props. Keep them with their room for visibility and physics.
+		var parent: Node3D = self
+		var ancestor := int(entry.node)
+		while not branches.is_empty() and ancestor > 0:
+			if branches.has(ancestor):
+				parent = branches[ancestor]
+				break
+			ancestor = int(data.nodes[str(ancestor)].parent)
+		parent.add_child(model)
 		model.transform = component_transform(int(entry.node)) * model.transform
 		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 			var visible_surfaces: Array[int] = []
@@ -135,7 +143,7 @@ func load_map(manifest_path: String, create_collisions: bool = false) -> bool:
 				body.position = local.origin
 				var shape := CollisionShape3D.new()
 				shape.shape = collision_shapes[key]
-				add_child(body)
+				parent.add_child(body)
 				body.add_child(shape)
 			var box := mesh.global_transform * mesh.get_aabb()
 			bounds = box if first else bounds.merge(box)

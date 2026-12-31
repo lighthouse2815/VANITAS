@@ -19,8 +19,8 @@ vật sau khi có dữ liệu va chạm và tìm được sàn dưới điểm x
   tại vị trí đó. Khi rơi xuống dưới giới hạn
   map, tự trở về điểm đứng ổn định gần nhất. Camera giữ độ cao mặt sàn khi
   nhảy, tránh giật theo từng frame nhảy.
-- E khi chạm sàn ưu tiên trò chuyện với cư dân gần nhất trong 2 m. Nhấn tiếp để đọc hoặc đóng, đi xa hơn 2,5 m cũng đóng hội thoại. Ngoài phạm vi tương tác, E đi nhanh đến Đền Tro. Đây là thao tác đi đến khu vực chơi
-  có sẵn, chưa có cửa/nội thất được dựng giả trong bố cục nguồn. Tại lối ra
+- E khi chạm sàn ưu tiên cửa có ký hiệu E, sau đó là trò chuyện với cư dân gần nhất trong 2 m. Nhấn tiếp để đọc hoặc đóng, đi xa hơn 2,5 m cũng đóng hội thoại. Ngoài phạm vi tương tác, E đi nhanh đến Đền Tro. Đây là thao tác đi đến khu vực chơi
+  có sẵn, độc lập với các cửa nhà. Tại lối ra
   đền, E về thành phố chính và khôi phục điểm đứng đã lưu trước đó.
 
 Scene Bình Minh cũ vẫn mở riêng được từ `scenes/city.tscn`; không ghi đè bố
@@ -100,3 +100,18 @@ Kiểm tra cú pháp và mở scene đền thành công; không thêm/chạy tes
 Đây là sửa lỗi khựng vận tốc đã đo được, chưa phải bằng chứng xử lý hết rung
 màn hình: người dùng vẫn phản hồi rung mạnh khi chạy. CSV chẩn đoán được giữ
 trong `.godot/`, không commit.
+
+
+## Vào nhà ở New Delsta
+
+Từ điểm đầu, đi xuống rồi sang phải để tìm hai nhà dân cạnh nhà trọ.
+Đứng trước dấu E và nhấn E khi HUD hiện tên nhà. Trong nhà, quay về
+ngưỡng cửa rồi nhấn E để ra đúng chỗ cũ. Shift+R trong nhà đưa người chơi
+ra phố khi bị kẹt. R vẫn về điểm xuất phát.
+
+Sáu SwitchIndoorTriggerBP trong Twn_Cty_1_1_A_Art tham chiếu các nhóm
+nội thất của map chính. DOORS dùng ID component của manifest hiện tại
+và độ cao mặt sàn, cần đối chiếu lại nếu xuất lại map. Loader gom cả
+các model con theo chuỗi parent. Khi đổi khu vực, Godot ẩn và ngừng xử lý
+nhánh không dùng để tắt cả va chạm, giữ nguyên thành phố trong bộ nhớ.
+Camera gần và ánh đèn trong nhà là cấu hình riêng của VANITAS.

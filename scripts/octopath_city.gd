@@ -21,6 +21,19 @@ const STREET_EDGE := [
 ]
 # VANITAS destinations use the walkable side of each gate.
 const TEMPLE_GATE := Rect2(37.0, 26.0, 7.0, 3.5)
+# Indoor mesh roots and door thresholds from Twn_Cty_1_1_A and its Art sublevel.
+const DOORS := {
+	4846: Vector3(-19.15, 1.35, 45.5),
+	4847: Vector3(-37.8, -2.75, 30.9),
+	4848: Vector3(-37.7, -2.75, 33.55),
+	4849: Vector3(-39.0, -2.75, 40.25),
+	4850: Vector3(-8.0, 0.6, 32.55),
+	4851: Vector3(-8.0, 0.6, 23.0),
+}
+const ROOM_NAMES := {
+	4846: "Quán rượu", 4847: "Nhà dân phía tây", 4848: "Nhà dân phía đông",
+	4849: "Nhà trọ", 4850: "Tiệm vật phẩm", 4851: "Tiệm vũ khí",
+}
 const CLOSED_ROADS := [
 	Rect2(-56, 52, 3, 12), Rect2(-39, -5, 6, 3), Rect2(-25, 13, 5, 3),
 	Rect2(15, 2, 6, 3), Rect2(21, 58, 3, 5),
@@ -34,6 +47,10 @@ static var temple_return_position := Vector3.INF
 @onready var hud: Control = $Interface/HUD
 @onready var status: Label = $Interface/HUD/Content/Status
 
+var rooms := {}
+var indoor_environment: Environment
+var indoor_id := 0
+var street_return := Vector3.ZERO
 var residents: Array[Resident] = []
 var speaker: Resident
 var line_index := 0
@@ -58,7 +75,8 @@ func _ready() -> void:
 	camera.basis = yaw * Basis(Vector3.RIGHT, deg_to_rad(EXPLORATION_CAMERA.PITCH_DEGREES))
 	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(EXPLORATION_CAMERA.HORIZONTAL_FOV) * 0.5) / EXPLORATION_CAMERA.ASPECT_RATIO))
 	map.loading_progress.connect(_show_loading_progress)
-	if not await map.load_map("res://assets/data/octopath_city.json", true):
+	_build_rooms()
+	if not await map.load_map("res://assets/data/octopath_city.json", true, rooms):
 		loading_label.text = "Không thể tải thành phố.\nEsc · Thoát"
 		return
 	if not map.data.has("spawn"):
@@ -102,6 +120,77 @@ func _ready() -> void:
 	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
 
 
+func _build_rooms() -> void:
+	indoor_environment = $WorldEnvironment.environment.duplicate()
+	indoor_environment.background_color = Color("100e14")
+	indoor_environment.fog_enabled = false
+	for id: int in DOORS:
+		var marker := Label3D.new()
+		marker.text = "E"
+		marker.font_size = 52
+		marker.pixel_size = 0.009
+		marker.modulate = Color("ffe2a2")
+		marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		marker.position = DOORS[id] + Vector3(-1.15, 2.35, 0)
+		map.add_child(marker)
+		var room := Node3D.new()
+		room.name = "Room%d" % id
+		rooms[id] = room
+		add_child(room)
+		_set_active(room, false)
+		# The camera-facing wall is cut away in the source mesh.
+		var wall := StaticBody3D.new()
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(0.2, 6, 18)
+		shape.shape = box
+		wall.position = DOORS[id] + Vector3(-0.15, 2, 0)
+		room.add_child(wall)
+		wall.add_child(shape)
+		var lamp := OmniLight3D.new()
+		lamp.position = DOORS[id] + Vector3(1.6, 2.3, 0)
+		lamp.light_color = Color(1.0, 0.76, 0.52)
+		lamp.omni_range = 6
+		room.add_child(lamp)
+
+
+func _set_active(branch: Node3D, active: bool) -> void:
+	branch.visible = active
+	branch.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
+
+func _nearby_door() -> int:
+	var nearest := 0
+	var distance := 2.6
+	for id: int in DOORS:
+		var offset: Vector3 = player.position - DOORS[id]
+		if absf(offset.z) > 1.15 or absf(offset.y) > 1.0 or offset.x > 0.4:
+			continue
+		if offset.length() < distance:
+			nearest = id
+			distance = offset.length()
+	return nearest
+
+
+func _switch_room(id: int) -> void:
+	if id:
+		street_return = player.position + Vector3.UP * 0.05
+		_set_active(map, false)
+		_set_active($Outskirts, false)
+		_set_active(rooms[id], true)
+		_safe_position = DOORS[id] + Vector3(0.48, 0.08, 0)
+	else:
+		_set_active(rooms[indoor_id], false)
+		_set_active(map, true)
+		_set_active($Outskirts, true)
+		_safe_position = street_return
+	indoor_id = id
+	camera.environment = indoor_environment if id else null
+	$Interface/HUD/Content/Controls.visible = id == 0
+	_footprints.clear()
+	_restore_player(_safe_position)
+
+
 func _populate_streets() -> void:
 	_add_resident("2210_CtyYf001_Fml", Vector3(-23, 2.8, 23.5), "Mira · Người bán hoa", [
 		"Hôm nay cô cũng mang hoa lên Đền Tro à?",
@@ -131,7 +220,7 @@ func _add_resident(folder: String, point: Vector3, title: String, lines: PackedS
 	resident.title = title
 	resident.lines = lines
 	resident.setup(folder, radius, speed)
-	add_child(resident)
+	map.add_child(resident)
 	residents.append(resident)
 
 
@@ -153,7 +242,19 @@ func _end_dialogue() -> void:
 		dialogue.get_parent().hide()
 
 
+func _at_exit() -> bool:
+	return player.position.distance_to(DOORS[indoor_id]) < 1.65
+
+
 func _interact() -> void:
+	if indoor_id:
+		if _at_exit():
+			_switch_room(0)
+		return
+	var door := _nearby_door()
+	if door and not speaker:
+		_switch_room(door)
+		return
 	if speaker:
 		line_index += 1
 		if line_index >= speaker.lines.size():
@@ -173,7 +274,7 @@ func _interact() -> void:
 func _build_street_edge() -> void:
 	var walls := StaticBody3D.new()
 	walls.name = "StreetEdge"
-	add_child(walls)
+	map.add_child(walls)
 	for i in STREET_EDGE.size():
 		var a: Vector2 = STREET_EDGE[i - 1]
 		var b: Vector2 = STREET_EDGE[i]
@@ -201,6 +302,9 @@ func _find_floor(point: Vector3) -> Dictionary:
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
+		return
+	if indoor_id and player.position.y < DOORS[indoor_id].y - 0.5:
+		_restore_player(DOORS[indoor_id] + Vector3(0.48, 0.08, 0))
 		return
 	if player.global_position.y < map.bounds.position.y - 4.0:
 		_restore_player(_safe_position)
@@ -234,10 +338,17 @@ func _process(_delta: float) -> void:
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
+	if indoor_id:
+		status.text = ROOM_NAMES[indoor_id] + (" · E · Ra phố" if _at_exit() else " · Về cửa để ra phố")
+		return
 	if speaker and (not _can_travel() or player.position.distance_to(speaker.position) > 2.5):
 		_end_dialogue()
 	if speaker:
 		status.text = "E · Tiếp tục" if line_index + 1 < speaker.lines.size() else "E · Kết thúc"
+		return
+	var door := _nearby_door()
+	if door and _can_travel():
+		status.text = "E · Vào " + ROOM_NAMES[door]
 		return
 	var nearby := _nearby()
 	if nearby and _can_travel():
@@ -257,6 +368,10 @@ func _process(_delta: float) -> void:
 
 
 func _camera_position(follow: Vector3) -> Vector3:
+	if indoor_id:
+		var focus: Vector3 = DOORS[indoor_id].lerp(follow, 0.5)
+		focus += Vector3(1.0, 0.65, 0)
+		return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.48
 	# Stop tracking before the player reaches the outermost visible paving.
 	var left := minf(19.0, follow.z + 8.0)
 	var right := maxf(61.0, follow.z - 9.0)
@@ -287,6 +402,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif is_instance_valid(player) and not player.get("is_dead"):
 		if event.is_action_pressed("reset_player"):
+			if indoor_id:
+				_switch_room(0)
+				if event is InputEventKey and event.shift_pressed:
+					return
 			_safe_position = spawn_position
 			if event is InputEventKey and event.shift_pressed:
 				# Skip recent points in the same tight corner, even after standing still.

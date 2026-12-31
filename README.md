@@ -54,7 +54,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
-- **E:** gần cư dân, nhấn để trò chuyện, đọc tiếp hoặc kết thúc. Đi xa để đóng hội thoại. Khi không ở gần cư dân, E trên mặt đất đưa bạn đến Đền Tro. Trong đền,
+- **E:** đứng trước cửa có chữ E để vào nhà, quay lại ngưỡng cửa và nhấn E để ra phố. Gần cư dân, nhấn để trò chuyện, đọc tiếp hoặc kết thúc. Đi xa để đóng hội thoại. Khi không ở gần cửa hay cư dân, E trên mặt đất đưa bạn đến Đền Tro. Trong đền,
   đứng gần lối ra rồi nhấn E để về thành phố; tại đài lửa, E khơi lại lửa.
 - **N:** đổi buổi ở map thành phố cũ; map New Delsta hiện giữ ánh sáng ban ngày.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm của các khu vực cũ.
@@ -71,8 +71,7 @@ gần nhất. Gần điểm xuất phát có người bán hoa, mèo mướp, ng
 Xem [cấu trúc và giới hạn map chính](docs/MAIN_CITY.md).
 
 Bố cục và asset từ map nguồn đã được tích hợp; ánh sáng/shader vẫn là bản
-Godot, chưa có đủ landscape, foliage, hiệu ứng, NPC hoặc các sublevel. Nhà
-chưa có nội thất/mua bán. Không coi bản này là phục dựng Octopath đầy đủ.
+Godot, chưa có đủ landscape, foliage, hiệu ứng, NPC hoặc các sublevel. Có thể vào hai nhà dân, nhà trọ, quán rượu, tiệm vật phẩm và tiệm vũ khí. Chưa có mua bán hoặc thuê phòng. Không coi bản này là phục dựng Octopath đầy đủ.
 
 ### Thành phố Bình Minh cũ
 
