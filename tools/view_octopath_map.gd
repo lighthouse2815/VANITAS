@@ -123,6 +123,8 @@ func open_map() -> void:
 		print("WALK_SPAWN ", spawn_position, " collision_meshes=", world.collision_shapes.size())
 		player = load("res://scenes/player.tscn").instantiate() as CharacterBody3D
 		player.camera = camera
+		player.max_step_height = 0.35
+		player.floor_snap_length = 0.4
 		player.position = spawn_position
 		world.add_child(player)
 		camera.position = spawn_position + Basis(Vector3.UP, -PI * 0.5) * EXPLORATION_CAMERA.FOLLOW_OFFSET

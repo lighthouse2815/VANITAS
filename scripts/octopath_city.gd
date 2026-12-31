@@ -52,6 +52,8 @@ func _ready() -> void:
 	player = PLAYER_SCENE.instantiate() as CharacterBody3D
 	player.name = "Player"
 	player.camera = camera
+	player.max_step_height = 0.35
+	player.floor_snap_length = 0.4
 	player.position = _safe_position
 	var health: Control = player.get_node("HealthHUD/Health")
 	health.anchor_top = 1.0

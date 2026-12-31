@@ -18,6 +18,7 @@ const JUMP_FRAME_LIFT := [0.0, 6.4, 25.6, 16.0, 0.0, 0.0]
 @export_range(1.0, 20.0, 0.5) var roll_speed: float = 10.0
 @export_range(0.0, 1.0, 0.01) var roll_invulnerability_duration: float = 0.24
 @export_range(1.0, 10.0, 0.1) var jump_speed: float = 5.5
+@export_range(0.0, 0.6, 0.01) var max_step_height: float = 0.0
 
 @onready var model: Node3D = $Model
 @onready var sprite: AnimatedSprite3D = $Model/Sprite
@@ -125,7 +126,10 @@ func _physics_process(delta: float) -> void:
 	velocity.z += _knockback_velocity.z
 
 	var before_move := global_position
+	var stepped := _step_up(Vector3(velocity.x, 0.0, velocity.z) * delta)
 	move_and_slide()
+	if stepped or (max_step_height > 0.0 and not is_jumping and velocity.y <= 0.0):
+		apply_floor_snap()
 	var distance := (global_position - before_move).slide(Vector3.UP).length()
 	_gait_phase = fmod(_gait_phase + distance / (3.0 if Input.is_action_pressed("sprint") else 3.6), 1.0)
 	if is_jumping:
@@ -146,6 +150,43 @@ func _physics_process(delta: float) -> void:
 
 	if attack_active:
 		_apply_attack_hits()
+
+
+func _step_up(motion: Vector3) -> bool:
+	if max_step_height <= 0.0 or not is_on_floor() or is_jumping or velocity.y > 0.0 or motion.is_zero_approx():
+		return false
+	var obstacle := KinematicCollision3D.new()
+	if not test_move(global_transform, motion, obstacle):
+		return false
+	var floor_cos := cos(floor_max_angle)
+	if obstacle.get_normal().y >= floor_cos:
+		return false
+	if test_move(global_transform, Vector3.UP * max_step_height):
+		return false
+	var raised := global_transform
+	raised.origin.y += max_step_height
+	if test_move(raised, motion):
+		return false
+	raised.origin += motion
+	var landing := KinematicCollision3D.new()
+	if not test_move(raised, Vector3.DOWN * (max_step_height + floor_snap_length), landing):
+		return false
+	if not landing.get_collider() is StaticBody3D:
+		return false
+	var height := max_step_height + landing.get_travel().y
+	if landing.get_normal().y < floor_cos:
+		# A capsule can touch the tread edge with a steep contact normal.
+		# Check the actual tread just past that edge, rather than treating a wall as floor.
+		var point := landing.get_position() + motion.normalized() * 0.03
+		var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * max_step_height, point - Vector3.UP * max_step_height, 1)
+		var tread := get_world_3d().direct_space_state.intersect_ray(query)
+		if tread.is_empty() or tread.normal.y < floor_cos:
+			return false
+		height = tread.position.y - global_position.y
+	if height <= 0.01 or height > max_step_height:
+		return false
+	global_position.y += height + safe_margin
+	return true
 
 
 func cancel_attack(reset_cooldown: bool = true) -> void:

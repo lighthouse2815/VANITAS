@@ -56,3 +56,25 @@ Review agy chỉ đọc đã trả về các phát hiện về HUD, điểm quay
 rơi và collision; CLI hết hạn 120 giây nên không coi là review hoàn chỉnh.
 Các phát hiện áp dụng được đã được đối chiếu và sửa trong mã. Chưa kiểm
 chứng mọi ngõ, cầu thang, mọi tỉ lệ cửa sổ hay xuất bản build đóng gói.
+
+## Đi qua bậc thang
+
+Nhân vật có thêm `max_step_height`, mặc định 0 để giữ cách di chuyển ở các
+map cũ. New Delsta và viewer đi bộ bật mức 0,35 m, cùng `floor_snap_length`
+0,4 m. Khi gặp mép đứng, dùng `CharacterBody3D.test_move()` kiểm tra lần
+lượt khoảng trống phía trên, đường đi phía trước và mặt đáp dưới chân.
+Chỉ nâng nhân vật lên khi độ cao hợp lệ và có mặt đứng được; không thay
+mesh hình ảnh, tắt va chạm tường hoặc tăng lực nhảy.
+
+Đầu capsule chạm mép bậc có thể tạo contact normal dốc hơn mặt bậc thật;
+khi đó ray ngắn ngay qua mép kiểm tra lại pháp tuyến mặt bậc. Không nhận
+mặt đứng hoặc collider quái làm sàn. Sau bước lên và khi đi xuống, dùng
+`apply_floor_snap()` để bám các bậc trong tầm; không snap khi đang nhảy.
+
+Đã kiểm tra cú pháp GDScript, mở lại scene đền với project/autoload và điều
+khiển bàn phím trực tiếp trong game. Đi bộ qua cầu thang lớn 15 bậc ở giữa
+phố, lên sân cao độ khoảng 3,50 m và trở xuống đường thấp khoảng -0,30 m,
+không bấm nhảy. Log quan sát vị trí/floor được giữ trong `.godot/`, không
+commit công cụ chẩn đoán tạm và không thêm/chạy test tự động. Sau kiểm tra,
+bổ sung snap khi đi xuống giữa các bậc để giảm thời gian lơ lửng ngắn.
+Chưa rà từng cầu thang, góc chéo, mọi trần thấp hoặc vật cản trên toàn map.
