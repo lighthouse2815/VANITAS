@@ -55,6 +55,9 @@ enum Weather { CLEAR, LIGHT_RAIN, RAIN, HEAVY_RAIN, STORM, FOG }
 const WEATHER_NAMES := ["Trời quang", "Mưa nhỏ", "Mưa vừa", "Mưa to", "Giông sấm chớp", "Sương mù"]
 const RAIN_LEVELS := [0.0, 0.25, 0.5, 0.85, 1.0, 0.0]
 var weather := -1
+var next_weather := Weather.values().pick_random() as int
+var cloud_cover := 0.0
+var cloud_material := ShaderMaterial.new()
 var weather_seconds := 0.0
 var rain_strength := 0.0
 var fog_strength := 0.0
@@ -132,6 +135,7 @@ func _ready() -> void:
 	_player_model = player.get_node("Model")
 	player.get_global_transform_interpolated()
 	_floor_height = player.position.y
+	_setup_sky()
 	_snap_camera()
 	# Fade in a second layer so density changes never restart active drops.
 	downpour = rain.duplicate() as CPUParticles2D
@@ -162,19 +166,39 @@ func _build_street_lamps() -> void:
 		street_lamps.append(light)
 
 
+func _setup_sky() -> void:
+	var noise := NoiseTexture2D.new()
+	noise.noise = FastNoiseLite.new()
+	noise.seamless = true
+	cloud_material.shader = preload("res://scripts/weather/clouds.gdshader")
+	cloud_material.set_shader_parameter("clouds", noise)
+	var sky: Environment = $WorldEnvironment.environment
+	sky.sky = Sky.new()
+	sky.sky.sky_material = cloud_material
+	sky.sky.radiance_size = Sky.RADIANCE_SIZE_64
+	sky.sky.process_mode = Sky.PROCESS_MODE_REALTIME
+	sky.background_mode = Environment.BG_SKY
+
+
 func _update_weather(delta: float) -> void:
 	if WorldClock.paused and weather >= 0:
 		return
 	weather_seconds -= delta
 	if weather_seconds <= 0.0:
+		weather = next_weather
 		var choices := Weather.values()
 		choices.erase(weather)
-		weather = choices.pick_random()
+		next_weather = choices.pick_random()
 		weather_seconds = randf_range(45.0, 90.0)
 		displayed_minute = -1
 
 	var rain_target := float(RAIN_LEVELS[weather])
 	var fog_target := 1.0 if weather == Weather.FOG else 0.0
+	# Let the storm front arrive eight seconds before the first drops.
+	var cover_target := maxf(rain_target, fog_target * 0.55)
+	if next_weather == Weather.STORM:
+		cover_target = maxf(cover_target, 1.0 - weather_seconds / 8.0)
+	cloud_cover = move_toward(cloud_cover, cover_target, delta / 8.0)
 	if rain_strength == rain_target and fog_strength == fog_target:
 		return
 	rain_strength = move_toward(rain_strength, rain_target, delta / 4.0)
@@ -231,11 +255,10 @@ func _update_time() -> void:
 	var sky: Environment = $WorldEnvironment.environment
 	var sunlight := Color("ffac70").lerp(Color.WHITE, noon)
 	sun.light_color = Color("91b3fa").lerp(sunlight, daylight)
-	sun.light_energy = lerpf(0.24, 1.1, daylight)
 	sky.ambient_light_color = Color("91abe0").lerp(Color("d9e6f5"), daylight)
-	sky.ambient_light_energy = lerpf(0.52, 0.8, daylight)
 	sky.background_color = Color("12192e").lerp(Color("715c65").lerp(Color("718699"), noon), daylight)
 	sky.fog_light_color = Color("202c50").lerp(Color("ffb887").lerp(Color("7a8792"), noon), daylight)
+	cloud_material.set_shader_parameter("horizon", sky.background_color)
 	indoor_environment.ambient_light_energy = lerpf(0.52, 0.8, daylight)
 	for lamp in street_lamps:
 		lamp.visible = daylight < 1.0
@@ -532,6 +555,11 @@ func _process(delta: float) -> void:
 	_update_streets(delta)
 	$Storm.update_storm(delta, rain_strength, indoor_id != 0, weather == Weather.STORM)
 	_update_time()
+	var shade := cloud_cover if not indoor_id else 0.0
+	var daylight := smoothstep(-0.18, 0.25, sin((WorldClock.hour - 6.0) * PI / 12.0))
+	$Sun.light_energy = lerpf(0.24, 1.1, daylight) * (1.0 - 0.68 * shade)
+	$WorldEnvironment.environment.ambient_light_energy = indoor_environment.ambient_light_energy * (1.0 - 0.22 * shade)
+	cloud_material.set_shader_parameter("cover", cloud_cover)
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
