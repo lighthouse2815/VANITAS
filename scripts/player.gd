@@ -140,7 +140,19 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 	if max_step_height > 0.0 and (stepped or was_on_floor) and not is_jumping and velocity.y <= 0.0:
 		apply_floor_snap()
-	var distance := (global_position - before_move).slide(Vector3.UP).length()
+	var travel := global_position - before_move
+	var distance := travel.slide(Vector3.UP).length()
+	if max_step_height > 0.0:
+		# Keep the capsule on the tread, but ease the sprite across each rise or drop.
+		var previous_offset := model.position.y - _model_rest.origin.y
+		var offset := previous_offset
+		if was_on_floor and is_on_floor() and not is_jumping and absf(travel.y) <= max_step_height:
+			offset -= travel.y
+		var limit := max_step_height * 0.5
+		offset = clampf(offset * exp(-21.0 * delta), -limit, limit)
+		model.position.y = _model_rest.origin.y + offset
+		if distance > 0.001 and was_on_floor and is_on_floor() and not is_jumping:
+			distance = Vector2(distance, travel.y + offset - previous_offset).length()
 	_gait_phase = fmod(_gait_phase + distance / (3.0 if Input.is_action_pressed("sprint") else 3.6), 1.0)
 	if is_jumping:
 		_jump_elapsed += delta
@@ -310,6 +322,7 @@ func reset_movement() -> void:
 	_weapon_transition = &""
 	_sheathe_remaining = -1.0
 	_gait_phase = 0.0
+	model.position.y = _model_rest.origin.y
 	_update_sprite()
 
 

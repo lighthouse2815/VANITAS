@@ -14,6 +14,7 @@ static var temple_return_position := Vector3.INF
 @onready var status: Label = $Interface/HUD/Content/Status
 
 var player: CharacterBody3D
+var _player_model: Node3D
 var spawn_position := Vector3.ZERO
 var _safe_position := Vector3.ZERO
 var _floor_height := 0.0
@@ -62,6 +63,7 @@ func _ready() -> void:
 	health.offset_top = -90.0
 	health.offset_bottom = -38.0
 	add_child(player)
+	_player_model = player.get_node("Model")
 	player.get_global_transform_interpolated()
 	_floor_height = player.position.y
 	_snap_camera()
@@ -92,7 +94,7 @@ func _physics_process(delta: float) -> void:
 	if player.is_on_floor():
 		if not player.get("is_jumping"):
 			# Ground detail must not become a sequence of hard jumps in the camera target.
-			_floor_height = lerpf(_floor_height, player.global_position.y, 1.0 - exp(-3.0 * delta))
+			_floor_height = lerpf(_floor_height, _player_model.global_position.y, 1.0 - exp(-6.0 * delta))
 		_safe_elapsed += delta
 		if _safe_elapsed >= 0.5 and not player.get("is_jumping") and not player.get("is_rolling"):
 			var ground: RayCast3D = player.get_node("GroundProbe")
