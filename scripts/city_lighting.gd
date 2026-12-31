@@ -1,6 +1,6 @@
 extends Node3D
 
-const SHADOWED_LAMP_COUNT := 4
+const SHADOWED_LAMP_COUNT := 2
 
 var windows: StandardMaterial3D = preload("res://assets/materials/city_windows.tres")
 var lanterns: StandardMaterial3D = preload("res://assets/materials/city_lantern.tres")
@@ -20,6 +20,15 @@ var style_mode: int = 1 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 func _ready() -> void:
 	_apply_style_mode()
+	# The large landscape still receives every light and casts sunlight shadows.
+	# Local lamp shadow maps only need architecture, props and characters.
+	for mesh: MeshInstance3D in get_parent().get_node("NaturalLandscape").find_children("LandscapeSurface", "MeshInstance3D", true, false):
+		mesh.layers = 4
+	for lamp: OmniLight3D in get_tree().get_nodes_in_group("city_lamps"):
+		lamp.shadow_caster_mask = 1
+	for light in [sun, moon]:
+		light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		light.directional_shadow_split_1 = 0.45
 	# River UVs follow the mesh path; round pools and the ocean use world tiling.
 	for child in get_parent().get_node("NaturalLandscape").find_children("LandscapeWater*", "MeshInstance3D", true, false):
 		var mesh := child as MeshInstance3D

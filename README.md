@@ -31,8 +31,13 @@ Khung hình mặc định 1080p ngang; xem [ảnh và cấu hình cảnh quan](d
 Từ thư mục dự án:
 
 ```bash
-godot --path .
+./tools/run_game.sh
 ```
+
+Lệnh trên dùng PRIME khi máy có NVIDIA đang hoạt động, còn máy khác chạy
+Godot bình thường. Với laptop hai GPU, chạy trực tiếp `godot --path .` có
+thể dùng Intel tích hợp và làm giảm FPS đáng kể ở khung 1080p.
+Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 
 - **WASD / phím mũi tên:** di chuyển theo hướng trên màn hình.
 - **Cuộn chuột:** phóng/thu góc nhìn. Camera nhìn chính diện theo trục đường,
