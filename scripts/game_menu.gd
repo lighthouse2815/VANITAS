@@ -15,7 +15,7 @@ const ROAD_NAMES := ["Bờ tây Suối Bạc", "Đồi Rừng Bạc", "Cổng Ne
 var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
-var supplies := {"fish": 0}
+var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0}
 var sea_slain := false
 var wolf_slain := false
 var pending_save := {}
@@ -141,7 +141,10 @@ func _open(key: int, forge := false) -> void:
 		KEY_F5:
 			_save_page(player)
 		KEY_I:
-			_label(content, "Kiếm ronin%s    ·    %d sát thương" % [" đã mài" if player.sharpened else "", player.attack_damage])
+			var grade := ""
+			if supplies.quality:
+				grade = " · %s +%d" % [["", "Tinh xảo", "Hiếm", "Sử thi"][supplies.quality], supplies.temper]
+			_label(content, "Kiếm ronin%s    ·    %d sát thương" % [" đã mài" if player.sharpened else "", player.attack_damage] + grade)
 			if lantern_rewarded:
 				_label(content, "Bùa Đèn    ·    +15 sinh lực tối đa", 21, GOLD)
 			for item: String in player.GEAR:
@@ -154,7 +157,8 @@ func _open(key: int, forge := false) -> void:
 			content.add_child(HSeparator.new())
 			_label(content, "%d vàng    ·    Thuốc hồi sức × %d" % [player.gold, player.potions], 24, GOLD)
 			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
-			_label(content, "Cá biển × %d" % supplies.fish, 20, GOLD)
+			_label(content, "Cá × %d   ·   Dược thảo × %d   ·   Quặng × %d   ·   Thép × %d" % [
+				supplies.fish, supplies.herb, supplies.ore, supplies.steel], 20, GOLD)
 			var drink := _button(content, "Dùng thuốc    +%d sinh lực" % player.POTION_HEAL, func():
 				player.drink_potion()
 				_open(KEY_I))

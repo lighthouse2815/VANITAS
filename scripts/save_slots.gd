@@ -51,6 +51,8 @@ static func read(slot: int) -> Dictionary:
 			data.supplies[key] = 0
 		if not data.supplies[key] is int or data.supplies[key] < 0:
 			return {}
+	if data.supplies.quality > 3 or data.supplies.temper > 5:
+		return {}
 	if not data.has("wolf_slain"):
 		data.wolf_slain = false
 	if not data.has("talents"):

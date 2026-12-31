@@ -13,6 +13,11 @@ const MASONRY := preload("res://assets/materials/court/stone.tres")
 var stops := {}
 const FISH := "Bến câu"
 const SEA := "Vua Triều"
+const HERB := "Dược thảo"
+const ORE := "Mạch sắt"
+const FORGE := "Lò luyện"
+const ANVIL := "Đe rèn"
+var regrow := {}
 var bite := -1.0
 var king: CharacterBody3D
 var enraged := false
@@ -39,7 +44,18 @@ func _ready() -> void:
 			_harbor(center)
 		else:
 			_wilds(center, title)
+	_station(PEAK, HERB, Vector3(9, 0, 3), world.FLOWER)
+	_station(SANDS, ORE, Vector3(10, 0, -2), world.STONE)
+	_station(RUINS, FORGE, Vector3(10, 0, 0), world.GOODS[2])
+	_station(PORT, ANVIL, Vector3(-5, 0, 1), world.GOODS[2])
 	_sign(Vector3(17, world._height(17, 1), 1), "Xe đi Cảng Lam")
+
+
+func _station(region: String, title: String, offset: Vector3, model: PackedScene) -> void:
+	var point := Vector3(CENTERS[region], 0, 0) + offset
+	stops[region][title] = point
+	world._place(model, point, 1.0)
+	_sign(point, title)
 
 
 func _sign(point: Vector3, caption: String) -> void:
@@ -140,7 +156,19 @@ func nearby() -> String:
 
 
 func prompt(stop: String) -> String:
+	var stock := GameMenu.supplies
 	match stop:
+		HERB, ORE:
+			if regrow.has(stop):
+				return "%s · Còn %d giây" % [stop, ceili(regrow[stop])]
+			return "E · Thu hoạch " + stop
+		FORGE:
+			return "E · Luyện 2 quặng thành 1 thép · Có %d quặng" % stock.ore
+		ANVIL:
+			if stock.temper == 5:
+				return "Kiếm đã đạt mức cường hóa tối đa"
+			var action := "Rèn phẩm chất ngẫu nhiên" if not stock.quality else "Cường hóa +1 sát thương"
+			return "E · %s · Tốn 1 thép · Có %d thép" % [action, stock.steel]
 		FISH:
 			if bite < 0:
 				return "E · Thả câu · Đã có %d cá" % GameMenu.supplies.fish
@@ -155,7 +183,37 @@ func prompt(stop: String) -> String:
 
 
 func interact(stop: String) -> void:
+	var stock := GameMenu.supplies
 	match stop:
+		HERB, ORE:
+			if regrow.has(stop):
+				return
+			regrow[stop] = 35.0
+			var amount := randi_range(2, 4)
+			var key := "herb" if stop == HERB else "ore"
+			stock[key] += amount
+			world.message = "%s +%d · Tổng %d" % [stop, amount, stock[key]]
+			world.message_time = 2.0
+		FORGE:
+			if stock.ore < 2:
+				return
+			stock.ore -= 2
+			stock.steel += 1
+			world.message = "Luyện thành công · Có %d thép" % stock.steel
+			world.message_time = 1.5
+		ANVIL:
+			if stock.steel < 1 or stock.temper >= 5:
+				return
+			stock.steel -= 1
+			var bonus := 1
+			if not stock.quality:
+				stock.quality = randi_range(1, 3)
+				bonus = stock.quality * 2
+			else:
+				stock.temper += 1
+			hero.attack_damage += bonus
+			world.message = "Kiếm ronin +%d sát thương · I xem phẩm chất" % bonus
+			world.message_time = 2.5
 		FISH:
 			world.message_time = 0
 			if bite < 0:
@@ -195,6 +253,10 @@ func _victory() -> void:
 
 
 func _process(delta: float) -> void:
+	for key in regrow.keys():
+		regrow[key] -= delta
+		if regrow[key] <= 0:
+			regrow.erase(key)
 	if bite >= 0:
 		if hero.is_dead or nearby() != FISH:
 			bite = -1
