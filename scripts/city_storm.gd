@@ -13,7 +13,7 @@ func _ready() -> void:
 	next_flash = randf_range(5.0, 12.0)
 
 
-func update_storm(delta: float, strength: float, indoors: bool) -> void:
+func update_storm(delta: float, strength: float, indoors: bool, lightning: bool) -> void:
 	visible = not indoors
 	var shelter := 0.22 if indoors else 1.0
 	rain.volume_linear = strength * shelter * 0.42
@@ -29,7 +29,7 @@ func update_storm(delta: float, strength: float, indoors: bool) -> void:
 		if thunder_delay < 0.0:
 			thunder.pitch_scale = randf_range(0.85, 1.12)
 			thunder.play()
-	if strength < 0.85 or WorldClock.paused:
+	if not lightning or strength < 0.85 or WorldClock.paused:
 		return
 	next_flash -= delta
 	if next_flash <= 0.0:
