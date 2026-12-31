@@ -13,6 +13,12 @@ const STREET_EDGE := [
 	Vector2(21, 70), Vector2(16, 70), Vector2(16, 84), Vector2(-7, 84),
 	Vector2(-7, 70), Vector2(-31, 70), Vector2(-31, 68), Vector2(-47, 68),
 ]
+# VANITAS destinations use the walkable side of each gate.
+const TEMPLE_GATE := Rect2(29.0, 25.0, 5.0, 6.0)
+const CLOSED_ROADS := [
+	Rect2(-47, 52, 3, 12), Rect2(-39, 5, 6, 3), Rect2(-25, 13, 5, 3),
+	Rect2(15, 9, 6, 3), Rect2(13, 58, 4, 5),
+]
 static var temple_return_position := Vector3.INF
 
 @onready var map: Node3D = $Map
@@ -118,6 +124,10 @@ func _physics_process(delta: float) -> void:
 		_restore_player(_safe_position)
 		return
 	_previous_floor_height = _floor_height
+	var point := Vector2(player.position.x, player.position.z)
+	if TEMPLE_GATE.has_point(point) and point.x >= 32.0 and _can_travel():
+		_travel_to_temple()
+		return
 	if player.is_on_floor():
 		if not player.get("is_jumping"):
 			# Ground detail must not become a sequence of hard jumps in the camera target.
@@ -138,6 +148,14 @@ func _process(_delta: float) -> void:
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
+	var point := Vector2(follow.x, follow.z)
+	if TEMPLE_GATE.has_point(point):
+		status.text = "Đi tiếp qua cổng để vào Đền Tro"
+		return
+	for road: Rect2 in CLOSED_ROADS:
+		if road.has_point(point):
+			status.text = "Lối này chưa mở"
+			return
 	var cooldown: Timer = player.get_node("RollCooldown")
 	status.text = "Đang lăn" if player.get("is_rolling") else (
 		"Lăn · hồi %.1f s" % cooldown.time_left if not cooldown.is_stopped() else "Lăn · sẵn sàng")
@@ -176,12 +194,24 @@ func _unhandled_input(event: InputEvent) -> void:
 			_safe_position = spawn_position
 			_restore_player(spawn_position)
 			get_viewport().set_input_as_handled()
-		elif event.is_action_pressed("interact") and player.is_on_floor() and not player.get("is_rolling") and not player.get_node("AttackAnimation").is_playing() and not _changing_scene:
-			_changing_scene = true
-			var floor_hit := _find_floor(player.global_position)
-			temple_return_position = floor_hit.position + Vector3.UP * 0.1 if not floor_hit.is_empty() else _safe_position
-			_enter_temple.call_deferred()
+		elif event.is_action_pressed("interact") and _can_travel():
+			_travel_to_temple()
 			get_viewport().set_input_as_handled()
+
+
+func _can_travel() -> bool:
+	return not _changing_scene and player.is_on_floor() and not player.get("is_dead") \
+		and not player.get("is_rolling") and not player.get_node("AttackAnimation").is_playing()
+
+
+func _travel_to_temple() -> void:
+	_changing_scene = true
+	var point := player.global_position
+	if TEMPLE_GATE.has_point(Vector2(point.x, point.z)):
+		point = Vector3(28.0, point.y, 27.5)
+	var floor_hit := _find_floor(point)
+	temple_return_position = floor_hit.position + Vector3.UP * 0.1 if not floor_hit.is_empty() else _safe_position
+	_enter_temple.call_deferred()
 
 
 func _enter_temple() -> void:
