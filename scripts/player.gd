@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal health_changed(current: int, maximum: int)
 signal died
 signal footstep
+signal spell_impact(element: StringName, point: Vector3)
 
 const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
 const SPRITE_DIRECTIONS := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
@@ -1099,6 +1100,7 @@ func _explode_fireball(center: Vector3) -> void:
 	var dmg := roundi((attack_damage * 1.15 + 10.0) * spell_damage_multiplier())
 	var burn_tick := 4 + _talent_rank(0) * 2
 	var ground_center := _ground_point(center)
+	spell_impact.emit(&"fire", ground_center)
 	for enemy in _enemies_in_radius(ground_center, FIRE_RADIUS, true):
 		var push := (enemy.global_position - ground_center).slide(Vector3.UP)
 		var push_dir := push.normalized() if not push.is_zero_approx() else _last_direction
@@ -1150,6 +1152,7 @@ func _explode_fireball(center: Vector3) -> void:
 
 func _cast_ice() -> void:
 	var center := _ground_point(_spell_aim_point(ICE_RANGE))
+	spell_impact.emit(&"ice", center)
 	var dmg := roundi((attack_damage * 0.9 + 6.0) * spell_damage_multiplier())
 	var slow_duration := 3.0 + _talent_rank(1) * 0.8
 	for enemy in _enemies_in_radius(center, ICE_RADIUS, true):
@@ -1239,6 +1242,7 @@ func _cast_lightning() -> void:
 			primary = enemy
 	var vfx := Node3D.new()
 	_effect_root().add_child(vfx)
+	spell_impact.emit(&"lightning", aim_point if primary == null else _ground_point(primary.global_position))
 	if primary == null:
 		_spawn_bolt(vfx, aim_point + Vector3.UP * 7.5, aim_point, Color("d8f0ff"), 0.14)
 		_spawn_bolt_flash(vfx, aim_point, Color("7cc4ff"))
@@ -1352,6 +1356,7 @@ func _spawn_bolt_flash(parent: Node3D, center: Vector3, color: Color) -> void:
 
 
 func _cast_heal() -> void:
+	spell_impact.emit(&"heal", global_position)
 	var heal_amount := 28 + _talent_rank(2) * 12 + (rank_level() - 1) * 4
 	var before := health
 	health = mini(health + heal_amount, max_health)

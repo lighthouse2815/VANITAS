@@ -628,6 +628,8 @@ func _rock(point: Vector3, size: float) -> void:
 
 func _place(scene: PackedScene, point: Vector3, size: float) -> Node3D:
 	var model := scene.instantiate() as Node3D
+	if scene == BRUSH or scene == FLOWER or scene == POT:
+		model.add_to_group("spell_plants")
 	model.position = point + Vector3.UP * _height(point.x, point.z)
 	model.scale = Vector3.ONE * size
 	add_child(model)

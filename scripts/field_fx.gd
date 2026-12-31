@@ -142,6 +142,7 @@ func _ready() -> void:
 	if _player.has_signal("footstep"):
 		_player.connect("footstep", _on_footstep)
 
+	_player.connect("spell_impact", _on_spell_impact)
 	_setup_footprints()
 	_setup_hd2d_nodes()
 	var curtain := CanvasLayer.new()
@@ -997,6 +998,67 @@ func _sample_surface(pos: Vector3) -> Surface:
 	if _get_wetness() > 0.14:
 		return Surface.WET
 	return Surface.DRY
+
+
+func _on_spell_impact(element: StringName, point: Vector3) -> void:
+	var surface := _sample_surface(point)
+	var damp := surface != Surface.DRY
+	var steam := element == &"fire" and damp
+	var frost := element == &"ice"
+	var arc := element == &"lightning"
+	var bloom := element == &"heal"
+	# One short burst per cast, independent of the number of enemies hit.
+	var burst := _splash_particles.duplicate() as CPUParticles3D
+	burst.emitting = false
+	burst.mesh = _splash_particles.mesh.duplicate()
+	var mat := _splash_mat.duplicate() as StandardMaterial3D
+	burst.mesh.material = mat
+	var reach := 1.45 if damp else 0.95
+	burst.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	burst.emission_box_extents = Vector3(reach, 0.05, reach)
+	burst.amount = 48 if damp else 26
+	burst.explosiveness = 0.55
+	burst.lifetime = 1.4
+	burst.gravity = Vector3.UP * 0.25
+	burst.direction = Vector3.UP
+	burst.initial_velocity_min = 0.1
+	burst.initial_velocity_max = 0.7
+	if steam:
+		mat.albedo_color = Color("e9f6ff58")
+		burst.scale_amount_min = 2.0
+		burst.scale_amount_max = 5.0
+		burst.gravity = Vector3(0.3, 1.2, 0)
+	elif frost:
+		mat.albedo_color = Color("91edffce")
+		burst.gravity = Vector3.ZERO
+		burst.initial_velocity_max = 0.22
+		burst.lifetime = 2.5 if damp else 1.6
+	elif arc:
+		mat.albedo_color = Color("cca8ff") if not damp else Color("6cffff")
+		burst.initial_velocity_max = 5.5 if damp else 2.6
+		burst.spread = 82
+		burst.gravity = Vector3.DOWN * 4
+		burst.lifetime = 0.55
+	else:
+		mat.albedo_color = Color("83ffad") if bloom else Color("ff8738")
+		burst.gravity = Vector3(0.35, 0.65, 0)
+	burst.local_coords = false
+	add_child(burst)
+	burst.global_position = point + Vector3.UP * 0.06
+	burst.finished.connect(burst.queue_free)
+	burst.restart()
+	var fade := burst.create_tween()
+	fade.tween_property(mat, "albedo_color:a", 0.0, burst.lifetime * 0.6).set_delay(burst.lifetime * 0.7)
+	for plant: Node3D in get_tree().get_nodes_in_group("spell_plants"):
+		if plant.global_position.distance_squared_to(point) > 12.25 or plant.has_meta("reacting"):
+			continue
+		plant.set_meta("reacting", true)
+		var rest := plant.scale
+		var height := 1.5 if bloom else (0.82 if frost else 0.42)
+		var sway := plant.create_tween()
+		sway.tween_property(plant, "scale:y", rest.y * height, 0.18)
+		sway.tween_property(plant, "scale:y", rest.y, 0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		sway.tween_callback(plant.remove_meta.bind("reacting"))
 
 
 func _on_footstep() -> void:
