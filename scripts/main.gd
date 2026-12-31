@@ -131,6 +131,8 @@ func _return_to_city() -> void:
 		destination = "res://scenes/octopath_city.tscn"
 	var error := get_tree().change_scene_to_file(destination)
 	if error == OK:
+		if destination == "res://scenes/octopath_city.tscn":
+			SourceCity.temple_return_position = SourceCity.TEMPLE_DOORSTEP
 		City.returning_from_temple = destination == "res://scenes/city.tscn"
 	else:
 		_changing_scene = false

@@ -21,6 +21,8 @@ const STREET_EDGE := [
 ]
 # VANITAS destinations use the walkable side of each gate.
 const TEMPLE_GATE := Rect2(37.0, 26.0, 7.0, 3.5)
+# Cast down onto the doorstep, short of the automatic entry at x = 40.
+const TEMPLE_DOORSTEP := Vector3(38.5, 6.0, 27.75)
 # Indoor mesh roots and door thresholds from Twn_Cty_1_1_A and its Art sublevel.
 const ROOM_SCALE := 2.0
 const DOORS := {
@@ -811,11 +813,7 @@ func _can_travel() -> bool:
 
 func _travel_to_temple() -> void:
 	_changing_scene = true
-	var point := player.global_position
-	if TEMPLE_GATE.has_point(Vector2(point.x, point.z)):
-		point = Vector3(36.0, point.y, 27.5)
-	var floor_hit := _find_floor(point)
-	temple_return_position = floor_hit.position + Vector3.UP * 0.1 if not floor_hit.is_empty() else _safe_position
+	temple_return_position = TEMPLE_DOORSTEP
 	_enter_temple.call_deferred()
 
 
