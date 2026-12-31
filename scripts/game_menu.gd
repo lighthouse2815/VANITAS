@@ -13,6 +13,8 @@ var stats_timer := Timer.new()
 var camera_shake := true
 var temple_completed := false
 var subaru_memory := {}
+var temple_entry := {}
+var rewinding := false
 var lantern_started := false
 var lantern_rewarded := false
 enum Road { LOCKED, BRIDGE, HILL, GATE, RETURN, OPEN }
@@ -116,6 +118,8 @@ func _refresh_stats() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if rewinding:
+		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var key: int = event.physical_keycode
@@ -453,13 +457,27 @@ func _use_slot(slot: int, loading: bool) -> void:
 		save_notice = "Không thể tải ô %d" % slot
 		_open(KEY_F5)
 		return
-	pending_save = data
+	temple_entry.clear()
 	subaru_memory = data.get("subaru_memory", {}).duplicate()
+	restore_journey(player, data)
+	_close()
+
+
+func remember_temple_entry(scene: Node) -> void:
+	temple_entry = Slots.capture(scene, self, "New Delsta")
+	temple_entry.city = scene.scene_file_path
+	temple_entry.spirit = scene.get_node("Player")._spirit_active
+
+
+func restore_journey(player: Node, data: Dictionary) -> void:
+	pending_save = data
 	supplies = data.supplies.duplicate()
 	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
 		set(flag, data[flag])
 	player.talents = data.talents.duplicate()
+	if data.has("spirit"):
+		player._spirit_active = data.spirit
 	player.stance = data.stance
 	player.experience = data.experience
 	player.gold = data.gold
@@ -468,7 +486,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 	player.equipment = data.equipment.duplicate()
 	WorldClock.hour = data.hour
 	WorldClock.paused = data.paused
-	_close()
+	temple_completed = false
 
 
 func _fullscreen() -> void:
@@ -555,17 +573,14 @@ func _port_journal() -> void:
 func _journal() -> void:
 	var scene = get_tree().current_scene
 	var in_temple := scene.has_node("Room/Altar")
-	var slain: bool = scene.enemy_defeated if in_temple else temple_completed
-	var lit: bool = scene.altar_awakened if in_temple else temple_completed
-	_label(content, "Ngọn lửa đã tắt", 30, GOLD)
-	_label(content, "Đền Tro    ·    " + ("Hoàn thành" if slain and lit else "Đang thực hiện"))
-	_label(content, ("✓    " if slain else "○    ") + "Hạ Subaru")
+	var lit: bool = in_temple and scene.altar_awakened
+	_label(content, "Vòng lặp Đền Tro", 30, GOLD)
 	_label(content, ("✓    " if lit else "○    ") + "Khơi lại đài lửa")
 	content.add_child(HSeparator.new())
-	if slain and lit:
-		_label(content, "Ngọn lửa đã thức. Subaru đã bị đánh bại.")
-	elif in_temple:
-		_label(content, "Chém bằng chuột trái, lăn né bằng Ctrl.\nĐến gần đài lửa và nhấn E.")
+	if in_temple:
+		_label(content, "Subaru không thể bị đánh bại. Khi hắn gục xuống, thời gian quay lại trước cửa đền.")
+		if not lit:
+			_label(content, "Đến gần đài lửa và nhấn E.")
 	elif scene.has_node("Mouth"):
 		_label(content, "Về New Delsta rồi qua cổng đền ở quảng trường.")
 	elif scene.has_node("TempleGate"):

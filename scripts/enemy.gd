@@ -15,6 +15,7 @@ const EVADE_DURATION := 0.2
 @export_range(1, 1000, 1) var attack_damage: int = 20
 @export var title := "Quỷ tro"
 @export var boss := false
+@export var counts_for_guild := true
 @export var regen_per_second := 0
 @export var hide_health := false
 @export var directional_sprite := false
@@ -608,7 +609,8 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		set_deferred("collision_mask", 0)
 		health_label.hide()
 		$Shadow.hide()
-		GameMenu.guild_kill()
+		if counts_for_guild:
+			GameMenu.guild_kill()
 		died.emit()
 		return
 	_update_health_label()

@@ -22,7 +22,7 @@ const SourceCity = preload("res://scripts/octopath_city.gd")
 @onready var city_hint: Label = $Interface/HUD/CityHint
 
 var altar_awakened: bool = false
-var enemy_defeated: bool = false
+var _entry: Dictionary
 var _changing_scene: bool = false
 
 
@@ -41,17 +41,19 @@ func _ready() -> void:
 	player.get_global_transform_interpolated()
 	if not GameMenu.pending_save.is_empty():
 		SourceCity.temple_return_position = Vector3.INF
-		enemy_defeated = GameMenu.pending_save.enemy
 		altar_awakened = GameMenu.pending_save.altar
 		GameMenu.pending_save = {}
-		if enemy_defeated:
-			$Enemies/AshWraith.queue_free()
 		if altar_awakened:
 			beacon.scale = Vector3.ONE * 1.5
 			beacon.position.y = 2.05
 			beacon_light.light_energy = 4.0
 			beacon_light.omni_range = 8.0
 		_update_objective()
+	_entry = GameMenu.temple_entry
+	GameMenu.temple_entry = {}
+	if _entry.is_empty():
+		_entry = GameMenu.Slots.capture(self, GameMenu, "New Delsta")
+		_entry.spirit = player._spirit_active
 
 
 func _process(delta: float) -> void:
@@ -78,6 +80,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _changing_scene:
+		return
 	if player.get("is_dead") and not event.is_action_pressed("quit_game"):
 		return
 	if event.is_action_pressed("reset_player"):
@@ -114,30 +118,39 @@ func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
 func _on_enemy_died() -> void:
 	$Enemies/AshWraith.remember_fight()
 	player.shamak_left = 0.0
-	player.gain_experience(45)
-	enemy_defeated = true
-	_update_objective()
+	_changing_scene = true
+	GameMenu.rewinding = true
+	player.set_physics_process(false)
+	player.set_process_unhandled_input(false)
+	subtitle.text = "Return by Death"
+	await get_tree().create_timer(1.3, false).timeout
+	_return_to_city(true)
 
 
 func _update_objective() -> void:
-	if enemy_defeated and altar_awakened:
-		GameMenu.temple_completed = true
-		subtitle.text = "Đền tro · Hoàn thành"
-	elif enemy_defeated:
-		subtitle.text = "Đền tro · Subaru đã bị hạ"
-	elif altar_awakened:
+	if altar_awakened:
 		subtitle.text = "Đền tro · Ngọn lửa đã thức"
 
 
-func _return_to_city() -> void:
+func _return_to_city(rewound := false) -> void:
+	if GameMenu.rewinding and not rewound:
+		return
 	var destination: String = "res://scenes/octopath_city.tscn" if SourceCity.temple_return_position.is_finite() else ProjectSettings.get_setting("application/run/main_scene")
 	if destination == scene_file_path:
 		destination = "res://scenes/octopath_city.tscn"
+	if rewound:
+		destination = _entry.get("city", "res://scenes/octopath_city.tscn")
 	var error := get_tree().change_scene_to_file(destination)
+	GameMenu.rewinding = false
 	if error == OK:
+		if rewound:
+			_entry.rewound = true
+			GameMenu.restore_journey(player, _entry)
 		if destination == "res://scenes/octopath_city.tscn":
 			SourceCity.temple_return_position = SourceCity.TEMPLE_DOORSTEP
 		City.returning_from_temple = destination == "res://scenes/city.tscn"
 	else:
 		_changing_scene = false
+		player.set_physics_process(true)
+		player.set_process_unhandled_input(true)
 		push_error("Không thể về thành phố: %s" % error_string(error))

@@ -160,8 +160,10 @@ Boss khóa hướng khi lấy đà 0,65 giây, đấm trong 0,18 giây rồi h�
 Mỗi cú đấm gây 20 sát thương tối đa một lần trong tầm 1,9 mét và góc 65° mỗi bên.
 Đòn đánh thường làm Subaru khựng 0,25 giây trừ lúc đang lấy đà hoặc ra đòn.
 Khi còn nửa máu hoặc thấp hơn, Subaru cuồng nộ, chạy nhanh hơn và rút ngắn
-thời gian lấy đà và hồi thế. Hạ Subaru nhận 45 XP. Khi hết máu, boss ngừng
-va chạm ngay và biến mất sau hoạt ảnh gục ngã dài 1,33 giây.
+thời gian lấy đà và hồi thế. Subaru không thể bị đánh bại trong cốt truyện.
+Khi hắn gục xuống, **Return by Death** đưa bạn về trước cửa đền, trả lại
+trạng thái trước trận và giữ ký ức của Subaru. Không nhận XP hay điểm săn.
+Khi mở thẳng cảnh hoặc tải ô lưu trong đền, mốc khôi phục là lúc vào cảnh.
 
 Subaru có thể né ngang khi thấy người chơi lấy đà chém về phía mình hoặc
 lùi lại để lấy tầm dùng tay bóng tối. Boss kiểm tra vật cản trước khi né,

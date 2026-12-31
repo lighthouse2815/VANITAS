@@ -136,7 +136,7 @@ func _ready() -> void:
 	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	map.add_child(sign)
 	_safe_position = spawn_position
-	if not GameMenu.pending_save.is_empty():
+	if not GameMenu.pending_save.is_empty() and not GameMenu.pending_save.get("rewound", false):
 		temple_return_position = Vector3.INF
 	if temple_return_position.is_finite():
 		var return_hit := _find_floor(temple_return_position)
@@ -818,8 +818,10 @@ func _travel_to_temple() -> void:
 
 
 func _enter_temple() -> void:
+	GameMenu.remember_temple_entry(self)
 	var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
 	if error != OK:
+		GameMenu.temple_entry.clear()
 		_changing_scene = false
 		temple_return_position = Vector3.INF
 		status.text = "Không thể đến Đền Tro"

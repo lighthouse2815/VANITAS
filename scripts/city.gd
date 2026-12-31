@@ -19,6 +19,7 @@ func _ready() -> void:
 	player.get_global_transform_interpolated()
 	if returning_from_temple:
 		returning_from_temple = false
+		GameMenu.pending_save = {}
 		player.global_position = $TempleReturn.global_position
 		player.reset_physics_interpolation()
 		_camera_floor_height = player.position.y
@@ -64,7 +65,9 @@ func _reset_player() -> void:
 
 
 func _enter_temple() -> void:
+	GameMenu.remember_temple_entry(self)
 	var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
 	if error != OK:
+		GameMenu.temple_entry.clear()
 		_changing_scene = false
 		push_error("Không thể vào đền: %s" % error_string(error))

@@ -427,6 +427,7 @@ max_health = 1000
 regen_per_second = 10
 hide_health = true
 boss = true
+counts_for_guild = false
 directional_sprite = true
 leash_range = 21.0
 

@@ -143,16 +143,7 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 	var area := checkpoint(scene, player.position)
 	if area.is_empty() or player.is_dead:
 		return ERR_UNAVAILABLE
-	var data := {
-		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
-		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
-		"supplies": menu.supplies, "stance": player.stance, "experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
-		"talents": player.talents, "subaru_memory": menu.subaru_memory,
-		"altar": area == "Đền Tro" and scene.altar_awakened,
-		"enemy": area == "Đền Tro" and scene.enemy_defeated,
-	}
-	for flag in QUEST_FLAGS:
-		data[flag] = menu.get(flag)
+	var data := capture(scene, menu, area)
 	var file := ConfigFile.new()
 	file.set_value("save", "journey", data)
 	var path := FILE % slot
@@ -160,3 +151,18 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 	if error != OK:
 		return error
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(path + ".tmp"), ProjectSettings.globalize_path(path))
+
+
+static func capture(scene: Node, menu: Node, area: String) -> Dictionary:
+	var player = scene.get_node("Player")
+	var data := {
+		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
+		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
+		"supplies": menu.supplies, "stance": player.stance, "experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
+		"talents": player.talents, "subaru_memory": menu.subaru_memory,
+		"altar": area == "Đền Tro" and scene.altar_awakened,
+		"enemy": false,
+	}
+	for flag in QUEST_FLAGS:
+		data[flag] = menu.get(flag)
+	return data.duplicate(true)
