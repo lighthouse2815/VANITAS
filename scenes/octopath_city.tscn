@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/octopath_city.gd" id="city"]
 [ext_resource type="Script" path="res://scripts/octopath_map.gd" id="map"]
 [ext_resource type="Script" path="res://scripts/city_outskirts.gd" id="outskirts"]
+
+[ext_resource type="Script" path="res://scripts/city_storm.gd" id="storm"]
 
 [sub_resource type="Environment" id="Environment_city"]
 background_mode = 1
@@ -51,6 +53,16 @@ directional_shadow_max_distance = 110.0
 current = true
 near = 0.5
 far = 340.0
+
+[node name="Storm" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-65, 95, 0)
+light_color = Color(0.75, 0.85, 1, 1)
+light_energy = 0.0
+script = ExtResource("storm")
+
+[node name="Rain" type="AudioStreamPlayer" parent="Storm"]
+
+[node name="Thunder" type="AudioStreamPlayer" parent="Storm"]
 
 [node name="Rain" type="CPUParticles2D" parent="."]
 position = Vector2(1100, -245)

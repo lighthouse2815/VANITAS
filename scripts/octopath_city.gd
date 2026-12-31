@@ -518,6 +518,7 @@ func _process(delta: float) -> void:
 		return
 	_update_weather(delta)
 	_update_streets(delta)
+	$Storm.update_storm(delta, rain_strength, indoor_id != 0)
 	_update_time()
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
