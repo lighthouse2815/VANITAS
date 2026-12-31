@@ -685,7 +685,28 @@ func _process(_delta: float) -> void:
 		focus.z = clampf(focus.z, -4, 5)
 	focus.y = 0.9 + _height(focus.x, focus.z)
 	$WorldEnvironment.environment.background_color = Color("10101c") if cave or indoor else Color("405c61")
-	$WorldEnvironment.environment.fog_enabled = not cave and not indoor
+	var region := frontier.area()
+	var env: Environment = $WorldEnvironment.environment
+	env.fog_enabled = not cave and not indoor
+	if env.fog_enabled:
+		var haze := Color(0.24, 0.38, 0.39)
+		var depth := 36.0
+		match region:
+			frontier.SANDS:
+				haze = Color("d7a365")
+				depth = 31.5 + 2.0 * cos(Time.get_ticks_msec() * 0.0008)
+			frontier.RUINS:
+				haze = Color("706b99")
+				depth = 30.0 + 2.0 * day
+			frontier.PEAK:
+				haze = Color("b0d1e9")
+				depth = 33.0
+			frontier.PORT:
+				haze = Color("6596ac")
+				depth = 36.0 - wetness * 5.0
+		env.fog_light_color = haze * (0.32 + day * 0.68)
+		env.fog_depth_begin = depth
+		env.fog_depth_end = depth + 29.0
 	$CameraRig.position = focus
 	stream.set_shader_parameter("daylight", day)
 	falls.set_shader_parameter("daylight", day)
@@ -721,7 +742,6 @@ func _process(_delta: float) -> void:
 			zone = "Đã đóng cửa · Mở từ 6 đến 21 giờ"
 		elif player.position.distance_to(merchants[room].position) < 2.5:
 			zone = "E · " + OFFERS[room] + " · Bạn có %d vàng" % player.gold
-	var region := frontier.area()
 	if region:
 		zone = region + " · M xem bản đồ"
 	var stop := frontier.nearby()

@@ -66,7 +66,9 @@ func _ready() -> void:
 		floor_mat.albedo_color = Color("9c8d82") if title == PORT else Color("80867b")
 		if title == SANDS or title == PEAK:
 			floor_mat.albedo_texture = preload("res://assets/materials/natural_map/dirt.png")
-			floor_mat.albedo_color = Color(1.05, 0.76, 0.45) if title == SANDS else Color(0.79, 1.05, 1.35)
+			floor_mat.albedo_color = Color(0.64, 0.54, 0.44) if title == SANDS else Color(0.65, 0.78, 0.92)
+		if title != PORT:
+			world._block(center + Vector3.DOWN * 0.6, Vector3(58, 1, 52), floor_mat, false)
 		world._block(center + Vector3.DOWN * 0.5, Vector3(32, 1, 20), floor_mat)
 		for side in [-1, 1]:
 			world._block(center + Vector3(16 * side, 2, 0), Vector3(0.5, 6, 21), null)
@@ -195,15 +197,16 @@ func _wilds(center: Vector3, title: String) -> void:
 		for i in 4:
 			var p := center + Vector3(-7 + i * 5, 0, side * 5)
 			if title == RUINS:
-				var height := 2.8 + sin(i * 4 + side)
+				var height := 2.8 + sin(i * 4 + side) if side < 0 else 0.55
 				world._block(p + Vector3.UP * height / 2, Vector3(1.4, height, 1.4), MASONRY)
 				world._block(p + Vector3.UP * height, Vector3(2, 0.35, 2), PAVING)
 				world._place(world.BRUSH, p + Vector3.RIGHT, 1.3)
 			elif title == PEAK:
-				world._place(world.TREE, p, 0.65 if side > 0 else 1.1)
-				world._rock(p, 0.6)
+				if side < 0:
+					world._place(world.TREE, p, 1.1)
+				world._rock(p, 0.32 if side > 0 else 0.6)
 			else:
-				world._rock(p, 1.1)
+				world._rock(p, 0.34 if side > 0 else 0.9)
 				world._place(world.BRUSH, p + Vector3.LEFT, 0.65)
 			world._block(p + Vector3.UP, Vector3(1, 2, 1), null)
 	var foe: Array = {PEAK: ["Sói băng", world.WOLF], SANDS: ["Kỳ đà cát", "0120_LzdDst_M_A"],

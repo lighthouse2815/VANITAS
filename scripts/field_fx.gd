@@ -1598,9 +1598,21 @@ func _update_hd2d_lighting(_delta: float, loading: bool) -> void:
 
 	# 2. Hạt không khí HD2D (tuyết / tro hang / than hồng / đom đóm đêm).
 	var next_mode := &"off"
+	var dust := false
+	var ruins := false
+	if _is_silverwood() and not indoor:
+		var region: String = _scene.frontier.area()
+		dust = region == _scene.frontier.SANDS
+		ruins = region == _scene.frontier.RUINS
 	if not loading:
 		if in_snow:
 			next_mode = &"snow"
+		elif dust:
+			next_mode = &"sand"
+		elif ruins:
+			next_mode = &"mist"
+		elif _is_silverwood() and daylight > 0.35 and pos.x < -3.0:
+			next_mode = &"pollen"
 		elif in_cave:
 			next_mode = &"cave"
 		elif _is_temple():
@@ -1611,6 +1623,9 @@ func _update_hd2d_lighting(_delta: float, loading: bool) -> void:
 			next_mode = &"firefly"
 	if next_mode != _ambient_mode:
 		_apply_ambient_mode(next_mode)
+	if dust:
+		var gust := 0.5 + 0.5 * sin(_ui_time * 0.8)
+		_ambient_particles.gravity.x = 1.0 + gust * 4.0
 	_ambient_particles.global_position = pos + Vector3(0.0, 3.0 if next_mode == &"snow" else 1.35, 0.0)
 
 	# 3. Overlay màu nhẹ hoặc điều chỉnh sắc vùng tuyết cho Post/Focus có sẵn.
@@ -1651,10 +1666,29 @@ func _update_hd2d_lighting(_delta: float, loading: bool) -> void:
 
 func _apply_ambient_mode(mode: StringName) -> void:
 	_ambient_mode = mode
+	_ambient_particles.visible = mode != &"off"
 	if mode == &"off":
 		_ambient_particles.emitting = false
 		return
+	_ambient_particles.amount = 150 if mode == &"sand" else (95 if mode == &"snow" else 36)
+	_ambient_particles.spread = 9 if mode == &"sand" else 35
 	match mode:
+		&"sand":
+			_ambient_mat.albedo_color = Color("ffc17eae")
+			_ambient_particles.emission_box_extents = Vector3(14, 1.3, 8)
+			_ambient_particles.direction = Vector3(1, 0.04, 0.15)
+			_ambient_particles.gravity = Vector3(2, -0.12, 0)
+			_ambient_particles.initial_velocity_min = 3
+			_ambient_particles.initial_velocity_max = 6
+			_ambient_particles.lifetime = 2.3
+		&"mist", &"pollen":
+			_ambient_mat.albedo_color = Color("bbcaff9a") if mode == &"mist" else Color("ffe3a1b0")
+			_ambient_particles.emission_box_extents = Vector3(10, 2, 8)
+			_ambient_particles.direction = Vector3(-1, 0.4, 0.2)
+			_ambient_particles.gravity = Vector3(-0.15, 0.04, 0)
+			_ambient_particles.initial_velocity_min = 0.25
+			_ambient_particles.initial_velocity_max = 0.65
+			_ambient_particles.lifetime = 4
 		&"snow":
 			_ambient_mat.albedo_color = Color(0.92, 0.96, 1.0, 0.85)
 			_ambient_particles.emission_box_extents = Vector3(11.0, 2.2, 9.0)
@@ -1687,4 +1721,5 @@ func _apply_ambient_mode(mode: StringName) -> void:
 			_ambient_particles.initial_velocity_min = 0.15
 			_ambient_particles.initial_velocity_max = 0.42
 			_ambient_particles.lifetime = 3.2
+	_ambient_particles.restart()
 	_ambient_particles.emitting = true
