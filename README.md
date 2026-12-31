@@ -54,7 +54,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
-- **E:** đứng trước cửa có chữ E để vào nhà, quay lại ngưỡng cửa và nhấn E để ra phố. Gần cư dân, nhấn để trò chuyện, đọc tiếp hoặc kết thúc. Đi xa để đóng hội thoại. Khi không ở gần cửa hay cư dân, E trên mặt đất đưa bạn đến Đền Tro. Trong đền,
+- **E:** đứng trước cửa có chữ E để vào nhà, quay lại ngưỡng cửa và nhấn E để ra phố. Gần cư dân, nhấn để trò chuyện, đọc tiếp hoặc kết thúc. Đi xa để đóng hội thoại. Đi qua cổng quảng trường để tự động vào Đền Tro. Trong đền,
   đứng gần lối ra rồi nhấn E để về thành phố; tại đài lửa, E khơi lại lửa.
 - **N:** đổi buổi ở map thành phố cũ; map New Delsta hiện giữ ánh sáng ban ngày.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm của các khu vực cũ.

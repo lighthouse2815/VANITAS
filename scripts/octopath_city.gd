@@ -263,7 +263,6 @@ func _interact() -> void:
 	else:
 		speaker = _nearby()
 		if not speaker:
-			_travel_to_temple()
 			return
 		speaker.talking = true
 		line_index = 0

@@ -19,8 +19,8 @@ vật sau khi có dữ liệu va chạm và tìm được sàn dưới điểm x
   tại vị trí đó. Khi rơi xuống dưới giới hạn
   map, tự trở về điểm đứng ổn định gần nhất. Camera giữ độ cao mặt sàn khi
   nhảy, tránh giật theo từng frame nhảy.
-- E khi chạm sàn ưu tiên cửa có ký hiệu E, sau đó là trò chuyện với cư dân gần nhất trong 2 m. Nhấn tiếp để đọc hoặc đóng, đi xa hơn 2,5 m cũng đóng hội thoại. Ngoài phạm vi tương tác, E đi nhanh đến Đền Tro. Đây là thao tác đi đến khu vực chơi
-  có sẵn, độc lập với các cửa nhà. Tại lối ra
+- E khi chạm sàn ưu tiên cửa có ký hiệu E, sau đó là trò chuyện với cư dân gần nhất trong 2 m. Nhấn tiếp để đọc hoặc đóng, đi xa hơn 2,5 m cũng đóng hội thoại. Ngoài phạm vi tương tác, E không làm gì.
+- Đi qua cổng quảng trường để tự động vào Đền Tro. Tại lối ra
   đền, E về thành phố chính và khôi phục điểm đứng đã lưu trước đó.
 
 Scene Bình Minh cũ vẫn mở riêng được từ `scenes/city.tscn`; không ghi đè bố
