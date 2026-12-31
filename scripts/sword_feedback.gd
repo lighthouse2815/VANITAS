@@ -4,9 +4,20 @@ var swing := AudioStreamPlayer.new()
 var impact := AudioStreamPlayer.new()
 var sparks := CPUParticles3D.new()
 var shake: Tween
+const STEEL_LIGHT := ["000000", "92dcff", "46ffe5", "b987ff", "ff9960", "ffda55"]
+var edge := StandardMaterial3D.new()
+var aura := OmniLight3D.new()
+@onready var sweep: Node3D = get_parent().get_node("AttackPivot/Sweep")
 
 
 func _ready() -> void:
+	edge.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	edge.emission_enabled = true
+	sweep.get_node("Blade").material_override = edge
+	sweep.get_node("Guard").hide()
+	sweep.get_node("Grip").hide()
+	aura.position = Vector3(0, 0.1, -1.25)
+	sweep.add_child(aura)
 	swing.stream = _sound(false)
 	impact.stream = _sound(true)
 	add_child(swing)
@@ -33,6 +44,17 @@ func _ready() -> void:
 
 
 func slash(heavy: bool) -> void:
+	var rank: int = GameMenu.supplies.temper
+	sweep.visible = rank > 0
+	if rank > 0:
+		var color := Color(STEEL_LIGHT[rank])
+		edge.albedo_color = color.lightened(0.3)
+		edge.emission = color
+		edge.emission_energy_multiplier = 0.45 + rank * 0.35
+		aura.light_color = color
+		aura.omni_range = 1.8 + rank * 0.35
+		aura.light_energy = (0.6 + rank * 0.45) * (1.5 if heavy else 1.0)
+		create_tween().tween_property(aura, "light_energy", 0.0, 0.14).set_delay(0.2)
 	swing.pitch_scale = 0.76 if heavy else randf_range(0.94, 1.1)
 	swing.play()
 
