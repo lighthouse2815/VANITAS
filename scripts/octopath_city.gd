@@ -67,6 +67,7 @@ var splash_timer := 0.0
 var splashes: Array[CPUParticles3D] = []
 var wind_time := 0.0
 var street_wind := preload("res://scripts/weather/street_wind.gd").new()
+var street_audio := preload("res://scripts/weather/street_audio.gd").new()
 @onready var rain: CPUParticles2D = $Rain
 var downpour: CPUParticles2D
 var rooms := {}
@@ -142,6 +143,8 @@ func _ready() -> void:
 	_setup_sky()
 	_setup_puddles()
 	map.add_child(street_wind)
+	add_child(street_audio)
+	player.footstep.connect(_wet_step)
 	_snap_camera()
 	# Fade in a second layer so density changes never restart active drops.
 	downpour = rain.duplicate() as CPUParticles2D
@@ -246,6 +249,11 @@ func _setup_puddles() -> void:
 		burst.initial_velocity_max = 1.6
 		map.add_child(burst)
 		splashes.append(burst)
+
+
+func _wet_step() -> void:
+	if not indoor_id:
+		street_audio.footfall(player.position, wetness)
 
 
 func _splash(delta: float) -> void:
@@ -606,6 +614,7 @@ func _process(delta: float) -> void:
 		return
 	_update_weather(delta)
 	_update_streets(delta)
+	street_audio.ambience(delta, player.position, rain_strength, indoor_id != 0)
 	$Storm.update_storm(delta, rain_strength, indoor_id != 0, weather == Weather.STORM)
 	_update_time()
 	var shade := cloud_cover if not indoor_id else 0.0

@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal health_changed(current: int, maximum: int)
 signal died
+signal footstep
 
 const FACING_DIRECTIONS := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
 const SPRITE_DIRECTIONS := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
@@ -156,7 +157,10 @@ func _physics_process(delta: float) -> void:
 		model.position.y = _model_rest.origin.y + offset
 		if distance > 0.001 and was_on_floor and is_on_floor() and not is_jumping:
 			distance = Vector2(distance, travel.y + offset - previous_offset).length()
+	var previous_half := int(_gait_phase * 2.0)
 	_gait_phase = fmod(_gait_phase + distance / (3.0 if Input.is_action_pressed("sprint") else 3.6), 1.0)
+	if previous_half != int(_gait_phase * 2.0) and is_on_floor() and not is_rolling and not is_jumping:
+		footstep.emit()
 	if is_jumping:
 		_jump_elapsed += delta
 	if is_jumping and is_on_floor():
