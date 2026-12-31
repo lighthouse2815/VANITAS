@@ -17,14 +17,15 @@ var player: CharacterBody3D
 var spawn_position := Vector3.ZERO
 var _safe_position := Vector3.ZERO
 var _floor_height := 0.0
+var _previous_floor_height := 0.0
 var _safe_elapsed := 0.0
 var _changing_scene := false
 
 
 func _ready() -> void:
-	# Follow after CharacterBody3D movement, then interpolate both at render time.
+	# Read floor state after movement; the camera follows the rendered player in _process.
 	process_physics_priority = 100
-	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var yaw := Basis(Vector3.UP, CAMERA_YAW)
 	camera.basis = yaw * Basis(Vector3.RIGHT, deg_to_rad(EXPLORATION_CAMERA.PITCH_DEGREES))
 	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(EXPLORATION_CAMERA.HORIZONTAL_FOV) * 0.5) / EXPLORATION_CAMERA.ASPECT_RATIO))
@@ -61,6 +62,7 @@ func _ready() -> void:
 	health.offset_top = -90.0
 	health.offset_bottom = -38.0
 	add_child(player)
+	player.get_global_transform_interpolated()
 	_floor_height = player.position.y
 	_snap_camera()
 	loading.hide()
@@ -86,6 +88,7 @@ func _physics_process(delta: float) -> void:
 	if player.global_position.y < map.bounds.position.y - 4.0:
 		_restore_player(_safe_position)
 		return
+	_previous_floor_height = _floor_height
 	if player.is_on_floor():
 		if not player.get("is_jumping"):
 			# Ground detail must not become a sequence of hard jumps in the camera target.
@@ -98,14 +101,14 @@ func _physics_process(delta: float) -> void:
 			_safe_elapsed = 0.0
 	else:
 		_safe_elapsed = 0.0
-	var follow := player.global_position
-	follow.y = _floor_height
-	camera.position = camera.position.lerp(follow + _camera_offset(), 1.0 - exp(-8.0 * delta))
 
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(player):
 		return
+	var follow := player.get_global_transform_interpolated().origin
+	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
+	camera.global_position = follow + _camera_offset()
 	var cooldown: Timer = player.get_node("RollCooldown")
 	status.text = "Đang lăn" if player.get("is_rolling") else (
 		"Lăn · hồi %.1f s" % cooldown.time_left if not cooldown.is_stopped() else "Lăn · sẵn sàng")
@@ -116,7 +119,8 @@ func _camera_offset() -> Vector3:
 
 
 func _snap_camera() -> void:
-	camera.position = Vector3(player.position.x, _floor_height, player.position.z) + _camera_offset()
+	_previous_floor_height = _floor_height
+	camera.global_position = Vector3(player.global_position.x, _floor_height, player.global_position.z) + _camera_offset()
 	camera.reset_physics_interpolation()
 
 

@@ -67,13 +67,14 @@ Không thêm hoặc chạy bộ test tự động.
 
 ## Camera và texture của New Delsta
 
-Map chính mới cập nhật camera trong `_physics_process`, sau nhân vật
-(`process_physics_priority = 100`), rồi dùng physics interpolation của Godot
-cho camera và nhân vật. Vị trí bám, độ cao mặt sàn và logic hồi vị trí cùng
-đọc trạng thái physics hiện tại; không trộn vị trí đã nội suy với trạng thái
-chạm sàn của tick mới. Giữ độ cao camera khi nhảy, làm mượt liên tục độ cao
-mặt sàn và reset bộ đệm nội suy khi đặt lại vị trí. Cách này áp dụng
-cho New Delsta; rig ở thành phố cũ/đền vẫn dùng cách thủ công nêu trên.
+New Delsta cập nhật camera mỗi frame trong `_process`, lấy vị trí thế giới
+đã nội suy của nhân vật bằng `get_global_transform_interpolated()`. Camera
+tắt nội suy tự động và bám trực tiếp X/Z, bỏ lớp lerp bám trễ ngang. Độ cao
+mặt sàn vẫn được lọc trong physics sau khi nhân vật di chuyển; giữ cả mẫu
+trước và sau rồi nội suy cùng alpha khi render để tránh nhảy theo tick.
+Reset cả hai mẫu khi spawn/R/hồi vị trí; giữ nguyên pitch/FOV và tách nhảy.
+Theo [hướng dẫn camera Godot 4.7](https://docs.godotengine.org/en/4.7/tutorials/physics/interpolation/advanced_physics_interpolation.html).
+Rig ở thành phố cũ/đền không thay đổi trong lượt sửa này.
 
 Texture albedo của thư viện nguồn hiện tắt mipmap trong thiết lập import.
 Loader map tạo chuỗi mip bằng `Image.generate_mipmaps()` và cache texture,
@@ -111,3 +112,11 @@ khiển tay, không phải benchmark hoặc test tự động. Dữ liệu CSV v
 quan sát tạm chỉ nằm trong `.godot/`. Đã đi lên rồi xuống cầu thang lớn sau
 thay đổi; chưa xác nhận mọi góc chéo, vật cản hoặc cảm nhận rung trên mọi
 thiết bị.
+
+
+Sau khi đối chiếu đoạn ghi cửa sổ game 60 fps và thử bộ lọc linear, người
+dùng xác nhận đổi bộ lọc không cải thiện rung; thay đổi thử đã được trả về.
+Camera bám theo frame được người dùng xác nhận đỡ hơn, nhưng vẫn còn rung,
+đặc biệt khi chạy nhanh. Vì vậy phần này chưa được coi là đã xử lý hết lỗi.
+Chỉ dùng chuyển động thực tế để đánh giá, không kết luận từ FPS trung bình.
+Video và công cụ quan sát tạm nằm trong `.godot/`, không commit chúng.
