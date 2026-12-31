@@ -367,7 +367,7 @@ func _finish_hunt() -> void:
 	GameMenu.wolf_slain = true
 	player.gold += 25
 	player.potions += 2
-	message = "Hạ Bạch Lang · Thưởng thêm 25 vàng và 2 bình thuốc"
+	message = "+25 vàng · +2 thuốc · Đã mở Nanh Sói tại lò rèn Làng Đèn"
 	message_time = 4.0
 
 

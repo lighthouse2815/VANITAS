@@ -150,8 +150,7 @@ func _open(key: int, forge := false) -> void:
 					toggle.disabled = player.is_dead or player.attack_animation.is_playing()
 
 			content.add_child(HSeparator.new())
-			_label(content, "Vàng    %d" % player.gold, 24, GOLD)
-			_label(content, "Thuốc hồi sức    × %d" % player.potions)
+			_label(content, "%d vàng    ·    Thuốc hồi sức × %d" % [player.gold, player.potions], 24, GOLD)
 			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
 			var drink := _button(content, "Dùng thuốc    +%d sinh lực" % player.POTION_HEAL, func():
 				player.drink_potion()
@@ -168,7 +167,7 @@ func _open(key: int, forge := false) -> void:
 			bar.show_percentage = false
 			bar.custom_minimum_size.y = 18
 			content.add_child(bar)
-			_label(content, "Sát thương    %d     ·     Chí mạng    %d%%" % [player.attack_damage, roundi(player.critical_chance * 100)])
+			_label(content, "Sát thương    %d     ·     Chí mạng    %d%%    ×%.1f" % [player.attack_damage, roundi(player.critical_chance * 100), player.critical_multiplier])
 			_label(content, "Giảm sát thương mỗi đòn    %d" % player.defense)
 			_label(content, "Đi bộ    %.1f m/s     ·     Chạy    %.1f m/s" % [player.move_speed, player.run_speed])
 			_label(content, "Lăn né    %.1f m/s" % player.roll_speed)
@@ -241,6 +240,9 @@ func _forge(player: Node) -> void:
 	blade.disabled = player.sharpened or player.gold < SHARPEN_PRICE
 	for item: String in player.GEAR:
 		var gear: Dictionary = player.GEAR[item]
+		if item == "fang" and not wolf_slain:
+			_button(content, "Nanh Sói    ·    Hạ Bạch Lang ở Rừng Bạc để mở", _purchase.bind(item)).disabled = true
+			continue
 		var owned: bool = player.equipment.has(item)
 		var price := "Đã mua" if owned else "%d vàng" % gear.price
 		var buy := _button(content, "%s    ·    %s    ·    %s" % [gear.name, gear.effect, price], _purchase.bind(item))
@@ -252,6 +254,8 @@ func _forge(player: Node) -> void:
 func _purchase(item: String) -> void:
 	var player = get_tree().current_scene.get_node("Player")
 	if player.is_dead or (player.sharpened if item == "blade" else player.equipment.has(item)):
+		return
+	if item == "fang" and not wolf_slain:
 		return
 	var price: int = SHARPEN_PRICE if item == "blade" else player.GEAR[item].price
 	if player.gold < price:

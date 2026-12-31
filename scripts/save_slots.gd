@@ -58,8 +58,10 @@ static func read(slot: int) -> Dictionary:
 		data.equipment = {}
 	if not data.equipment is Dictionary:
 		return {}
+	if data.equipment.has("fang") and not data.wolf_slain:
+		return {}
 	for item in data.equipment:
-		if item not in ["armor", "ring"] or not data.equipment[item] is bool:
+		if item not in ["armor", "ring", "fang"] or not data.equipment[item] is bool:
 			return {}
 	if data.health < 1:
 		return {}

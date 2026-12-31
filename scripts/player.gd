@@ -48,6 +48,7 @@ static var gold := 36
 static var sharpened := false
 const GEAR := {
 	"armor": {"name": "Giáp da", "price": 14, "effect": "−3 sát thương nhận vào"},
+	"fang": {"name": "Nanh Sói", "price": 15, "effect": "Chí mạng ×1,5 → ×2"},
 	"ring": {"name": "Nhẫn Ưng", "price": 18, "effect": "Chí mạng 15% → 25%"},
 }
 # Missing keys are unowned. A false value keeps an unequipped item in the bag.
@@ -55,6 +56,9 @@ static var equipment := {}
 var critical_chance: float:
 	get:
 		return 0.25 if equipment.get("ring", false) else 0.15
+var critical_multiplier: float:
+	get:
+		return 2.0 if equipment.get("fang", false) else 1.5
 var defense: int:
 	get:
 		return 3 if equipment.get("armor", false) else 0
@@ -499,7 +503,7 @@ func _apply_attack_hits() -> void:
 			_counter_left = 0.0
 		var critical := randf() < critical_chance
 		if critical:
-			multiplier *= 1.5
+			multiplier *= critical_multiplier
 			_notice("Chí mạng!")
 		feedback.strike(target, critical or _special or _combo == 3)
 		target.call("take_damage", roundi(attack_damage * multiplier), attack_direction)
