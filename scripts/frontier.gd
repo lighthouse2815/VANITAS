@@ -11,6 +11,13 @@ const MASONRY := preload("res://assets/materials/court/stone.tres")
 @onready var world = get_parent()
 @onready var hero = world.player
 var stops := {}
+const FISH := "Bến câu"
+const SEA := "Vua Triều"
+var bite := -1.0
+var king: CharacterBody3D
+var enraged := false
+var wave := 4.0
+var danger: MeshInstance3D
 
 
 func _ready() -> void:
@@ -46,6 +53,12 @@ func _sign(point: Vector3, caption: String) -> void:
 
 
 func _harbor(center: Vector3) -> void:
+	stops[PORT][FISH] = center + Vector3(-5, 0, 8)
+	stops[PORT][SEA] = center + Vector3(8, 0, 5)
+	world._place(world.SIGN, stops[PORT][FISH], 0.75)
+	world._crystals(stops[PORT][SEA], Color("47b3ee"))
+	_sign(stops[PORT][FISH], FISH)
+	_sign(stops[PORT][SEA], SEA)
 	var water := world.stream.duplicate() as ShaderMaterial
 	water.set_shader_parameter("world_uv", true)
 	water.set_shader_parameter("fade_uv_edges", false)
@@ -124,3 +137,104 @@ func nearby() -> String:
 		if hero.position.distance_to(stops[region][title]) < 2.0:
 			return title
 	return ""
+
+
+func prompt(stop: String) -> String:
+	match stop:
+		FISH:
+			if bite < 0:
+				return "E · Thả câu · Đã có %d cá" % GameMenu.supplies.fish
+			return "Cá cắn! E · Giật cần!" if bite <= 1.2 else "Đợi phao động…"
+		SEA:
+			if GameMenu.sea_slain:
+				return "Biển đã yên · Vua Triều đã bị đánh bại"
+			if is_instance_valid(king):
+				return "Vua Triều · Né khỏi vòng sóng đỏ!"
+			return "E · Dâng 2 cá gọi Vua Triều · Có %d cá" % GameMenu.supplies.fish
+	return "E · Đi " + stop
+
+
+func interact(stop: String) -> void:
+	match stop:
+		FISH:
+			world.message_time = 0
+			if bite < 0:
+				bite = randf_range(2.4, 5.0)
+				return
+			if bite <= 1.2:
+				GameMenu.supplies.fish += 1
+				world.message = "Câu được cá! · Tổng %d con" % GameMenu.supplies.fish
+			else:
+				world.message = "Giật sớm quá! Đợi cá cắn rồi nhấn E."
+			bite = -1
+			world.message_time = 1.1
+		SEA:
+			if GameMenu.sea_slain or is_instance_valid(king) or GameMenu.supplies.fish < 2:
+				return
+			GameMenu.supplies.fish -= 2
+			king = world._spawn_enemy(SEA, "1120_ClbSea_S_A", Vector3(338, 0, 1), 3.0, 270, 2.3)
+			king.boss = true
+			king.attack_damage = 23
+			king.detect_range = 8
+			king.leash_range = 12
+			king.died.connect(_victory)
+			world.message = "Vua Triều thức giấc! Tránh vòng đỏ trước khi sóng đánh."
+			world.message_time = 3
+		_:
+			visit(stop)
+
+
+func _victory() -> void:
+	GameMenu.sea_slain = true
+	hero.equipment["tide"] = true
+	hero.gold += 40
+	if is_instance_valid(danger):
+		danger.queue_free()
+	world.message = "Biển lặng · +40 vàng · Đã đeo Ấn Triều huyền thoại"
+	world.message_time = 4
+
+
+func _process(delta: float) -> void:
+	if bite >= 0:
+		if hero.is_dead or nearby() != FISH:
+			bite = -1
+		else:
+			bite -= delta
+			if bite < 0:
+				world.message = "Cá đã tuột câu!"
+				world.message_time = 1.0
+	if GameMenu.sea_slain or not is_instance_valid(king):
+		return
+	if not enraged and king.health * 2 <= king.max_health:
+		enraged = true
+		king.scale *= 1.2
+		for side in [-1, 1]:
+			world._spawn_enemy("Rắn biển", "0900_SnkSea_S_A", Vector3(338 + side * 3, 0, 2), 1.4, 45, 3.0)
+		world.message = "Triều dâng · Rắn biển xuất hiện!"
+		world.message_time = 2.5
+	if hero.is_dead or hero.position.distance_to(king.position) > 10:
+		if is_instance_valid(danger):
+			danger.queue_free()
+		wave = 3.0
+		return
+	wave -= delta
+	if wave <= 1.3 and not is_instance_valid(danger):
+		danger = MeshInstance3D.new()
+		var disk := CylinderMesh.new()
+		disk.top_radius = 2.6
+		disk.bottom_radius = 2.6
+		disk.height = 0.04
+		var tint := StandardMaterial3D.new()
+		tint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		tint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		tint.albedo_color = Color(1, 0.13, 0.03, 0.52)
+		disk.material = tint
+		danger.mesh = disk
+		danger.position = Vector3(hero.position.x, 0.04, hero.position.z)
+		add_child(danger)
+	if wave <= 0:
+		var offset: Vector3 = (hero.position - danger.position).slide(Vector3.UP)
+		if offset.length() <= 2.6 and not hero.defend_hit(king):
+			hero.take_damage(24, offset.normalized())
+		danger.queue_free()
+		wave = 3.5 if enraged else 5.5

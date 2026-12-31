@@ -722,7 +722,7 @@ func _process(_delta: float) -> void:
 		zone = region + " · M xem bản đồ"
 	var stop := frontier.nearby()
 	if stop:
-		zone = "E · Đi " + stop
+		zone = frontier.prompt(stop)
 	$Interface/Hint.text = message if message_time > 0 else zone
 
 
@@ -744,7 +744,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") and player.is_on_floor() and not player.is_rolling:
 		var stop := frontier.nearby()
 		if stop:
-			frontier.visit(stop)
+			frontier.interact(stop)
 			return
 		var room := room_index()
 		var door := _door_index()

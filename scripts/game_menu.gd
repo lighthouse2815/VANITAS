@@ -15,6 +15,8 @@ const ROAD_NAMES := ["Bờ tây Suối Bạc", "Đồi Rừng Bạc", "Cổng Ne
 var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
+var supplies := {"fish": 0}
+var sea_slain := false
 var wolf_slain := false
 var pending_save := {}
 var save_notice := ""
@@ -152,6 +154,7 @@ func _open(key: int, forge := false) -> void:
 			content.add_child(HSeparator.new())
 			_label(content, "%d vàng    ·    Thuốc hồi sức × %d" % [player.gold, player.potions], 24, GOLD)
 			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
+			_label(content, "Cá biển × %d" % supplies.fish, 20, GOLD)
 			var drink := _button(content, "Dùng thuốc    +%d sinh lực" % player.POTION_HEAL, func():
 				player.drink_potion()
 				_open(KEY_I))
@@ -239,6 +242,8 @@ func _forge(player: Node) -> void:
 	var blade := _button(content, "Kiếm đã mài" if player.sharpened else offer, _purchase.bind("blade"))
 	blade.disabled = player.sharpened or player.gold < SHARPEN_PRICE
 	for item: String in player.GEAR:
+		if item == "tide":
+			continue
 		var gear: Dictionary = player.GEAR[item]
 		if item == "fang" and not wolf_slain:
 			_button(content, "Nanh Sói    ·    Hạ Bạch Lang ở Rừng Bạc để mở", _purchase.bind(item)).disabled = true
@@ -252,6 +257,8 @@ func _forge(player: Node) -> void:
 
 
 func _purchase(item: String) -> void:
+	if item == "tide":
+		return
 	var player = get_tree().current_scene.get_node("Player")
 	if player.is_dead or (player.sharpened if item == "blade" else player.equipment.has(item)):
 		return
@@ -318,6 +325,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 		_open(KEY_F5)
 		return
 	pending_save = data
+	supplies = data.supplies.duplicate()
 	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
 		set(flag, data[flag])

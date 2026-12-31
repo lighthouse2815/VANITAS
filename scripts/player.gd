@@ -70,6 +70,7 @@ const LIGHTNING_CHAIN_RADIUS := 5.5
 const LIGHTNING_SHOCK_DURATION := 0.65
 static var _controls_hinted := false
 const GEAR := {
+	"tide": {"name": "Ấn Triều", "effect": "−20% hồi phép"},
 	"armor": {"name": "Giáp da", "price": 14, "effect": "−3 sát thương nhận vào"},
 	"fang": {"name": "Nanh Sói", "price": 15, "effect": "Chí mạng ×1,5 → ×2"},
 	"ring": {"name": "Nhẫn Ưng", "price": 18, "effect": "Chí mạng 15% → 25%"},
@@ -180,7 +181,7 @@ func spell_damage_multiplier() -> float:
 
 
 func spell_cooldown_scale() -> float:
-	return maxf(0.4, 1.0 - 0.12 * _talent_rank(1))
+	return (1.0 - 0.12 * _talent_rank(1)) * (0.8 if equipment.get("tide", false) else 1.0)
 
 
 func upgrade_talent(branch: int) -> bool:

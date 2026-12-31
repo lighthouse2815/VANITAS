@@ -13,7 +13,7 @@ const AREAS := {
 	"Đền Tro": "res://scenes/main.tscn",
 }
 const QUEST_FLAGS := [&"temple_completed", &"lantern_started", &"lantern_rewarded",
-	&"chest_open", &"skeleton_slain", &"boss_slain", &"wolf_slain"]
+	&"chest_open", &"skeleton_slain", &"boss_slain", &"wolf_slain", &"sea_slain"]
 const FILE := "user://vanitas_slot_%d.cfg"
 
 
@@ -40,6 +40,17 @@ static func read(slot: int) -> Dictionary:
 		return {}
 	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:
 		return {}
+	if not data.has("sea_slain"):
+		data.sea_slain = false
+	if not data.has("supplies"):
+		data.supplies = {}
+	if not data.supplies is Dictionary:
+		return {}
+	for key in GameMenu.supplies:
+		if not data.supplies.has(key):
+			data.supplies[key] = 0
+		if not data.supplies[key] is int or data.supplies[key] < 0:
+			return {}
 	if not data.has("wolf_slain"):
 		data.wolf_slain = false
 	if not data.has("talents"):
@@ -72,10 +83,12 @@ static func read(slot: int) -> Dictionary:
 		data.equipment = {}
 	if not data.equipment is Dictionary:
 		return {}
+	if data.equipment.has("tide") != data.sea_slain:
+		return {}
 	if data.equipment.has("fang") and not data.wolf_slain:
 		return {}
 	for item in data.equipment:
-		if item not in ["armor", "ring", "fang"] or not data.equipment[item] is bool:
+		if item not in ["armor", "ring", "fang", "tide"] or not data.equipment[item] is bool:
 			return {}
 	if data.health < 1:
 		return {}
@@ -90,7 +103,7 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 	var data := {
 		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
 		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
-		"stance": player.stance, "experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
+		"supplies": menu.supplies, "stance": player.stance, "experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
 		"talents": player.talents,
 		"altar": area == "Đền Tro" and scene.altar_awakened,
 		"enemy": area == "Đền Tro" and scene.enemy_defeated,
