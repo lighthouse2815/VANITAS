@@ -3,6 +3,11 @@ extends "res://scripts/enemy.gd"
 @onready var barrier: MeshInstance3D = $Barrier
 @onready var minya: MeshInstance3D = $Minya
 
+var _last_attack: StringName
+var _repeats := 0
+var _adapt_pending := false
+var _counter_pending := false
+var _adapt_cooldown := 0.0
 var _minya_cooldown := 0.0
 var _casting_minya := false
 var _bolt_velocity := Vector3.ZERO
@@ -12,7 +17,31 @@ var _emm_left := 0.0
 var _emm_cooldown := 0.0
 
 
+func _on_attack_started(kind: StringName) -> void:
+	if state in [State.DEAD, State.RETURN, State.IDLE]:
+		return
+	_repeats = _repeats + 1 if kind == _last_attack else 1
+	_last_attack = kind
+	_adapt_pending = _repeats >= 4 and _adapt_cooldown <= 0.0
+	if _repeats in [1, 3]:
+		_update_health_label()
+
+
 func _physics_process(delta: float) -> void:
+	_adapt_cooldown = maxf(0.0, _adapt_cooldown - delta)
+	if _adapt_pending:
+		_adapt_pending = false
+		var target := _get_living_player()
+		var can_step := state == State.CHASE or (state == State.WINDUP and _state_timer > windup_duration * 0.5)
+		if can_step and not _casting_minya and not _casting_providence and _can_detect(target) and _bolt_velocity.is_zero_approx():
+			var away := (global_position - target.global_position).slide(Vector3.UP).normalized()
+			if not away.is_zero_approx():
+				_evade_step(away, true)
+				if state == State.EVADE:
+					_counter_pending = true
+					_adapt_cooldown = 8.0
+					_repeats = 0
+					_update_health_label()
 	_emm_cooldown = maxf(0.0, _emm_cooldown - delta)
 	if _emm_left > 0.0:
 		_emm_left = maxf(0.0, _emm_left - delta)
@@ -30,24 +59,34 @@ func _physics_process(delta: float) -> void:
 			return
 		var offset := (player.global_position - global_position).slide(Vector3.UP)
 		var distance := offset.length()
-		if _shamak_cooldown <= 0.0 and distance <= 2.5:
+		if _counter_pending:
+			_counter_pending = false
+			_start_minya(offset)
+		elif _shamak_cooldown <= 0.0 and distance <= 2.5:
 			player.shamak_left = 3.0
 			player._notice("Shamak · Mù và lệch hướng", 1.2)
 			_shamak_cooldown = 15.0
 		elif _minya_cooldown <= 0.0 and distance >= 3.0 and (_providence_cooldown > 0.0 or distance > _providence.scale.z):
-			_locked_direction = offset.normalized()
-			_casting_minya = true
-			_minya_cooldown = 5.0
-			minya.top_level = false
-			minya.position = Vector3.UP * 1.45
-			minya.rotation = Vector3.ZERO
-			minya.show()
-			_set_state(State.WINDUP)
+			_start_minya(offset)
 	super(delta)
 
 
+func _start_minya(offset: Vector3) -> void:
+	_locked_direction = offset.normalized()
+	_casting_minya = true
+	_minya_cooldown = 5.0
+	minya.top_level = false
+	minya.position = Vector3.UP * 1.45
+	minya.rotation = Vector3.ZERO
+	minya.show()
+	_set_state(State.WINDUP)
+
+
 func _set_state(next_state: State, stagger := false) -> void:
+	if next_state not in [State.EVADE, State.CHASE]:
+		_counter_pending = false
 	if next_state in [State.RETURN, State.DEAD]:
+		_repeats = 0
 		_bolt_velocity = Vector3.ZERO
 		minya.hide()
 	if _casting_minya and next_state not in [State.WINDUP, State.ATTACK]:
@@ -104,5 +143,9 @@ func _update_health_label() -> void:
 	super()
 	if _casting_minya and state == State.WINDUP:
 		health_label.text = health_label.text.get_slice("\n", 0) + "\nMinya"
+	if _counter_pending:
+		health_label.text += " · Deadly Adaptation"
+	elif _repeats >= 3 and _adapt_cooldown <= 0.0:
+		health_label.text += " · Đã đọc chiêu"
 	if _emm_left > 0.0:
 		health_label.text += " · E.M.M"

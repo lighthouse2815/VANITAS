@@ -168,6 +168,10 @@ lùi lại để lấy tầm dùng tay bóng tối. Boss kiểm tra vật cản 
 không được miễn sát thương và không thể né khi đang hồi thế. Thời gian chờ
 giữa hai lần né là 2,6 giây, giảm còn 1,9 giây khi cuồng nộ.
 
+**Deadly Adaptation** báo “Đã đọc chiêu” sau ba đòn cùng loại. Nếu lặp lại
+khi Subaru đang đuổi hoặc mới lấy đà đấm, hắn tìm đường né rồi phản công bằng
+Minya. Đổi đòn để phá chuỗi. Phản công này hồi sau 8 giây.
+
 **Shamak** kích hoạt khi Subaru đuổi tới trong vòng 2,5 mét, hồi chiêu 15 giây.
 Trong 3 giây, sương đen che ngoại vi và hướng chém, hướng ngắm phép dao động
 tối đa 35°. Lăn né và hồi máu không bị lệch hướng.

@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal health_changed(current: int, maximum: int)
 signal died
+signal attack_started(kind: StringName)
 signal ultimate_cast
 signal footstep
 signal spell_impact(element: StringName, point: Vector3)
@@ -620,6 +621,7 @@ func _start_attack(mouse_position: Vector2, special := false) -> void:
 		if _combo > 1:
 			_notice("Liên trảm · %d" % _combo, 0.45)
 	attack_cooldown.start()
+	attack_started.emit(&"special" if special else &"slash")
 	attack_animation.play("slash")
 	attack_animation.advance(0.0)
 	_weapon_drawn = true
@@ -1040,6 +1042,7 @@ func _ultimate() -> void:
 	GameMenu.supplies.energy = 0
 	_cast_lock = 0.7
 	_invulnerable_timer = maxf(_invulnerable_timer, 0.7)
+	attack_started.emit(&"ultimate")
 	ultimate_cast.emit()
 	var flash := Node3D.new()
 	_effect_root().add_child(flash)
@@ -1074,6 +1077,8 @@ func _cast_spell(spell: int) -> void:
 	var cooldown: float = float(SPELL_BASE_COOLDOWNS[spell]) * spell_cooldown_scale()
 	_spell_cooldowns[spell] = cooldown
 	_cast_lock = 0.18
+	if spell != Spell.HEAL:
+		attack_started.emit(StringName(SPELL_NAMES[spell]))
 	match spell:
 		Spell.FIRE:
 			_cast_fireball()

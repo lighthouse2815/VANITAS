@@ -217,6 +217,10 @@ func _try_evade(player: Node3D) -> void:
 	var retreat := state == State.CHASE and _providence_cooldown <= EVADE_DURATION
 	if not threatened and not retreat:
 		return
+	_evade_step(away, threatened)
+
+
+func _evade_step(away: Vector3, threatened: bool) -> void:
 	var side := away.cross(Vector3.UP) * _evade_side
 	var left := (side + away * 0.5).normalized()
 	var right := (-side + away * 0.5).normalized()
