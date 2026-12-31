@@ -16,8 +16,11 @@ var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
 const RUNES := ["", "+5% chí mạng", "+2 thủ", "−10% hồi phép"]
+const RANKS := ["F", "E", "D", "C", "B", "A", "S"]
+enum Job { NONE, HUNT, FISH }
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
-	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0}
+	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0,
+	"rank": 0, "job": 0, "kills": 0, "tokens": 0}
 var sea_slain := false
 var twin_hook := false
 var wolf_slain := false
@@ -95,7 +98,15 @@ func _input(event: InputEvent) -> void:
 	var key: int = event.physical_keycode
 	if key != KEY_ESCAPE and (event.alt_pressed or event.ctrl_pressed or event.meta_pressed):
 		return
-	if key == KEY_F11:
+	if key == KEY_O and (visible or not get_tree().paused):
+		var scene := get_tree().current_scene
+		if not scene or not scene.has_node("Player/HealthHUD"):
+			return
+		if visible and page == KEY_O:
+			_close()
+		else:
+			open_guild()
+	elif key == KEY_F11:
 		_fullscreen()
 	elif visible and page == KEY_M and key >= KEY_0 and key <= KEY_9:
 		var number := key - KEY_0
@@ -120,6 +131,65 @@ func _input(event: InputEvent) -> void:
 func _close() -> void:
 	hide()
 	get_tree().paused = false
+
+
+func guild_kill() -> void:
+	if supplies.job == Job.HUNT:
+		supplies.kills = mini(supplies.kills + 1, 3 + supplies.rank)
+
+
+func open_guild() -> void:
+	var scene = get_tree().current_scene
+	var player = scene.get_node("Player")
+	var board: bool = scene.has_node("Mouth") and scene.frontier.nearby() == scene.frontier.GUILD and not player.is_dead
+	get_tree().paused = true
+	show()
+	page = KEY_O
+	_clear_content()
+	_label(content, "Hội mạo hiểm    ·    Hạng " + RANKS[supplies.rank], 32, GOLD)
+	_label(content, "%d huy hiệu    ·    %d vàng" % [supplies.tokens, player.gold])
+	var goal: int = 3 + supplies.rank
+	var payout: int = 10 + 5 * supplies.rank
+	var promotion: String = "Lên hạng " + RANKS[supplies.rank + 1] if supplies.rank < 6 else "Hạng tối đa"
+	_label(content, "%s    ·    %d vàng và 2 huy hiệu mỗi hợp đồng" % [promotion, payout], 21, GOLD)
+	if not supplies.job:
+		for job in [Job.HUNT, Job.FISH]:
+			var action := "Săn %d quái" % goal if job == Job.HUNT else "Giao %d cá" % goal
+			_button(content, action, _guild_action.bind(job)).disabled = not board
+	else:
+		var hunting: bool = supplies.job == Job.HUNT
+		var count: int = supplies.kills if hunting else supplies.fish
+		_label(content, "%s    %d / %d" % ["Quái đã hạ" if hunting else "Cá trong túi", count, goal])
+		_button(content, "Trả nhiệm vụ", _guild_action.bind(Job.NONE)).disabled = not board or count < goal
+	_button(content, "Đổi 2 huy hiệu lấy 1 thép", _guild_action.bind(-1)).disabled = not board or supplies.tokens < 2
+	_label(content, "Bảng hội ở Quán Sóng, phía tây bắc Cảng Lam.  [O] Xem tiến độ", 20)
+	_button(content, "Trở lại", _close).grab_focus()
+
+
+func _guild_action(action: int) -> void:
+	var scene = get_tree().current_scene
+	var player = scene.get_node("Player")
+	if player.is_dead or scene.frontier.nearby() != scene.frontier.GUILD:
+		return
+	if action == -1 and supplies.tokens >= 2:
+		supplies.tokens -= 2
+		supplies.steel += 1
+	elif action == Job.NONE and supplies.job:
+		var goal: int = 3 + supplies.rank
+		if supplies.job == Job.FISH:
+			if supplies.fish < goal:
+				return
+			supplies.fish -= goal
+		elif supplies.kills < goal:
+			return
+		player.gold += 10 + 5 * supplies.rank
+		supplies.tokens += 2
+		supplies.rank = mini(6, supplies.rank + 1)
+		supplies.job = Job.NONE
+		supplies.kills = 0
+	elif not supplies.job and action in [Job.HUNT, Job.FISH]:
+		supplies.job = action
+	open_guild()
 
 
 func open_forge() -> void:

@@ -470,6 +470,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		set_deferred("collision_mask", 0)
 		health_label.hide()
 		$Shadow.hide()
+		GameMenu.guild_kill()
 		died.emit()
 		return
 	_update_health_label()

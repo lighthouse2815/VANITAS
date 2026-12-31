@@ -5,6 +5,7 @@ const PEAK := "Đỉnh Tuyết"
 const SANDS := "Cồn Hổ Phách"
 const RUINS := "Thành Cổ"
 const HOME := "Nhà ven biển"
+const GUILD := "Bảng hội"
 const INN := "Quán Sóng"
 const LIBRARY := "Thư viện"
 const KEEP := "Lâu đài"
@@ -111,6 +112,7 @@ func _interior(title: String, center: Vector3) -> void:
 			stops[HOME]["Trang trí"] = center + Vector3(-2, 0, -2)
 			_decorate()
 		INN:
+			_station(INN, GUILD, Vector3(0, 0, -4), world.SIGN)
 			_station(INN, "Bếp cá", Vector3(-2, 0, -2), world.BARREL)
 			_station(INN, "Pha thuốc", Vector3(2, 0, -2), world.POT)
 			world._place(TABLE, center + Vector3(-2, 0, 1), 0.85)
@@ -252,6 +254,8 @@ func nearby() -> String:
 
 
 func prompt(stop: String) -> String:
+	if stop == GUILD:
+		return "E · Hội mạo hiểm · Nhận hợp đồng hoặc đổi huy hiệu"
 	var stock := GameMenu.supplies
 	match stop:
 		ATTACK:
@@ -306,6 +310,9 @@ func prompt(stop: String) -> String:
 
 
 func interact(stop: String) -> void:
+	if stop == GUILD:
+		GameMenu.open_guild()
+		return
 	var stock := GameMenu.supplies
 	world.message_time = 0
 	match stop:
