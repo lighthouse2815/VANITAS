@@ -37,11 +37,6 @@ func _ready() -> void:
 		stone.cull_mode = BaseMaterial3D.CULL_DISABLED
 		stone.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		mesh.material_override = stone
-	var wraith := $Enemies/AshWraith
-	wraith.sprite.pixel_size *= 1.55
-	wraith.sprite.offset.y = 0.55 / wraith.sprite.pixel_size
-	wraith.health_label.position.y += 1.1
-	wraith.get_node("Shadow").scale *= 1.55
 	player.get_global_transform_interpolated()
 	if not GameMenu.pending_save.is_empty():
 		SourceCity.temple_return_position = Vector3.INF
@@ -120,7 +115,7 @@ func _update_objective() -> void:
 		GameMenu.temple_completed = true
 		subtitle.text = "Đền tro · Hoàn thành"
 	elif enemy_defeated:
-		subtitle.text = "Đền tro · Quỷ tro đã bị hạ"
+		subtitle.text = "Đền tro · Subaru đã bị hạ"
 	elif altar_awakened:
 		subtitle.text = "Đền tro · Ngọn lửa đã thức"
 

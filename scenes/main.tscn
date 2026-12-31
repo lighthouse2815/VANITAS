@@ -1,5 +1,6 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=37 format=3]
 
+[ext_resource type="SpriteFrames" path="res://assets/characters/subaru_frames.tres" id="subaru"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_Church/StaticMesh/EnvBdgMD_Church_Mount_A_Indoor.gltf" id="hall"]
@@ -335,7 +336,22 @@ position = Vector3(12, 0, 8)
 
 [node name="AshWraith" parent="Enemies" instance=ExtResource("9_enemy")]
 position = Vector3(0, 0, -2)
+title = "Subaru"
+boss = true
+directional_sprite = true
 leash_range = 21.0
+
+[node name="Sprite" parent="Enemies/AshWraith/Model" index="0"]
+sprite_frames = ExtResource("subaru")
+pixel_size = 0.03125
+offset = Vector2(0, 6)
+
+[node name="HealthLabel" parent="Enemies/AshWraith" index="3"]
+position = Vector3(0, 2.65, 0)
+text = "Subaru"
+
+[node name="IdleAnimation" parent="Enemies/AshWraith" index="5"]
+autoplay = ""
 
 [node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("2_player")]
 position = Vector3(0, 0.05, 10.8)
@@ -482,3 +498,4 @@ horizontal_alignment = 1
 [connection signal="died" from="Enemies/AshWraith" to="." method="_on_enemy_died"]
 
 [editable path="Room/Floor"]
+[editable path="Enemies/AshWraith"]

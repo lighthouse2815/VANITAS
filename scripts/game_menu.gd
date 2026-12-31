@@ -557,11 +557,11 @@ func _journal() -> void:
 	var lit: bool = scene.altar_awakened if in_temple else temple_completed
 	_label(content, "Ngọn lửa đã tắt", 30, GOLD)
 	_label(content, "Đền Tro    ·    " + ("Hoàn thành" if slain and lit else "Đang thực hiện"))
-	_label(content, ("✓    " if slain else "○    ") + "Hạ Quỷ Tro")
+	_label(content, ("✓    " if slain else "○    ") + "Hạ Subaru")
 	_label(content, ("✓    " if lit else "○    ") + "Khơi lại đài lửa")
 	content.add_child(HSeparator.new())
 	if slain and lit:
-		_label(content, "Ngọn lửa đã thức. Quỷ Tro đã bị đánh bại.")
+		_label(content, "Ngọn lửa đã thức. Subaru đã bị đánh bại.")
 	elif in_temple:
 		_label(content, "Chém bằng chuột trái, lăn né bằng Ctrl.\nĐến gần đài lửa và nhấn E.")
 	elif scene.has_node("Mouth"):

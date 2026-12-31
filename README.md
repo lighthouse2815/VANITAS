@@ -60,7 +60,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
 - **E:** đứng trước cửa có chữ E để vào nhà, quay lại ngưỡng cửa và nhấn E để ra phố. Gần cư dân, nhấn để trò chuyện, đọc tiếp hoặc kết thúc. Đi xa để đóng hội thoại. Đi qua cổng quảng trường để tự động vào Đền Tro. Trong đền,
-  đánh Quỷ Tro trên sàn tròn của [đại thánh đường](art_source/proposals/ash-cathedral-a-v1/overview.png).
+  đánh Subaru trên sàn tròn của [đại thánh đường](art_source/proposals/ash-cathedral-a-v1/overview.png).
   Nhấn E trước bậc thềm dưới cửa kính màu để khơi lại đài lửa hoặc ở lối ra phía nam để về thành phố.
 - **Rừng Bạc:** từ điểm xuất phát New Delsta đi sang trái tới biển Rừng Bạc, nhấn E. Qua cầu tới Làng Đèn, đi sang phải rồi lên Hang Tro. Nhấn E ở cửa hang hoặc biển New Delsta để quay lại.
 - **N:** chuyển lần lượt tới 06:00, 12:00, 18:00 và 22:00.
@@ -149,18 +149,14 @@ Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khá
 có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
 di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
 
-Quỷ tro trong sảnh có 60 máu, phát hiện người chơi trong 8 mét khi không bị
-vật cản che, đuổi với tốc độ 2,6 m/s trong lãnh địa 12 mét quanh điểm xuất phát.
-Khi mất mục tiêu hoặc vượt lãnh địa, quỷ lần theo đường đã đi để quay về;
-chỉ đuổi lại khi cả quỷ và người chơi vào sâu trong biên ít nhất 1,65 mét.
-Đánh trúng quỷ sẽ ngắt đòn và gây khựng
-0,25 giây, kể cả khi quỷ đang quay về. Quỷ báo “Chuẩn bị quét!” trong 0,65 giây,
-khóa hướng đánh, quét trong 0,18 giây rồi hồi đòn 0,85 giây. Mỗi cú quét gây
-20 sát thương tối đa một lần, trong tầm 1,9 mét và góc 65° mỗi bên; không
-đánh xuyên vật cản. Sau hồi đòn, quỷ kiểm tra lại tầm phát hiện và tầm nhìn.
-Quỷ dùng bộ animation đã duyệt: lướt khi đuổi/quay về, lấy đà, quét tay và
-tan thành tro. Nhịp lấy đà/đánh bám thời gian AI; animation chết dài 0,6 giây,
-ngừng va chạm ngay khi hết máu và chỉ xóa quỷ sau khi phát hết animation.
+Subaru giữ Đền Tro với 60 máu, phát hiện người chơi trong 8 mét khi có tầm nhìn
+và đuổi với tốc độ 2,6 m/s trong bán kính 21 mét quanh điểm xuất phát.
+Boss khóa hướng khi lấy đà 0,65 giây, đấm trong 0,18 giây rồi hồi thế 0,85 giây.
+Mỗi cú đấm gây 20 sát thương tối đa một lần trong tầm 1,9 mét và góc 65° mỗi bên.
+Đòn đánh thường làm Subaru khựng 0,25 giây trừ lúc đang lấy đà hoặc ra đòn.
+Khi còn nửa máu hoặc thấp hơn, Subaru cuồng nộ, chạy nhanh hơn và rút ngắn
+thời gian lấy đà và hồi thế. Hạ Subaru nhận 45 XP. Khi hết máu, boss ngừng
+va chạm ngay và biến mất sau hoạt ảnh gục ngã dài 1,33 giây.
 
 Mỗi nhát kiếm của người chơi gây 20 sát thương. Đòn chém có nhịp lấy đà,
 vùng gây sát thương, hồi đòn và hồi chiêu

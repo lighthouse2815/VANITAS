@@ -13,6 +13,7 @@ const MAX_RETURN_WAYPOINTS: int = 64
 @export_range(1, 1000, 1) var attack_damage: int = 20
 @export var title := "Quỷ tro"
 @export var boss := false
+@export var directional_sprite := false
 @export var detect_range: float = 8.0
 @export var chase_speed: float = 2.6
 @export var leash_range: float = 12.0
@@ -146,7 +147,7 @@ func _physics_process(delta: float) -> void:
 				var movement := offset.normalized() * minf(chase_speed * 0.75 * speed_scale, offset.length() / delta)
 				velocity.x = movement.x
 				velocity.z = movement.z
-	if patrol_radius > 0 and absf(velocity.x) > 0.05:
+	if (patrol_radius > 0 or directional_sprite) and absf(velocity.x) > 0.05:
 		sprite.flip_h = velocity.x < 0
 	_recoil_velocity = _recoil_velocity.move_toward(Vector3.ZERO, 18.0 * delta)
 	velocity.x += _recoil_velocity.x
@@ -158,7 +159,7 @@ func _physics_process(delta: float) -> void:
 		_try_apply_attack_hit()
 
 
-func _set_state(next_state: State) -> void:
+func _set_state(next_state: State, stagger := false) -> void:
 	state = next_state
 	match state:
 		State.IDLE:
@@ -169,6 +170,8 @@ func _set_state(next_state: State) -> void:
 			sprite.play(&"move")
 		State.WINDUP:
 			_recover_with_return_margin = false
+			if directional_sprite and not is_zero_approx(_locked_direction.x):
+				sprite.flip_h = _locked_direction.x < 0.0
 			_state_timer = windup_duration
 			_play_timed_animation(&"windup", windup_duration)
 		State.ATTACK:
@@ -177,8 +180,12 @@ func _set_state(next_state: State) -> void:
 			_did_hit_this_attack = false
 			_play_timed_animation(&"attack", attack_duration)
 		State.RECOVER:
-			_state_timer = recover_duration
-			sprite.play(&"idle")
+			_state_timer = hit_recover_duration if stagger else recover_duration
+			var clip := &"hurt" if stagger else &"recover"
+			if sprite.sprite_frames.has_animation(clip):
+				_play_timed_animation(clip, _state_timer)
+			else:
+				sprite.play(&"idle")
 		State.RETURN:
 			_recover_with_return_margin = true
 			sprite.play(&"move", 0.75)
@@ -484,8 +491,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	if is_instance_valid(_hit_tween):
 		_hit_tween.kill()
 	if not boss or state not in [State.WINDUP, State.ATTACK]:
-		_set_state(State.RECOVER)
-		_state_timer = hit_recover_duration
+		_set_state(State.RECOVER, true)
 	var recoil_direction := direction.slide(Vector3.UP)
 	if not recoil_direction.is_zero_approx():
 		_recoil_velocity = recoil_direction.normalized() * 3.5
