@@ -169,7 +169,7 @@ func _open(key: int) -> void:
 		KEY_J:
 			_journal()
 		KEY_F1:
-			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ     Nguyệt trảm (hồi 6 giây)\nF     Rút hoặc tra kiếm\nE     Tương tác\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
+			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ     Nguyệt trảm (hồi 6 giây)\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
 			var full := get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]
 			_button(content, "F11    Toàn màn hình    ·    " + ("Bật" if full else "Tắt"), _fullscreen)
@@ -269,6 +269,14 @@ func lantern_objective() -> String:
 	return "Về gặp bà lão ở Làng Đèn để nhận Bùa Đèn."
 
 
+func travel_by_lantern(area: String, health: int) -> Error:
+	var error := get_tree().change_scene_to_file(Slots.AREAS[area])
+	if error == OK:
+		# Reuse the safe arrival points without reading or modifying a save slot.
+		pending_save = {"area": area, "health": health}
+	return error
+
+
 func road_objective() -> String:
 	match road_stage:
 		Road.LOCKED:
@@ -276,7 +284,7 @@ func road_objective() -> String:
 		Road.RETURN:
 			return "Đã thắp 3 đèn. Về gặp Dạ Lâm bên cầu."
 		Road.OPEN:
-			return "Hoàn thành · Đường đèn đã mở."
+			return "T tại biển Rừng Bạc hoặc Dạ Lâm để đi nhanh."
 	return "%d/3 · %s · Thắp đèn từ 18h đến 6h." % [road_stage - 1, ROAD_NAMES[road_stage - 1]]
 
 

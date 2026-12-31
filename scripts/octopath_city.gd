@@ -705,6 +705,8 @@ func _process(delta: float) -> void:
 		return
 	if _near_forest():
 		status.text = "E · Đi tới Rừng Bạc"
+		if GameMenu.road_stage == GameMenu.Road.OPEN:
+			status.text += "    T · Đi nhanh tới Làng Đèn"
 		return
 	var nearby := _nearby()
 	if nearby and _can_travel():
@@ -777,6 +779,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				_footprints.clear()
 			_restore_player(_safe_position)
 			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("lantern_travel") and GameMenu.road_stage == GameMenu.Road.OPEN:
+			if not speaker and _near_forest() and _can_travel():
+				get_viewport().set_input_as_handled()
+				if GameMenu.travel_by_lantern("Làng Đèn", player.health) != OK:
+					status.text = "Không thể tới Làng Đèn"
 		elif event.is_action_pressed("interact") and _can_travel():
 			_interact()
 			get_viewport().set_input_as_handled()

@@ -373,7 +373,7 @@ func _talk_to_keeper() -> void:
 	if GameMenu.road_stage == GameMenu.Road.RETURN:
 		GameMenu.road_stage = GameMenu.Road.OPEN
 		player.gold += 20
-		message = "Dạ Lâm · Đường rừng sáng rồi. Cầm lấy 20 vàng này."
+		message = "Dạ Lâm · Đường rừng sáng rồi. Cầm lấy 20 vàng này. Nhấn T để về New Delsta."
 	elif GameMenu.lantern_rewarded:
 		if GameMenu.road_stage == GameMenu.Road.LOCKED:
 			GameMenu.road_stage = GameMenu.Road.BRIDGE
@@ -643,6 +643,8 @@ func _process(_delta: float) -> void:
 		zone = "E · Bà lão  ·  Đèn soi lối về"
 	if player.position.distance_to($DaLam.position) < 2.25:
 		zone = "E · Dạ Lâm  ·  Người giữ đèn"
+		if GameMenu.road_stage == GameMenu.Road.OPEN:
+			zone += "    T · Đi nhanh về New Delsta"
 	var door := _door_index()
 	if door >= 0:
 		zone = "E · Vào " + SHOPS[door]
@@ -659,6 +661,15 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player.is_dead:
+		return
+	if event.is_action_pressed("lantern_travel"):
+		if GameMenu.road_stage != GameMenu.Road.OPEN or player.position.distance_to($DaLam.position) >= 2.25:
+			return
+		if player.is_on_floor() and not player.is_rolling and not player.attack_animation.is_playing():
+			get_viewport().set_input_as_handled()
+			if GameMenu.travel_by_lantern("New Delsta", player.health) != OK:
+				message = "Không thể về New Delsta"
+				message_time = 3.0
 		return
 	if event.is_action_pressed("reset_player"):
 		player.reset_movement()
