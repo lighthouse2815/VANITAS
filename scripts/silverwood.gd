@@ -25,6 +25,17 @@ const HOUSES := [
 const Resident := preload("res://scripts/city_resident.gd")
 @onready var player: CharacterBody3D = $Player
 @onready var guide := Resident.new()
+const SHOPS := ["Tiệm thuốc", "Nhà trọ", "Lò rèn"]
+const OFFERS := ["Mua một bình thuốc · 4 vàng", "Nghỉ 6 giờ và hồi đầy máu · 3 vàng", "Mài kiếm +5 sát thương · 16 vàng"]
+const GOODS := [
+	preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Flower/StaticMesh/EnvObjMD_Flower_B_Pot_Red.gltf"),
+	preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Bed/StaticMesh/EnvObjMD_Bed_A.gltf"),
+	preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Kanadoko.gltf"),
+]
+var doors: Array[Vector3] = []
+var merchants: Array[Resident] = []
+var message := ""
+var message_time := 0.0
 var sunbeams := ShaderMaterial.new()
 var stream := preload("res://assets/materials/natural_map/stream.tres").duplicate() as ShaderMaterial
 var falls := preload("res://assets/materials/natural_map/waterfall.tres").duplicate() as ShaderMaterial
@@ -210,6 +221,7 @@ func _ready() -> void:
 		_place(LAMP, Vector3(x - 2, 0, -2), 0.8)
 		_light(Vector3(x - 2, 2.4, -2), Color("ffb566"))
 		_place(POT, Vector3(x + 1.2, 0, z + 2.9), 0.8).rotation.y = PI / 2
+		_open_house(i, Vector3(x, _height(x, z), z + 3.55))
 	_furnish_trail(rng)
 	guide.position = $Village.position
 	guide.setup(player, "2250_CtySf001_Fml", 1.2, 0.65)
@@ -242,6 +254,77 @@ func _ready() -> void:
 		label.no_depth_test = true
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.add_child(label)
+
+
+func _open_house(i: int, door: Vector3) -> void:
+	doors.append(door)
+	var sign := Label3D.new()
+	sign.position = door + Vector3.UP * 2.4
+	sign.text = SHOPS[i]
+	sign.pixel_size = 0.008
+	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(sign)
+	var x := 150 + 40 * i
+	var interior := preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Indoor_House_A.gltf")
+	_place(interior, Vector3(x - 4, 0, 0), 1).rotation.y = PI / 2
+	_block(Vector3(x, -0.25, 0), Vector3(8, 0.5, 10), null)
+	for side in [-1, 1]:
+		_block(Vector3(x + 4 * side, 1, 0), Vector3(0.4, 5, 10), null)
+		_block(Vector3(x, 1, 5 * side), Vector3(8, 5, 0.4), null)
+	_place(GOODS[i], Vector3(x + 2.3, 0, -2), 1)
+	_place(CRATE, Vector3(x - 2.6, 0, -3), 1)
+	_place(BARREL, Vector3(x - 2.6, 0, -1.8), 0.9)
+	_block(Vector3(x + 2.4, 1, -2), Vector3(2.3, 2.2, 1.8), null)
+	_block(Vector3(x - 2.6, 1, -2.5), Vector3(1.1, 2.2, 2.4), null)
+	_light(Vector3(x, 3, 0), Color("ffcf90"))
+	var merchant := Resident.new()
+	merchant.position = Vector3(x, 0, -1)
+	merchant.setup(player, ["2250_CtySf001_Fml", "2210_CtyYf001_Fml", "2240_CtySm001_Mle"][i], 1.0, 0.6)
+	add_child(merchant)
+	merchants.append(merchant)
+
+
+func room_index() -> int:
+	return roundi((player.position.x - 150) / 40) if player.position.x > 130 else -1
+
+
+func _door_index() -> int:
+	for i in doors.size():
+		if player.position.distance_to(doors[i]) < 1.65:
+			return i
+	return -1
+
+
+func _closed(i: int) -> bool:
+	return i != 1 and (WorldClock.hour < 6 or WorldClock.hour >= 21)
+
+
+func _trade(i: int) -> void:
+	var price: int = [4, 3, 16][i]
+	message_time = 2.0
+	if _closed(i):
+		message = "Đã đóng cửa · Mở từ 6 đến 21 giờ"
+		return
+	if i == 2 and player.sharpened:
+		message = "Kiếm đã được mài."
+		return
+	if player.gold < price:
+		message = "Bạn không đủ vàng."
+		return
+	player.gold -= price
+	match i:
+		0:
+			player.potions += 1
+			message = "Đã mua thuốc · Tổng %d bình" % player.potions
+		1:
+			WorldClock.hour = fposmod(WorldClock.hour + 6.0, 24.0)
+			player.health = player.max_health
+			player.health_changed.emit(player.health, player.max_health)
+			message = "Đã hồi đầy sinh lực · %02d giờ" % int(WorldClock.hour)
+		2:
+			player.sharpened = true
+			player.attack_damage += 5
+			message = "Đã mài kiếm · Sát thương %d" % player.attack_damage
 
 
 func _furnish_trail(rng: RandomNumberGenerator) -> void:
@@ -347,21 +430,27 @@ func _process(_delta: float) -> void:
 		player.reset_movement()
 		player.position = Vector3(-4, 0.1, 3)
 		player.reset_physics_interpolation()
-	var cave := player.position.x > 60
+	var room := room_index()
+	var cave := player.position.x > 60 and room < 0
+	message_time -= _delta
+	for i in merchants.size():
+		merchants[i].visible = not _closed(i)
 	var day := smoothstep(-0.15, 0.3, sin((WorldClock.hour - 6) * PI / 12))
-	$Sun.light_energy = 0.0 if cave else 0.1 + day
+	$Sun.light_energy = 0.0 if cave or room >= 0 else 0.1 + day
 	$WorldEnvironment.environment.ambient_light_energy = 0.52 if cave else 0.35 + day * 0.4
 	var focus := player.get_global_transform_interpolated().origin
-	if cave:
+	if room >= 0:
+		focus = Vector3(150 + 40 * room, 0, 0)
+	elif cave:
 		focus.x = clampf(focus.x, 87, 93)
 		focus.z = clampf(focus.z, -4, 5)
 	focus.y = 0.9 + _height(focus.x, focus.z)
-	$WorldEnvironment.environment.background_color = Color("10101c") if cave else Color("405c61")
-	$WorldEnvironment.environment.fog_enabled = not cave
+	$WorldEnvironment.environment.background_color = Color("10101c") if cave or room >= 0 else Color("405c61")
+	$WorldEnvironment.environment.fog_enabled = not cave and room < 0
 	$CameraRig.position = focus
 	stream.set_shader_parameter("daylight", day)
 	falls.set_shader_parameter("daylight", day)
-	sunbeams.set_shader_parameter("strength", 0.0 if cave else day * 1.5)
+	sunbeams.set_shader_parameter("strength", 0.0 if cave or room >= 0 else day * 1.5)
 	var center: Vector2 = $CameraRig/Camera3D.unproject_position(player.get_global_transform_interpolated().origin + Vector3.UP)
 	center /= get_viewport().get_visible_rect().size
 	$Post/Focus.material.set_shader_parameter("sharp_focus", Vector4(center.x, center.y, 0.055, 0.11))
@@ -370,7 +459,18 @@ func _process(_delta: float) -> void:
 		zone = "Hang Tro" if $Wraith.health > 0 else "Hang Tro · Đã dẹp Quỷ Tro"
 	if guide.position.distance_to(player.position) < 2.5:
 		zone = "Bà lão · Đi về phía đông, qua dãy nhà rồi rẽ lên hang. Cẩn thận Quỷ Tro!"
-	$Interface/Hint.text = zone
+	var door := _door_index()
+	if door >= 0:
+		zone = "E · Vào " + SHOPS[door]
+	if room >= 0:
+		zone = SHOPS[room] + " · %d vàng · Đi xuống cửa để ra làng" % player.gold
+		if player.position.z > 2.5:
+			zone = "E · Ra làng"
+		elif _closed(room):
+			zone = "Đã đóng cửa · Mở từ 6 đến 21 giờ"
+		elif player.position.distance_to(merchants[room].position) < 2.5:
+			zone = "E · " + OFFERS[room] + " · Bạn có %d vàng" % player.gold
+	$Interface/Hint.text = message if message_time > 0 else zone
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -380,10 +480,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.reset_movement()
 		player.position = Vector3(-24, 0.1, 3)
 	elif event.is_action_pressed("interact") and player.is_on_floor() and not player.is_rolling:
-		if player.position.distance_to($CityExit.position) < 2.6:
+		var room := room_index()
+		var door := _door_index()
+		if room >= 0:
+			if player.position.z > 2.5:
+				player.position = doors[room] + Vector3(0, 0.15, 0.6)
+			elif player.position.distance_to(merchants[room].position) < 2.5:
+				_trade(room)
+				return
+			else:
+				return
+		elif door >= 0:
+			player.position = Vector3(150 + 40 * door, 0.1, 3.5)
+		elif player.position.distance_to($CityExit.position) < 2.6:
 			get_tree().change_scene_to_file("res://scenes/octopath_city.tscn")
 			return
-		if player.position.distance_to($Cave.position) < 2.6:
+		elif player.position.distance_to($Cave.position) < 2.6:
 			player.position = $Mouth.position + Vector3(0, 0.1, -1)
 		elif player.position.distance_to($Mouth.position) < 2.6:
 			player.position = $Cave.position + Vector3(0, 0.1, 1)
@@ -392,5 +504,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.reset_movement()
 	else:
 		return
+	message_time = 0
 	player.reset_physics_interpolation()
 	get_viewport().set_input_as_handled()

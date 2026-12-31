@@ -111,6 +111,7 @@ func _open(key: int) -> void:
 			_label(content, "Sát thương mỗi đòn    %d" % player.attack_damage)
 			content.add_child(HSeparator.new())
 			_label(content, "VẬT PHẨM TIÊU HAO", 20, GOLD)
+			_label(content, "Vàng    %d" % player.gold, 24, GOLD)
 			_label(content, "Thuốc hồi sức    × %d" % player.potions)
 			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
 			var drink := _button(content, "Dùng thuốc    +%d sinh lực" % player.POTION_HEAL, func():
@@ -213,6 +214,9 @@ func _draw_map(chart: Control) -> void:
 		var places := {"Đài lửa": "Room/Altar", "Ra phố": "CityExit"} if temple else {
 			"Đền Tro": "TempleGate", "Đài phun nước": "Fountain", "Chợ": "Market0"}
 		if scene.has_node("Mouth"):
+			if scene.room_index() >= 0:
+				var door: Vector3 = scene.doors[scene.room_index()]
+				here = Vector2(door.x, door.z)
 			if here.x > 60:
 				places = {"Ra rừng": "Mouth", "Quỷ Tro": "Wraith"}
 			else:

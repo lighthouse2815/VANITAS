@@ -37,6 +37,8 @@ const JUMP_FRAME_LIFT := [0.0, 6.4, 25.6, 16.0, 0.0, 0.0]
 
 # The same traveller moves between scenes during one session.
 static var potions := 3
+static var gold := 36
+static var sharpened := false
 const POTION_HEAL := 35
 var health: int = 0
 var is_dead: bool = false
@@ -74,6 +76,8 @@ var _spawn_transform: Transform3D
 
 func _ready() -> void:
 	add_to_group("players")
+	if sharpened:
+		attack_damage += 5
 	_spawn_transform = global_transform
 	if is_instance_valid(camera):
 		$Model/ReadabilityLight.position = camera.global_basis.z.normalized() * 1.8 + Vector3.UP * 0.8
