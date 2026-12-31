@@ -243,7 +243,7 @@ func _ready() -> void:
 	for side in [-1, 1]:
 		# Side passages open between z = 0 and z = 5.
 		_block(Vector3(90 + 10 * side, 2, -5), Vector3(2, 6, 10), rock)
-		_block(Vector3(90 + 10 * side, 2, 7), Vector3(2, 6, 4), rock)
+		_block(Vector3(90 + 10 * side, 2, 7), Vector3(2, 6, 4), null)
 		_block(Vector3(90 + 15 * side, -1, 2.5), Vector3(12, 2, 7), soil)
 		_block(Vector3(90 + 15 * side, 1, -0.5), Vector3(12, 5, 1), rock)
 		_block(Vector3(90 + 15 * side, 1, 5.5), Vector3(12, 5, 1), null)
@@ -258,7 +258,7 @@ func _ready() -> void:
 		_light(Vector3(90 + side * 4, 2, 1), Color("629bff"))
 	for i in 16:
 		_rock(Vector3(80 + i * 1.4, -0.4, -9), rng.randf_range(1.3, 2.1))
-		if i < 7 or i >= 15:
+		if i < 7:
 			_rock(Vector3(90 + (10 if i % 2 else -10), -0.35, i - 8), 1.2)
 		_rock(Vector3(21 + (i % 5) * 1.8, -0.4, -12 - i * 0.32), rng.randf_range(1.4, 2.3))
 	for side in [-1, 1]:
@@ -533,7 +533,7 @@ func _process(_delta: float) -> void:
 		if not chest_open and player.position.distance_to(chest.position) < 2:
 			zone = "E · Mở rương bí mật"
 	if guide.position.distance_to(player.position) < 2.5:
-		zone = "Bà lão · Đi về phía đông, qua dãy nhà rồi rẽ lên hang. Cẩn thận Quỷ Tro!"
+		zone = "Bà lão · Đi về phía đông, qua dãy nhà rồi rẽ lên hang. Cẩn thận Chúa Tro!"
 	var door := _door_index()
 	if door >= 0:
 		zone = "E · Vào " + SHOPS[door]
