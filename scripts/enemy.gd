@@ -11,6 +11,8 @@ const MAX_RETURN_WAYPOINTS: int = 64
 
 @export_range(1, 1000, 1) var max_health: int = 60
 @export_range(1, 1000, 1) var attack_damage: int = 20
+@export var title := "Quỷ tro"
+@export var boss := false
 @export var detect_range: float = 8.0
 @export var chase_speed: float = 2.6
 @export var leash_range: float = 12.0
@@ -175,7 +177,7 @@ func _on_sprite_animation_finished() -> void:
 
 
 func _update_health_label() -> void:
-	health_label.text = "Quỷ tro · %d/%d" % [health, max_health]
+	health_label.text = "%s · %d/%d" % [title, health, max_health]
 	health_label.modulate = Color(0.95, 0.87, 0.74, 1)
 	if state == State.WINDUP:
 		health_label.text += "\nChuẩn bị quét!"
@@ -310,6 +312,11 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		return
 	var damage := mini(amount, health)
 	health -= damage
+	if boss and health <= max_health / 2 and health + damage > max_health / 2:
+		chase_speed *= 1.35
+		windup_duration *= 0.72
+		recover_duration *= 0.7
+		title += " · Cuồng nộ"
 	if is_instance_valid(_popup_tween):
 		_popup_tween.kill()
 	damage_label.text = "−%d" % damage
@@ -330,8 +337,10 @@ func take_damage(amount: int, direction: Vector3) -> void:
 		$Shadow.hide()
 		died.emit()
 		return
-	_set_state(State.RECOVER)
-	_state_timer = hit_recover_duration
+	_update_health_label()
+	if not boss or state not in [State.WINDUP, State.ATTACK]:
+		_set_state(State.RECOVER)
+		_state_timer = hit_recover_duration
 	var recoil_direction := direction.slide(Vector3.UP)
 	if not recoil_direction.is_zero_approx():
 		_recoil_velocity = recoil_direction.normalized() * 3.5

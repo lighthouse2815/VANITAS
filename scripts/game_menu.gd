@@ -218,7 +218,11 @@ func _draw_map(chart: Control) -> void:
 				var door: Vector3 = scene.doors[scene.room_index()]
 				here = Vector2(door.x, door.z)
 			if here.x > 60:
-				places = {"Ra rừng": "Mouth", "Quỷ Tro": "Wraith"}
+				places = {"Ra rừng": "Mouth"}
+				points["Nhánh tây"] = Vector2(72, 2)
+				points["Nhánh đông"] = Vector2(108, 2)
+				if scene.has_node("Wraith"):
+					places["Chúa Tro"] = "Wraith"
 			else:
 				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave"}
 		for title in places:

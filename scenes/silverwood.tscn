@@ -69,6 +69,12 @@ position = Vector3(90, 0, 7)
 [node name="Wraith" parent="." instance=ExtResource("enemy")]
 position = Vector3(90, 0.1, -4)
 leash_range = 9.0
+title = "Chúa Tro"
+boss = true
+max_health = 200
+attack_damage = 25
+detect_range = 6.5
+hit_recover_duration = 0.15
 
 [node name="Post" type="CanvasLayer" parent="."]
 layer = 1

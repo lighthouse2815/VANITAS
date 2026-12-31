@@ -34,6 +34,11 @@ const GOODS := [
 ]
 var doors: Array[Vector3] = []
 var merchants: Array[Resident] = []
+const CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Close.gltf")
+const OPEN_CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Open_Coin.gltf")
+static var chest_open := false
+static var boss_slain := false
+var chest: Node3D
 var message := ""
 var message_time := 0.0
 var sunbeams := ShaderMaterial.new()
@@ -231,14 +236,25 @@ func _ready() -> void:
 	soil.albedo_texture = preload(LAND + "EnvLsc_Cave/Texture/LndTX_Cave_Grd_Soil_cl.png")
 	_block(Vector3(90, -1, 0), Vector3(22, 2, 20), soil)
 	for side in [-1, 1]:
-		_block(Vector3(90 + 10 * side, 2, 0), Vector3(2, 6, 20), rock)
+		# Side passages open between z = 0 and z = 5.
+		_block(Vector3(90 + 10 * side, 2, -5), Vector3(2, 6, 10), rock)
+		_block(Vector3(90 + 10 * side, 2, 7), Vector3(2, 6, 4), rock)
+		_block(Vector3(90 + 15 * side, -1, 2.5), Vector3(12, 2, 7), soil)
+		_block(Vector3(90 + 15 * side, 1, -0.5), Vector3(12, 5, 1), rock)
+		_block(Vector3(90 + 15 * side, 1, 5.5), Vector3(12, 5, 1), null)
+		_block(Vector3(90 + 20 * side, 1, 2.5), Vector3(1, 5, 7), rock)
+		for i in 7:
+			_rock(Vector3(90 + (10 + i * 1.6) * side, -0.55, -1.4), 1.15)
+		_crystals(Vector3(90 + 12 * side, 0, 0.8), Color("5ddfff"))
+		_crystals(Vector3(90 + 18 * side, 0, 0.8), Color("c770ff"))
 		_block(Vector3(90, 1, 9 * side), Vector3(22, 5, 1), rock if side < 0 else null)
 		_block(Vector3(24 + side * 2, 1, -10), Vector3(2, 5, 4), rock)
 		_block(Vector3(90 + side * 6, 1, -3), Vector3(2, 4, 3), rock)
 		_light(Vector3(90 + side * 4, 2, 1), Color("629bff"))
 	for i in 16:
 		_rock(Vector3(80 + i * 1.4, -0.4, -9), rng.randf_range(1.3, 2.1))
-		_rock(Vector3(90 + (10 if i % 2 else -10), -0.35, i - 8), 1.2)
+		if i < 7 or i >= 15:
+			_rock(Vector3(90 + (10 if i % 2 else -10), -0.35, i - 8), 1.2)
 		_rock(Vector3(21 + (i % 5) * 1.8, -0.4, -12 - i * 0.32), rng.randf_range(1.4, 2.3))
 	for side in [-1, 1]:
 		_rock(Vector3(24 + side * 2.7, -0.3, -9), 1.2)
@@ -246,6 +262,12 @@ func _ready() -> void:
 	_block(Vector3(24, 3.5, -10), Vector3(6, 2, 4), rock)
 	_block(Vector3(24, 1, -11), Vector3(3, 5, 1), rock)
 	_light(Vector3(90, 2, -6), Color("ff945c"))
+	chest = _place(OPEN_CHEST if chest_open else CHEST, Vector3(72, 0, 2), 1.15)
+	chest.rotation.y = PI / 2
+	if boss_slain:
+		$Wraith.queue_free()
+	else:
+		$Wraith.died.connect(_boss_reward)
 	for marker in [$CityExit, $Cave, $Mouth]:
 		var label := Label3D.new()
 		label.text = "E · " + str({$CityExit: "New Delsta", $Cave: "Hang Tro", $Mouth: "Ra rừng"}[marker])
@@ -254,6 +276,35 @@ func _ready() -> void:
 		label.no_depth_test = true
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.add_child(label)
+
+
+func _crystals(point: Vector3, tint: Color) -> void:
+	var gem := CylinderMesh.new()
+	gem.radial_segments = 5
+	gem.top_radius = 0
+	gem.bottom_radius = 0.34
+	gem.height = 2.1
+	var material := StandardMaterial3D.new()
+	material.albedo_color = tint
+	material.emission_enabled = true
+	material.emission = tint
+	material.emission_energy_multiplier = 0.65
+	gem.material = material
+	for side in [-1, 0, 1]:
+		var shard := MeshInstance3D.new()
+		shard.mesh = gem
+		shard.rotation.z = side * 0.38
+		shard.scale.y = 1.0 if side == 0 else 0.6
+		shard.position = point + Vector3(-side * 0.45, shard.scale.y, 0)
+		add_child(shard)
+	_light(point + Vector3.UP * 1.4, tint)
+
+
+func _boss_reward() -> void:
+	boss_slain = true
+	player.gold += 30
+	message = "Đã hạ Chúa Tro · +30 vàng"
+	message_time = 3.0
 
 
 func _open_house(i: int, door: Vector3) -> void:
@@ -442,7 +493,7 @@ func _process(_delta: float) -> void:
 	if room >= 0:
 		focus = Vector3(150 + 40 * room, 0, 0)
 	elif cave:
-		focus.x = clampf(focus.x, 87, 93)
+		focus.x = clampf(focus.x, 73, 107)
 		focus.z = clampf(focus.z, -4, 5)
 	focus.y = 0.9 + _height(focus.x, focus.z)
 	$WorldEnvironment.environment.background_color = Color("10101c") if cave or room >= 0 else Color("405c61")
@@ -456,7 +507,9 @@ func _process(_delta: float) -> void:
 	$Post/Focus.material.set_shader_parameter("sharp_focus", Vector4(center.x, center.y, 0.055, 0.11))
 	var zone := "Rừng Bạc" if focus.x < -3 else ("Suối Bạc" if focus.x < 3 else "Làng Đèn")
 	if cave:
-		zone = "Hang Tro" if $Wraith.health > 0 else "Hang Tro · Đã dẹp Quỷ Tro"
+		zone = "Hang Tro · Đã hạ Chúa Tro" if boss_slain else "Hang Tro · Chúa Tro ở phía bắc"
+		if not chest_open and player.position.distance_to(chest.position) < 2:
+			zone = "E · Mở rương bí mật"
 	if guide.position.distance_to(player.position) < 2.5:
 		zone = "Bà lão · Đi về phía đông, qua dãy nhà rồi rẽ lên hang. Cẩn thận Quỷ Tro!"
 	var door := _door_index()
@@ -492,6 +545,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 		elif door >= 0:
 			player.position = Vector3(150 + 40 * door, 0.1, 3.5)
+		elif not chest_open and player.position.distance_to(chest.position) < 2:
+			chest_open = true
+			player.gold += 18
+			player.potions += 2
+			message = "Rương bí mật · +18 vàng · +2 bình thuốc"
+			message_time = 3.0
+			chest.queue_free()
+			chest = _place(OPEN_CHEST, chest.position, 1.15)
+			chest.rotation.y = PI / 2
+			return
 		elif player.position.distance_to($CityExit.position) < 2.6:
 			get_tree().change_scene_to_file("res://scenes/octopath_city.tscn")
 			return
