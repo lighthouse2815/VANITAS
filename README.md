@@ -158,6 +158,10 @@ Khi còn nửa máu hoặc thấp hơn, Subaru cuồng nộ, chạy nhanh hơn v
 thời gian lấy đà và hồi thế. Hạ Subaru nhận 45 XP. Khi hết máu, boss ngừng
 va chạm ngay và biến mất sau hoạt ảnh gục ngã dài 1,33 giây.
 
+Ở khoảng cách 3–7 mét, Subaru có thể dùng **Invisible Providence** mỗi 6 giây.
+Vệt đen viền tím rộng 1,4 mét khóa hướng trong 0,9 giây trước khi cánh tay
+vươn ra. Bước ngang khỏi vệt, lăn né hoặc phản đòn để tránh 20 sát thương.
+
 Mỗi nhát kiếm của người chơi gây 20 sát thương. Đòn chém có nhịp lấy đà,
 vùng gây sát thương, hồi đòn và hồi chiêu
 0,5 giây; mỗi cú bấm chỉ đánh một lần. Khi chém, nhân vật dừng lại, chuyển

@@ -1,5 +1,6 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=41 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/characters/invisible_providence.png" id="hand"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/subaru_frames.tres" id="subaru"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -14,6 +15,36 @@
 [ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Object/EnvObj_Statue/StaticMesh/EnvObjMD_Statue_C_Sage_R.gltf" id="R"]
 [ext_resource type="PackedScene" path="res://scenes/brazier.tscn" id="5_brazier"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="9_enemy"]
+
+[sub_resource type="Shader" id="ProvidenceShader"]
+code = "shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
+
+uniform sampler2D arm : source_color, filter_nearest, repeat_disable;
+uniform float reach = 0.0;
+
+void fragment() {
+	float edge = max(abs(UV.x - 0.5), abs(UV.y - 0.5) * 5.0 - 2.0);
+	float rim = smoothstep(0.43, 0.48, edge);
+	float pulse = 0.75 + 0.25 * sin(TIME * 16.0);
+	ALBEDO = mix(vec3(0.009, 0.002, 0.015), vec3(0.76, 0.26, 1.0) * pulse, rim);
+	ALPHA = 0.88;
+	if (reach > 0.0 && UV.y <= reach) {
+		vec4 hand = texture(arm, vec2(UV.y / reach, UV.x));
+		ALBEDO = mix(ALBEDO, hand.rgb * 2.4, hand.a);
+		ALPHA = mix(0.32, 1.0, hand.a);
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ProvidenceMaterial"]
+resource_local_to_scene = true
+shader = SubResource("ProvidenceShader")
+shader_parameter/arm = ExtResource("hand")
+
+[sub_resource type="PlaneMesh" id="ProvidenceLane"]
+material = SubResource("ProvidenceMaterial")
+size = Vector2(1, 1)
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -352,6 +383,13 @@ text = "Subaru"
 
 [node name="IdleAnimation" parent="Enemies/AshWraith" index="5"]
 autoplay = ""
+
+[node name="InvisibleProvidence" type="MeshInstance3D" parent="Enemies/AshWraith"]
+top_level = true
+visible = false
+scale = Vector3(1.4, 1, 7)
+cast_shadow = 0
+mesh = SubResource("ProvidenceLane")
 
 [node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("2_player")]
 position = Vector3(0, 0.05, 10.8)

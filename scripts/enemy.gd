@@ -30,6 +30,8 @@ const MAX_RETURN_WAYPOINTS: int = 64
 @onready var damage_label: Label3D = $DamageLabel
 @onready var body_collision: CollisionShape3D = $CollisionShape3D
 
+@onready var _providence := get_node_or_null("InvisibleProvidence") as MeshInstance3D
+
 var patrol_radius := 0.0
 var patrol_side := 1
 var health: int
@@ -37,6 +39,8 @@ var state: State = State.IDLE
 var _spawn_position: Vector3
 var _return_path: Array[Vector3] = []
 var _state_timer: float = 0.0
+var _providence_cooldown := 0.0
+var _casting_providence := false
 var _locked_direction := Vector3.FORWARD
 var _did_hit_this_attack: bool = false
 var _recover_with_return_margin: bool = false
@@ -87,6 +91,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	else:
 		velocity.y = 0.0
+	if _providence_cooldown > 0.0:
+		_providence_cooldown = maxf(0.0, _providence_cooldown - delta)
 	var player := _get_living_player()
 	if state in [State.CHASE, State.WINDUP, State.ATTACK]:
 		if (
@@ -109,7 +115,18 @@ func _physics_process(delta: float) -> void:
 				sprite.play(&"move")
 		State.CHASE:
 			var offset := (player.global_position - global_position).slide(Vector3.UP)
-			if offset.length() <= attack_range and _has_line_of_sight(player):
+			var distance := offset.length()
+			# CHASE đã kiểm tra tầm nhìn. Khóa cả vệt lẫn vùng đánh trước khi lấy đà.
+			if _providence and _providence_cooldown <= 0.0 and distance >= 3.0 and distance <= _providence.scale.z:
+				_locked_direction = offset.normalized()
+				_providence.global_position = global_position + _locked_direction * (_providence.scale.z * 0.5) + Vector3.UP * 0.05
+				_providence.rotation.y = atan2(_locked_direction.x, _locked_direction.z)
+				_casting_providence = true
+				_providence.mesh.material.set_shader_parameter("reach", 0.0)
+				_providence.show()
+				_providence_cooldown = 6.0
+				_set_state(State.WINDUP)
+			elif distance <= attack_range:
 				_locked_direction = offset.normalized() if not offset.is_zero_approx() else Vector3.FORWARD
 				_set_state(State.WINDUP)
 			else:
@@ -161,6 +178,9 @@ func _physics_process(delta: float) -> void:
 
 func _set_state(next_state: State, stagger := false) -> void:
 	state = next_state
+	if _casting_providence and state not in [State.WINDUP, State.ATTACK]:
+		_casting_providence = false
+		_providence.hide()
 	match state:
 		State.IDLE:
 			_recover_with_return_margin = false
@@ -172,8 +192,8 @@ func _set_state(next_state: State, stagger := false) -> void:
 			_recover_with_return_margin = false
 			if directional_sprite and not is_zero_approx(_locked_direction.x):
 				sprite.flip_h = _locked_direction.x < 0.0
-			_state_timer = windup_duration
-			_play_timed_animation(&"windup", windup_duration)
+			_state_timer = 0.9 if _casting_providence else windup_duration
+			_play_timed_animation(&"windup", _state_timer)
 		State.ATTACK:
 			_recover_with_return_margin = false
 			_state_timer = attack_duration
@@ -240,7 +260,7 @@ func _update_health_label() -> void:
 	health_label.text = "%s%s · %d/%d" % [title, suffix, health, max_health]
 	health_label.modulate = Color(0.95, 0.87, 0.74, 1)
 	if state == State.WINDUP:
-		health_label.text += "\nChuẩn bị đánh!"
+		health_label.text += "\nInvisible Providence" if _casting_providence else "\nChuẩn bị đánh!"
 		health_label.modulate = Color(1, 0.7, 0.25, 1)
 	elif state == State.ATTACK:
 		health_label.text += "\nTấn công!"
@@ -425,6 +445,11 @@ func _has_line_of_sight(target: Node3D) -> bool:
 
 
 func _try_apply_attack_hit() -> void:
+	var reach := 1.0
+	if _casting_providence:
+		# Vươn hết tầm trong một phần ba đầu của đòn, sau đó giữ bàn tay mở.
+		reach = clampf(0.25 + 2.25 * (1.0 - _state_timer / attack_duration), 0.25, 1.0)
+		_providence.mesh.material.set_shader_parameter("reach", reach)
 	if _did_hit_this_attack:
 		return
 	var player := _get_living_player()
@@ -433,10 +458,17 @@ func _try_apply_attack_hit() -> void:
 	if not _is_within_leash(global_position) or not _is_within_leash(player.global_position):
 		return
 	var offset := (player.global_position - global_position).slide(Vector3.UP)
-	if offset.length() > hit_reach or absf(player.global_position.y - global_position.y) > 1.0:
+	if absf(player.global_position.y - global_position.y) > 1.0:
 		return
-	if not offset.is_zero_approx() and offset.normalized().dot(_locked_direction) < cos(deg_to_rad(65.0)):
-		return
+	if _casting_providence:
+		var point := _providence.to_local(player.global_position)
+		if absf(point.x) > 0.5 or point.z < -0.5 or point.z > reach - 0.5:
+			return
+	else:
+		if offset.length() > hit_reach:
+			return
+		if not offset.is_zero_approx() and offset.normalized().dot(_locked_direction) < cos(deg_to_rad(65.0)):
+			return
 	if not _has_line_of_sight(player):
 		return
 	if player.has_method("defend_hit") and player.call("defend_hit", self):
