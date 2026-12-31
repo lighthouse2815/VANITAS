@@ -102,6 +102,22 @@ if(args.Length==3 && args[2]=="--memory-banks") {
  }
  Console.WriteLine("Extracted memory banks: "+banks);return;
 }
+if(args.Length==3 && args[2]=="--kismet") {
+ var asset=new UAsset(args[0],EngineVersion.VER_UE4_27);
+ var document=JsonNode.Parse(asset.SerializeJson())!;int functions=0;
+ for(int index=0;index<asset.Exports.Count;index++) {
+  if(asset.Exports[index] is not UAssetAPI.ExportTypes.FunctionExport function)continue;
+  if(function.ScriptBytecode==null)continue;
+  uint offset=0;var offsets=new JsonArray();
+  foreach(var expression in function.ScriptBytecode) {
+   offsets.Add(offset);offset+=expression.GetSize(asset);
+  }
+  if(offset!=function.ScriptBytecodeSize)throw new InvalidDataException($"Bytecode size mismatch: {function.ObjectName}");
+  document["Exports"]![index]!["BytecodeOffsets"]=offsets;functions++;
+ }
+ File.WriteAllText(args[1],document.ToJsonString());
+ Console.WriteLine($"Decoded {functions} Blueprint functions with verified bytecode offsets");return;
+}
 if(args.Length==2) {var a=new UAsset(args[0],EngineVersion.VER_UE4_27);File.WriteAllText(args[1],a.SerializeJson());return;}
 using var output=new StreamWriter(args[1]);using var errors=new StreamWriter(args[2]);
 int count=0;
