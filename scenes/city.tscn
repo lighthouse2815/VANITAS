@@ -7248,6 +7248,7 @@ horizontal_alignment = 2
 
 
 [node name="Controls" type="PanelContainer" parent="Interface/HUD"]
+visible = false
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -7262,7 +7263,7 @@ theme_override_styles/panel = SubResource("panel")
 
 [node name="Hint" type="Label" parent="Interface/HUD/Controls"]
 layout_mode = 2
-text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn · Chuột trái: chém\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: thoát"
+text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn · Chuột trái: chém\nE: vào đền · N: đổi buổi · P: dừng giờ · R: về quảng trường · Esc: menu"
 horizontal_alignment = 1
 
 

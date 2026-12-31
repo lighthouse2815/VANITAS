@@ -60,7 +60,8 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **P:** dừng/tiếp tục đồng hồ ngày đêm dùng chung, kể cả New Delsta. Một ngày dài 8 phút thực.
 - **Đồ họa cố định:** một kiểu hiển thị, không có phím V chuyển style hoặc tắt hậu kỳ.
 - **R:** đưa nhân vật về điểm xuất phát.
-- **Esc:** thoát game.
+- **Esc:** mở hoặc đóng menu tạm dừng, chọn Thoát trò chơi để thoát.
+- **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
 
 Game bắt đầu tại **New Delsta**, dùng 2.394 mesh từ bố cục gốc đã được duyệt,
 bao gồm 237 mesh Blueprint được khôi phục. Camera giữ đúng trục map và thông

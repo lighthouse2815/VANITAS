@@ -257,7 +257,6 @@ func _switch_room(id: int) -> void:
 		_safe_position = street_return
 	indoor_id = id
 	camera.environment = indoor_environment if id else null
-	$Interface/HUD/Content/Controls.visible = id == 0
 	_footprints.clear()
 	_restore_player(_safe_position)
 
@@ -492,7 +491,7 @@ func _process(_delta: float) -> void:
 			return
 	var cooldown: Timer = player.get_node("RollCooldown")
 	status.text = "Đang lăn" if player.get("is_rolling") else (
-		"Lăn · hồi %.1f s" % cooldown.time_left if not cooldown.is_stopped() else "Lăn · sẵn sàng")
+		"Lăn · hồi %.1f s" % cooldown.time_left if not cooldown.is_stopped() else "")
 
 
 func _camera_position(follow: Vector3) -> Vector3:

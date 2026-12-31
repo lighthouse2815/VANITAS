@@ -93,8 +93,9 @@ theme_override_font_sizes/font_size = 24
 mouse_filter = 2
 
 [node name="Controls" type="Label" parent="Interface/HUD/Content"]
+visible = false
 layout_mode = 2
-text = "WASD · Đi   Shift · Chạy   Space · Nhảy   Ctrl · Lăn   Shift+R · Thoát kẹt\nChuột trái · Chém   F · Rút/tra kiếm   E · Cửa hoặc NPC   R · Về đầu   Esc · Thoát"
+text = "WASD · Đi   Shift · Chạy   Space · Nhảy   Ctrl · Lăn   Shift+R · Thoát kẹt\nChuột trái · Chém   F · Rút/tra kiếm   E · Cửa hoặc NPC   R · Về đầu   Esc · Menu"
 mouse_filter = 2
 
 [node name="Status" type="Label" parent="Interface/HUD/Content"]

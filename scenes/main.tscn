@@ -501,6 +501,7 @@ text = "Ctrl · Lăn né sẵn sàng"
 horizontal_alignment = 2
 
 [node name="Controls" type="PanelContainer" parent="Interface/HUD"]
+visible = false
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -519,7 +520,7 @@ theme_override_styles/panel = SubResource("Style_controls")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.83, 1)
 theme_override_font_sizes/font_size = 15
-text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn\nChuột trái: chém · E: tương tác · R: về đầu · Esc: thoát"
+text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · Space: nhảy · Ctrl: lăn\nChuột trái: chém · E: tương tác · R: về đầu · Esc: menu"
 horizontal_alignment = 1
 
 [node name="InteractionHint" type="Label" parent="Interface/HUD"]
