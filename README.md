@@ -177,6 +177,10 @@ Minya. Đổi đòn để phá chuỗi. Phản công này hồi sau 8 giây.
 ở trong tầm 1,9 mét, hắn lấy đà phản đòn trong 0,35 giây. Đứng ngoài tầm
 đến hết lúc giả choáng khiến hắn phải hồi thế. Hồi chiêu 14 giây.
 
+**Despair** nhắm người chạy xa liên tục ít nhất 0,55 giây, cách Subaru từ
+3 mét. Vòng đỏ báo trước 0,5 giây nơi hắn dịch chuyển chặn đường. Đổi hướng
+để tránh. Hắn phải hồi thế sau khi dịch chuyển. Hồi chiêu 12 giây.
+
 **Shamak** kích hoạt khi Subaru đuổi tới trong vòng 2,5 mét, hồi chiêu 15 giây.
 Trong 3 giây, sương đen che ngoại vi và hướng chém, hướng ngắm phép dao động
 tối đa 35°. Lăn né và hồi máu không bị lệch hướng.

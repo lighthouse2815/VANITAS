@@ -3,6 +3,10 @@ extends "res://scripts/enemy.gd"
 @onready var barrier: MeshInstance3D = $Barrier
 @onready var minya: MeshInstance3D = $Minya
 
+@onready var mark: MeshInstance3D = $TargetMark
+
+var _flee_time := 0.0
+var _despair_cooldown := 0.0
 var _feint_cooldown := 0.0
 var _feinting := false
 var _riposte := false
@@ -42,7 +46,7 @@ func _physics_process(delta: float) -> void:
 			_set_state(State.WINDUP)
 			_state_timer = 0.35
 			_play_timed_animation(&"windup", _state_timer)
-	if _adapt_pending:
+	if _adapt_pending and not mark.visible:
 		_adapt_pending = false
 		var target := _get_living_player()
 		var can_step := state == State.CHASE or (state == State.WINDUP and _state_timer > windup_duration * 0.5)
@@ -65,8 +69,16 @@ func _physics_process(delta: float) -> void:
 	_minya_cooldown = maxf(0.0, _minya_cooldown - delta)
 	if not _bolt_velocity.is_zero_approx():
 		_move_minya(delta)
+	_despair_cooldown = maxf(0.0, _despair_cooldown - delta)
+	var player := _get_living_player() as CharacterBody3D
+	var running := Vector3.ZERO
+	if player and state not in [State.DEAD, State.IDLE, State.RETURN]:
+		running = player.velocity.slide(Vector3.UP)
+		var away := (player.global_position - global_position).slide(Vector3.UP).normalized()
+		if running.dot(away) < 2.0 or player.is_rolling:
+			running = Vector3.ZERO
+	_flee_time = 0.0 if running.is_zero_approx() else _flee_time + delta
 	if state == State.CHASE:
-		var player := _get_living_player()
 		if not _can_detect(player):
 			super(delta)
 			return
@@ -75,6 +87,11 @@ func _physics_process(delta: float) -> void:
 		if _counter_pending:
 			_counter_pending = false
 			_start_minya(offset)
+		elif _despair_cooldown <= 0.0 and _flee_time >= 0.55 and distance >= 3.0 and _bolt_velocity.is_zero_approx():
+			var destination := global_position + offset + running.normalized() * (running.length() * 0.5 + 1.6)
+			if _can_intercept(destination, player):
+				_despair_cooldown = 12.0
+				_start_mark(destination, 0.5)
 		elif health < max_health * 0.5 and _feint_cooldown <= 0.0 and distance <= 4.0 and _emm_left <= 0.0 and _bolt_velocity.is_zero_approx():
 			_feinting = true
 			_feint_cooldown = 14.0
@@ -90,6 +107,34 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 
+func _can_intercept(destination: Vector3, player: Node3D) -> bool:
+	if not _is_within_leash(destination) or _horizontal_distance(destination, player.global_position) < 1.0:
+		return false
+	if not _has_clear_world_path(global_position, destination):
+		return false
+	var floor_ray := PhysicsRayQueryParameters3D.create(
+		destination + Vector3.UP * 0.2, destination - Vector3.UP * 0.3, 1
+	)
+	return not get_world_3d().direct_space_state.intersect_ray(floor_ray).is_empty()
+
+
+func _start_mark(point: Vector3, duration: float) -> void:
+	_locked_direction = (point - global_position).slide(Vector3.UP).normalized()
+	mark.global_position = point + Vector3.UP * 0.06
+	mark.show()
+	_set_state(State.WINDUP)
+	_state_timer = duration
+	_play_timed_animation(&"windup", duration)
+
+
+func _resolve_mark() -> void:
+	var player := _get_living_player()
+	var destination := mark.global_position - Vector3.UP * 0.06
+	if player and _can_intercept(destination, player):
+		global_position = destination
+		reset_physics_interpolation()
+
+
 func _start_minya(offset: Vector3) -> void:
 	_locked_direction = offset.normalized()
 	_casting_minya = true
@@ -102,11 +147,17 @@ func _start_minya(offset: Vector3) -> void:
 
 
 func _try_evade(player: Node3D) -> void:
-	if not _feinting and not _riposte and not _casting_minya:
+	if not mark.visible and not _feinting and not _riposte and not _casting_minya:
 		super(player)
 
 
 func _set_state(next_state: State, stagger := false) -> void:
+	if mark.visible and next_state != State.WINDUP:
+		if next_state == State.ATTACK:
+			_resolve_mark()
+			next_state = State.RECOVER
+		mark.hide()
+		_adapt_pending = false
 	if _feinting and next_state == State.ATTACK:
 		next_state = State.RECOVER
 	if next_state != State.WINDUP:
@@ -170,7 +221,9 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 
 func _update_health_label() -> void:
 	super()
-	if _feinting:
+	if mark.visible:
+		health_label.text = health_label.text.get_slice("\n", 0) + "\nDespair"
+	elif _feinting:
 		health_label.text = health_label.text.get_slice("\n", 0) + "\nChoáng…"
 		health_label.modulate = Color("cba1ec")
 	elif _riposte:
