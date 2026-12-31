@@ -1,6 +1,12 @@
 extends RefCounted
 
 const AREAS := {
+	"Nhà ven biển": "res://scenes/silverwood.tscn",
+	"Quán Sóng": "res://scenes/silverwood.tscn",
+	"Thư viện": "res://scenes/silverwood.tscn",
+	"Lâu đài": "res://scenes/silverwood.tscn",
+	"Địa đạo": "res://scenes/silverwood.tscn",
+
 	"Cảng Lam": "res://scenes/silverwood.tscn",
 	"Đỉnh Tuyết": "res://scenes/silverwood.tscn",
 	"Cồn Hổ Phách": "res://scenes/silverwood.tscn",
@@ -51,6 +57,10 @@ static func read(slot: int) -> Dictionary:
 			data.supplies[key] = 0
 		if not data.supplies[key] is int or data.supplies[key] < 0:
 			return {}
+	if data.supplies.decor > 3 or data.supplies.home > 1 or data.supplies.cache > 1:
+		return {}
+	if data.area == "Nhà ven biển" and not data.supplies.home:
+		return {}
 	if data.supplies.quality > 3 or data.supplies.temper > 5:
 		return {}
 	if not data.has("wolf_slain"):

@@ -666,26 +666,29 @@ func _process(_delta: float) -> void:
 		player.position = Vector3(-4, 0.1, 3)
 		player.reset_physics_interpolation()
 	var room := room_index()
+	var indoor := room >= 0 or player.position.x >= 520
 	var cave := player.position.x > 60 and player.position.x < 130
 	message_time -= _delta
 	for i in merchants.size():
 		merchants[i].visible = not _closed(i)
 	var day := smoothstep(-0.15, 0.3, sin((WorldClock.hour - 6) * PI / 12))
-	$Sun.light_energy = 0.0 if cave or room >= 0 else 0.1 + day
+	$Sun.light_energy = 0.0 if cave or indoor else 0.1 + day
 	$WorldEnvironment.environment.ambient_light_energy = 0.52 if cave else 0.35 + day * 0.4
 	var focus := player.get_global_transform_interpolated().origin
-	if room >= 0:
+	if player.position.x >= 520:
+		focus = Vector3(frontier.CENTERS[frontier.area()], 0, 0)
+	elif room >= 0:
 		focus = Vector3(150 + 40 * room, 0, 0)
 	elif cave:
 		focus.x = clampf(focus.x, 73, 107)
 		focus.z = clampf(focus.z, -4, 5)
 	focus.y = 0.9 + _height(focus.x, focus.z)
-	$WorldEnvironment.environment.background_color = Color("10101c") if cave or room >= 0 else Color("405c61")
-	$WorldEnvironment.environment.fog_enabled = not cave and room < 0
+	$WorldEnvironment.environment.background_color = Color("10101c") if cave or indoor else Color("405c61")
+	$WorldEnvironment.environment.fog_enabled = not cave and not indoor
 	$CameraRig.position = focus
 	stream.set_shader_parameter("daylight", day)
 	falls.set_shader_parameter("daylight", day)
-	sunbeams.set_shader_parameter("strength", 0.0 if cave or room >= 0 else day * 1.5)
+	sunbeams.set_shader_parameter("strength", 0.0 if cave or indoor else day * 1.5)
 	var center: Vector2 = $CameraRig/Camera3D.unproject_position(player.get_global_transform_interpolated().origin + Vector3.UP)
 	center /= get_viewport().get_visible_rect().size
 	$Post/Focus.material.set_shader_parameter("sharp_focus", Vector4(center.x, center.y, 0.055, 0.11))

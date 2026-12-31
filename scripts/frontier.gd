@@ -4,7 +4,19 @@ const PORT := "Cảng Lam"
 const PEAK := "Đỉnh Tuyết"
 const SANDS := "Cồn Hổ Phách"
 const RUINS := "Thành Cổ"
-const CENTERS := {PORT: 330, PEAK: 260, SANDS: 400, RUINS: 470}
+const HOME := "Nhà ven biển"
+const INN := "Quán Sóng"
+const LIBRARY := "Thư viện"
+const KEEP := "Lâu đài"
+const TUNNEL := "Địa đạo"
+const CENTERS := {PORT: 330, PEAK: 260, SANDS: 400, RUINS: 470,
+	HOME: 540, INN: 590, LIBRARY: 640, KEEP: 690, TUNNEL: 740}
+const EXITS := {HOME: PORT, INN: PORT, LIBRARY: PEAK, KEEP: RUINS, TUNNEL: KEEP}
+const TABLE := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Table/StaticMesh/EnvObjMD_Table_A.gltf")
+const BOOK := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Book/StaticMesh/EnvObjMD_Book_A_Mass.gltf")
+const HALL := preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Indoor_House_A.gltf")
+var decor: Node3D
+var treasure: Node3D
 const SHIP := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Ship/StaticMesh/EnvObjMD_Ship_A.gltf")
 const PAVING := preload("res://assets/materials/court/flagstones.tres")
 const MASONRY := preload("res://assets/materials/court/stone.tres")
@@ -28,6 +40,9 @@ var danger: MeshInstance3D
 func _ready() -> void:
 	for title: String in CENTERS:
 		var center := Vector3(CENTERS[title], 0, 0)
+		if EXITS.has(title):
+			_interior(title, center)
+			continue
 		stops[title] = {"Làng Đèn" if title == PORT else PORT: center + Vector3(-12, 0, 4)}
 		world._place(world.WAGON, center + Vector3(-12, 0, 4), 0.9)
 		_sign(center + Vector3(-12, 0, 4), "Xe trở về")
@@ -35,7 +50,7 @@ func _ready() -> void:
 		floor_mat.albedo_color = Color("9c8d82") if title == PORT else Color("80867b")
 		if title == SANDS or title == PEAK:
 			floor_mat.albedo_texture = preload("res://assets/materials/natural_map/dirt.png")
-			floor_mat.albedo_color = Color(1.8, 1.25, 0.64) if title == SANDS else Color(1.8, 2.3, 3.0)
+			floor_mat.albedo_color = Color(1.05, 0.76, 0.45) if title == SANDS else Color(0.79, 1.05, 1.35)
 		world._block(center + Vector3.DOWN * 0.5, Vector3(32, 1, 20), floor_mat)
 		for side in [-1, 1]:
 			world._block(center + Vector3(16 * side, 2, 0), Vector3(0.5, 6, 21), null)
@@ -44,11 +59,57 @@ func _ready() -> void:
 			_harbor(center)
 		else:
 			_wilds(center, title)
+	_station(PORT, HOME, Vector3(12, 0, -5), world.POT)
+	_station(PORT, INN, Vector3(-14, 0, -4), world.BARREL)
+	_station(PEAK, LIBRARY, Vector3(-11, 0, -5), world.HOUSES[1])
+	_station(RUINS, KEEP, Vector3(-11, 0, -5), world.ENTRANCE)
 	_station(PEAK, HERB, Vector3(9, 0, 3), world.FLOWER)
 	_station(SANDS, ORE, Vector3(10, 0, -2), world.STONE)
 	_station(RUINS, FORGE, Vector3(10, 0, 0), world.GOODS[2])
 	_station(PORT, ANVIL, Vector3(-5, 0, 1), world.GOODS[2])
 	_sign(Vector3(17, world._height(17, 1), 1), "Xe đi Cảng Lam")
+
+
+func _interior(title: String, center: Vector3) -> void:
+	stops[title] = {EXITS[title]: center + Vector3(0, 0, 4)}
+	var stone := title in [KEEP, TUNNEL]
+	world._block(center + Vector3.DOWN * 0.25, Vector3(8, 0.5, 10), PAVING if stone else null)
+	for side in [-1, 1]:
+		world._block(center + Vector3(4 * side, 1, 0), Vector3(0.4, 5, 10), MASONRY if stone else null)
+		world._block(center + Vector3(0, 1, 5 * side), Vector3(8, 5, 0.4), MASONRY if stone and side < 0 else null)
+	if not stone:
+		world._place(HALL, center + Vector3.LEFT * 4, 1).rotation.y = PI / 2
+	world._light(center + Vector3.UP * 3, Color("ffcf90") if not stone else Color("98caff"))
+	match title:
+		HOME:
+			_station(HOME, "Nghỉ ngơi", Vector3(2, 0, -2), world.GOODS[1])
+			stops[HOME]["Trang trí"] = center + Vector3(-2, 0, -2)
+			_decorate()
+		INN:
+			_station(INN, "Bếp cá", Vector3(-2, 0, -2), world.BARREL)
+			_station(INN, "Pha thuốc", Vector3(2, 0, -2), world.POT)
+			world._place(TABLE, center + Vector3(-2, 0, 1), 0.85)
+		LIBRARY:
+			_station(LIBRARY, "Bản thảo", Vector3(0, 0, -2), TABLE)
+			for i in 5:
+				world._place(BOOK, center + Vector3(-3, 0, i - 3), 1.2)
+		KEEP:
+			for side in [-1, 1]:
+				world._block(center + Vector3(2.5 * side, 1.7, 0), Vector3(0.9, 3.4, 0.9), MASONRY)
+				world._place(world.LAMP, center + Vector3(2.5 * side, 0, -3), 1)
+			world._spawn_enemy("Cận vệ đá", "1310_SklDng_M_A", center + Vector3.FORWARD * 2, 2.1, 110, 2.0)
+		TUNNEL:
+			stops[TUNNEL][SANDS] = center + Vector3(0, 0, -4)
+			stops[TUNNEL]["Kho báu"] = center + Vector3(2, 0, 0)
+			treasure = world._place(world.OPEN_CHEST if GameMenu.supplies.cache else world.CHEST, stops[TUNNEL]["Kho báu"], 1.0)
+			world._crystals(center + Vector3(-3, 0, -1), Color("984fc4"))
+
+
+func _decorate() -> void:
+	if is_instance_valid(decor):
+		decor.queue_free()
+	var model: PackedScene = [world.CRATE, world.POT, world.LAMP, world.FLOWER][GameMenu.supplies.decor]
+	decor = world._place(model, stops[HOME]["Trang trí"], 1)
 
 
 func _station(region: String, title: String, offset: Vector3, model: PackedScene) -> void:
@@ -61,7 +122,7 @@ func _station(region: String, title: String, offset: Vector3, model: PackedScene
 func _sign(point: Vector3, caption: String) -> void:
 	var label := Label3D.new()
 	label.text = caption
-	label.position = point + Vector3.UP * 2.6
+	label.position = point + Vector3.UP * (1.6 if point.x >= 520 else 2.6)
 	label.pixel_size = 0.011
 	label.modulate = Color("ffe1a1")
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -135,7 +196,9 @@ func area() -> String:
 
 func visit(title: String) -> void:
 	hero.reset_movement()
-	if title == "Làng Đèn":
+	if EXITS.has(title):
+		hero.position = Vector3(CENTERS[title], 0.1, 1.6)
+	elif title == "Làng Đèn":
 		hero.position = Vector3(17, world._height(17, 2) + 0.1, 2)
 	else:
 		hero.position = Vector3(CENTERS[title] - 9, 0.1, 3)
@@ -149,6 +212,8 @@ func nearby() -> String:
 	var region := area()
 	if region.is_empty():
 		return PORT if Vector2(hero.position.x, hero.position.z).distance_to(Vector2(17, 1)) < 2 else ""
+	if region == KEEP and hero.position.z < -3 and absf(hero.position.x - CENTERS[KEEP]) < 1.6:
+		return TUNNEL
 	for title: String in stops[region]:
 		if hero.position.distance_to(stops[region][title]) < 2.0:
 			return title
@@ -158,6 +223,22 @@ func nearby() -> String:
 func prompt(stop: String) -> String:
 	var stock := GameMenu.supplies
 	match stop:
+		HOME:
+			return "E · Về nhà" if stock.home else "E · Mua nhà ven biển · 35 vàng"
+		"Trang trí":
+			return "E · Đổi trang trí · Chậu cây, đèn hoặc hoa"
+		"Nghỉ ngơi":
+			return "E · Nghỉ 6 giờ, hồi đầy sinh lực"
+		"Bếp cá":
+			return "E · Nấu 1 cá với 1 dược thảo · Hồi đầy máu"
+		"Pha thuốc":
+			return "E · Pha 2 dược thảo thành 1 bình thuốc"
+		"Bản thảo":
+			return "E · Đọc nhật ký của người xây thành"
+		"Kho báu":
+			return "Rương đã mở" if stock.cache else "E · Mở rương cổ"
+		TUNNEL:
+			return "E · Đẩy viên đá lỏng"
 		HERB, ORE:
 			if regrow.has(stop):
 				return "%s · Còn %d giây" % [stop, ceili(regrow[stop])]
@@ -184,7 +265,54 @@ func prompt(stop: String) -> String:
 
 func interact(stop: String) -> void:
 	var stock := GameMenu.supplies
+	world.message_time = 0
 	match stop:
+		HOME:
+			if not stock.home:
+				if hero.gold < 35:
+					world.message = "Cần 35 vàng để mua nhà"
+					world.message_time = 2
+					return
+				hero.gold -= 35
+				stock.home = 1
+			visit(HOME)
+		"Trang trí":
+			stock.decor = stock.decor % 3 + 1
+			_decorate()
+		"Nghỉ ngơi", "Bếp cá":
+			if stop == "Bếp cá":
+				if stock.fish < 1 or stock.herb < 1 or hero.health == hero.max_health:
+					world.message = "Cần cá và dược thảo" if hero.health < hero.max_health else "Máu đã đầy"
+					world.message_time = 2
+					return
+				stock.fish -= 1
+				stock.herb -= 1
+			else:
+				WorldClock.hour = fposmod(WorldClock.hour + 6, 24)
+			hero.health = hero.max_health
+			hero.health_changed.emit(hero.health, hero.max_health)
+			world.message = "Đã hồi đầy sinh lực"
+			world.message_time = 2
+		"Pha thuốc":
+			if stock.herb >= 2:
+				stock.herb -= 2
+				hero.potions += 1
+				world.message = "Pha thành công · Có %d bình thuốc" % hero.potions
+			else:
+				world.message = "Hãy tìm dược thảo ở Đỉnh Tuyết"
+			world.message_time = 2
+		"Bản thảo":
+			world.message = "Ta giấu lối ra sa mạc giữa tường bắc lâu đài. Đẩy viên đá giữa hai đèn."
+			world.message_time = 6
+		"Kho báu":
+			if not stock.cache:
+				stock.cache = 1
+				hero.gold += 35
+				stock.steel += 2
+				treasure.queue_free()
+				treasure = world._place(world.OPEN_CHEST, stops[TUNNEL][stop], 1.0)
+				world.message = "Kho báu · +35 vàng và 2 thép"
+				world.message_time = 3
 		HERB, ORE:
 			if regrow.has(stop):
 				return
@@ -265,7 +393,7 @@ func _process(delta: float) -> void:
 			if bite < 0:
 				world.message = "Cá đã tuột câu!"
 				world.message_time = 1.0
-	if GameMenu.sea_slain or not is_instance_valid(king):
+	if GameMenu.sea_slain or not is_instance_valid(king) or not hero.is_physics_processing():
 		return
 	if not enraged and king.health * 2 <= king.max_health:
 		enraged = true

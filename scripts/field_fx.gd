@@ -667,7 +667,8 @@ func _draw_minimap() -> void:
 	elif _is_silverwood():
 		if pos.x >= 240:
 			var cx: float = _scene.frontier.CENTERS.get(_scene.frontier.area(), pos.x)
-			var snow_rect := _world_rect_to_poly(Rect2(cx - 16, -10.0, 32, 20), here, center, scale_px)
+			var bounds := Rect2(cx - 4, -5, 8, 10) if pos.x >= 520 else Rect2(cx - 16, -10, 32, 20)
+			var snow_rect := _world_rect_to_poly(bounds, here, center, scale_px)
 			_minimap_canvas.draw_colored_polygon(snow_rect, Color(0.56, 0.68, 0.78, 0.48))
 			snow_rect.append(snow_rect[0])
 			_minimap_canvas.draw_polyline(snow_rect, Color(0.84, 0.93, 1.0, 0.65), 1.4, true)
@@ -1487,7 +1488,7 @@ func _update_hd2d_lighting(_delta: float, loading: bool) -> void:
 	var golden := clampf(1.0 - absf(elevation - 0.12) / 0.28, 0.0, 1.0)
 	var in_snow := _is_in_snow(pos)
 	var in_cave := _is_in_cave()
-	var indoor := _is_indoor()
+	var indoor := _is_indoor() or (_is_silverwood() and pos.x >= 520)
 
 	# 1. Cập nhật đèn viền nhân vật (chỉ layer 2).
 	var rim_back := Vector3(0.45, 1.9, -1.15)

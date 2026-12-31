@@ -15,7 +15,8 @@ const ROAD_NAMES := ["Bờ tây Suối Bạc", "Đồi Rừng Bạc", "Cổng Ne
 var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
-var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0}
+var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
+	"home": 0, "decor": 0, "cache": 0}
 var sea_slain := false
 var wolf_slain := false
 var pending_save := {}
