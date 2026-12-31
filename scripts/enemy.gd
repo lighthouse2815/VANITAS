@@ -44,6 +44,8 @@ var _spawn_position: Vector3
 var _return_path: Array[Vector3] = []
 var _state_timer: float = 0.0
 var _providence_cooldown := 0.0
+var _unlocked_hands := 1
+var _hands: Array[MeshInstance3D] = []
 var _casting_providence := false
 var _locked_direction := Vector3.FORWARD
 var _did_hit_this_attack: bool = false
@@ -129,12 +131,7 @@ func _physics_process(delta: float) -> void:
 			# CHASE đã kiểm tra tầm nhìn. Khóa cả vệt lẫn vùng đánh trước khi lấy đà.
 			if _providence and _providence_cooldown <= 0.0 and distance >= 3.0 and distance <= _providence.scale.z:
 				_locked_direction = offset.normalized()
-				_providence.global_position = global_position + _locked_direction * (_providence.scale.z * 0.5) + Vector3.UP * 0.05
-				_providence.rotation.y = atan2(_locked_direction.x, _locked_direction.z)
-				_casting_providence = true
-				_providence.mesh.material.set_shader_parameter("reach", 0.0)
-				_providence.show()
-				_providence_cooldown = 6.0
+				_prepare_providence()
 				_set_state(State.WINDUP)
 			elif distance <= attack_range:
 				_locked_direction = offset.normalized() if not offset.is_zero_approx() else Vector3.FORWARD
@@ -186,11 +183,34 @@ func _physics_process(delta: float) -> void:
 		_try_apply_attack_hit()
 
 
+func _prepare_providence() -> void:
+	# Chỉ thêm tay trước khi báo đòn, giữ nguyên vùng đánh đến hết lần tung chiêu.
+	if _hands.is_empty():
+		_hands.append(_providence)
+	while _hands.size() < _unlocked_hands:
+		var extra := _providence.duplicate() as MeshInstance3D
+		add_child(extra)
+		_hands.append(extra)
+	for i in _hands.size():
+		var hand := _hands[i]
+		# Tay đầu nhắm thẳng, các tay tiếp theo lần lượt mở sang hai bên.
+		var side := 1 if i % 2 == 1 else -1
+		var angle := deg_to_rad(20.0) * side * ceilf(i * 0.5)
+		var direction := _locked_direction.rotated(Vector3.UP, angle)
+		hand.global_position = global_position + direction * (hand.scale.z * 0.5) + Vector3.UP * 0.05
+		hand.rotation.y = atan2(direction.x, direction.z)
+		hand.mesh.material.set_shader_parameter("reach", 0.0)
+		hand.show()
+	_casting_providence = true
+	_providence_cooldown = 6.0
+
+
 func _set_state(next_state: State, stagger := false) -> void:
 	state = next_state
 	if _casting_providence and state not in [State.WINDUP, State.ATTACK]:
 		_casting_providence = false
-		_providence.hide()
+		for hand in _hands:
+			hand.hide()
 	match state:
 		State.IDLE:
 			_recover_with_return_margin = false
@@ -461,7 +481,8 @@ func _try_apply_attack_hit() -> void:
 	if _casting_providence:
 		# Vươn hết tầm trong một phần ba đầu của đòn, sau đó giữ bàn tay mở.
 		reach = clampf(0.25 + 2.25 * (1.0 - _state_timer / attack_duration), 0.25, 1.0)
-		_providence.mesh.material.set_shader_parameter("reach", reach)
+		for hand in _hands:
+			hand.mesh.material.set_shader_parameter("reach", reach)
 	if _did_hit_this_attack:
 		return
 	var player := _get_living_player()
@@ -472,9 +493,15 @@ func _try_apply_attack_hit() -> void:
 	var offset := (player.global_position - global_position).slide(Vector3.UP)
 	if absf(player.global_position.y - global_position.y) > 1.0:
 		return
+	var hit_direction := _locked_direction
 	if _casting_providence:
-		var point := _providence.to_local(player.global_position)
-		if absf(point.x) > 0.5 or point.z < -0.5 or point.z > reach - 0.5:
+		hit_direction = Vector3.ZERO
+		for hand in _hands:
+			var point := hand.to_local(player.global_position)
+			if absf(point.x) <= 0.5 and point.z >= -0.5 and point.z <= reach - 0.5:
+				hit_direction = hand.global_basis.z.normalized()
+				break
+		if hit_direction.is_zero_approx():
 			return
 	else:
 		if offset.length() > hit_reach:
@@ -487,7 +514,7 @@ func _try_apply_attack_hit() -> void:
 		_did_hit_this_attack = true
 		return
 	var health_before := int(player.get("health"))
-	player.call("take_damage", attack_damage, _locked_direction)
+	player.call("take_damage", attack_damage, hit_direction)
 	_did_hit_this_attack = int(player.get("health")) < health_before
 
 
@@ -496,6 +523,9 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		return
 	var damage := mini(amount, health)
 	health -= damage
+	if _providence and health > 0:
+		var lost_hundreds := floori((max_health - health) / 100.0)
+		_unlocked_hands = maxi(_unlocked_hands, 1 + lost_hundreds)
 	if boss and not _enraged and health <= max_health / 2:
 		_enraged = true
 		chase_speed *= 1.35

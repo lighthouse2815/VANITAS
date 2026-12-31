@@ -162,7 +162,11 @@ va chạm ngay và biến mất sau hoạt ảnh gục ngã dài 1,33 giây.
 
 Ở khoảng cách 3–7 mét, Subaru có thể dùng **Invisible Providence** mỗi 6 giây.
 Vệt đen viền tím rộng 1,4 mét khóa hướng trong 0,9 giây trước khi cánh tay
-vươn ra. Bước ngang khỏi vệt, lăn né hoặc phản đòn để tránh 20 sát thương.
+vươn ra. Mỗi lần chạm một mốc máu mới từ 900 xuống 100, Subaru mở thêm
+một tay cho lần tung chiêu kế tiếp, tối đa 10 tay. Hồi máu không làm mất tay
+hoặc mở lại mốc cũ. Các tay đánh hình quạt, mỗi tay có vệt báo riêng.
+Một lượt chỉ gây tối đa 20 sát thương dù nhiều vệt giao nhau.
+Bước ngang khỏi vệt, lăn né hoặc phản đòn để tránh đòn.
 
 Mỗi nhát kiếm của người chơi gây 20 sát thương. Đòn chém có nhịp lấy đà,
 vùng gây sát thương, hồi đòn và hồi chiêu
