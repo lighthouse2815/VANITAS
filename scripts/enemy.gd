@@ -2,12 +2,14 @@ extends CharacterBody3D
 
 signal died
 
-enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, RETURN, DEAD }
+enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, RETURN, DEAD, EVADE }
 
 const RETURN_WAYPOINT_SPACING: float = 0.75
 const RETURN_WAYPOINT_REACH: float = 0.05
 const RETURN_SPAWN_REACH: float = 0.25
 const MAX_RETURN_WAYPOINTS: int = 64
+const EVADE_DISTANCE := 2.4
+const EVADE_DURATION := 0.2
 
 @export_range(1, 1000, 1) var max_health: int = 60
 @export_range(1, 1000, 1) var attack_damage: int = 20
@@ -43,6 +45,9 @@ var state: State = State.IDLE
 var _spawn_position: Vector3
 var _return_path: Array[Vector3] = []
 var _state_timer: float = 0.0
+var _evade_cooldown := 0.0
+var _evade_velocity := Vector3.ZERO
+var _evade_side := 1
 var _providence_cooldown := 0.0
 var _unlocked_hands := 1
 var _hands: Array[MeshInstance3D] = []
@@ -103,10 +108,12 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	else:
 		velocity.y = 0.0
+	if _evade_cooldown > 0.0:
+		_evade_cooldown = maxf(0.0, _evade_cooldown - delta)
 	if _providence_cooldown > 0.0:
 		_providence_cooldown = maxf(0.0, _providence_cooldown - delta)
 	var player := _get_living_player()
-	if state in [State.CHASE, State.WINDUP, State.ATTACK]:
+	if state in [State.CHASE, State.WINDUP, State.ATTACK, State.EVADE]:
 		if (
 			player == null
 			or not _is_within_leash(global_position)
@@ -115,7 +122,16 @@ func _physics_process(delta: float) -> void:
 			_set_state(State.RETURN)
 	if state == State.CHASE and not _can_detect(player):
 		_set_state(State.RETURN)
+	if _providence and _evade_cooldown <= 0.0 and state in [State.CHASE, State.WINDUP]:
+		_try_evade(player)
 	match state:
+		State.EVADE:
+			var step := _evade_velocity * speed_scale * minf(1.0, _state_timer / delta)
+			velocity.x = step.x
+			velocity.z = step.z
+			_state_timer -= delta
+			if _state_timer <= 0.0:
+				_set_state(State.CHASE)
 		State.IDLE:
 			if _can_detect(player):
 				_set_state(State.CHASE)
@@ -183,6 +199,39 @@ func _physics_process(delta: float) -> void:
 		_try_apply_attack_hit()
 
 
+func _try_evade(player: Node3D) -> void:
+	# Không hủy chiêu đã báo trên sàn hoặc nửa sau của đòn đấm.
+	if _casting_providence or (state == State.WINDUP and _state_timer <= windup_duration * 0.5):
+		return
+	var away := (global_position - player.global_position).slide(Vector3.UP)
+	var distance := away.length()
+	if distance > 2.8 or away.is_zero_approx():
+		return
+	away /= distance
+	var slash := player.get("attack_animation") as AnimationPlayer
+	var threatened := (
+		slash != null and slash.current_animation == &"slash"
+		and slash.current_animation_position < 0.09
+		and away.dot(player.get("attack_direction")) > 0.4
+	)
+	var retreat := state == State.CHASE and _providence_cooldown <= EVADE_DURATION
+	if not threatened and not retreat:
+		return
+	var side := away.cross(Vector3.UP) * _evade_side
+	var left := (side + away * 0.5).normalized()
+	var right := (-side + away * 0.5).normalized()
+	var options := [left, right, away] if threatened else [away, left, right]
+	for direction: Vector3 in options:
+		var target := global_position + direction * EVADE_DISTANCE
+		if not _is_within_leash(target) or not _has_clear_world_path(global_position, target):
+			continue
+		_evade_side *= -1
+		_evade_cooldown = 1.9 if _enraged else 2.6
+		_evade_velocity = direction * (EVADE_DISTANCE / EVADE_DURATION)
+		_set_state(State.EVADE)
+		return
+
+
 func _prepare_providence() -> void:
 	# Chỉ thêm tay trước khi báo đòn, giữ nguyên vùng đánh đến hết lần tung chiêu.
 	if _hands.is_empty():
@@ -215,6 +264,9 @@ func _set_state(next_state: State, stagger := false) -> void:
 		State.IDLE:
 			_recover_with_return_margin = false
 			sprite.play(&"idle")
+		State.EVADE:
+			_state_timer = EVADE_DURATION
+			sprite.play(&"move", 1.8)
 		State.CHASE:
 			_recover_with_return_margin = false
 			sprite.play(&"move")

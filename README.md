@@ -160,6 +160,11 @@ Khi còn nửa máu hoặc thấp hơn, Subaru cuồng nộ, chạy nhanh hơn v
 thời gian lấy đà và hồi thế. Hạ Subaru nhận 45 XP. Khi hết máu, boss ngừng
 va chạm ngay và biến mất sau hoạt ảnh gục ngã dài 1,33 giây.
 
+Subaru có thể né ngang khi thấy người chơi lấy đà chém về phía mình hoặc
+lùi lại để lấy tầm dùng tay bóng tối. Boss kiểm tra vật cản trước khi né,
+không được miễn sát thương và không thể né khi đang hồi thế. Thời gian chờ
+giữa hai lần né là 2,6 giây, giảm còn 1,9 giây khi cuồng nộ.
+
 Ở khoảng cách 3–7 mét, Subaru có thể dùng **Invisible Providence** mỗi 6 giây.
 Vệt đen viền tím rộng 1,4 mét khóa hướng trong 0,9 giây trước khi cánh tay
 vươn ra. Mỗi lần chạm một mốc máu mới từ 900 xuống 100, Subaru mở thêm
