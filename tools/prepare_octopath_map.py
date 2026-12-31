@@ -19,21 +19,88 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def value(prop):
     node = prop.get("Value")
-    while isinstance(node, list) and len(node) == 1 and "Value" in node[0]:
+    while isinstance(node, list) and len(node) == 1 and isinstance(node[0], dict) and "Value" in node[0]:
         node = node[0]["Value"]
     return node
 
 
-def prepare(source, output, export_dir):
+def read_document(source, helper):
     with tempfile.TemporaryDirectory(prefix="vanitas-map-") as temp:
         dump = Path(temp) / "map.json"
         subprocess.run(
-            ["dotnet", "run", "--project", str(ROOT / "tools/octopath_metadata"),
-             "--no-restore", "--", str(source), str(dump)], check=True,
+            ["dotnet", str(helper), str(source), str(dump)], check=True,
         )
-        document = json.loads(dump.read_text())
+        return json.loads(dump.read_text())
+
+
+def prepare(source, output, export_dir, content_dir=None):
+    subprocess.run(["dotnet", "build", str(ROOT / "tools/octopath_metadata"),
+                    "--no-restore", "--nologo", "--verbosity", "quiet"], check=True)
+    helper = Path(subprocess.check_output(
+        ["dotnet", "msbuild", str(ROOT / "tools/octopath_metadata/metadata.csproj"),
+         "-getProperty:TargetPath", "-nologo"], text=True).strip())
+    document = read_document(source, helper)
     imports = document["Imports"]
     exports = document["Exports"]
+    documents = {}
+    resolved_properties = {}
+    template_issues = {}
+    inherited_meshes = 0
+
+    def package(index, owner=document):
+        if index >= 0:
+            raise ValueError("Expected an external package reference")
+        entries = owner["Imports"]
+        entry = entries[-index - 1]
+        while entry["OuterIndex"] < 0:
+            entry = entries[-entry["OuterIndex"] - 1]
+        return entry["ObjectName"]
+
+    def properties(owner, index, active=frozenset()):
+        key = (id(owner), index)
+        if key in resolved_properties:
+            return resolved_properties[key]
+        if key in active:
+            raise ValueError("Cyclic Blueprint template reference")
+        entry = owner["Exports"][index - 1]
+        result = {}
+        template = entry.get("TemplateIndex", 0)
+        if content_dir is not None and template:
+            if template > 0:
+                result.update(properties(owner, template, active | {key}))
+            else:
+                name = owner["Imports"][-template - 1]["ObjectName"]
+                path = package(template, owner)
+                if path.startswith("/Game/"):
+                    try:
+                        if path not in documents:
+                            file = (content_dir / (path[6:] + ".uasset")).resolve()
+                            if not file.is_relative_to(content_dir):
+                                raise ValueError("Template path outside content directory")
+                            documents[path] = read_document(file, helper)
+                        blueprint = documents[path]
+                        matches = [i for i, item in enumerate(blueprint["Exports"], 1)
+                                   if item["ObjectName"] == name]
+                        if len(matches) != 1:
+                            raise ValueError("Template export absent or ambiguous")
+                        result.update(properties(blueprint, matches[0], active | {key}))
+                    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+                        template_issues[path + ":" + name] = str(error)
+        # Keep the owning document with every property: indices are package-local.
+        for prop in entry.get("Data", []):
+            if prop["Name"] == "OverrideMaterials":
+                slots = list(result.get("ResolvedMaterialSlots", ({"Value": []}, owner))[0]["Value"])
+                for slot, override in enumerate(prop["Value"]):
+                    while len(slots) <= slot:
+                        slots.append(None)
+                    ref = override["Value"]
+                    if ref < 0:
+                        slots[slot] = package(ref, owner)
+                result["ResolvedMaterialSlots"] = ({"Value": slots}, owner)
+            result[prop["Name"]] = (prop, owner)
+        resolved_properties[key] = result
+        return result
+
     # Reuse the established export parser without running its conversion jobs.
     parser_path = ROOT / "tools/import_octopath_library.py"
     definitions = ast.Module(body=[n for n in ast.parse(parser_path.read_text()).body
@@ -82,12 +149,6 @@ def prepare(source, output, export_dir):
             material_issues[package_name] = str(error)
             return None
 
-    def package(index):
-        entry = imports[-index - 1]
-        while entry["OuterIndex"] < 0:
-            entry = imports[-entry["OuterIndex"] - 1]
-        return entry["ObjectName"]
-
     nodes = {}
     models = []
     skipped = []
@@ -95,9 +156,13 @@ def prepare(source, output, export_dir):
     for index, export in enumerate(exports, 1):
         kind = imports[-export["ClassIndex"] - 1]["ObjectName"] if export["ClassIndex"] < 0 else "LocalClass"
         classes[kind] += 1
-        props = {p["Name"]: value(p) for p in export.get("Data", [])}
+        own_props = {p["Name"]: p for p in export.get("Data", [])}
+        fields = properties(document, index) if kind.endswith("Component") else {
+            name: (p, document) for name, p in own_props.items()}
+        props = {name: value(p) for name, (p, _) in fields.items()}
         nodes[str(index)] = {
-            "parent": props.get("AttachParent", 0),
+            # Do not mistake a Blueprint-local parent index for a map export.
+            "parent": value(own_props["AttachParent"]) if "AttachParent" in own_props else 0,
             "position": props.get("RelativeLocation", {}),
             "rotation": props.get("RelativeRotation", {}),
             "scale": props.get("RelativeScale3D", {}),
@@ -107,13 +172,19 @@ def prepare(source, output, export_dir):
         ref = props.get("StaticMesh", 0)
         reason = None
         path = None
-        if props.get("bVisible") is False or props.get("bHiddenInGame") is True:
+        if ("StaticMesh" not in own_props and
+                props.get("CreationMethod") == "EComponentCreationMethod::UserConstructionScript"):
+            reason = "construction-script component requires Unreal execution"
+        elif props.get("bVisible") is False or props.get("bHiddenInGame") is True:
             reason = "hidden component"
         elif ref >= 0:
             reason = "mesh inherited from blueprint template, not resolved"
         else:
-            source_package = package(ref)
-            if source_package.startswith("/Game/"):
+            source_package = package(ref, fields["StaticMesh"][1])
+            if source_package.rsplit("/", 1)[-1] in {
+                    "SM_SkySphere_VEA", "SM_GodRay_Plane", "SM_CandlePlane", "SM_FogSheet_Plane"}:
+                reason = "sky/FX geometry requires Unreal shader; excluded from bounds"
+            elif source_package.startswith("/Game/"):
                 relative = "assets/octopath/" + source_package[6:] + ".gltf"
                 if (ROOT / relative).is_file():
                     path = "res://" + relative
@@ -123,12 +194,13 @@ def prepare(source, output, export_dir):
                 reason = "non-game mesh: " + source_package
         if path:
             entry = {"node": index, "model": path, "name": export["ObjectName"], "materials": {}}
-            overrides = next((p["Value"] for p in export.get("Data", []) if p["Name"] == "OverrideMaterials"), [])
+            if "StaticMesh" not in own_props:
+                inherited_meshes += 1
+            overrides = fields.get("ResolvedMaterialSlots", ({"Value": []}, document))[0]["Value"]
             gltf = json.loads((ROOT / path[6:]).read_text())
             for slot, override in enumerate(overrides):
-                ref = override["Value"]
-                if ref < 0 and slot < len(gltf.get("materials", [])):
-                    key = material_spec(package(ref))
+                if override is not None and slot < len(gltf.get("materials", [])):
+                    key = material_spec(override)
                     if key:
                         entry["materials"][gltf["materials"][slot]["name"]] = key
             for material in gltf.get("materials", []):
@@ -160,6 +232,8 @@ def prepare(source, output, export_dir):
                 break
     (output / "map.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n")
     report = {"source": str(source), "models": len(models), "unique_models": len({m["model"] for m in models}),
+              "inherited_meshes": inherited_meshes, "template_packages": len(documents),
+              "unresolved_templates": template_issues,
               "classes": dict(classes), "skipped_static_meshes": skipped,
               "material_overrides": len(material_specs), "unresolved_materials": material_issues,
               "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced"}
@@ -170,7 +244,8 @@ def prepare(source, output, export_dir):
         "Giữ chuỗi AttachParent, vị trí, góc xoay và tỉ lệ của component. "
         "Đổi trục và centimet theo exporter glTF của UE Viewer.\n\n"
         "Đây là bản xem hình học một sublevel, không phải bản chơi hoàn chỉnh. "
-        "Chưa chuyển landscape, foliage instance, spline mesh, blueprint template, "
+        f"Đã đọc {inherited_meshes} mesh kế thừa qua TemplateIndex; chưa chạy construction script. "
+        "Chưa chuyển landscape, foliage instance, spline mesh, "
         "ánh sáng, nước, particle, NPC, va chạm và gameplay Unreal. "
         "Material override dùng texture nguồn; nền dùng lớp màu chính và triplanar Godot "
         "0,25/m, chưa có blend/POM/UV gốc. "
@@ -188,6 +263,7 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path, help="Local unpacked .umap")
     parser.add_argument("--output", required=True, type=Path, help="New proposal directory")
     parser.add_argument("--export-dir", required=True, type=Path, help="Existing UE Viewer export directory")
+    parser.add_argument("--content-dir", type=Path, help="Local unpacked Content root for Blueprint templates")
     args = parser.parse_args()
     source = args.source.resolve(strict=True)
     output = args.output.resolve()
@@ -196,4 +272,5 @@ if __name__ == "__main__":
         parser.error("Use a .umap source and an output beneath art_source/proposals")
     if output.exists():
         parser.error("Output already exists; choose a new proposal directory")
-    prepare(source, output, args.export_dir.resolve(strict=True))
+    prepare(source, output, args.export_dir.resolve(strict=True),
+            args.content_dir.resolve(strict=True) if args.content_dir else None)
