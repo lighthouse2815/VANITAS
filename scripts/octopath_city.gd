@@ -51,6 +51,13 @@ static var temple_return_position := Vector3.INF
 var street_lamps: Array[OmniLight3D] = []
 var displayed_minute := -1
 var clock_paused := false
+enum Weather { CLEAR, RAIN, FOG }
+const WEATHER_NAMES := ["Trời quang", "Mưa", "Sương mù"]
+var weather := -1
+var weather_seconds := 0.0
+var rain_strength := 0.0
+var fog_strength := 0.0
+@onready var rain: CPUParticles2D = $Rain
 var rooms := {}
 var indoor_environment: Environment
 var indoor_id := 0
@@ -122,6 +129,7 @@ func _ready() -> void:
 	player.get_global_transform_interpolated()
 	_floor_height = player.position.y
 	_snap_camera()
+	_update_weather(0.0)
 	_update_time()
 	loading.hide()
 	hud.show()
@@ -144,6 +152,32 @@ func _build_street_lamps() -> void:
 		street_lamps.append(light)
 
 
+func _update_weather(delta: float) -> void:
+	if WorldClock.paused and weather >= 0:
+		return
+	weather_seconds -= delta
+	if weather_seconds <= 0.0:
+		var choices := Weather.values()
+		choices.erase(weather)
+		weather = choices.pick_random()
+		weather_seconds = randf_range(45.0, 90.0)
+		displayed_minute = -1
+
+	var rain_target := 1.0 if weather == Weather.RAIN else 0.0
+	var fog_target := 1.0 if weather == Weather.FOG else 0.0
+	if rain_strength == rain_target and fog_strength == fog_target:
+		return
+	rain_strength = move_toward(rain_strength, rain_target, delta / 4.0)
+	fog_strength = move_toward(fog_strength, fog_target, delta / 6.0)
+	rain.emitting = rain_strength > 0.0
+	rain.modulate.a = rain_strength
+	var sky: Environment = $WorldEnvironment.environment
+	# The camera sits about 34 metres from the player.
+	sky.fog_depth_begin = 39.0 - 10.0 * rain_strength - 19.0 * fog_strength
+	sky.fog_depth_end = 105.0 - 25.0 * rain_strength - 44.0 * fog_strength
+	sky.fog_density = 0.68 + 0.25 * fog_strength
+
+
 func _update_time() -> void:
 	var minute := int(WorldClock.hour * 60)
 	if minute == displayed_minute and clock_paused == WorldClock.paused:
@@ -157,8 +191,8 @@ func _update_time() -> void:
 	var phase := "Ban ngày" if elevation > 0.25 else "Ban đêm"
 	if elevation >= -0.18 and elevation <= 0.25:
 		phase = "Bình minh" if WorldClock.hour < 12 else "Hoàng hôn"
-	$Interface/HUD/Content/Title.text = "New Delsta · %02d:%02d · %s%s" % [
-		minute / 60, minute % 60, phase, " · Dừng giờ" if clock_paused else ""]
+	$Interface/HUD/Content/Title.text = "New Delsta · %02d:%02d · %s · %s%s" % [
+		minute / 60, minute % 60, phase, WEATHER_NAMES[weather], " · Dừng giờ" if clock_paused else ""]
 	var sun: DirectionalLight3D = $Sun
 	var sky: Environment = $WorldEnvironment.environment
 	var sunlight := Color("ffac70").lerp(Color.WHITE, noon)
@@ -256,6 +290,7 @@ func _switch_room(id: int) -> void:
 		_set_active($Outskirts, true)
 		_safe_position = street_return
 	indoor_id = id
+	rain.visible = not id
 	camera.environment = indoor_environment if id else null
 	_footprints.clear()
 	_restore_player(_safe_position)
@@ -455,9 +490,10 @@ func _physics_process(delta: float) -> void:
 		_safe_elapsed = 0.0
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
+	_update_weather(delta)
 	_update_time()
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
