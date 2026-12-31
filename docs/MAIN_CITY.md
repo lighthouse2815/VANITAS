@@ -32,9 +32,10 @@ khác vẫn giữ nguyên.
 Đây là bản game VANITAS dùng map đã duyệt, chưa phải bản sao hoàn chỉnh
 Octopath. Va chạm hiện suy từ mesh hiển thị, chưa chuyển profile/hull Unreal;
 71 component vẫn bị bỏ qua và 26 bề mặt thiếu shader được ẩn. Chưa có đủ
-landscape, foliage instance, FX, NPC hoặc sublevel. Ánh sáng chính hiện cố
-định ban ngày như bản duyệt; N/P vẫn dành cho đồng hồ/khu vực cũ. Chưa thêm
-nội thất hay mua bán. Tự hồi vị trí giúp xử lý vùng rơi, không thay thế việc
+landscape, foliage instance, FX, NPC hoặc sublevel. New Delsta dùng WorldClock
+với chu kỳ 8 phút. N chuyển buổi, P dừng hoặc tiếp tục đồng hồ. Ánh sáng,
+sương và 15 đèn đường đổi theo giờ. Sáu nội thất có ánh sáng nền riêng.
+Chưa có mua bán. Tự hồi vị trí giúp xử lý vùng rơi, không thay thế việc
 chuyển đủ sàn và collision nguồn. Chưa xác nhận mọi ngõ và mép cầu thang.
 
 ## Sửa lỗi đi kèm và kiểm tra

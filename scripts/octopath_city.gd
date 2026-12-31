@@ -48,6 +48,9 @@ static var temple_return_position := Vector3.INF
 @onready var hud: Control = $Interface/HUD
 @onready var status: Label = $Interface/HUD/Content/Status
 
+var street_lamps: Array[OmniLight3D] = []
+var displayed_minute := -1
+var clock_paused := false
 var rooms := {}
 var indoor_environment: Environment
 var indoor_id := 0
@@ -84,6 +87,7 @@ func _ready() -> void:
 		loading_label.text = "Không tìm thấy điểm xuất phát.\nEsc · Thoát"
 		return
 	_build_street_edge()
+	_build_street_lamps()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var start: Vector3 = map.component_transform(int(map.data.spawn)).origin
@@ -117,9 +121,55 @@ func _ready() -> void:
 	player.get_global_transform_interpolated()
 	_floor_height = player.position.y
 	_snap_camera()
+	_update_time()
 	loading.hide()
 	hud.show()
 	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
+
+
+func _build_street_lamps() -> void:
+	for entry: Dictionary in map.data.models:
+		if not str(entry.model).ends_with("/EnvObjMD_Lamppost_A_Lamp.gltf"):
+			continue
+		var light := OmniLight3D.new()
+		light.position = map.component_transform(int(entry.node)) * Vector3(0, -0.8, 0)
+		light.light_color = Color("ffba69")
+		light.omni_range = 6.5
+		light.omni_attenuation = 1.3
+		light.distance_fade_enabled = true
+		light.distance_fade_begin = 43
+		light.distance_fade_length = 7
+		map.add_child(light)
+		street_lamps.append(light)
+
+
+func _update_time() -> void:
+	var minute := int(WorldClock.hour * 60)
+	if minute == displayed_minute and clock_paused == WorldClock.paused:
+		return
+	displayed_minute = minute
+	clock_paused = WorldClock.paused
+	var elevation := sin((WorldClock.hour - 6.0) * PI / 12.0)
+	var daylight := smoothstep(-0.18, 0.25, elevation)
+	var noon := smoothstep(0.0, 0.5, elevation)
+	var phase := "Ban ngày" if elevation > 0.25 else "Ban đêm"
+	if elevation >= -0.18 and elevation <= 0.25:
+		phase = "Bình minh" if WorldClock.hour < 12 else "Hoàng hôn"
+	$Interface/HUD/Content/Title.text = "New Delsta · %02d:%02d · %s%s" % [
+		minute / 60, minute % 60, phase, " · Dừng giờ" if clock_paused else ""]
+	var sun: DirectionalLight3D = $Sun
+	var sky: Environment = $WorldEnvironment.environment
+	var sunlight := Color("ffac70").lerp(Color.WHITE, noon)
+	sun.light_color = Color("91b3fa").lerp(sunlight, daylight)
+	sun.light_energy = lerpf(0.24, 1.1, daylight)
+	sky.ambient_light_color = Color("91abe0").lerp(Color("d9e6f5"), daylight)
+	sky.ambient_light_energy = lerpf(0.52, 0.8, daylight)
+	sky.background_color = Color("12192e").lerp(Color("715c65").lerp(Color("718699"), noon), daylight)
+	sky.fog_light_color = Color("202c50").lerp(Color("ffb887").lerp(Color("7a8792"), noon), daylight)
+	indoor_environment.ambient_light_energy = lerpf(0.52, 0.8, daylight)
+	for lamp in street_lamps:
+		lamp.visible = daylight < 1.0
+		lamp.light_energy = (1.0 - daylight) * 5.0
 
 
 func _build_rooms() -> Dictionary:
@@ -381,6 +431,7 @@ func _physics_process(delta: float) -> void:
 func _process(_delta: float) -> void:
 	if not is_instance_valid(player):
 		return
+	_update_time()
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
