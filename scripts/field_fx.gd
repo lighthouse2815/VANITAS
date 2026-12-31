@@ -45,6 +45,11 @@ const FACING_SCREEN_ANGLES := {
 enum Surface { DRY, WET, SNOW, MUD }
 enum CineState { NONE, APPROACH, HOLD, RETURN }
 
+var _arrival := ColorRect.new()
+var _arrival_left := 0.0
+var _arrival_fov := 0.0
+var _last_position := Vector3.INF
+var _last_room := false
 var _player: CharacterBody3D
 var _scene: Node
 var _camera: Camera3D
@@ -139,6 +144,14 @@ func _ready() -> void:
 
 	_setup_footprints()
 	_setup_hd2d_nodes()
+	var curtain := CanvasLayer.new()
+	curtain.layer = 10
+	add_child(curtain)
+	curtain.add_child(_arrival)
+	_arrival.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_arrival.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_arrival.color = Color("0a101a")
+	_arrival.hide()
 	_setup_minimap()
 	_setup_boss_ui()
 	_sync_scene_refs()
@@ -312,6 +325,31 @@ func _get_wetness() -> float:
 	return clampf(float(wet_var), 0.0, 1.0) if wet_var != null else 0.0
 
 
+func _update_arrival(delta: float) -> void:
+	if not is_instance_valid(_camera):
+		return
+	var pos := _player.global_position
+	var room := _is_indoor()
+	# Doors in New Delsta can swap sets without moving the player far.
+	if room != _last_room or pos.distance_squared_to(_last_position) > 64.0:
+		if _cine_state != CineState.NONE:
+			_finish_boss_cinematic()
+		if _arrival_left <= 0.0:
+			_arrival_fov = _camera.fov
+		_arrival_left = 0.44
+		_arrival.show()
+	_last_position = pos
+	_last_room = room
+	if _arrival_left > 0.0:
+		var weight := smoothstep(0.0, 0.44, _arrival_left)
+		_arrival.modulate.a = weight
+		_camera.fov = _arrival_fov * (1.0 - 0.08 * weight)
+		_arrival_left = maxf(0.0, _arrival_left - minf(delta, 0.05))
+		if _arrival_left == 0.0:
+			_camera.fov = _arrival_fov
+			_arrival.hide()
+
+
 func _process(delta: float) -> void:
 	if not is_instance_valid(_player):
 		return
@@ -331,9 +369,10 @@ func _process(delta: float) -> void:
 		_refresh_enemies()
 
 	if not loading:
-		if _cine_state == CineState.NONE:
+		_update_arrival(delta)
+		if _cine_state == CineState.NONE and _arrival_left == 0.0:
 			_check_boss_encounter()
-		else:
+		elif _cine_state != CineState.NONE:
 			_update_boss_cinematic(delta)
 	_update_boss_ui()
 	_update_boss_health()
