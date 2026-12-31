@@ -157,6 +157,8 @@ external("Script", "scripts/city_lighting.gd", "lighting")
 external("Script", "scripts/city_forest.gd", "forest")
 external("Script", "scripts/city_building.gd", "building_visibility")
 external("Script", "scripts/game_camera.gd", "game_camera")
+if "color_profile" in city_blocks:
+    external("Script", "scripts/octopath_color_reference.gd", "color_reference")
 external("PackedScene", "scenes/player.tscn", "player")
 external("PackedScene", "scenes/brazier.tscn", "brazier")
 external("PackedScene", "scenes/city_atmosphere.tscn", "atmosphere")
@@ -171,7 +173,7 @@ wall_source = "assets/octopath/Environment/Resource/Modular/EnvMdr_Castle_A/Stat
 if "walls" in city_blocks:
     external("PackedScene", wall_source, "castle_wall")
     external("Texture2D", "assets/materials/city_limestone.png", "fortress_texture")
-external("Shader", "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
+external("Shader", "tools/octopath_material_templates/reference_post.gdshader" if "color_profile" in city_blocks else "assets/shaders/hd2d_post.gdshader", "hd2d_post_shader")
 for asset in ["cypress", "cathedral", "broadleaf_tree"]:
     external("PackedScene", f"assets/models/city/{asset}.glb", asset)
 for asset in ["canal_bridge", "terrace_stairs", "ornate_lamp", "terrace_rail"]:
@@ -227,6 +229,8 @@ border_color = Color(0.76, 0.61, 0.35, 1)''')
 
 node("City", "Node3D", None, 'script = ExtResource("city")\n')
 node("Lighting", "Node3D", ".", 'script = ExtResource("lighting")\n')
+if "color_profile" in city_blocks:
+    node("ColorReference", "Node", ".", f'script = ExtResource("color_reference")\nprofile_path = "{city_blocks["color_profile"]}"\n')
 node("WorldEnvironment", "WorldEnvironment", "Lighting", 'environment = SubResource("environment")\n')
 node("Sun", "DirectionalLight3D", "Lighting", 'light_color = Color(1, 0.78, 0.52, 1)\nlight_energy = 0.86\nshadow_enabled = true\nshadow_opacity = 0.68\nshadow_blur = 1.8\ndirectional_shadow_max_distance = 75.0\ndirectional_shadow_blend_splits = true\n')
 node("Moon", "DirectionalLight3D", "Lighting", 'light_color = Color(0.48, 0.59, 0.87, 1)\nshadow_enabled = true\ndirectional_shadow_max_distance = 70.0\n')
