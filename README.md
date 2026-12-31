@@ -51,6 +51,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   đường thực sự di chuyển; khi bị chặn không tiếp tục bước tại chỗ.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
 - **Liên trảm:** nhấn chuột trái ba lần cách nhau 0,5–1,05 giây để chém với sát thương lần lượt 100%, 125%, 175%.
+- **Chí mạng:** mỗi mục tiêu trúng kiếm có 15% cơ hội nhận 150% sát thương. Vào F2 để bật hoặc tắt rung camera.
 - **Chuột phải:** đỡ trong 0,22 giây, tự phản đòn nếu đúng lúc. Hồi sau 0,85 giây.
 - **Q:** Nguyệt trảm theo hướng chuột, tầm rộng và sát thương 250%, hồi sau 6 giây.
 - **Né hoàn hảo:** nếu đòn địch chạm trong 0,12 giây đầu khi lăn, hồi lăn ngay và nhân đôi một đòn thường trúng đích trong 1,6 giây.

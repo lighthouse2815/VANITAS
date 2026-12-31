@@ -59,6 +59,7 @@ var _weapon_drawn: bool = false
 var _weapon_transition: StringName = &""
 var _weapon_elapsed: float = 0.0
 var _sheathe_remaining: float = -1.0
+var feedback := preload("res://scripts/sword_feedback.gd").new()
 var _combo := 0
 var _combo_left := 0.0
 var _parry_left := 0.0
@@ -75,6 +76,7 @@ var _spawn_transform: Transform3D
 
 
 func _ready() -> void:
+	add_child(feedback)
 	add_to_group("players")
 	if sharpened:
 		attack_damage += 5
@@ -275,6 +277,7 @@ func defend_hit(attacker: Node3D) -> bool:
 		_parry_left = 0.0
 		attack_cooldown.stop()
 		attacker.call("take_damage", attack_damage, (attacker.global_position - global_position).normalized())
+		feedback.strike(attacker, true)
 		_notice("Phản đòn!")
 		return true
 	if is_rolling and _roll_elapsed < minf(0.12, roll_invulnerability_duration):
@@ -309,6 +312,7 @@ func _start_attack(mouse_position: Vector2, special := false) -> void:
 	velocity.z = 0.0
 	_hit_ids.clear()
 	attack_active = false
+	feedback.slash(special)
 	_special = special
 	attack_pivot.scale = Vector3.ONE * (1.65 if special else 1.0)
 	if special:
@@ -442,6 +446,11 @@ func _apply_attack_hits() -> void:
 		if _counter_left > 0.0 and not _special:
 			multiplier *= 2.0
 			_counter_left = 0.0
+		var critical := randf() < 0.15
+		if critical:
+			multiplier *= 1.5
+			_notice("Chí mạng!")
+		feedback.strike(target, critical or _special or _combo == 3)
 		target.call("take_damage", roundi(attack_damage * multiplier), attack_direction)
 
 

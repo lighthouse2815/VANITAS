@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const GOLD := Color("efce89")
 const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_J: "Nhật ký", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
+var camera_shake := true
 var temple_completed := false
 var page := 0
 var content := VBoxContainer.new()
@@ -147,6 +148,9 @@ func _open(key: int) -> void:
 			var sync := DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
 			_button(content, "Đồng bộ dọc    ·    " + ("Bật" if sync else "Tắt"), func():
 				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED if sync else DisplayServer.VSYNC_ENABLED)
+				_open(KEY_F2))
+			_button(content, "Rung camera    ·    " + ("Bật" if camera_shake else "Tắt"), func():
+				camera_shake = not camera_shake
 				_open(KEY_F2))
 			_label(content, "Âm lượng tổng")
 			var volume := HSlider.new()
