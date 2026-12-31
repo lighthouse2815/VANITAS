@@ -213,7 +213,9 @@ func _wilds(center: Vector3, title: String) -> void:
 			world._block(p + Vector3.UP, Vector3(1, 2, 1), null)
 	var foe: Array = {PEAK: ["Sói băng", world.WOLF], SANDS: ["Kỳ đà cát", "0120_LzdDst_M_A"],
 		RUINS: ["Vệ binh cổ", "1310_SklDng_M_A"]}[title]
-	world._spawn_enemy(foe[0], foe[1], center + Vector3(4, 0, 0), 1.9, 90, 2.8)
+	var foe_body: CharacterBody3D = world._spawn_enemy(foe[0], foe[1], center + Vector3(4, 0, 0), 1.9, 90, 2.8)
+	if title == RUINS or randf() < 0.35:
+		world.empower_elite(foe_body)
 
 
 func area() -> String:

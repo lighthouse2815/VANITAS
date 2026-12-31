@@ -80,7 +80,7 @@ const GEAR := {
 static var equipment := {}
 var critical_chance: float:
 	get:
-		return (0.25 if equipment.get("ring", false) else 0.15) + (0.05 if GameMenu.supplies.rune == 1 else 0.0)
+		return (0.25 if equipment.get("ring", false) else 0.15) + (0.05 if GameMenu.supplies.rune == 1 else 0.0) + GameMenu.supplies.sigil * 0.08
 var critical_multiplier: float:
 	get:
 		return 2.0 if equipment.get("fang", false) else 1.5

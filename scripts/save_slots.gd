@@ -59,6 +59,8 @@ static func read(slot: int) -> Dictionary:
 			data.supplies[key] = 0
 		if not data.supplies[key] is int or data.supplies[key] < 0:
 			return {}
+	if data.supplies.sigil > 1:
+		return {}
 	if data.supplies.rank >= GameMenu.RANKS.size() or data.supplies.job > GameMenu.Job.FISH:
 		return {}
 	if data.supplies.kills > 3 + data.supplies.rank:

@@ -69,6 +69,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Esc:** mở hoặc đóng menu tạm dừng, chọn Thoát trò chơi để thoát.
 - **F1** mở hướng dẫn, **F2** mở cài đặt và **F11** chuyển toàn màn hình.
 - **Hội mạo hiểm** — Vào Quán Sóng ở Cảng Lam, nhấn E tại bảng phía bắc để nhận hợp đồng săn quái hoặc giao cá. Nhấn O xem tiến độ, về bảng trả nhiệm vụ để lên hạng F–S. Đổi hai huy hiệu lấy một thép. F5 lưu tiến độ.
+- **Tinh anh** — Vệ binh Thành Cổ luôn là tinh anh. Sói băng và kỳ đà có 35% cơ hội được nâng cấp. Hào quang đỏ tăng sát thương, xanh tăng tốc, tím tăng máu. Đổi 3 lõi tại bảng hội để tăng vĩnh viễn 8 điểm phần trăm chí mạng.
 - **Đồng hành** — B đổi hộ vệ hoặc sói, Shift+B đổi thú cưng, V lên và xuống ngựa. Xem [đội hình](docs/DONGHANH.md), [phép 1–4 và kỹ năng K](docs/PHEP.md), [minimap và camera](docs/HIEUUNG.md).
 - **Viễn du** — Tại Làng Đèn, nhấn E cạnh xe giữa nhà trọ và lò rèn để đi Cảng Lam. Ba bảng phía bắc cảng dẫn tới Đỉnh Tuyết, Cồn Hổ Phách và Thành Cổ. Nhấn M để ghim đường và E cạnh xe phía tây nam để về. F5 lưu vùng hiện tại.
 - **Bến câu** — Nhấn E ở bờ nam Cảng Lam, đợi cá cắn rồi nhấn E trong 1,2 giây. Dâng 2 cá ở cụm pha lê phía đông để gọi Vua Triều. Né vòng sóng đỏ và coi chừng rắn biển khi boss còn nửa máu. Chiến thắng nhận 40 vàng thưởng thêm và Ấn Triều huyền thoại giảm 20% thời gian hồi phép. F5 lưu cá và chiến thắng, không lưu trận đánh đang diễn ra.

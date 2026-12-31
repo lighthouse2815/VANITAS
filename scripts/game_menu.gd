@@ -20,7 +20,7 @@ const RANKS := ["F", "E", "D", "C", "B", "A", "S"]
 enum Job { NONE, HUNT, FISH }
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
 	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0,
-	"rank": 0, "job": 0, "kills": 0, "tokens": 0}
+	"rank": 0, "job": 0, "kills": 0, "tokens": 0, "cores": 0, "sigil": 0}
 var sea_slain := false
 var twin_hook := false
 var wolf_slain := false
@@ -162,6 +162,8 @@ func open_guild() -> void:
 		_label(content, "%s    %d / %d" % ["Quái đã hạ" if hunting else "Cá trong túi", count, goal])
 		_button(content, "Trả nhiệm vụ", _guild_action.bind(Job.NONE)).disabled = not board or count < goal
 	_button(content, "Đổi 2 huy hiệu lấy 1 thép", _guild_action.bind(-1)).disabled = not board or supplies.tokens < 2
+	var sigil := "Ấn Tinh Anh · +8% chí mạng" if supplies.sigil else "Đổi 3 lõi lấy Ấn Tinh Anh · +8% chí mạng"
+	_button(content, "%s    ·    Có %d lõi" % [sigil, supplies.cores], _guild_action.bind(-2)).disabled = not board or supplies.cores < 3 or supplies.sigil > 0
 	_label(content, "Bảng hội ở Quán Sóng, phía tây bắc Cảng Lam.  [O] Xem tiến độ", 20)
 	_button(content, "Trở lại", _close).grab_focus()
 
@@ -171,7 +173,10 @@ func _guild_action(action: int) -> void:
 	var player = scene.get_node("Player")
 	if player.is_dead or scene.frontier.nearby() != scene.frontier.GUILD:
 		return
-	if action == -1 and supplies.tokens >= 2:
+	if action == -2 and supplies.cores >= 3 and not supplies.sigil:
+		supplies.cores -= 3
+		supplies.sigil = 1
+	elif action == -1 and supplies.tokens >= 2:
 		supplies.tokens -= 2
 		supplies.steel += 1
 	elif action == Job.NONE and supplies.job:

@@ -399,6 +399,31 @@ func _spawn_enemy(title: String, folder: String, point: Vector3, height: float, 
 	return enemy
 
 
+func empower_elite(enemy: CharacterBody3D) -> void:
+	var trait_id := randi_range(0, 2)
+	var aura := OmniLight3D.new()
+	aura.position.y = 1.0
+	aura.omni_range = 3.6
+	aura.light_energy = 3.0
+	aura.light_color = [Color("ff4856"), Color("49ebff"), Color("e79bff")][trait_id]
+	enemy.add_child(aura)
+	enemy.title += " · " + ["Cuồng kích", "Thần tốc", "Thiết giáp"][trait_id]
+	match trait_id:
+		0:
+			enemy.attack_damage += 5
+		1:
+			enemy.chase_speed *= 1.35
+		2:
+			enemy.max_health = roundi(enemy.max_health * 1.45)
+			enemy.health = enemy.max_health
+	enemy._update_health_label()
+	enemy.died.connect(func():
+		GameMenu.supplies.cores += 1
+		message = "Tinh anh · +1 lõi · Đổi tại bảng hội [O]"
+		message_time = 2.5
+	)
+
+
 func _collect_flint() -> void:
 	GameMenu.skeleton_slain = true
 	message = "Nhặt được đá lửa · +5 vàng"
