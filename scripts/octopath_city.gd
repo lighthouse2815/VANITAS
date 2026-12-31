@@ -84,6 +84,7 @@ var line_index := 0
 
 var player: CharacterBody3D
 var _player_model: Node3D
+var forest_gate := Vector3.ZERO
 var spawn_position := Vector3.ZERO
 var _safe_position := Vector3.ZERO
 var _footprints: Array[Vector3] = []
@@ -118,6 +119,12 @@ func _ready() -> void:
 		loading_label.text = "Không tìm thấy sàn tại điểm xuất phát.\nEsc · Thoát"
 		return
 	spawn_position = floor_hit.position + Vector3.UP * 0.1
+	forest_gate = spawn_position + Vector3(0, 0, -3.5)
+	var sign := Label3D.new()
+	sign.text = "E · Rừng Bạc"
+	sign.position = forest_gate + Vector3.UP * 2.0
+	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	map.add_child(sign)
 	_safe_position = spawn_position
 	if temple_return_position.is_finite():
 		var return_hit := _find_floor(temple_return_position)
@@ -567,7 +574,17 @@ func _at_exit() -> bool:
 	return player.position.distance_to(DOORS[indoor_id]) < 1.65
 
 
+func _near_forest() -> bool:
+	return not indoor_id and player.position.distance_to(forest_gate) < 2.5
+
+
 func _interact() -> void:
+	if not speaker and _near_forest():
+		_changing_scene = true
+		if get_tree().change_scene_to_file("res://scenes/silverwood.tscn") != OK:
+			_changing_scene = false
+			status.text = "Không thể đến Rừng Bạc"
+		return
 	if indoor_id and _at_exit() and not speaker:
 		_switch_room(0)
 		return
@@ -682,6 +699,9 @@ func _process(delta: float) -> void:
 	var door := 0 if indoor_id else _nearby_door()
 	if door and _can_travel():
 		status.text = "E · Vào " + ROOM_NAMES[door]
+		return
+	if _near_forest():
+		status.text = "E · Đi tới Rừng Bạc"
 		return
 	var nearby := _nearby()
 	if nearby and _can_travel():

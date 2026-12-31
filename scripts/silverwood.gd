@@ -1,0 +1,199 @@
+extends Node3D
+
+const CANOPY := preload("res://assets/octopath/Environment/Resource/Field/EnvFld_Tree_E/StaticMesh/EnvFldMD_Tree_E_MB_LOD0_Painted.gltf")
+var rock := preload("res://assets/materials/court/rock.tres").duplicate() as StandardMaterial3D
+const LAND := "res://assets/octopath/Environment/Resource/Landscape/"
+const TREE := preload("res://assets/octopath/Environment/Resource/Field/EnvFld_Tree_B/StaticMesh/EnvFldMD_Tree_A_Forest_LA.gltf")
+const BRUSH := preload("res://assets/octopath/Environment/Resource/Field/EnvFld_Grass_B/StaticMesh/EnvFldMD_Grass_B_Forest_MA.gltf")
+const STONE := preload("res://assets/octopath/Environment/Resource/Landscape/EnvLsc_Common/StaticMesh/EnvLscMD_Rock_F.gltf")
+const BRIDGE := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Bridge/StaticMesh/EnvObjMD_Bridge_A.gltf")
+const ENTRANCE := preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Outdoor_Entrance_A.gltf")
+const LAMP := preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Snow_Seidoukikan_A/StaticMesh/EnvBdgMD_Snow_Seidoukikan_A_LampPost_A.gltf")
+const HOUSES := [
+	preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Outdoor_House_A.gltf"),
+	preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Outdoor_House_B.gltf"),
+	preload("res://assets/octopath/Environment/Resource/Building/EnvBdg_Forest_A/StaticMesh/EnvBdgMD_Forest_A_Outdoor_House_D.gltf"),
+]
+const Resident := preload("res://scripts/city_resident.gd")
+@onready var player: CharacterBody3D = $Player
+@onready var guide := Resident.new()
+
+
+func _ready() -> void:
+	$CameraRig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 371
+	var ground := ShaderMaterial.new()
+	ground.shader = preload("res://scripts/silverwood_ground.gdshader")
+	ground.set_shader_parameter("grass", preload(LAND + "EnvLsc_Forest/Texture/EnvLndTX_Fst_Grd_Grass_cl.png"))
+	ground.set_shader_parameter("trail", preload(LAND + "EnvLsc_Forest/Texture/EnvLndTX_Fst_Grd_HardSand_cl.png"))
+	rock.albedo_texture = preload(LAND + "EnvLsc_Cave/Texture/LndTX_Cave_Wal_VarticalRock_cl.png")
+	for i in 90:
+		var edge := Vector3(rng.randf_range(-43, 43), 0, rng.randf_range(-37, -17))
+		if i % 3 == 0:
+			edge = Vector3(-32 if i % 2 else 32, 0, rng.randf_range(-17, 16))
+		_place(CANOPY, edge, rng.randf_range(1.4, 2.7)).rotation.y = rng.randf_range(0, TAU)
+		_rock(edge, rng.randf_range(1.4, 2.0))
+	for side in [-1, 1]:
+		_block(Vector3(25 * side, -1, -5), Vector3(44, 2, 90), ground)
+		_block(Vector3(29 * side, 1, 0), Vector3(1, 5, 34), null)
+		_block(Vector3(0, 1, 16 * side), Vector3(60, 5, 1), null)
+		_block(Vector3(3 * side, 1, -7.5), Vector3(0.25, 5, 18), null)
+		_block(Vector3(3 * side, 1, 10.5), Vector3(0.25, 5, 12), null)
+		_block(Vector3(0, 0.27, 3 + side * 1.6), Vector3(6.2, 0.62, 0.25), null)
+	_block(Vector3(0, -0.3, 3), Vector3(6.1, 0.62, 3.2), null)
+	_place(BRIDGE, Vector3(0, 0, 3), 0.83).rotation.y = PI / 2
+	var water := ShaderMaterial.new()
+	water.shader = preload("res://assets/shaders/natural_stream.gdshader")
+	water.set_shader_parameter("fade_uv_edges", false)
+	_block(Vector3(0, -0.63, 0), Vector3(6.1, 0.5, 90), water, false)
+	for i in 80:
+		var z := rng.randf_range(-23, 17)
+		if absf(z - 3) < 2.0:
+			continue
+		var bank := Vector3(3.2 if i % 2 else -3.2, -0.45, z)
+		_rock(bank, rng.randf_range(0.16, 0.45))
+		_place(BRUSH, Vector3(bank.x, 0, z), rng.randf_range(0.5, 1.0))
+	for i in 130:
+		var x := rng.randf_range(-31, 31)
+		var z := rng.randf_range(-20, 18)
+		if absf(x) < 3.6 or absf(z - 3) < 2.6 or (x > 0 and z > -13 and z < 9):
+			continue
+		var tree := _place(TREE if i % 4 == 0 and z < -5 else CANOPY, Vector3(x, 0, z), rng.randf_range(0.52, 0.95))
+		tree.rotation.y = rng.randf_range(0, TAU)
+		if z > 5:
+			tree.scale *= 0.3
+		_block(Vector3(x, 0.8, z), Vector3(0.45, 2, 0.45), null)
+	for i in 200:
+		var x := rng.randf_range(-28, 28)
+		var z := rng.randf_range(-13, 13)
+		if absf(x) > 3.1 and absf(z - 3) > 1.6 and (x < 0 or z > 5 or x > 21):
+			_place(BRUSH, Vector3(x, 0, z), rng.randf_range(0.5, 1.3)).rotation.y = rng.randf_range(0, TAU)
+	for i in 3:
+		var x := 7 + i * 6
+		var z := -6.0 - i % 2 * 1.6
+		_place(HOUSES[i], Vector3(x, 0, z), 0.94).rotation.y = PI / 2
+		_place(ENTRANCE, Vector3(x, 0, z + 2.45), 0.94).rotation.y = PI / 2
+		_block(Vector3(x, 2, z), Vector3(5, 5, 4.5), null)
+		_place(LAMP, Vector3(x - 2, 0, -2), 0.8)
+		_light(Vector3(x - 2, 2.4, -2), Color("ffb566"))
+	guide.position = $Village.position
+	guide.setup(player, "2250_CtySf001_Fml", 1.2, 0.65)
+	add_child(guide)
+	# A cutaway cavern sits outside the outdoor camera range.
+	var soil := rock.duplicate() as StandardMaterial3D
+	soil.albedo_texture = preload(LAND + "EnvLsc_Cave/Texture/LndTX_Cave_Grd_Soil_cl.png")
+	_block(Vector3(90, -1, 0), Vector3(22, 2, 20), soil)
+	for side in [-1, 1]:
+		_block(Vector3(90 + 10 * side, 2, 0), Vector3(2, 6, 20), rock)
+		_block(Vector3(90, 1, 9 * side), Vector3(22, 5, 1), rock if side < 0 else null)
+		_block(Vector3(24 + side * 2, 1, -10), Vector3(2, 5, 4), rock)
+		_block(Vector3(90 + side * 6, 1, -3), Vector3(2, 4, 3), rock)
+		_light(Vector3(90 + side * 4, 2, 1), Color("629bff"))
+	for i in 16:
+		_rock(Vector3(80 + i * 1.4, -0.4, -9), rng.randf_range(1.3, 2.1))
+		_rock(Vector3(90 + (10 if i % 2 else -10), -0.35, i - 8), 1.2)
+		_rock(Vector3(21 + (i % 5) * 1.8, -0.4, -12 - i * 0.32), rng.randf_range(1.4, 2.3))
+	for side in [-1, 1]:
+		_rock(Vector3(24 + side * 2.7, -0.3, -9), 1.2)
+	_rock(Vector3(24, 2.95, -10), 1.35)
+	_block(Vector3(24, 3.5, -10), Vector3(6, 2, 4), rock)
+	_block(Vector3(24, 1, -11), Vector3(3, 5, 1), rock)
+	_light(Vector3(90, 2, -6), Color("ff945c"))
+	for marker in [$CityExit, $Cave, $Mouth]:
+		var label := Label3D.new()
+		label.text = "E · " + str({$CityExit: "New Delsta", $Cave: "Hang Tro", $Mouth: "Ra rừng"}[marker])
+		label.position.y = 2.6
+		label.pixel_size = 0.009
+		label.no_depth_test = true
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		marker.add_child(label)
+
+
+func _rock(point: Vector3, size: float) -> void:
+	var stone := _place(STONE, point, size)
+	for mesh: MeshInstance3D in stone.find_children("*", "MeshInstance3D", true, false):
+		mesh.material_override = rock
+
+
+func _place(scene: PackedScene, point: Vector3, size: float) -> Node3D:
+	var model := scene.instantiate() as Node3D
+	model.position = point
+	model.scale = Vector3.ONE * size
+	add_child(model)
+	return model
+
+
+func _block(point: Vector3, size: Vector3, material: Material, solid := true) -> void:
+	var block := StaticBody3D.new()
+	block.position = point
+	add_child(block)
+	if material:
+		var visual := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = size
+		box.material = material
+		visual.mesh = box
+		block.add_child(visual)
+	if solid:
+		var shape := CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		shape.shape.size = size
+		block.add_child(shape)
+
+
+func _light(point: Vector3, tint: Color) -> void:
+	var lamp := OmniLight3D.new()
+	lamp.position = point
+	lamp.light_color = tint
+	lamp.omni_range = 9
+	lamp.light_energy = 6 if point.x > 60 else 1.2
+	add_child(lamp)
+
+
+func _process(_delta: float) -> void:
+	if player.position.y < -3:
+		player.reset_movement()
+		player.position = Vector3(-4, 0.1, 3)
+		player.reset_physics_interpolation()
+	var cave := player.position.x > 60
+	var day := smoothstep(-0.15, 0.3, sin((WorldClock.hour - 6) * PI / 12))
+	$Sun.light_energy = 0.0 if cave else 0.1 + day
+	$WorldEnvironment.environment.ambient_light_energy = 0.52 if cave else 0.35 + day * 0.4
+	var focus := player.get_global_transform_interpolated().origin
+	if cave:
+		focus.x = clampf(focus.x, 87, 93)
+		focus.z = clampf(focus.z, -4, 5)
+	focus.y = 0.9
+	$WorldEnvironment.environment.background_color = Color("10101c") if cave else Color("405c61")
+	$WorldEnvironment.environment.fog_enabled = not cave
+	$CameraRig.position = focus
+	var zone := "Rừng Bạc" if focus.x < -3 else ("Suối Bạc" if focus.x < 3 else "Làng Đèn")
+	if cave:
+		zone = "Hang Tro" if $Wraith.health > 0 else "Hang Tro · Đã dẹp Quỷ Tro"
+	if guide.position.distance_to(player.position) < 2.5:
+		zone = "Bà lão · Đi về phía đông, qua dãy nhà rồi rẽ lên hang. Cẩn thận Quỷ Tro!"
+	$Interface/Hint.text = zone
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player.is_dead:
+		return
+	if event.is_action_pressed("reset_player"):
+		player.reset_movement()
+		player.position = Vector3(-24, 0.1, 3)
+	elif event.is_action_pressed("interact") and player.is_on_floor() and not player.is_rolling:
+		if player.position.distance_to($CityExit.position) < 2.6:
+			get_tree().change_scene_to_file("res://scenes/octopath_city.tscn")
+			return
+		if player.position.distance_to($Cave.position) < 2.6:
+			player.position = $Mouth.position + Vector3(0, 0.1, -1)
+		elif player.position.distance_to($Mouth.position) < 2.6:
+			player.position = $Cave.position + Vector3(0, 0.1, 1)
+		else:
+			return
+		player.reset_movement()
+	else:
+		return
+	player.reset_physics_interpolation()
+	get_viewport().set_input_as_handled()

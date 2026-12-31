@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/silverwood.gd" id="forest"]
+[ext_resource type="Script" path="res://scripts/game_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
+
+[sub_resource type="Environment" id="woods"]
+background_mode = 1
+background_color = Color(0.25, 0.36, 0.38, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.84, 0.9, 1)
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 36.0
+fog_depth_end = 68.0
+fog_light_color = Color(0.24, 0.38, 0.39, 1)
+
+[node name="Silverwood" type="Node3D"]
+script = ExtResource("forest")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("woods")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+light_color = Color(1, 0.87, 0.65, 1)
+shadow_enabled = true
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+script = ExtResource("camera")
+
+[node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("player")]
+position = Vector3(-24, 0.1, 3)
+camera = NodePath("../CameraRig/Camera3D")
+
+[node name="CityExit" type="Marker3D" parent="."]
+position = Vector3(-26, 0, 3)
+
+[node name="Bridge" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3)
+
+[node name="Village" type="Marker3D" parent="."]
+position = Vector3(12, 0, -2)
+
+[node name="Cave" type="Marker3D" parent="."]
+position = Vector3(24, 0, -8)
+
+[node name="Mouth" type="Marker3D" parent="."]
+position = Vector3(90, 0, 7)
+
+[node name="Wraith" parent="." instance=ExtResource("enemy")]
+position = Vector3(90, 0.1, -4)
+leash_range = 9.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="Interface"]
+offset_left = 32.0
+offset_top = 30.0
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.07, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 26

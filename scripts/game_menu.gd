@@ -201,6 +201,7 @@ func _draw_map(chart: Control) -> void:
 		outline.append(outline[0])
 		chart.draw_polyline(outline, Color("9c896a"), 2, true)
 		points["Đền Tro"] = scene.TEMPLE_GATE.get_center()
+		points["Rừng Bạc"] = Vector2(scene.forest_gate.x, scene.forest_gate.z)
 		for id in [4851, 4850, 4846, 4848, 4847, 4849]:
 			var door: Vector3 = scene.DOORS[id]
 			points[scene.ROOM_NAMES[id]] = Vector2(door.x, door.z)
@@ -211,20 +212,25 @@ func _draw_map(chart: Control) -> void:
 	else:
 		var places := {"Đài lửa": "Room/Altar", "Ra phố": "CityExit"} if temple else {
 			"Đền Tro": "TempleGate", "Đài phun nước": "Fountain", "Chợ": "Market0"}
+		if scene.has_node("Mouth"):
+			if here.x > 60:
+				places = {"Ra rừng": "Mouth", "Quỷ Tro": "Wraith"}
+			else:
+				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave"}
 		for title in places:
 			var point: Vector3 = scene.get_node(places[title]).global_position
 			points[title] = Vector2(point.x, point.z)
 		var bounds := Rect2(here, Vector2.ZERO)
 		for point: Vector2 in points.values():
 			bounds = bounds.expand(point)
-		scale_factor = 320.0 / maxf(bounds.size.x, bounds.size.y)
+		scale_factor = 320.0 / maxf(1.0, maxf(bounds.size.x, bounds.size.y))
 		origin = Vector2(202, 205) - bounds.get_center() * scale_factor
 		chart.draw_rect(Rect2(15, 15, 375, 382), Color("343e49"))
 	var row := 0
 	for title: String in points:
 		var point: Vector2 = points[title]
 		var marker := origin + (Vector2(point.y, -point.x) if city else point) * scale_factor
-		var label_pos := Vector2(448, 45 + row * 53)
+		var label_pos := Vector2(448, 38 + row * 48)
 		chart.draw_line(marker, label_pos - Vector2(12, 7), Color("988460"), 1.3, true)
 		chart.draw_circle(marker, 4, GOLD)
 		chart.draw_string(ThemeDB.fallback_font, label_pos, title, 0, -1, 21, GOLD)
