@@ -1,4 +1,4 @@
-[gd_scene load_steps=432 format=3]
+[gd_scene load_steps=433 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 
 [ext_resource type="PackedScene" path="res://scenes/brazier.tscn" id="brazier"]
+
+[ext_resource type="PackedScene" path="res://scenes/city_atmosphere.tscn" id="atmosphere"]
 
 [ext_resource type="Material" path="res://assets/materials/city_paving.tres" id="paving_material"]
 
@@ -1704,6 +1706,9 @@ rotation_degrees = Vector3(0, 0, 0)
 
 [node name="Forest" type="Node3D" parent="NaturalLandscape"]
 script = ExtResource("forest")
+
+
+[node name="Atmosphere" parent="." instance=ExtResource("atmosphere")]
 
 
 [node name="NorthAvenue" type="CSGBox3D" parent="."]
