@@ -80,3 +80,23 @@ không bấm nhảy. Log quan sát vị trí/floor được giữ trong `.godot/
 commit công cụ chẩn đoán tạm và không thêm/chạy test tự động. Sau kiểm tra,
 bổ sung snap khi đi xuống giữa các bậc để giảm thời gian lơ lửng ngắn.
 Chưa rà từng cầu thang, góc chéo, mọi trần thấp hoặc vật cản trên toàn map.
+
+## Giữ vận tốc qua gờ khi chạy
+
+Khi chạy qua mặt đường dốc có gờ, lần kiểm tra va chạm đầu có thể chạm sàn
+trước rồi mới tới mặt đứng. Bỏ qua toàn bộ bước bậc chỉ vì normal đầu tiên
+đứng được khiến `move_and_slide()` chặn vận tốc ngang tại mặt đứng, sau đó
+nhân vật phải tăng tốc lại. Trên tuyến quan sát x -19 đến -3 m, từng ghi
+nhận vận tốc đang 7,5 m/s tụt về 0 rồi tăng lại từ 0,4 m/s.
+
+Bước bậc hiện kiểm tra đủ đường lên–tới–xuống ngay cả khi hit đầu là sàn.
+Khi toàn bộ đường đi hợp lệ, chốt cả quãng ngang và độ cao trong cùng tick,
+refresh trạng thái sàn mà không đi ngang lần hai và giữ vận tốc mong muốn.
+Không tăng độ cao cho phép, không bỏ kiểm tra tường/trần hoặc mặt đỡ.
+
+Đã điều khiển giữ Shift chạy thực tế qua cùng đoạn đường và cầu thang; mẫu
+sau sửa giữ khoảng 7,36–7,52 m/s, không còn các tick dưới 5 m/s ở đoạn này.
+Kiểm tra cú pháp và mở scene đền thành công; không thêm/chạy test tự động.
+Đây là sửa lỗi khựng vận tốc đã đo được, chưa phải bằng chứng xử lý hết rung
+màn hình: người dùng vẫn phản hồi rung mạnh khi chạy. CSV chẩn đoán được giữ
+trong `.godot/`, không commit.

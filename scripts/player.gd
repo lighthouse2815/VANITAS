@@ -128,11 +128,16 @@ func _physics_process(delta: float) -> void:
 	var before_move := global_position
 	var was_on_floor := is_on_floor()
 	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
+	var intended_velocity := velocity
 	var stepped := _step_up(motion)
-	move_and_slide()
-	if stepped and (global_position - before_move).dot(motion.normalized()) <= safe_margin:
-		# A rejected horizontal step must not leave the body lifted against a wall.
-		global_position.y = before_move.y
+	if stepped:
+		# The up/forward/down sweep already committed this tick's horizontal travel.
+		# Refresh floor state without moving twice or losing speed on the old riser.
+		velocity = Vector3.ZERO
+		move_and_slide()
+		velocity = intended_velocity
+	else:
+		move_and_slide()
 	if max_step_height > 0.0 and (stepped or was_on_floor) and not is_jumping and velocity.y <= 0.0:
 		apply_floor_snap()
 	var distance := (global_position - before_move).slide(Vector3.UP).length()
@@ -160,12 +165,11 @@ func _physics_process(delta: float) -> void:
 func _step_up(motion: Vector3) -> bool:
 	if max_step_height <= 0.0 or not is_on_floor() or is_jumping or velocity.y > 0.0 or motion.is_zero_approx():
 		return false
-	var obstacle := KinematicCollision3D.new()
-	if not test_move(global_transform, motion, obstacle):
+	if not test_move(global_transform, motion):
 		return false
 	var floor_cos := cos(floor_max_angle)
-	if obstacle.get_normal().y >= floor_cos:
-		return false
+	# A rising floor may be the first hit, with a blocking riser just behind it.
+	# Validate the complete elevated path instead of skipping walkable first hits.
 	if test_move(global_transform, Vector3.UP * max_step_height):
 		return false
 	var raised := global_transform
@@ -190,7 +194,7 @@ func _step_up(motion: Vector3) -> bool:
 		height = tread.position.y - global_position.y
 	if height <= 0.01 or height > max_step_height:
 		return false
-	global_position.y += height
+	global_position += motion + Vector3.UP * height
 	return true
 
 
