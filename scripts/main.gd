@@ -94,6 +94,7 @@ func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
 
 
 func _on_enemy_died() -> void:
+	player.gain_experience(45)
 	enemy_defeated = true
 	_update_objective()
 

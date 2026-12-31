@@ -37,6 +37,10 @@ const JUMP_FRAME_LIFT := [0.0, 6.4, 25.6, 16.0, 0.0, 0.0]
 
 # The same traveller moves between scenes during one session.
 static var potions := 3
+const LEVEL_XP := [0, 30, 80, 150, 240, 350]
+const HP_PER_LEVEL := 8
+const DAMAGE_PER_LEVEL := 2
+static var experience := 0
 static var gold := 36
 static var sharpened := false
 const GEAR := {
@@ -87,7 +91,30 @@ var _flash_tween: Tween
 var _spawn_transform: Transform3D
 
 
+func rank_level() -> int:
+	return LEVEL_XP.bsearch(experience, false)
+
+
+func gain_experience(amount: int) -> void:
+	var previous := rank_level()
+	if previous == LEVEL_XP.size():
+		return
+	experience = mini(experience + amount, LEVEL_XP.back())
+	var gained := rank_level() - previous
+	if gained == 0:
+		_notice("+%d kinh nghiệm" % amount, 1.1)
+		return
+	max_health += gained * HP_PER_LEVEL
+	attack_damage += gained * DAMAGE_PER_LEVEL
+	if not is_dead:
+		health += gained * HP_PER_LEVEL
+	health_changed.emit(health, max_health)
+	_notice("Lên cấp %d!" % rank_level(), 2.0)
+
+
 func _ready() -> void:
+	max_health += (rank_level() - 1) * HP_PER_LEVEL
+	attack_damage += (rank_level() - 1) * DAMAGE_PER_LEVEL
 	add_child(feedback)
 	add_to_group("players")
 	if GameMenu.lantern_rewarded:

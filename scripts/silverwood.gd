@@ -334,7 +334,10 @@ func _spawn_enemy(title: String, folder: String, point: Vector3, height: float, 
 	enemy.patrol_radius = 1.8
 	enemy.floor_snap_length = 0.35
 	enemy.position = point + Vector3.UP * (_height(point.x, point.z) + 0.08)
-	enemy.died.connect(func(): player.gold += 5)
+	enemy.died.connect(func():
+		player.gold += 5
+		player.gain_experience(ceili(hp / 2.0))
+	)
 	add_child(enemy)
 	return enemy
 
@@ -429,6 +432,7 @@ func _crystals(point: Vector3, tint: Color) -> void:
 
 func _boss_reward() -> void:
 	GameMenu.boss_slain = true
+	player.gain_experience(80)
 	player.gold += 30
 	message = "Đã hạ Chúa Tro · +30 vàng"
 	message_time = 3.0

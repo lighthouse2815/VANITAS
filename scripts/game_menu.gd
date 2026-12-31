@@ -159,7 +159,9 @@ func _open(key: int, forge := false) -> void:
 				_open(KEY_I))
 			drink.disabled = player.is_dead or player.potions <= 0 or player.health >= player.max_health
 		KEY_C:
-			_label(content, "Ronin    /    Kiếm sĩ", 28, GOLD)
+			var level: int = player.rank_level()
+			var progress := "Tối đa" if level == player.LEVEL_XP.size() else "%d / %d KN" % [player.experience, player.LEVEL_XP[level]]
+			_label(content, "Ronin    ·    Cấp %d    ·    %s" % [level, progress], 28, GOLD)
 			_label(content, "Sinh lực    %d / %d" % [player.health, player.max_health])
 			var bar := ProgressBar.new()
 			bar.max_value = player.max_health
@@ -290,6 +292,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
 		set(flag, data[flag])
+	player.experience = data.experience
 	player.gold = data.gold
 	player.potions = data.potions
 	player.sharpened = data.sharpened

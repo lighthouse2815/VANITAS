@@ -33,7 +33,9 @@ static func read(slot: int) -> Dictionary:
 		return {}
 	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:
 		return {}
-	for field in ["health", "gold", "potions"]:
+	if not data.has("experience"):
+		data.experience = 0
+	for field in ["experience", "health", "gold", "potions"]:
 		if not data.get(field) is int or data[field] < 0:
 			return {}
 	for flag in QUEST_FLAGS + [&"sharpened", &"altar", &"enemy", &"paused"]:
@@ -66,7 +68,7 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 	var data := {
 		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
 		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
-		"health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
+		"experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
 		"altar": area == "Đền Tro" and scene.altar_awakened,
 		"enemy": area == "Đền Tro" and scene.enemy_defeated,
 	}
