@@ -19,6 +19,7 @@ const RUNES := ["", "+5% chí mạng", "+2 thủ", "−10% hồi phép"]
 var supplies := {"fish": 0, "herb": 0, "ore": 0, "steel": 0, "quality": 0, "temper": 0,
 	"home": 0, "decor": 0, "cache": 0, "bond": 0, "renown": 0, "rune": 0}
 var sea_slain := false
+var twin_hook := false
 var wolf_slain := false
 var pending_save := {}
 var save_notice := ""
@@ -133,7 +134,10 @@ func _open(key: int, forge := false) -> void:
 	for id: int in buttons:
 		buttons[id].modulate = GOLD if id == key else Color.WHITE
 	buttons[key].grab_focus()
-	_label(content, "Lò rèn · Làng Đèn" if forge else PAGES[key], 34, GOLD)
+	if key == KEY_J:
+		_button(content, "Nhật ký    /    Cảng Lam · Lời hẹn mùa cá    ›", _port_journal)
+	else:
+		_label(content, "Lò rèn · Làng Đèn" if forge else PAGES[key], 34, GOLD)
 	content.add_child(HSeparator.new())
 	var player = get_tree().current_scene.get_node("Player")
 	if forge:
@@ -385,6 +389,46 @@ func road_objective() -> String:
 		Road.OPEN:
 			return "T tại biển Rừng Bạc hoặc Dạ Lâm để đi nhanh."
 	return "%d/3 · %s · Thắp đèn từ 18h đến 6h." % [road_stage - 1, ROAD_NAMES[road_stage - 1]]
+
+
+func _port_journal() -> void:
+	_clear_content()
+	_label(content, "Lời hẹn mùa cá", 34, GOLD)
+	_label(content, "Hải muốn đưa thuyền trở lại vùng nước của Vua Triều.", 21)
+	_label(content, "Tình bạn với Hải    %d/3    ·    Cá trong túi    %d" % [supplies.bond, supplies.fish])
+	_label(content, "Vua Triều    ·    " + ("Đã hạ" if sea_slain else "Chưa hạ"))
+	if twin_hook:
+		_label(content, "Hoàn thành · Hải đã tặng Lưỡi câu đôi.", 24, GOLD)
+		_label(content, "Mỗi lần giật cần thành công ở Cảng Lam được 2 cá.", 21)
+	else:
+		_label(content, "Thưởng · Lưỡi câu đôi, bắt 2 cá mỗi lần", 22, GOLD)
+		var scene = get_tree().current_scene
+		var active: bool = scene.has_node("Mouth") and is_instance_valid(scene.frontier.king) and not sea_slain
+		var tip := "Gặp Hải để nhận thưởng."
+		if active:
+			tip = "Vua Triều đã xuất hiện! Né vòng đỏ và hạ rắn biển."
+		elif supplies.bond < 3:
+			tip = "Nhấn E gặp Hải, rồi E để tặng cá. Mỗi cá tăng 1 tình bạn."
+		elif not sea_slain:
+			tip = "Dâng 2 cá ở pha lê phía đông cảng để gọi Vua Triều."
+		_label(content, tip, 21)
+		if not active and (supplies.bond < 3 or not sea_slain):
+			_label(content, "Bến nam · E thả câu, đợi cá cắn rồi E trong 1,2 giây.", 21)
+		if scene.has_node("Mouth"):
+			var port = scene.frontier
+			var sheltered: bool = port.fisher.position.x > 500
+			var location: String = port.INN if sheltered else "bến cảng"
+			_label(content, "Hải hiện ở " + location + ".", 21)
+			if port.area() == port.PORT:
+				_button(content, "Ghim đường tới " + location, func():
+					destination = port.FISHER
+					port.update_fisher_pin()
+					_close())
+			elif not port.area():
+				_label(content, "Đi xe từ Làng Đèn để tới cảng.", 21)
+		else:
+			_label(content, "Đi qua Rừng Bạc, rồi lên xe ở Làng Đèn để đến cảng.", 21)
+	_button(content, "‹    Trở về nhật ký", _open.bind(KEY_J)).grab_focus()
 
 
 func _journal() -> void:

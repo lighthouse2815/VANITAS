@@ -19,7 +19,7 @@ const AREAS := {
 	"Đền Tro": "res://scenes/main.tscn",
 }
 const QUEST_FLAGS := [&"temple_completed", &"lantern_started", &"lantern_rewarded",
-	&"chest_open", &"skeleton_slain", &"boss_slain", &"wolf_slain", &"sea_slain"]
+	&"chest_open", &"skeleton_slain", &"boss_slain", &"wolf_slain", &"sea_slain", &"twin_hook"]
 const FILE := "user://vanitas_slot_%d.cfg"
 
 
@@ -46,6 +46,8 @@ static func read(slot: int) -> Dictionary:
 		return {}
 	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:
 		return {}
+	if not data.has("twin_hook"):
+		data.twin_hook = false
 	if not data.has("sea_slain"):
 		data.sea_slain = false
 	if not data.has("supplies"):
@@ -88,6 +90,8 @@ static func read(slot: int) -> Dictionary:
 	for flag in QUEST_FLAGS + [&"sharpened", &"altar", &"enemy", &"paused"]:
 		if not data.get(flag) is bool:
 			return {}
+	if data.twin_hook and (not data.sea_slain or data.supplies.bond != 3):
+		return {}
 	# Earlier version 1 slots predate the keeper's road.
 	if not data.has("road_stage"):
 		data.road_stage = 0

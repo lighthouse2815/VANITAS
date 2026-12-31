@@ -258,6 +258,8 @@ func prompt(stop: String) -> String:
 		STRANGER:
 			return "E · Khắc lại thuộc tính kiếm ngẫu nhiên · 8 vàng" if stock.quality else "Hãy rèn kiếm ở cảng trước khi khắc"
 		FISHER:
+			if _hook_ready():
+				return "E · Hải · Nhận Lưỡi câu đôi"
 			return "E · Hải · Tình bạn %d/3" % stock.bond
 		HOME:
 			return "E · Về nhà" if stock.home else "E · Mua nhà ven biển · %d vàng" % _house_price()
@@ -288,7 +290,8 @@ func prompt(stop: String) -> String:
 			return "E · %s · Tốn 1 thép · Có %d thép" % [action, stock.steel]
 		FISH:
 			if bite < 0:
-				return "E · Thả câu · Đã có %d cá" % GameMenu.supplies.fish
+				var gear := "Lưỡi câu đôi" if GameMenu.twin_hook else "Thả câu"
+				return "E · %s · Đã có %d cá" % [gear, stock.fish]
 			return "Cá cắn! E · Giật cần!" if bite <= 1.2 else "Đợi phao động…"
 		SEA:
 			if GameMenu.sea_slain:
@@ -408,8 +411,9 @@ func interact(stop: String) -> void:
 				bite = randf_range(2.4, 5.0)
 				return
 			if bite <= 1.2:
-				GameMenu.supplies.fish += 1
-				world.message = "Câu được cá! · Tổng %d con" % GameMenu.supplies.fish
+				var caught := 2 if GameMenu.twin_hook else 1
+				stock.fish += caught
+				world.message = "Câu được %d cá! · Tổng %d con" % [caught, stock.fish]
 			else:
 				world.message = "Giật sớm quá! Đợi cá cắn rồi nhấn E."
 			bite = -1
@@ -568,23 +572,45 @@ func _port_life(delta: float) -> void:
 		fisher.position = Vector3(592.5, 0, 1.0) if shelter else Vector3(330, 0, 6)
 		fisher.setup(hero, "2240_CtySm001_Mle", 0.6, 0.6)
 		fisher.reset_physics_interpolation()
+	if GameMenu.destination == FISHER:
+		if at_port:
+			update_fisher_pin()
+		else:
+			GameMenu.destination = ""
+
+
+func update_fisher_pin() -> void:
+	var point: Vector3 = stops[PORT][INN] if fisher.position.x > 500 else fisher.position
+	GameMenu.target = Vector2(point.x, point.z)
+
+
+func _hook_ready() -> bool:
+	return GameMenu.sea_slain and GameMenu.supplies.bond == 3 and not GameMenu.twin_hook
 
 
 func _talk() -> void:
+	if GameMenu.destination == FISHER:
+		GameMenu.destination = ""
 	var stock := GameMenu.supplies
 	var line := "Biển êm rồi. Ta thường thả câu ở tấm biển bên trái."
 	if raining:
 		line = "Mưa thế này, đành để lưới mai phơi. Cậu vào trú cùng ta nhé."
 	elif fisher.position.x > 500:
 		line = "Đêm xuống rồi. Quán còn bếp nóng, cậu nấu cá đi."
-	if talking > 0 and stock.fish > 0 and stock.bond < 3:
+	if _hook_ready():
+		GameMenu.twin_hook = true
+		line = "Thuyền lại ra khơi được rồi! Tặng cậu Lưỡi câu đôi. Mỗi lần giật cần trúng sẽ được hai cá."
+	elif talking > 0 and stock.fish > 0 and stock.bond < 3:
 		stock.fish -= 1
 		stock.bond += 1
 		stock.renown += 1
 		line = "Cảm ơn cậu! Ta sẽ kể với mọi người trong cảng. Danh tiếng +1."
 		if stock.bond == 3:
 			stock.steel += 2
-			line = "Bạn hiền, nhận hai thỏi thép này nhé! Ta đã xin giảm giá nhà cho cậu."
+			line = "Tặng cậu hai thỏi thép! "
+			line += "[E] Nhận Lưỡi câu đôi" if GameMenu.sea_slain else "Hạ Vua Triều rồi về gặp ta nhé. [J]"
+	elif stock.bond == 3 and not GameMenu.sea_slain:
+		line = "Hãy dâng hai cá ở cụm pha lê và hạ Vua Triều. Ta sẽ làm cho cậu một lưỡi câu đôi. [J]"
 	elif stock.bond == 3:
 		line += " Bạn hiền, nhớ ghé đe rèn để nâng kiếm."
 	else:
