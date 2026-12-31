@@ -22,6 +22,7 @@ const STREET_EDGE := [
 # VANITAS destinations use the walkable side of each gate.
 const TEMPLE_GATE := Rect2(37.0, 26.0, 7.0, 3.5)
 # Indoor mesh roots and door thresholds from Twn_Cty_1_1_A and its Art sublevel.
+const ROOM_SCALE := 2.0
 const DOORS := {
 	4846: Vector3(-19.15, 1.35, 45.5),
 	4847: Vector3(-37.8, -2.75, 30.9),
@@ -75,8 +76,8 @@ func _ready() -> void:
 	camera.basis = yaw * Basis(Vector3.RIGHT, deg_to_rad(EXPLORATION_CAMERA.PITCH_DEGREES))
 	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(EXPLORATION_CAMERA.HORIZONTAL_FOV) * 0.5) / EXPLORATION_CAMERA.ASPECT_RATIO))
 	map.loading_progress.connect(_show_loading_progress)
-	_build_rooms()
-	if not await map.load_map("res://assets/data/octopath_city.json", true, rooms):
+	var room_transforms := _build_rooms()
+	if not await map.load_map("res://assets/data/octopath_city.json", true, rooms, room_transforms):
 		loading_label.text = "Không thể tải thành phố.\nEsc · Thoát"
 		return
 	if not map.data.has("spawn"):
@@ -120,11 +121,15 @@ func _ready() -> void:
 	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
 
 
-func _build_rooms() -> void:
+func _build_rooms() -> Dictionary:
+	var transforms := {}
 	indoor_environment = $WorldEnvironment.environment.duplicate()
 	indoor_environment.background_color = Color("100e14")
 	indoor_environment.fog_enabled = false
 	for id: int in DOORS:
+		# Undo the imported 0.5 scale around the sill, keeping the street entrance fixed.
+		var pivot: Vector3 = DOORS[id]
+		transforms[id] = Transform3D(Basis.from_scale(Vector3.ONE * ROOM_SCALE), pivot * (1.0 - ROOM_SCALE))
 		var marker := Label3D.new()
 		marker.text = "E"
 		marker.font_size = 52
@@ -142,16 +147,17 @@ func _build_rooms() -> void:
 		var wall := StaticBody3D.new()
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
-		box.size = Vector3(0.2, 6, 18)
+		box.size = Vector3(0.2, 6, 18 * ROOM_SCALE)
 		shape.shape = box
 		wall.position = DOORS[id] + Vector3(-0.15, 2, 0)
 		room.add_child(wall)
 		wall.add_child(shape)
 		var lamp := OmniLight3D.new()
-		lamp.position = DOORS[id] + Vector3(1.6, 2.3, 0)
+		lamp.position = DOORS[id] + Vector3(2.4, 3.2, 0)
 		lamp.light_color = Color(1.0, 0.76, 0.52)
-		lamp.omni_range = 6
+		lamp.omni_range = 10
 		room.add_child(lamp)
+	return transforms
 
 
 func _set_active(branch: Node3D, active: bool) -> void:
@@ -369,8 +375,8 @@ func _process(_delta: float) -> void:
 func _camera_position(follow: Vector3) -> Vector3:
 	if indoor_id:
 		var focus: Vector3 = DOORS[indoor_id].lerp(follow, 0.5)
-		focus += Vector3(1.0, 0.65, 0)
-		return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.48
+		focus += Vector3(1.8, 0.95, 0)
+		return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.8
 	# Stop tracking before the player reaches the outermost visible paving.
 	var left := minf(19.0, follow.z + 8.0)
 	var right := maxf(61.0, follow.z - 9.0)

@@ -57,12 +57,16 @@ func component_transform(index: int) -> Transform3D:
 	return result
 
 
-func load_map(manifest_path: String, create_collisions: bool = false, branches: Dictionary = {}) -> bool:
+func load_map(manifest_path: String, create_collisions: bool = false,
+		branches: Dictionary = {}, branch_transforms: Dictionary = {}) -> bool:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
 	if not parsed is Dictionary or not parsed.has("models") or not parsed.has("nodes"):
 		push_error("Invalid map manifest: " + manifest_path)
 		return false
 	data = parsed
+	# Apply before resolving descendants so meshes and baked collisions share the same transform.
+	for root: int in branch_transforms:
+		transforms[root] = branch_transforms[root] * component_transform(root)
 	for key: String in data.get("materials", {}):
 		var spec: Dictionary = data.materials[key]
 		var material := StandardMaterial3D.new()
