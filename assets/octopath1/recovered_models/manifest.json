@@ -1,0 +1,2872 @@
+[
+  {
+    "source": "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "file": "recovered_models/Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Claw_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Claw_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Locus_AA.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_AA.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_Fountain_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_Fountain_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_Plane_D.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_D.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxM_Env_waterFlow_C",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_Plane_E.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_E.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxM_Env_waterFlow_B",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      },
+      {
+        "material": "FxMI_Env_waterSurface_A",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_Plane_F.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_F.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxM_Env_waterFlow_C",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_Plane_G.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_G.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxM_Env_waterFlow_D",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_Plane_H.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_H.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxM_Env_waterFlow_B",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_Plane_I.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_I.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxM_Env_Mudwater_A",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxMii_WaterFall_A",
+        "reason": "Separate opacity texture requires a material graph conversion"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_waterfall_A_2.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_waterfall_A_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxMii_WaterFall_A_2",
+        "reason": "Separate opacity texture requires a material graph conversion"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxMD_Env_way_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxMD_Env_way_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "FxMI_Env_waterFlow_A",
+        "reason": "No source diffuse/color texture; shader-only material cannot be inferred"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/FxTx_Btl_Net_A.gltf",
+    "file": "recovered_models/Effect/Resource/Model/FxTx_Btl_Net_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Effect/Resource/Model/Test_EffectMesh.gltf",
+    "file": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Geometry/Meshes/1M_Cube.gltf",
+    "file": "recovered_models/Geometry/Meshes/1M_Cube.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "CubeMaterial",
+        "reason": "Reference CubeMaterial: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfeave_st.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfeave_st.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_ed.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_ed.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_lp.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_lp.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_ed.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_ed.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_lp1.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_lp1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_st.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_st.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_l.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_l.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_lp.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_lp.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_pt.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_pt.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_r.gltf",
+    "file": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_r.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/Environment/FogSheet/SM_FogSheet_Plane.gltf",
+    "file": "recovered_models/Map/Resource/Environment/FogSheet/SM_FogSheet_Plane.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_21.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_21.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_22.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_22.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_26.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_26.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_27.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_27.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_28.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_28.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_29.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_29.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_30.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_30.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_0.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_0.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_1.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_2.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_3.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_3.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_4.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_4.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_5.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_5.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_18.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_18.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_19.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_19.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_18.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_18.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_19.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_19.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_20.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_20.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_21.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_21.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_22.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_22.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "file": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      },
+      {
+        "material": "M_Delete",
+        "reason": "Reference M_Delete: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_A.gltf",
+    "file": "recovered_models/Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "Black_NoFog",
+        "reason": "Reference Black_NoFog: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_B.gltf",
+    "file": "recovered_models/Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_B.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "Black_NoFog",
+        "reason": "Reference Black_NoFog: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Object/Resource/Obj/Obj_JobOrb/StaticMesh/ObjMD_JobOrb_A.gltf",
+    "file": "recovered_models/Object/Resource/Obj/Obj_JobOrb/StaticMesh/ObjMD_JobOrb_A.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "BasicShapeMaterial",
+        "reason": "Reference BasicShapeMaterial: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "Object/Resource/_Common/StaticMesh/DeleteModel.gltf",
+    "file": "recovered_models/Object/Resource/_Common/StaticMesh/DeleteModel.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "dummy_material_0",
+        "reason": "Reference dummy_material_0: 0 candidates"
+      }
+    ],
+    "limitations": []
+  },
+  {
+    "source": "UI/MiniMap/StaticMesh/MiniMapMarker.gltf",
+    "file": "recovered_models/UI/MiniMap/StaticMesh/MiniMapMarker.gltf",
+    "coverage": "geometry_only",
+    "materials_recovered": 0,
+    "missing_materials": [
+      {
+        "material": "Markermaterial",
+        "reason": "Reference Markermaterial: 0 candidates"
+      }
+    ],
+    "limitations": []
+  }
+]

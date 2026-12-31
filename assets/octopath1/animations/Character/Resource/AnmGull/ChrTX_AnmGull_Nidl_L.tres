@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath1/Character/Resource/AnmGull/Textures/ChrTX_AnmGull_Nidl_L_cl.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 16.0, 16.0)
+margin = Rect2(0.0, 0.0, 1.0000000015894557, 2.0000000031789114)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(16.0, 0.0, 16.0, 16.0)
+margin = Rect2(0.0, 0.9999996582666881, 1.0000000015894557, 2.0000000031789114)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(32.0, 0.0, 16.0, 16.0)
+margin = Rect2(0.0, 0.0, 1.0000000015894557, 2.0000000031789114)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(48.0, 0.0, 16.0, 16.0)
+margin = Rect2(1.0000000015894557, 2.0000000031789114, 1.0000000015894557, 2.0000000031789114)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 16.0, 16.0, 16.0)
+margin = Rect2(1.0000000015894557, 2.0000000031789114, 1.0000000015894557, 2.0000000031789114)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(16.0, 16.0, 16.0, 16.0)
+margin = Rect2(1.0000000015894557, 2.0000000031789114, 1.0000000015894557, 2.0000000031789114)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(32.0, 16.0, 16.0, 16.0)
+margin = Rect2(1.0000000015894557, 2.0000000031789114, 1.0000000015894557, 2.0000000031789114)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 5.0, "frames": [{"duration": 10.0, "texture": SubResource("f0")},
+{"duration": 14.0, "texture": SubResource("f1")},
+{"duration": 11.0, "texture": SubResource("f2")},
+{"duration": 6.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 2.0, "texture": SubResource("f5")},
+{"duration": 1.0, "texture": SubResource("f6")}]}]

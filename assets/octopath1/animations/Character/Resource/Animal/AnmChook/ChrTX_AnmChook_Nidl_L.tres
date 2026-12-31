@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/octopath1/Character/Resource/Animal/AnmChook/Textures/ChrTX_AnmChook_Nidl_L.png" id="t0"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 0.0, 64.0, 64.0)
+margin = Rect2(3.0000000600381327, 0.0, 3.0000000600381327, 3.0000008992715266)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("t0")
+region = Rect2(64.0, 0.0, 64.0, 64.0)
+margin = Rect2(1.0000002997571755, 2.000000599514351, 3.0000000600381327, 3.0000008992715266)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("t0")
+region = Rect2(128.0, 0.0, 64.0, 64.0)
+margin = Rect2(0.0, 3.0000008992715266, 3.0000000600381327, 3.0000008992715266)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("t0")
+region = Rect2(192.0, 0.0, 64.0, 64.0)
+margin = Rect2(1.0000002997571755, 2.000000599514351, 3.0000000600381327, 3.0000008992715266)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("t0")
+region = Rect2(0.0, 64.0, 64.0, 64.0)
+margin = Rect2(0.0, 3.0000008992715266, 3.0000000600381327, 3.0000008992715266)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("t0")
+region = Rect2(64.0, 64.0, 64.0, 64.0)
+margin = Rect2(3.0000000600381327, 0.0, 3.0000000600381327, 3.0000008992715266)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("t0")
+region = Rect2(128.0, 64.0, 64.0, 64.0)
+margin = Rect2(1.0000002997571755, 0.0, 3.0000000600381327, 3.0000008992715266)
+
+[resource]
+animations = [{"name": &"default", "loop": true, "speed": 5.0, "frames": [{"duration": 17.0, "texture": SubResource("f0")},
+{"duration": 11.0, "texture": SubResource("f1")},
+{"duration": 1.0, "texture": SubResource("f2")},
+{"duration": 2.0, "texture": SubResource("f3")},
+{"duration": 1.0, "texture": SubResource("f4")},
+{"duration": 16.0, "texture": SubResource("f5")},
+{"duration": 11.0, "texture": SubResource("f6")}]}]
