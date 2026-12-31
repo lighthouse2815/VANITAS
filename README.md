@@ -54,7 +54,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
 - **Ctrl:** lăn theo hướng WASD/mũi tên đang giữ; khi đứng yên dùng hướng di chuyển hoặc chém gần nhất.
 - **Space:** nhảy khi đang chạm đất; có thể vừa chạy vừa nhảy và điều hướng trên không.
-- **E:** từ thành phố mới, đến Đền Tro khi đang đứng trên sàn. Trong đền,
+- **E:** gần cư dân, nhấn để trò chuyện, đọc tiếp hoặc kết thúc. Đi xa để đóng hội thoại. Khi không ở gần cư dân, E trên mặt đất đưa bạn đến Đền Tro. Trong đền,
   đứng gần lối ra rồi nhấn E để về thành phố; tại đài lửa, E khơi lại lửa.
 - **N:** đổi buổi ở map thành phố cũ; map New Delsta hiện giữ ánh sáng ban ngày.
 - **P:** dừng/tiếp tục đồng hồ ngày đêm của các khu vực cũ.
@@ -67,7 +67,7 @@ bao gồm 237 mesh Blueprint được khôi phục. Camera giữ đúng trục m
 số khám phá Blueprint. Game có màn hình tải, HUD điều khiển và chế độ đi bộ
 bình thường; không cần mở viewer hay truy cập thư mục proposal. R về điểm
 đầu; nếu rơi khỏi phần sàn đã chuyển, game đưa nhân vật về điểm đứng an toàn
-gần nhất. E đến Đền Tro và lối ra đền đưa về thành phố mới.
+gần nhất. Gần điểm xuất phát có người bán hoa, mèo mướp, người đưa thư, thợ đồng hồ và bé Sóc. Lên quảng trường để gặp bà bán trà và lính tuần thành.
 Xem [cấu trúc và giới hạn map chính](docs/MAIN_CITY.md).
 
 Bố cục và asset từ map nguồn đã được tích hợp; ánh sáng/shader vẫn là bản

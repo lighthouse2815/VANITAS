@@ -94,9 +94,29 @@ mouse_filter = 2
 
 [node name="Controls" type="Label" parent="Interface/HUD/Content"]
 layout_mode = 2
-text = "WASD · Đi   Shift · Chạy   Space · Nhảy   Ctrl · Lăn   Shift+R · Thoát kẹt\nChuột trái · Chém   F · Rút/tra kiếm   E · Đến Đền Tro   R · Về đầu   Esc · Thoát"
+text = "WASD · Đi   Shift · Chạy   Space · Nhảy   Ctrl · Lăn   Shift+R · Thoát kẹt\nChuột trái · Chém   F · Rút/tra kiếm   E · Nói chuyện hoặc đến đền   R · Về đầu   Esc · Thoát"
 mouse_filter = 2
 
 [node name="Status" type="Label" parent="Interface/HUD/Content"]
 layout_mode = 2
+mouse_filter = 2
+
+[node name="Dialogue" type="PanelContainer" parent="Interface"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_right = 360.0
+offset_top = -186.0
+offset_bottom = -46.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("HUD_background")
+mouse_filter = 2
+
+[node name="Line" type="Label" parent="Interface/Dialogue"]
+layout_mode = 2
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 23
 mouse_filter = 2

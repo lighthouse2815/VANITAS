@@ -19,7 +19,7 @@ vật sau khi có dữ liệu va chạm và tìm được sàn dưới điểm x
   tại vị trí đó. Khi rơi xuống dưới giới hạn
   map, tự trở về điểm đứng ổn định gần nhất. Camera giữ độ cao mặt sàn khi
   nhảy, tránh giật theo từng frame nhảy.
-- E khi chạm sàn đi nhanh đến Đền Tro. Đây là thao tác đi đến khu vực chơi
+- E khi chạm sàn ưu tiên trò chuyện với cư dân gần nhất trong 2 m. Nhấn tiếp để đọc hoặc đóng, đi xa hơn 2,5 m cũng đóng hội thoại. Ngoài phạm vi tương tác, E đi nhanh đến Đền Tro. Đây là thao tác đi đến khu vực chơi
   có sẵn, chưa có cửa/nội thất được dựng giả trong bố cục nguồn. Tại lối ra
   đền, E về thành phố chính và khôi phục điểm đứng đã lưu trước đó.
 

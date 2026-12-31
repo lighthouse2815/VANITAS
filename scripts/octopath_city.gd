@@ -3,6 +3,7 @@ extends Node3D
 
 const EXPLORATION_CAMERA = preload("res://scripts/game_camera.gd")
 const PLAYER_SCENE = preload("res://scenes/player.tscn")
+const Resident = preload("res://scripts/city_resident.gd")
 const CAMERA_YAW := -PI * 0.5
 # X/Z outline of the supported streets. Roofs and distant scenery extend past it.
 const STREET_EDGE := [
@@ -32,6 +33,11 @@ static var temple_return_position := Vector3.INF
 @onready var loading_label: Label = $Interface/Loading/Message
 @onready var hud: Control = $Interface/HUD
 @onready var status: Label = $Interface/HUD/Content/Status
+
+var residents: Array[Resident] = []
+var speaker: Resident
+var line_index := 0
+@onready var dialogue: Label = $Interface/Dialogue/Line
 
 var player: CharacterBody3D
 var _player_model: Node3D
@@ -85,6 +91,7 @@ func _ready() -> void:
 	health.anchor_bottom = 1.0
 	health.offset_top = -90.0
 	health.offset_bottom = -38.0
+	_populate_streets()
 	add_child(player)
 	_player_model = player.get_node("Model")
 	player.get_global_transform_interpolated()
@@ -93,6 +100,74 @@ func _ready() -> void:
 	loading.hide()
 	hud.show()
 	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
+
+
+func _populate_streets() -> void:
+	_add_resident("2210_CtyYf001_Fml", Vector3(-23, 2.8, 23.5), "Mira · Người bán hoa", [
+		"Hôm nay cô cũng mang hoa lên Đền Tro à?",
+		"Lạ thật. Sáng nào tôi cũng thấy một bó hoa mới trước cổng, dù đền đã đóng cửa cả năm."])
+	_add_resident("2200_CtyYm001_Mle", Vector3(-27, 2.8, 28), "Tân · Người đưa thư", [
+		"Tôi có một lá thư gửi cho người giữ đền. Cô có gặp ông ấy thì nhắn ông ghé qua nhé."], 5, 1.5)
+	_add_resident("6008_Cat_A", Vector3(-23.5, 2.8, 22.5), "Mèo mướp", ["Meo…", "Nó dụi đầu vào vỏ kiếm rồi lại ngáp dài."])
+	_add_resident("2240_CtySm001_Mle", Vector3(-21, 2.8, 29), "Ông thợ đồng hồ", [
+		"Đồng hồ nhà tôi cứ đến nửa đêm là ngừng chạy. Cả ba chiếc cùng một lúc."])
+	_add_resident("2260_CtyCm001_Cld", Vector3(-19, 2.8, 26), "Sóc", [
+		"Chị thấy con mèo của em đâu không? Nó thích ngủ cạnh cô bán hoa lắm!"], 3, 1.8)
+	_add_resident("2250_CtySf001_Fml", Vector3(13, 4, 25), "Bà bán trà", [
+		"Ngồi nghỉ một chút đi, con. Qua mấy bậc thang này ai cũng thở dốc."], 2, 0.65)
+	_add_resident("2840_KenKuSoldier_Mle", Vector3(20, 4, 28), "Lính tuần thành", [
+		"Cứ theo trục giữa quảng trường là tới Đền Tro.",
+		"Nếu nghe tiếng chuông sau lưng, cứ đi tiếp. Đừng quay lại."], 4, 1.15)
+
+
+func _add_resident(folder: String, point: Vector3, title: String, lines: PackedStringArray,
+		radius := 0.0, speed := 0.0) -> void:
+	var hit := _find_floor(point)
+	if hit.is_empty():
+		push_warning("Không tìm thấy mặt đường cho " + title)
+		return
+	var resident := Resident.new()
+	resident.position = hit.position
+	resident.title = title
+	resident.lines = lines
+	resident.setup(folder, radius, speed)
+	add_child(resident)
+	residents.append(resident)
+
+
+func _nearby() -> Resident:
+	var closest: Resident
+	var distance := 2.0
+	for resident in residents:
+		var gap := player.position.distance_to(resident.position)
+		if gap < distance:
+			closest = resident
+			distance = gap
+	return closest
+
+
+func _end_dialogue() -> void:
+	if speaker:
+		speaker.talking = false
+		speaker = null
+		dialogue.get_parent().hide()
+
+
+func _interact() -> void:
+	if speaker:
+		line_index += 1
+		if line_index >= speaker.lines.size():
+			_end_dialogue()
+			return
+	else:
+		speaker = _nearby()
+		if not speaker:
+			_travel_to_temple()
+			return
+		speaker.talking = true
+		line_index = 0
+	dialogue.text = speaker.title + "\n" + speaker.lines[line_index]
+	dialogue.get_parent().show()
 
 
 func _build_street_edge() -> void:
@@ -159,6 +234,15 @@ func _process(_delta: float) -> void:
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
+	if speaker and (not _can_travel() or player.position.distance_to(speaker.position) > 2.5):
+		_end_dialogue()
+	if speaker:
+		status.text = "E · Tiếp tục" if line_index + 1 < speaker.lines.size() else "E · Kết thúc"
+		return
+	var nearby := _nearby()
+	if nearby and _can_travel():
+		status.text = "E · Trò chuyện với " + nearby.title
+		return
 	var point := Vector2(follow.x, follow.z)
 	if TEMPLE_GATE.has_point(point):
 		status.text = "Đi tiếp qua cổng để vào Đền Tro"
@@ -188,6 +272,7 @@ func _snap_camera() -> void:
 
 
 func _restore_player(point: Vector3) -> void:
+	_end_dialogue()
 	player.call("reset_movement")
 	player.global_position = point
 	player.reset_physics_interpolation()
@@ -215,7 +300,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_restore_player(_safe_position)
 			get_viewport().set_input_as_handled()
 		elif event.is_action_pressed("interact") and _can_travel():
-			_travel_to_temple()
+			_interact()
 			get_viewport().set_input_as_handled()
 
 
