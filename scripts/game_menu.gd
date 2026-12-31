@@ -4,6 +4,9 @@ const GOLD := Color("efce89")
 const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_J: "Nhật ký", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
 var camera_shake := true
 var temple_completed := false
+var landmarks := {}
+var destination := ""
+var target := Vector2.ZERO
 var page := 0
 var content := VBoxContainer.new()
 var buttons := {}
@@ -75,6 +78,14 @@ func _input(event: InputEvent) -> void:
 		return
 	if key == KEY_F11:
 		_fullscreen()
+	elif visible and page == KEY_M and key >= KEY_0 and key <= KEY_9:
+		var number := key - KEY_0
+		if number > landmarks.size():
+			return
+		destination = landmarks.keys()[number - 1] if number else ""
+		if number:
+			target = landmarks[destination]
+		_close()
 	elif visible and (key == KEY_ESCAPE or key == page):
 		_close()
 	elif key == KEY_ESCAPE or PAGES.has(key):
@@ -133,11 +144,12 @@ func _open(key: int) -> void:
 			_label(content, "Lăn né    %.1f m/s" % player.roll_speed)
 			_label(content, "Miễn sát thương khi lăn    %.2f giây" % player.roll_invulnerability_duration)
 		KEY_M:
+			landmarks.clear()
 			var chart := Control.new()
 			chart.custom_minimum_size = Vector2(660, 422)
 			chart.draw.connect(_draw_map.bind(chart))
 			content.add_child(chart)
-			_label(content, "Chấm xanh    ·    Vị trí của bạn", 21, Color("82e7ca"))
+			_label(content, "Chấm xanh · Bạn     Phím số · Chỉ hướng     0 · Bỏ ghim", 21, Color("82e7ca"))
 		KEY_J:
 			_journal()
 		KEY_F1:
@@ -194,7 +206,8 @@ func _draw_map(chart: Control) -> void:
 	var player_pos: Vector3 = scene.get_node("Player").position
 	var city := scene.has_node("Outskirts")
 	var temple := scene.has_node("Room/Altar")
-	var points := {}
+	var points := landmarks
+	points.clear()
 	var origin := Vector2(55, 180)
 	var scale_factor := 3.45
 	var here := Vector2(player_pos.x, player_pos.z)
@@ -229,6 +242,9 @@ func _draw_map(chart: Control) -> void:
 					places["Chúa Tro"] = "Wraith"
 			else:
 				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave"}
+				for i in scene.doors.size():
+					var entry: Vector3 = scene.doors[i]
+					points[scene.SHOPS[i]] = Vector2(entry.x, entry.z)
 		for title in places:
 			var point: Vector3 = scene.get_node(places[title]).global_position
 			points[title] = Vector2(point.x, point.z)
@@ -245,7 +261,8 @@ func _draw_map(chart: Control) -> void:
 		var label_pos := Vector2(448, 38 + row * 48)
 		chart.draw_line(marker, label_pos - Vector2(12, 7), Color("988460"), 1.3, true)
 		chart.draw_circle(marker, 4, GOLD)
-		chart.draw_string(ThemeDB.fallback_font, label_pos, title, 0, -1, 21, GOLD)
+		var tint := Color("82e7ca") if title == destination else GOLD
+		chart.draw_string(ThemeDB.fallback_font, label_pos, "%d   %s" % [row + 1, title], 0, -1, 21, tint)
 		row += 1
 	var dot := origin + (Vector2(here.y, -here.x) if city else here) * scale_factor
 	chart.draw_circle(dot, 10, Color("10212a"))

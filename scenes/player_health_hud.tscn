@@ -63,3 +63,17 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_y = 3
 text = "Bạn đã gục ngã\nĐang trở về điểm xuất phát…"
 horizontal_alignment = 1
+
+[node name="Compass" type="Label" parent="."]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -580.0
+offset_top = 82.0
+offset_right = -32.0
+offset_bottom = 122.0
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.59, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
