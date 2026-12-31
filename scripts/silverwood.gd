@@ -17,6 +17,22 @@ const HOUSES := [
 const Resident := preload("res://scripts/city_resident.gd")
 @onready var player: CharacterBody3D = $Player
 @onready var guide := Resident.new()
+var sunbeams := ShaderMaterial.new()
+
+
+func _light_shafts() -> void:
+	sunbeams.shader = preload("res://assets/shaders/city_light_shafts.gdshader")
+	sunbeams.set_shader_parameter("shaft_mask", preload("res://assets/octopath/Environment/Resource/Sky/Texture/T_GodRay_Mask01.png"))
+	for point in [Vector2(-24, 1), Vector2(-19, -3), Vector2(-12, 2), Vector2(-7, -4), Vector2(3, 0), Vector2(16, 0)]:
+		var beam := MeshInstance3D.new()
+		var strip := QuadMesh.new()
+		strip.size = Vector2(4, 17)
+		strip.material = sunbeams
+		beam.mesh = strip
+		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		beam.rotation.z = -0.38
+		beam.position = Vector3(point.x + 3, _height(point.x, point.y) + 7.5, point.y)
+		add_child(beam)
 
 
 # Keep the river crossing, village foundations and spawn on level ground.
@@ -60,6 +76,7 @@ func _ready() -> void:
 	for marker in [$Village, $Cave, $CityExit]:
 		marker.position.y = _height(marker.position.x, marker.position.z)
 	player.floor_snap_length = 0.35
+	_light_shafts()
 	$CameraRig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 371
@@ -213,6 +230,10 @@ func _process(_delta: float) -> void:
 	$WorldEnvironment.environment.background_color = Color("10101c") if cave else Color("405c61")
 	$WorldEnvironment.environment.fog_enabled = not cave
 	$CameraRig.position = focus
+	sunbeams.set_shader_parameter("strength", 0.0 if cave else day * 1.5)
+	var center: Vector2 = $CameraRig/Camera3D.unproject_position(player.get_global_transform_interpolated().origin + Vector3.UP)
+	center /= get_viewport().get_visible_rect().size
+	$Post/Focus.material.set_shader_parameter("sharp_focus", Vector4(center.x, center.y, 0.055, 0.11))
 	var zone := "Rừng Bạc" if focus.x < -3 else ("Suối Bạc" if focus.x < 3 else "Làng Đèn")
 	if cave:
 		zone = "Hang Tro" if $Wraith.health > 0 else "Hang Tro · Đã dẹp Quỷ Tro"

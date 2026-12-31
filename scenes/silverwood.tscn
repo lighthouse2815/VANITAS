@@ -5,6 +5,18 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
 
+[ext_resource type="Shader" path="res://assets/shaders/hd2d_post.gdshader" id="post"]
+
+[sub_resource type="ShaderMaterial" id="focus"]
+shader = ExtResource("post")
+shader_parameter/pixel_size = 1.0
+shader_parameter/blur_strength = 0.85
+shader_parameter/bloom_strength = 0.18
+shader_parameter/vignette_strength = 0.22
+shader_parameter/color_levels = 0.0
+shader_parameter/dither_strength = 0.008
+shader_parameter/split_tone_amount = 0.42
+
 [sub_resource type="Environment" id="woods"]
 background_mode = 1
 background_color = Color(0.25, 0.36, 0.38, 1)
@@ -26,6 +38,8 @@ environment = SubResource("woods")
 rotation_degrees = Vector3(-48, -32, 0)
 light_color = Color(1, 0.87, 0.65, 1)
 shadow_enabled = true
+directional_shadow_max_distance = 65.0
+shadow_blur = 1.8
 
 [node name="CameraRig" type="Node3D" parent="."]
 
@@ -56,7 +70,18 @@ position = Vector3(90, 0, 7)
 position = Vector3(90, 0.1, -4)
 leash_range = 9.0
 
+[node name="Post" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Focus" type="ColorRect" parent="Post"]
+material = SubResource("focus")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
 [node name="Interface" type="CanvasLayer" parent="."]
+layer = 2
 
 [node name="Hint" type="Label" parent="Interface"]
 offset_left = 32.0
