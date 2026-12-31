@@ -39,6 +39,13 @@ static func read(slot: int) -> Dictionary:
 	for flag in QUEST_FLAGS + [&"sharpened", &"altar", &"enemy", &"paused"]:
 		if not data.get(flag) is bool:
 			return {}
+	# Earlier version 1 slots predate the keeper's road.
+	if not data.has("road_stage"):
+		data.road_stage = 0
+	if not data.road_stage is int or data.road_stage < 0 or data.road_stage > GameMenu.Road.OPEN:
+		return {}
+	if data.road_stage > 0 and not data.lantern_rewarded:
+		return {}
 	if data.health < 1:
 		return {}
 	return data
@@ -50,7 +57,7 @@ static func write(slot: int, scene: Node, menu: Node) -> Error:
 	if area.is_empty() or player.is_dead:
 		return ERR_UNAVAILABLE
 	var data := {
-		"version": 1, "area": area, "date": Time.get_datetime_string_from_system(false, true),
+		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
 		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
 		"health": player.health, "sharpened": player.sharpened,
 		"altar": area == "Đền Tro" and scene.altar_awakened,

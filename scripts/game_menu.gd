@@ -8,6 +8,9 @@ var camera_shake := true
 var temple_completed := false
 var lantern_started := false
 var lantern_rewarded := false
+enum Road { LOCKED, BRIDGE, HILL, GATE, RETURN, OPEN }
+var road_stage := Road.LOCKED
+const ROAD_NAMES := ["Bờ tây Suối Bạc", "Đồi Rừng Bạc", "Cổng New Delsta"]
 var chest_open := false
 var skeleton_slain := false
 var boss_slain := false
@@ -233,6 +236,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 		_open(KEY_F5)
 		return
 	pending_save = data
+	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
 		set(flag, data[flag])
 	player.gold = data.gold
@@ -265,6 +269,17 @@ func lantern_objective() -> String:
 	return "Về gặp bà lão ở Làng Đèn để nhận Bùa Đèn."
 
 
+func road_objective() -> String:
+	match road_stage:
+		Road.LOCKED:
+			return "Gặp Dạ Lâm bên cầu Suối Bạc."
+		Road.RETURN:
+			return "Đã thắp 3 đèn. Về gặp Dạ Lâm bên cầu."
+		Road.OPEN:
+			return "Hoàn thành · Đường đèn đã mở."
+	return "%d/3 · %s · Thắp đèn từ 18h đến 6h." % [road_stage - 1, ROAD_NAMES[road_stage - 1]]
+
+
 func _journal() -> void:
 	var scene = get_tree().current_scene
 	var in_temple := scene.has_node("Room/Altar")
@@ -293,6 +308,9 @@ func _journal() -> void:
 		_label(content, "%s Bấc đèn     %s Đá lửa     %s Chúa Tro" % [
 			"✓" if chest_open else "○", "✓" if skeleton_slain else "○", "✓" if boss_slain else "○"], 21)
 	_label(content, lantern_objective(), 21)
+	if lantern_rewarded:
+		_label(content, "Ba ngọn đèn đêm", 26, GOLD)
+		_label(content, road_objective(), 21)
 
 
 func _draw_map(chart: Control) -> void:
@@ -336,6 +354,10 @@ func _draw_map(chart: Control) -> void:
 					places["Chúa Tro"] = "Wraith"
 			else:
 				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave", "Dạ Lâm": "DaLam"}
+				if road_stage in [Road.BRIDGE, Road.HILL, Road.GATE]:
+					var lamp: Vector3 = scene.road_lamps[road_stage - 1].position
+					points["Đèn cần thắp"] = Vector2(lamp.x, lamp.z)
+					places.erase("Suối Bạc")
 				points["Bà lão"] = Vector2(scene.guide.position.x, scene.guide.position.z)
 				for i in scene.doors.size():
 					var entry: Vector3 = scene.doors[i]

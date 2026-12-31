@@ -39,6 +39,7 @@ var merchants: Array[Resident] = []
 const CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Close.gltf")
 const OPEN_CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Open_Coin.gltf")
 var chest: Node3D
+var road_lamps: Array[Node3D] = []
 var beacon := OmniLight3D.new()
 var message := ""
 var message_time := 0.0
@@ -252,6 +253,24 @@ func _ready() -> void:
 	var glow := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 	glow.tween_property($DaLam/Lantern, "light_energy", 1.8, 0.65)
 	glow.tween_property($DaLam/Lantern, "light_energy", 0.85, 0.95)
+	for x in [-5.5, -14.0, -22.5]:
+		var lamp := _place(LAMP, Vector3(x, 0, 1.5), 1.1)
+		var flame := OmniLight3D.new()
+		flame.name = "Flame"
+		flame.position.y = 1.9
+		flame.light_color = Color("ffad47")
+		flame.light_energy = 5.5
+		flame.omni_range = 7.5
+		lamp.add_child(flame)
+		var hint := Label3D.new()
+		hint.name = "Marker"
+		hint.position.y = 2.7
+		hint.text = "E · " + GameMenu.ROAD_NAMES[road_lamps.size()]
+		hint.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		hint.pixel_size = 0.007
+		lamp.add_child(hint)
+		road_lamps.append(lamp)
+	_update_road()
 	guide.position = $Village.position
 	guide.setup(player, "2250_CtySf001_Fml", 1.2, 0.65)
 	add_child(guide)
@@ -326,10 +345,42 @@ func _collect_flint() -> void:
 	message_time = 3.0
 
 
+func _update_road() -> void:
+	for i in road_lamps.size():
+		road_lamps[i].get_node("Flame").visible = GameMenu.road_stage > i + 1
+		road_lamps[i].get_node("Marker").visible = GameMenu.road_stage == i + 1
+
+
+func _near_road_lamp() -> bool:
+	var i := GameMenu.road_stage - 1
+	return i >= 0 and i < road_lamps.size() and player.position.distance_to(road_lamps[i].position) < 2.3
+
+
+func _light_road() -> void:
+	message_time = 3.0
+	if WorldClock.hour >= 6 and WorldClock.hour < 18:
+		message = "Chờ trời tối · Nhấn N để chuyển tới 18 giờ."
+		return
+	GameMenu.road_stage += 1
+	_update_road()
+	message = GameMenu.road_objective()
+	if GameMenu.destination == "Đèn cần thắp":
+		GameMenu.destination = ""
+
+
 func _talk_to_keeper() -> void:
 	message_time = 5.0
-	if GameMenu.lantern_rewarded:
-		message = "Dạ Lâm · Từ đêm nay, đứng bên kia suối cũng thấy đường về nhà."
+	if GameMenu.road_stage == GameMenu.Road.RETURN:
+		GameMenu.road_stage = GameMenu.Road.OPEN
+		player.gold += 20
+		message = "Dạ Lâm · Đường rừng sáng rồi. Cầm lấy 20 vàng này."
+	elif GameMenu.lantern_rewarded:
+		if GameMenu.road_stage == GameMenu.Road.LOCKED:
+			GameMenu.road_stage = GameMenu.Road.BRIDGE
+			_update_road()
+			message = "Dạ Lâm · Sau hoàng hôn, hãy thắp ba đèn từ bên kia cầu về phía thành phố.  [M]"
+		else:
+			message = "Dạ Lâm · " + GameMenu.road_objective()
 	elif not GameMenu.lantern_started:
 		message = "Dạ Lâm · Đèn đầu cầu tắt ba đêm rồi. Cô hỏi bà lão trước nhà trọ xem sao."
 	else:
@@ -586,6 +637,8 @@ func _process(_delta: float) -> void:
 		zone = "Hang Tro · Đã hạ Chúa Tro" if GameMenu.boss_slain else "Hang Tro · Chúa Tro ở phía bắc"
 		if not GameMenu.chest_open and player.position.distance_to(chest.position) < 2:
 			zone = "E · Mở rương bí mật"
+	if _near_road_lamp():
+		zone = "E · Thắp đèn  ·  %02d giờ  ·  %s" % [int(WorldClock.hour), GameMenu.road_objective()]
 	if guide.position.distance_to(player.position) < 2.5:
 		zone = "E · Bà lão  ·  Đèn soi lối về"
 	if player.position.distance_to($DaLam.position) < 2.25:
@@ -623,6 +676,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 		elif door >= 0:
 			player.position = Vector3(150 + 40 * door, 0.1, 3.5)
+		elif _near_road_lamp():
+			_light_road()
+			return
 		elif player.position.distance_to($DaLam.position) < 2.25:
 			_talk_to_keeper()
 			return
