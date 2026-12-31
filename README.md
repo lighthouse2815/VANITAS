@@ -68,7 +68,7 @@ bầu trời và sương đổi theo giờ; đèn phố và cửa sổ sáng d�
 Ban đêm tối hơn, với vùng sáng vàng từ đèn, cửa sổ và hai chậu lửa trước nhà
 thờ. Cầu có đèn riêng; các đèn gần nhân vật đổ bóng động. Trong đền, ánh lửa
 nổi trên nền xanh tối và từng chậu lửa nhấp nháy lệch pha. Xem
-[cấu hình ánh sáng](docs/LIGHTING.md) và ảnh runtime trong tài liệu.
+[ánh sáng và dòng nước mới](docs/OCTOPATH_LIGHT_WATER.md) cùng ảnh runtime trong tài liệu.
 Các căn nhà/quầy chợ hiện là cảnh quan có va chạm, chưa có nội thất hay mua bán.
 
 Mặt tiền các căn nhà hướng về camera. Ngoài phố là địa hình liền khối với

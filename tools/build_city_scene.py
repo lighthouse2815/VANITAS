@@ -143,8 +143,9 @@ town_dimensions = {entry["key"]: entry["size_metres"] for entry in json.loads((R
 
 
 resource("TorusMesh", "plaza_border", 'inner_radius = 3.15\nouter_radius = 3.28\nrings = 64\nring_segments = 8\nmaterial = ExtResource("stone_material")\n')
-resource("StandardMaterial3D", "droplet", 'shading_mode = 0\nalbedo_color = Color(0.46, 0.7, 0.72, 1)\n')
-resource("SphereMesh", "drop", 'radius = 0.035\nheight = 0.1\nradial_segments = 6\nrings = 3\nmaterial = SubResource("droplet")\n')
+resource("StandardMaterial3D", "droplet", 'shading_mode = 0\nalbedo_color = Color(0.65, 0.75, 0.72, 1)\ntransparency = 1\nvertex_color_use_as_albedo = true\n')
+resource("SphereMesh", "drop", 'radius = 0.018\nheight = 0.038\nradial_segments = 6\nrings = 3\nmaterial = SubResource("droplet")\n')
+resource("Gradient", "spray_fade", 'offsets = PackedFloat32Array(0, 0.18, 1)\ncolors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.55, 1, 1, 1, 0)\n')
 resource("ProceduralSkyMaterial", "sky_material", '''sky_top_color = Color(0.25, 0.47, 0.7, 1)
 sky_horizon_color = Color(0.68, 0.79, 0.87, 1)
 ground_bottom_color = Color(0.15, 0.18, 0.15, 1)
@@ -279,7 +280,7 @@ for x in [-8.8, -5.2, 5.2, 8.8]:
 for x in [-3.9, 3.9]:
     node("CourtFire" + str(x), None, ".", f'position = Vector3({x}, {court_height}, -23.0)\n', "brazier")
 # The continuous landscape supplies the stream and waterfall geometry.
-node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.2, -9.6)\namount = 36\nlifetime = 1.8\npreprocess = 1.8\nemission_shape = 1\nemission_box_extents = Vector3(1.4, 0.15, 0.55)\nmesh = SubResource("drop")\ndirection = Vector3(0, 1, 0)\nspread = 55.0\ngravity = Vector3(0, -0.5, 0)\ninitial_velocity_min = 0.35\ninitial_velocity_max = 0.85\ncast_shadow = 0\n')
+node("CourtSpray", "CPUParticles3D", ".", 'position = Vector3(14.2, -0.2, -9.6)\namount = 52\nlifetime = 1.35\npreprocess = 1.35\ncolor_ramp = SubResource("spray_fade")\nemission_shape = 1\nemission_box_extents = Vector3(1.4, 0.15, 0.55)\nmesh = SubResource("drop")\ndirection = Vector3(0, 1, 0)\nspread = 55.0\ngravity = Vector3(0, -0.5, 0)\ninitial_velocity_min = 0.35\ninitial_velocity_max = 0.85\ncast_shadow = 0\n')
 node("TempleReturn", "Marker3D", ".", f'position = Vector3(0, {court_height + 0.05:.2f}, -18)\n')
 node("TempleGate", "Area3D", ".", f'position = Vector3(0, {court_height + 1}, -21)\ncollision_layer = 0\ncollision_mask = 2\n')
 node("Range", "CollisionShape3D", "TempleGate", 'shape = SubResource("gate_range")\n')

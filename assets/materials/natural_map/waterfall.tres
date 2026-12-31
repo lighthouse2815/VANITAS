@@ -1,6 +1,10 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
 
-[ext_resource type="Shader" path="res://assets/shaders/court_waterfall.gdshader" id="shader"]
+[ext_resource type="Shader" path="res://assets/shaders/natural_waterfall.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/octopath/UltimateRiverTool/Textures/T_FlowTexture_BC.png" id="flow"]
+[ext_resource type="Texture2D" path="res://assets/octopath/UltimateRiverTool/Textures/T_FoamBubbles_BC.png" id="foam"]
 
 [resource]
 shader = ExtResource("shader")
+shader_parameter/flow_tex = ExtResource("flow")
+shader_parameter/foam_tex = ExtResource("foam")

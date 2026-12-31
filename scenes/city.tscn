@@ -1,4 +1,4 @@
-[gd_scene load_steps=431 format=3]
+[gd_scene load_steps=432 format=3]
 
 [ext_resource type="Script" path="res://scripts/city.gd" id="city"]
 
@@ -120,15 +120,22 @@ material = ExtResource("stone_material")
 
 [sub_resource type="StandardMaterial3D" id="droplet"]
 shading_mode = 0
-albedo_color = Color(0.46, 0.7, 0.72, 1)
+albedo_color = Color(0.65, 0.75, 0.72, 1)
+transparency = 1
+vertex_color_use_as_albedo = true
 
 
 [sub_resource type="SphereMesh" id="drop"]
-radius = 0.035
-height = 0.1
+radius = 0.018
+height = 0.038
 radial_segments = 6
 rings = 3
 material = SubResource("droplet")
+
+
+[sub_resource type="Gradient" id="spray_fade"]
+offsets = PackedFloat32Array(0, 0.18, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.55, 1, 1, 1, 0)
 
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
@@ -4502,9 +4509,10 @@ position = Vector3(3.9, 13.08, -23.0)
 
 [node name="CourtSpray" type="CPUParticles3D" parent="."]
 position = Vector3(14.2, -0.2, -9.6)
-amount = 36
-lifetime = 1.8
-preprocess = 1.8
+amount = 52
+lifetime = 1.35
+preprocess = 1.35
+color_ramp = SubResource("spray_fade")
 emission_shape = 1
 emission_box_extents = Vector3(1.4, 0.15, 0.55)
 mesh = SubResource("drop")

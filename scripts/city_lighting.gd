@@ -4,6 +4,10 @@ const SHADOWED_LAMP_COUNT := 4
 
 var windows: StandardMaterial3D = preload("res://assets/materials/city_windows.tres")
 var lanterns: StandardMaterial3D = preload("res://assets/materials/city_lantern.tres")
+var water_materials: Array[ShaderMaterial] = [
+	preload("res://assets/materials/natural_map/stream.tres"),
+	preload("res://assets/materials/natural_map/waterfall.tres"),
+]
 var style_mode: int = 1 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 @onready var sun: DirectionalLight3D = $Sun
@@ -16,6 +20,27 @@ var style_mode: int = 1 # 0 = HD-2D Pixel 2x, 1 = HD-2D Diorama HD, 2 = Post off
 
 func _ready() -> void:
 	_apply_style_mode()
+	# River UVs follow the mesh path; round pools and the ocean use world tiling.
+	for child in get_parent().get_node("NaturalLandscape").find_children("LandscapeWater*", "MeshInstance3D", true, false):
+		var mesh := child as MeshInstance3D
+		if "Pool" in str(mesh.name) or "Ocean" in str(mesh.name):
+			var water := mesh.material_override.duplicate() as ShaderMaterial
+			water.set_shader_parameter("fade_uv_edges", false)
+			water.set_shader_parameter("world_uv", true)
+			mesh.material_override = water
+			water_materials.append(water)
+	# Replace only the fountain's water surfaces; keep its stone atlas intact.
+	var fountain_water := water_materials[0].duplicate() as ShaderMaterial
+	fountain_water.set_shader_parameter("fade_uv_edges", false)
+	fountain_water.set_shader_parameter("world_uv", true)
+	fountain_water.set_shader_parameter("opacity", 0.92)
+	water_materials.append(fountain_water)
+	for child in get_parent().get_node("Fountain").find_children("*", "MeshInstance3D", true, false):
+		var mesh := child as MeshInstance3D
+		for surface in mesh.mesh.get_surface_count():
+			var material := mesh.get_active_material(surface)
+			if material != null and material.resource_path.ends_with("/environment/materials/water.tres"):
+				mesh.set_surface_override_material(surface, fountain_water)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -57,6 +82,8 @@ func _process(_delta: float) -> void:
 	var daylight := smoothstep(-0.12, 0.25, elevation)
 	var high_sun := smoothstep(0.1, 0.75, elevation)
 	var post_active := style_mode != 2
+	for water in water_materials:
+		water.set_shader_parameter("daylight", daylight)
 	sun.rotation = Vector3(-angle, PI - 0.55, 0.0)
 	sun.light_energy = daylight * (lerpf(0.62, 0.94, high_sun) if post_active else lerpf(0.82, 1.1, high_sun))
 	sun.light_color = Color(1.0, 0.63, 0.36).lerp(Color(1.0, 0.88, 0.70), high_sun)

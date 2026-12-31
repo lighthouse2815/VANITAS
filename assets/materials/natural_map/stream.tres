@@ -1,6 +1,14 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
 
-[ext_resource type="Shader" path="res://assets/shaders/natural_stream.gdshader" id="shader"]
+[ext_resource type="Shader" path="res://assets/shaders/city_stream.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Water/Texture/T_Water_Ripple_Directional_Noise.png" id="ripple"]
+[ext_resource type="Texture2D" path="res://assets/octopath/UltimateRiverTool/Textures/T_Caustics_BC.png" id="caustic"]
+[ext_resource type="Texture2D" path="res://assets/octopath/UltimateRiverTool/Textures/T_FoamBubbles_BC.png" id="foam"]
+[ext_resource type="Texture2D" path="res://assets/octopath/Environment/Resource/Water/Texture/EnvWtrTX_SeaRefColor_cl.png" id="reflection"]
 
 [resource]
 shader = ExtResource("shader")
+shader_parameter/ripple_tex = ExtResource("ripple")
+shader_parameter/caustic_tex = ExtResource("caustic")
+shader_parameter/foam_tex = ExtResource("foam")
+shader_parameter/sky_reflection = ExtResource("reflection")
