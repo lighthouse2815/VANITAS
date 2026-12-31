@@ -79,6 +79,10 @@ toggle_weapon={
 }
 lantern_travel={
 "deadzone": 0.2,
+"events": [Object(InputEventKey,"shift_pressed":true,"physical_keycode":84)]
+}
+fire_spirit={
+"deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":84)]
 }
 interact={

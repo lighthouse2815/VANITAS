@@ -70,6 +70,9 @@ const ICE_RADIUS := 3.2
 const LIGHTNING_RANGE := 9.0
 const LIGHTNING_CHAIN_RADIUS := 5.5
 const LIGHTNING_SHOCK_DURATION := 0.65
+static var _spirit_active := false
+var _spirit: OmniLight3D
+var _spirit_time := 0.0
 static var _controls_hinted := false
 const GEAR := {
 	"tide": {"name": "Ấn Triều", "effect": "−20% hồi phép"},
@@ -260,6 +263,8 @@ func _ready() -> void:
 	attack_damage += GameMenu.supplies.quality * 2 + GameMenu.supplies.temper
 	add_child(preload("res://scripts/field_fx.gd").new())
 	add_child(preload("res://scripts/companions.gd").new())
+	if _spirit_active:
+		_summon_spirit()
 	add_child(feedback)
 	add_child(_spell_audio)
 	_build_spell_sounds()
@@ -287,7 +292,16 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if is_dead:
 		return
-	if event.is_action_pressed("dodge"):
+	if event.is_action_pressed("fire_spirit", false, true):
+		_spirit_active = not _spirit_active
+		if _spirit_active:
+			_summon_spirit()
+		else:
+			_spirit.queue_free()
+			_spirit = null
+		_notice("Gọi tinh linh lửa" if _spirit_active else "Thu tinh linh lửa")
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("dodge"):
 		_start_roll()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("jump"):
@@ -384,6 +398,10 @@ func _physics_process(delta: float) -> void:
 	_reset_confirm_left = maxf(0.0, _reset_confirm_left - delta)
 	for i in _spell_cooldowns.size():
 		_spell_cooldowns[i] = maxf(0.0, float(_spell_cooldowns[i]) - delta)
+	if _spirit:
+		_spirit_time += delta
+		_spirit.position.y = 1.65 + 0.12 * sin(_spirit_time * 2.8)
+		_spirit.light_energy = 4.5 + 0.25 * sin(_spirit_time * 7.0)
 	_update_projectiles(delta)
 	_notice_left -= delta
 	$CombatNotice.visible = _notice_left > 0.0 and not is_dead
@@ -1027,6 +1045,45 @@ func _cast_spell(spell: int) -> void:
 			_cast_lightning()
 		Spell.HEAL:
 			_cast_heal()
+
+
+func _summon_spirit() -> void:
+	_spirit = OmniLight3D.new()
+	_spirit.name = "FireSpirit"
+	_spirit.light_color = Color("ffae59")
+	_spirit.omni_range = 7.0
+	_spirit.light_energy = 4.5
+	_spirit.position = Vector3(0.85, 1.65, 0)
+	if is_instance_valid(camera):
+		_spirit.basis = camera.global_basis
+		_spirit.position = camera.global_basis.x * 0.85 + Vector3.UP * 1.65
+	add_child(_spirit)
+
+	var noise := NoiseTexture2D.new()
+	noise.width = 64
+	noise.height = 128
+	noise.seamless = true
+	noise.noise = FastNoiseLite.new()
+	var fire := ShaderMaterial.new()
+	fire.shader = preload("res://assets/shaders/flame.gdshader")
+	fire.set_shader_parameter("flow_noise", noise)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.55, 0.78)
+	quad.material = fire
+	var flame := MeshInstance3D.new()
+	flame.mesh = quad
+	flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_spirit.add_child(flame)
+
+	var pupil := QuadMesh.new()
+	pupil.size = Vector2(0.035, 0.075)
+	pupil.material = _glow_material(Color("512114"))
+	for side in [-1, 1]:
+		var eye := MeshInstance3D.new()
+		eye.mesh = pupil
+		eye.position = Vector3(side * 0.055, -0.20, 0.01)
+		eye.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_spirit.add_child(eye)
 
 
 func _cast_fireball() -> void:

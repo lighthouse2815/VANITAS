@@ -97,7 +97,8 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **J** xem hai mục tiêu ở Đền Tro. Tiến độ từng mục tiêu theo lượt vào đền. Hoàn thành cả hai sẽ được ghi nhận khi về phố trong phiên chơi hiện tại.
 - **Đèn soi lối về:** gặp bà lão ở Làng Đèn bằng E. Tìm bấc đèn trong rương phía tây Hang Tro, lấy đá lửa từ lính xương phía đông và hạ Chúa Tro. Trở về nhận Bùa Đèn (+15 sinh lực tối đa). Xem tiến độ trong J. Các mục tiêu tính cả khi hoàn thành trước lúc nhận nhiệm vụ trong cùng phiên.
 - **Ba ngọn đèn đêm:** sau khi nhận Bùa Đèn, nói chuyện với Dạ Lâm. Từ 18 giờ đến trước 6 giờ, nhấn E để thắp lần lượt đèn bờ tây Suối Bạc, đồi Rừng Bạc và cổng New Delsta. Dùng M để ghim đèn kế tiếp, J để xem tiến độ. Về gặp Dạ Lâm nhận 20 vàng. F5 lưu được cả nhiệm vụ đang làm.
-- **T** sau khi trả nhiệm vụ Ba ngọn đèn đêm, đứng gần biển Rừng Bạc ở New Delsta để đến thẳng Làng Đèn hoặc gần Dạ Lâm để về phố. Đi nhanh miễn phí và giữ nguyên sinh lực. Phím E vẫn dùng để đi bộ qua rừng hoặc trò chuyện.
+- **T** gọi hoặc thu tinh linh lửa. Tinh linh bay theo bạn, soi sáng đường và tiếp tục đồng hành khi đổi khu vực.
+- **Shift+T** sau khi trả nhiệm vụ Ba ngọn đèn đêm, đứng gần biển Rừng Bạc ở New Delsta để đến thẳng Làng Đèn hoặc gần Dạ Lâm để về phố. Đi nhanh miễn phí và giữ nguyên sinh lực. Phím E vẫn dùng để đi bộ qua rừng hoặc trò chuyện.
 
 Game bắt đầu tại **New Delsta**, dùng 2.394 mesh từ bố cục gốc đã được duyệt,
 bao gồm 237 mesh Blueprint được khôi phục. Camera giữ đúng trục map và thông

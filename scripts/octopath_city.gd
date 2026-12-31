@@ -721,7 +721,7 @@ func _process(delta: float) -> void:
 	if _near_forest():
 		status.text = "E · Đi tới Rừng Bạc"
 		if GameMenu.road_stage == GameMenu.Road.OPEN:
-			status.text += "    T · Đi nhanh tới Làng Đèn"
+			status.text += "    Shift+T · Đi nhanh tới Làng Đèn"
 		return
 	var nearby := _nearby()
 	if nearby and _can_travel():

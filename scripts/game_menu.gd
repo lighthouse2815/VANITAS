@@ -308,7 +308,7 @@ func _open(key: int, forge := false) -> void:
 		KEY_J:
 			_journal()
 		KEY_F1:
-			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
+			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Tinh linh lửa     ·     Shift+T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
 			_button(content, "Đồ họa    ·    " + QUALITY_NAMES[quality], func():
 				quality = (quality + 1) % QUALITY_NAMES.size()
@@ -506,7 +506,7 @@ func road_objective() -> String:
 		Road.RETURN:
 			return "Đã thắp 3 đèn. Về gặp Dạ Lâm bên cầu."
 		Road.OPEN:
-			return "T tại biển Rừng Bạc hoặc Dạ Lâm để đi nhanh."
+			return "Shift+T tại biển Rừng Bạc hoặc Dạ Lâm để đi nhanh."
 	return "%d/3 · %s · Thắp đèn từ 18h đến 6h." % [road_stage - 1, ROAD_NAMES[road_stage - 1]]
 
 

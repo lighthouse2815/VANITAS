@@ -458,7 +458,7 @@ func _talk_to_keeper() -> void:
 	if GameMenu.road_stage == GameMenu.Road.RETURN:
 		GameMenu.road_stage = GameMenu.Road.OPEN
 		player.gold += 20
-		message = "Dạ Lâm · Đường rừng sáng rồi. Cầm lấy 20 vàng này. Nhấn T để về New Delsta."
+		message = "Dạ Lâm · Đường rừng sáng rồi. Cầm lấy 20 vàng này. Nhấn Shift+T để về New Delsta."
 	elif GameMenu.lantern_rewarded:
 		if GameMenu.road_stage == GameMenu.Road.LOCKED:
 			GameMenu.road_stage = GameMenu.Road.BRIDGE
@@ -761,7 +761,7 @@ func _process(_delta: float) -> void:
 	if player.position.distance_to($DaLam.position) < 2.25:
 		zone = "E · Dạ Lâm  ·  Người giữ đèn"
 		if GameMenu.road_stage == GameMenu.Road.OPEN:
-			zone += "    T · Đi nhanh về New Delsta"
+			zone += "    Shift+T · Đi nhanh về New Delsta"
 	var door := _door_index()
 	if door >= 0:
 		zone = "E · Vào " + SHOPS[door]
