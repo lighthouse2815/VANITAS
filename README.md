@@ -71,6 +71,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **I** mở túi đồ, **C** xem chỉ số. Mỗi phiên có 3 bình thuốc, mỗi bình hồi tối đa 35 sinh lực. Số bình được giữ khi chuyển cảnh.
 - **M** mở sơ đồ khu vực. Nhấn số cạnh địa danh để ghim hướng và khoảng cách đường thẳng, nhấn 0 trong bản đồ để bỏ ghim. Trong nhà, chấm xanh đánh dấu cửa trên phố.
 - **J** xem hai mục tiêu ở Đền Tro. Tiến độ từng mục tiêu theo lượt vào đền. Hoàn thành cả hai sẽ được ghi nhận khi về phố trong phiên chơi hiện tại.
+- **Đèn soi lối về:** gặp bà lão ở Làng Đèn bằng E. Tìm bấc đèn trong rương phía tây Hang Tro, lấy đá lửa từ lính xương phía đông và hạ Chúa Tro. Trở về nhận Bùa Đèn (+15 sinh lực tối đa). Xem tiến độ trong J. Các mục tiêu tính cả khi hoàn thành trước lúc nhận nhiệm vụ trong cùng phiên.
 
 Game bắt đầu tại **New Delsta**, dùng 2.394 mesh từ bố cục gốc đã được duyệt,
 bao gồm 237 mesh Blueprint được khôi phục. Camera giữ đúng trục map và thông

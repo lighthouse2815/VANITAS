@@ -78,6 +78,8 @@ var _spawn_transform: Transform3D
 func _ready() -> void:
 	add_child(feedback)
 	add_to_group("players")
+	if GameMenu.lantern_rewarded:
+		max_health += GameMenu.LANTERN_BONUS
 	if sharpened:
 		attack_damage += 5
 	_spawn_transform = global_transform

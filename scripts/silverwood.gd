@@ -38,9 +38,8 @@ var doors: Array[Vector3] = []
 var merchants: Array[Resident] = []
 const CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Close.gltf")
 const OPEN_CHEST := preload("res://assets/octopath/Environment/Resource/Object/EnvObj_TreasureBox/StaticMesh/EnvObjMD_Treasure_A_Open_Coin.gltf")
-static var chest_open := false
-static var boss_slain := false
 var chest: Node3D
+var beacon := OmniLight3D.new()
 var message := ""
 var message_time := 0.0
 var sunbeams := ShaderMaterial.new()
@@ -232,7 +231,17 @@ func _ready() -> void:
 	_furnish_trail(rng)
 	_spawn_enemy("Sói rừng", "0600_WlfSnw_S_A", Vector3(-15, 0, 3), 1.45, 45, 3.5)
 	_spawn_enemy("Slime suối", "1170_SlmRvr_M_A", Vector3(-7, 0, 6), 1.15, 30, 1.8)
-	_spawn_enemy("Lính xương", "1310_SklDng_M_A", Vector3(105, 0, 2.5), 1.95, 75, 2.4)
+	if not GameMenu.skeleton_slain:
+		var guard := _spawn_enemy("Lính xương", "1310_SklDng_M_A", Vector3(105, 0, 2.5), 1.95, 75, 2.4)
+		guard.died.connect(_collect_flint)
+	# The unlit lantern marks the village end of the bridge.
+	var lantern := _place(LAMP, Vector3(4.2, 0, 1.2), 1.2)
+	beacon.position = Vector3.UP * 1.9
+	beacon.light_color = Color("ffbd64")
+	beacon.omni_range = 7
+	beacon.light_energy = 5
+	beacon.visible = GameMenu.lantern_rewarded
+	lantern.add_child(beacon)
 	guide.position = $Village.position
 	guide.setup(player, "2250_CtySf001_Fml", 1.2, 0.65)
 	add_child(guide)
@@ -267,9 +276,9 @@ func _ready() -> void:
 	_block(Vector3(24, 3.5, -10), Vector3(6, 2, 4), rock)
 	_block(Vector3(24, 1, -11), Vector3(3, 5, 1), rock)
 	_light(Vector3(90, 2, -6), Color("ff945c"))
-	chest = _place(OPEN_CHEST if chest_open else CHEST, Vector3(72, 0, 2), 1.15)
+	chest = _place(OPEN_CHEST if GameMenu.chest_open else CHEST, Vector3(72, 0, 2), 1.15)
 	chest.rotation.y = PI / 2
-	if boss_slain:
+	if GameMenu.boss_slain:
 		$Wraith.queue_free()
 	else:
 		$Wraith.died.connect(_boss_reward)
@@ -283,7 +292,7 @@ func _ready() -> void:
 		marker.add_child(label)
 
 
-func _spawn_enemy(title: String, folder: String, point: Vector3, height: float, hp: int, speed: float) -> void:
+func _spawn_enemy(title: String, folder: String, point: Vector3, height: float, hp: int, speed: float) -> CharacterBody3D:
 	var enemy := ENEMY.instantiate() as CharacterBody3D
 	var prefix := CREATURES + folder + "/EnmTX_" + folder.substr(5)
 	enemy.equip_creature(load(prefix + "_Bidl_RS.tres"), load(prefix + "_Batk_RS.tres"), height)
@@ -298,6 +307,31 @@ func _spawn_enemy(title: String, folder: String, point: Vector3, height: float, 
 	enemy.position = point + Vector3.UP * (_height(point.x, point.z) + 0.08)
 	enemy.died.connect(func(): player.gold += 5)
 	add_child(enemy)
+	return enemy
+
+
+func _collect_flint() -> void:
+	GameMenu.skeleton_slain = true
+	message = "Nhặt được đá lửa · +5 vàng"
+	message_time = 3.0
+
+
+func _talk_to_elder() -> void:
+	message_time = 4.0
+	if GameMenu.lantern_rewarded:
+		message = "Bà lão · Đèn lại sáng rồi. Ta có thể đón người đi rừng về."
+	elif not GameMenu.lantern_started:
+		GameMenu.lantern_started = true
+		message = "Bà lão · Đèn dẫn đường đã tắt. Tìm bấc đèn và đá lửa trong Hang Tro giúp ta nhé!  [J]"
+	elif GameMenu.chest_open and GameMenu.skeleton_slain and GameMenu.boss_slain:
+		GameMenu.lantern_rewarded = true
+		beacon.show()
+		player.max_health += GameMenu.LANTERN_BONUS
+		player.health += GameMenu.LANTERN_BONUS
+		player.health_changed.emit(player.health, player.max_health)
+		message = "Đèn soi lối về · Nhận Bùa Đèn · +15 sinh lực tối đa"
+	else:
+		message = GameMenu.lantern_objective()
 
 
 func _crystals(point: Vector3, tint: Color) -> void:
@@ -323,7 +357,7 @@ func _crystals(point: Vector3, tint: Color) -> void:
 
 
 func _boss_reward() -> void:
-	boss_slain = true
+	GameMenu.boss_slain = true
 	player.gold += 30
 	message = "Đã hạ Chúa Tro · +30 vàng"
 	message_time = 3.0
@@ -529,11 +563,11 @@ func _process(_delta: float) -> void:
 	$Post/Focus.material.set_shader_parameter("sharp_focus", Vector4(center.x, center.y, 0.055, 0.11))
 	var zone := "Rừng Bạc" if focus.x < -3 else ("Suối Bạc" if focus.x < 3 else "Làng Đèn")
 	if cave:
-		zone = "Hang Tro · Đã hạ Chúa Tro" if boss_slain else "Hang Tro · Chúa Tro ở phía bắc"
-		if not chest_open and player.position.distance_to(chest.position) < 2:
+		zone = "Hang Tro · Đã hạ Chúa Tro" if GameMenu.boss_slain else "Hang Tro · Chúa Tro ở phía bắc"
+		if not GameMenu.chest_open and player.position.distance_to(chest.position) < 2:
 			zone = "E · Mở rương bí mật"
 	if guide.position.distance_to(player.position) < 2.5:
-		zone = "Bà lão · Đi về phía đông, qua dãy nhà rồi rẽ lên hang. Cẩn thận Chúa Tro!"
+		zone = "E · Bà lão  ·  Đèn soi lối về"
 	var door := _door_index()
 	if door >= 0:
 		zone = "E · Vào " + SHOPS[door]
@@ -567,11 +601,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 		elif door >= 0:
 			player.position = Vector3(150 + 40 * door, 0.1, 3.5)
-		elif not chest_open and player.position.distance_to(chest.position) < 2:
-			chest_open = true
+		elif player.position.distance_to(guide.position) < 2.5:
+			_talk_to_elder()
+			return
+		elif not GameMenu.chest_open and player.position.distance_to(chest.position) < 2:
+			GameMenu.chest_open = true
 			player.gold += 18
 			player.potions += 2
-			message = "Rương bí mật · +18 vàng · +2 bình thuốc"
+			message = "Rương bí mật · Bấc đèn · +18 vàng · +2 bình thuốc"
 			message_time = 3.0
 			chest.queue_free()
 			chest = _place(OPEN_CHEST, chest.position, 1.15)

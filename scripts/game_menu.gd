@@ -1,9 +1,15 @@
 extends CanvasLayer
 
+const LANTERN_BONUS := 15
 const GOLD := Color("efce89")
 const PAGES := {KEY_I: "Túi đồ", KEY_C: "Nhân vật", KEY_M: "Bản đồ", KEY_J: "Nhật ký", KEY_F1: "Điều khiển", KEY_F2: "Cài đặt"}
 var camera_shake := true
 var temple_completed := false
+var lantern_started := false
+var lantern_rewarded := false
+var chest_open := false
+var skeleton_slain := false
+var boss_slain := false
 var landmarks := {}
 var destination := ""
 var target := Vector2.ZERO
@@ -120,6 +126,8 @@ func _open(key: int) -> void:
 		KEY_I:
 			_label(content, "TRANG BỊ", 20, GOLD)
 			_label(content, "Kiếm ronin    ·    Đang trang bị")
+			if lantern_rewarded:
+				_label(content, "Bùa Đèn    ·    +15 sinh lực tối đa", 21, GOLD)
 			_label(content, "Sát thương mỗi đòn    %d" % player.attack_damage)
 			content.add_child(HSeparator.new())
 			_label(content, "VẬT PHẨM TIÊU HAO", 20, GOLD)
@@ -179,6 +187,20 @@ func _fullscreen() -> void:
 		_open(KEY_F2)
 
 
+func lantern_objective() -> String:
+	if lantern_rewarded:
+		return "Hoàn thành · Đã nhận Bùa Đèn (+15 sinh lực tối đa)"
+	if not lantern_started:
+		return "Qua Rừng Bạc tới Làng Đèn, nhấn E gần bà lão."
+	if not chest_open:
+		return "Mở rương nhánh tây Hang Tro để lấy bấc đèn."
+	if not skeleton_slain:
+		return "Hạ lính xương ở nhánh đông để lấy đá lửa."
+	if not boss_slain:
+		return "Hạ Chúa Tro ở phía bắc hang."
+	return "Về gặp bà lão ở Làng Đèn để nhận Bùa Đèn."
+
+
 func _journal() -> void:
 	var scene = get_tree().current_scene
 	var in_temple := scene.has_node("Room/Altar")
@@ -193,12 +215,20 @@ func _journal() -> void:
 		_label(content, "Ngọn lửa đã thức. Quỷ Tro đã bị đánh bại.")
 	elif in_temple:
 		_label(content, "Chém bằng chuột trái, lăn né bằng Ctrl.\nĐến gần đài lửa và nhấn E.")
+	elif scene.has_node("Mouth"):
+		_label(content, "Về New Delsta rồi qua cổng đền ở quảng trường.")
 	elif scene.has_node("TempleGate"):
 		_label(content, "Tới cổng đền và nhấn E để vào.")
 	else:
 		_label(content, "Đi qua cổng ở đầu cầu thang quảng trường.\nNhấn M để xem đường tới Đền Tro.")
 	if in_temple:
 		_label(content, "E tại lối ra để trở về thành phố.", 21, GOLD)
+	content.add_child(HSeparator.new())
+	_label(content, "Đèn soi lối về", 28, GOLD)
+	if lantern_started:
+		_label(content, "%s Bấc đèn     %s Đá lửa     %s Chúa Tro" % [
+			"✓" if chest_open else "○", "✓" if skeleton_slain else "○", "✓" if boss_slain else "○"], 21)
+	_label(content, lantern_objective(), 21)
 
 
 func _draw_map(chart: Control) -> void:
@@ -242,6 +272,7 @@ func _draw_map(chart: Control) -> void:
 					places["Chúa Tro"] = "Wraith"
 			else:
 				places = {"New Delsta": "CityExit", "Suối Bạc": "Bridge", "Làng Đèn": "Village", "Hang Tro": "Cave"}
+				points["Bà lão"] = Vector2(scene.guide.position.x, scene.guide.position.z)
 				for i in scene.doors.size():
 					var entry: Vector3 = scene.doors[i]
 					points[scene.SHOPS[i]] = Vector2(entry.x, entry.z)
