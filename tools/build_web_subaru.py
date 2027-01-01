@@ -335,6 +335,84 @@ def build_html(
       }}
     }});
 
+    // Tua ngược Return by Death bằng Canvas 2D GPU (không glReadPixels, không nén JPEG trên WASM).
+    (function setupRewind() {{
+      const MAX_FRAMES = 120;
+      const W = 256, H = 144;
+      let frames = [];
+      let interval = 0.25;
+      let overlay = null;
+      let rafId = 0;
+
+      function clearOverlay() {{
+        if (rafId) {{ cancelAnimationFrame(rafId); rafId = 0; }}
+        if (overlay) {{ overlay.remove(); overlay = null; }}
+      }}
+
+      window.__vanitasRewind = {{
+        reset() {{
+          clearOverlay();
+          frames = [];
+          interval = 0.25;
+        }},
+        capture() {{
+          const src = document.getElementById("canvas");
+          if (!src || src.width === 0 || src.height === 0) return interval;
+          if (frames.length >= MAX_FRAMES) {{
+            frames = frames.filter((_, i) => i % 2 === 0);
+            interval *= 2;
+          }}
+          const snap = document.createElement("canvas");
+          snap.width = W;
+          snap.height = H;
+          snap.getContext("2d", {{ alpha: false }}).drawImage(src, 0, 0, W, H);
+          frames.push(snap);
+          return interval;
+        }},
+        play() {{
+          clearOverlay();
+          if (frames.length < 2) return 0;
+          const duration = Math.max(1.4, Math.min(4.8, frames.length / 22));
+          overlay = document.createElement("div");
+          overlay.style.cssText = "position:fixed;inset:0;z-index:25;pointer-events:none;background:#0a0612;";
+          const view = document.createElement("canvas");
+          view.width = Math.max(1, window.innerWidth);
+          view.height = Math.max(1, window.innerHeight);
+          view.style.cssText = "display:block;width:100%;height:100%;";
+          const label = document.createElement("div");
+          label.textContent = "◀◀   RETURN BY DEATH";
+          label.style.cssText = "position:fixed;top:40px;left:48px;font:900 clamp(20px,3.2vw,34px)/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;color:#efe4ff;text-shadow:0 0 18px rgba(155,95,255,.9),0 3px 10px #000;";
+          overlay.appendChild(view);
+          overlay.appendChild(label);
+          document.body.appendChild(overlay);
+
+          const ctx = view.getContext("2d", {{ alpha: false }});
+          const t0 = performance.now();
+          let lastIdx = -1;
+          function tick(now) {{
+            const elapsed = (now - t0) / 1000;
+            const p = Math.min(1, elapsed / duration);
+            const idx = Math.round((frames.length - 1) * (1 - p));
+            if (idx !== lastIdx && frames[idx]) {{
+              lastIdx = idx;
+              ctx.drawImage(frames[idx], 0, 0, view.width, view.height);
+              ctx.fillStyle = "rgba(110, 74, 185, 0.28)";
+              ctx.fillRect(0, 0, view.width, view.height);
+              ctx.fillStyle = "rgba(255,255,255,0.06)";
+              ctx.fillRect(0, (now * 0.55) % view.height, view.width, 6);
+            }}
+            if (p < 1) {{
+              rafId = requestAnimationFrame(tick);
+            }} else {{
+              rafId = 0;
+            }}
+          }}
+          rafId = requestAnimationFrame(tick);
+          return duration;
+        }},
+      }};
+    }})();
+
     // Intercept fetch để ghép song song các mảnh .wasm/.pck > 19 MiB thành Response chuẩn.
     const nativeFetch = window.fetch.bind(window);
     const totalSplitBytes = Object.values(CHUNKS).reduce((acc, info) => acc + info.size, 0);

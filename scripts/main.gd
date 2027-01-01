@@ -33,6 +33,9 @@ var _priority_line := false
 var _changing_scene: bool = false
 var _dodge_key := "Ctrl"
 var _fps_label: Label
+var _web_capture_pending := false
+var _web_capture_left := 0.4
+var _web_capture_interval := 0.25
 
 
 func _ready() -> void:
@@ -100,6 +103,24 @@ func _setup_web_overrides() -> void:
 	_fps_label.modulate = Color(0.9, 0.85, 0.7, 0.78)
 	_fps_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Interface/HUD.add_child(_fps_label)
+	JavaScriptBridge.eval("window.__vanitasRewind?.reset()")
+	if not RenderingServer.frame_post_draw.is_connected(_on_web_post_draw):
+		RenderingServer.frame_post_draw.connect(_on_web_post_draw)
+
+
+func _exit_tree() -> void:
+	if OS.has_feature("web") and RenderingServer.frame_post_draw.is_connected(_on_web_post_draw):
+		RenderingServer.frame_post_draw.disconnect(_on_web_post_draw)
+
+
+func _on_web_post_draw() -> void:
+	if not _web_capture_pending or _playing_back:
+		return
+	_web_capture_pending = false
+	var raw: Variant = JavaScriptBridge.eval("window.__vanitasRewind ? window.__vanitasRewind.capture() : 0")
+	var next_interval := float(raw) if raw != null else 0.0
+	if next_interval > 0.0:
+		_web_capture_interval = next_interval
 
 
 func _process(delta: float) -> void:
@@ -108,7 +129,12 @@ func _process(delta: float) -> void:
 	if _line_left > 0.0:
 		_line_left = maxf(0.0, _line_left - delta)
 		boss_line.visible = _line_left > 0.0
-	if not OS.has_feature("web"):
+	if OS.has_feature("web"):
+		_web_capture_left -= delta
+		if _web_capture_left <= 0.0 and not _changing_scene:
+			_web_capture_pending = true
+			_web_capture_left = _web_capture_interval
+	else:
 		_capture_left -= delta
 		if _capture_left <= 0.0:
 			_capture_frame()
@@ -212,9 +238,21 @@ func _on_enemy_died() -> void:
 	city_hint.hide()
 	interaction_hint.hide()
 	await $Stage.finale()
-	_capture_frame()
-	if not _frames.is_empty():
-		await _rewind()
+	if OS.has_feature("web"):
+		_web_capture_pending = true
+		await RenderingServer.frame_post_draw
+		_playing_back = true
+		_play_sound(preload("res://assets/audio/subaru/rewind.ogg"))
+		var raw: Variant = JavaScriptBridge.eval("window.__vanitasRewind ? window.__vanitasRewind.play() : 0")
+		var sec := float(raw) if raw != null else 0.0
+		if sec > 0.0:
+			await get_tree().create_timer(sec + 0.35, false).timeout
+		JavaScriptBridge.eval("window.__vanitasRewind?.reset()")
+		_playing_back = false
+	else:
+		_capture_frame()
+		if not _frames.is_empty():
+			await _rewind()
 	_return_to_city(true)
 
 
