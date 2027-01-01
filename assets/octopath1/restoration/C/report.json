@@ -1,0 +1,76 @@
+{
+  "source": "Level/Area/Forest/T_Forest_L_C.umap",
+  "models": 45,
+  "unique_models": 23,
+  "inherited_meshes": 4,
+  "template_packages": 9,
+  "unresolved_templates": {},
+  "classes": {
+    "AtmosphericFog": 1,
+    "AtmosphericFogComponent": 1,
+    "AtomComponent": 5,
+    "BillboardComponent": 5,
+    "BodySetup": 8,
+    "BoxComponent": 168,
+    "BP_FogSheet_C": 4,
+    "BPI_Desert_Cover_A_C": 1,
+    "BPI_Obj_Torch_FieldTown_EnvSound_C": 4,
+    "BrushComponent": 2,
+    "CameraLockTrigger_C": 5,
+    "DecalActor": 3,
+    "DecalComponent": 7,
+    "DirectionalLight": 1,
+    "DirectionalLightComponent": 1,
+    "Emitter": 2,
+    "EnvSound_BP_C": 1,
+    "EventFlagObjectBP_C": 1,
+    "ExponentialHeightFog": 1,
+    "ExponentialHeightFogComponent": 1,
+    "HouseEnterTriggerBP_C": 3,
+    "InstancedFoliageActor": 1,
+    "KSMapEditorBP_Collision_C": 1,
+    "Level": 1,
+    "LevelTrigger_C": 1,
+    "MaterialInstanceDynamic": 4,
+    "Model": 3,
+    "ModelComponent": 6,
+    "PaperFlipbookActor": 52,
+    "PaperFlipbookComponent": 52,
+    "ParticleSystemComponent": 6,
+    "PointLight": 5,
+    "PointLightComponent": 9,
+    "PostProcessVolume": 2,
+    "SceneComponent": 4,
+    "SpotLight": 3,
+    "SpotLightComponent": 3,
+    "StaticMeshActor": 36,
+    "StaticMeshComponent": 50,
+    "World": 1,
+    "WorldSettings": 1
+  },
+  "skipped_static_meshes": [
+    {
+      "node": 415,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 416,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 417,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 418,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 429,
+      "reason": "hidden component"
+    }
+  ],
+  "material_overrides": 4,
+  "unresolved_materials": {},
+  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced"
+}

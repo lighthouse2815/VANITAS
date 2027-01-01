@@ -1,0 +1,124 @@
+{
+  "source": "Level/Area/Forest/T_Forest_L_B.umap",
+  "models": 523,
+  "unique_models": 163,
+  "inherited_meshes": 12,
+  "template_packages": 16,
+  "unresolved_templates": {},
+  "classes": {
+    "AtmosphericFog": 1,
+    "AtmosphericFogComponent": 1,
+    "AtomComponent": 19,
+    "BillboardComponent": 12,
+    "BlockingVolume": 30,
+    "BodySetup": 35,
+    "BoxComponent": 539,
+    "BP_FogSheet_C": 7,
+    "BP_LightBeam_C": 2,
+    "BP_OceanWater_C": 1,
+    "BPI_Forest_T_Handrail_B_thin_C": 2,
+    "BPI_Obj_Candle_A_on_C": 1,
+    "BPI_Obj_Torch_D_Cave_EnvSound_C": 6,
+    "BPI_Prop_Coliseum_C": 4,
+    "BPI_River_Partition_A_C": 2,
+    "BPI_Stall_A_red_C": 2,
+    "BrushComponent": 32,
+    "CameraLockTrigger_C": 6,
+    "DecalActor": 1,
+    "DecalComponent": 8,
+    "DirectionalLight": 2,
+    "DirectionalLightComponent": 2,
+    "DrawSphereComponent": 2,
+    "Emitter": 2,
+    "EnvSound_BP_C": 9,
+    "FoliageInstancedStaticMeshComponent": 1,
+    "FoliageType_InstancedStaticMesh": 1,
+    "HouseEnterTriggerBP_C": 1,
+    "InstancedFoliageActor": 1,
+    "KSMapEditorBP_T_Forest_L_B_T_Collision_C": 1,
+    "Landscape": 1,
+    "LandscapeComponent": 4,
+    "LandscapeHeightfieldCollisionComponent": 4,
+    "LandscapeMaterialInstanceConstant": 5,
+    "Level": 1,
+    "LevelTrigger_C": 3,
+    "MaterialInstanceDynamic": 10,
+    "Model": 33,
+    "ModelComponent": 3,
+    "PaperFlipbookComponent": 4,
+    "ParticleSystemComponent": 8,
+    "PhysicsSerializer": 1,
+    "PointLight": 5,
+    "PointLightComponent": 12,
+    "PostProcessVolume": 2,
+    "SceneComponent": 16,
+    "ShopTriggerBP_C": 1,
+    "SphereReflectionCapture": 1,
+    "SphereReflectionCaptureComponent": 1,
+    "SpotLight": 1,
+    "SpotLightComponent": 1,
+    "StaticMeshActor": 455,
+    "StaticMeshComponent": 536,
+    "Texture2D": 4,
+    "TimelineComponent": 1,
+    "World": 1,
+    "WorldSettings": 1
+  },
+  "skipped_static_meshes": [
+    {
+      "node": 1307,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1308,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1309,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1310,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1311,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1312,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1313,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1314,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1315,
+      "reason": "construction-script component requires Unreal execution"
+    },
+    {
+      "node": 1524,
+      "reason": "non-game mesh: /Engine/BasicShapes/Cube"
+    },
+    {
+      "node": 1573,
+      "reason": "hidden component"
+    },
+    {
+      "node": 1574,
+      "reason": "hidden component"
+    },
+    {
+      "node": 1575,
+      "reason": "hidden component"
+    }
+  ],
+  "material_overrides": 24,
+  "unresolved_materials": {},
+  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced"
+}
