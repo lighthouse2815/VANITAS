@@ -162,14 +162,55 @@
     "material": "Effect/Resource/Materials/Mii/FxMii_Box_A",
     "params": {
       "RefractionDepthBias": 0.0,
-      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png"
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png",
+      "rgb": [
+        0.0,
+        30.299686431884766,
+        100.0
+      ],
+      "alpha": [
+        1.0,
+        1.191735863685608,
+        1.352437138557434,
+        1.4840662479400635,
+        1.5885862112045288,
+        1.6679596900939941,
+        1.7241495847702026,
+        1.759118676185608,
+        1.7748299837112427,
+        1.773246169090271,
+        1.7563300132751465,
+        1.7260005474090576,
+        1.6842609643936157,
+        1.6330996751785278,
+        1.5744794607162476,
+        1.510363221168518,
+        1.442713975906372,
+        1.3734941482543945,
+        1.3046671152114868,
+        1.2381950616836548,
+        1.1760413646697998,
+        1.1201844215393066,
+        1.072617530822754,
+        1.0352795124053955,
+        1.010132908821106,
+        0.9947622418403625,
+        0.8975976705551147,
+        0.708645224571228,
+        0.47615793347358704,
+        0.24838653206825256,
+        0.07358281314373016,
+        0.0
+      ],
+      "lifetime": 0.75
     },
     "emitters": [
       "FxPS_Btl_Bang_A",
       "FxPS_ENEMY_MAGAN_A",
       "FxPS_ENEMY_MAGEN_B"
     ],
-    "mode": "unresolved"
+    "mode": "particle_color",
+    "curve_source": "FxPS_Btl_Bang_A"
   },
   "FxMD_Btl_arrow_A__FxMii_Shock_A": {
     "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
@@ -836,7 +877,17 @@
     "material": "Effect/Resource/Materials/Mii/FxMii_Box_A",
     "params": {
       "RefractionDepthBias": 0.0,
-      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png"
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png",
+      "rgb": [
+        35.0,
+        0.0,
+        2.6681180000305176
+      ],
+      "alpha": [
+        1.0,
+        0.0
+      ],
+      "lifetime": 0.5
     },
     "emitters": [
       "FxPS_Btl_EnemyMeteorNormal_A",
@@ -844,7 +895,8 @@
       "FxPS_Btl_EnemyYariNage_A",
       "FxPS_Btl_StarMeteorNormal_A"
     ],
-    "mode": "unresolved"
+    "mode": "particle_color",
+    "curve_source": "FxPS_Btl_EnemyMeteorNormal_A"
   },
   "FxMD_Btl_Ring_B__FxMii_Punch_B": {
     "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",

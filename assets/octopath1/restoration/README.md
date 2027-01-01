@@ -27,13 +27,16 @@ Không dùng các scene xem trước này làm màn chơi trực tiếp.
 
 ## Hiệu ứng trên mesh
 
-Mở `fx.tscn` bằng F6. Dùng ← và → để chuyển 7 trang, Esc để thoát.
-Cờ `-- --capture` lưu từng trang vào `user://ot1_fx1.png` đến `ot1_fx7.png`.
+Mở `fx.tscn` bằng F6. Dùng ← và → để chuyển 8 trang, Esc để thoát.
+Cờ `-- --capture` lưu từng trang vào `user://ot1_fx1.png` đến `ot1_fx8.png`.
 
 `fx.json` chứa 85 cặp mesh và vật liệu theo tham chiếu từ 240 gói particle.
-Trong 83 biến thể có thể xem, 73 dùng texture màu, 5 dùng mặt nạ làm độ sáng,
-3 dùng khúc xạ màn hình và 2 hiển thị texture SubUV tĩnh. Hai tổ hợp dùng
-FxMii_Box_A không có texture khả dụng và được đánh dấu unresolved.
+Có 73 biến thể dùng texture màu, 5 dùng mặt nạ làm độ sáng, 3 dùng khúc xạ
+màn hình và 2 hiển thị texture SubUV tĩnh. Hai biến thể FxMii_Box_A dùng
+texture trắng và đường cong alpha theo thời gian. Mỗi biến thể chọn một
+emitter đại diện, ghi trong curve_source. Màu, alpha và thời gian sống lấy
+từ FxPS_Btl_Bang_A (0,75 giây) và FxPS_Btl_EnemyMeteorNormal_A (0,5 giây).
+Bản xem lặp lại chu kỳ bằng thời gian shader.
 Một số mẫu rất mờ khi đứng riêng hoặc khi nhìn nghiêng.
 
 Hàm tĩnh `build_variant(entry)` trong `fx.gd` nhận một mục từ fx.json, trả về
@@ -63,3 +66,12 @@ Các mẫu chỉ áp dụng trong thư viện này. Tệp `coverage.json` tra c�
 - Hai khối Black_NoFog dùng vật liệu đen không chịu sương. Ba mesh dùng
   màu cơ bản của CubeMaterial, Markermaterial hoặc BasicShapeMaterial,
   chưa có thay đổi màu theo ngữ cảnh gameplay.
+
+
+## Phạm vi 166 mesh thiếu vật liệu
+
+Tra cứu theo `coverage.json`. Có 23 mesh FX, 9 mesh nước và 1 mặt sương
+được gắn hiệu ứng dựa trên tham chiếu gốc. 131 mesh có phương án thay thế
+riêng. Hai mesh chưa có vật liệu xác định là bản Editor của FxMD_Btl_Locus_A
+và DeleteModel. Bản Editor có dữ liệu hình học khác bản dùng trong game.
+Không tự gắn vật liệu cho hai mesh này.

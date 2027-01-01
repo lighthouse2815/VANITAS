@@ -126,7 +126,10 @@
   "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf": {
     "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
     "source_material": "dummy_material_0",
-    "mode": "unresolved"
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Shot_A__FxMii_Box_A"
+    ]
   },
   "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf": {
     "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
@@ -175,7 +178,8 @@
       "FxMD_Btl_lightning_A__FxMii_LIghtningMdl_A",
       "FxMD_Btl_lightning_A__FxMii_Gradation_A",
       "FxMD_Btl_lightning_A__FxMii_Lightning_A",
-      "FxMD_Btl_lightning_A__FxMii_FenSPLocus_D"
+      "FxMD_Btl_lightning_A__FxMii_FenSPLocus_D",
+      "FxMD_Btl_lightning_A__FxMii_Box_A"
     ]
   },
   "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf": {

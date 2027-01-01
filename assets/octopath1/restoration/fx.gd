@@ -16,6 +16,23 @@ static func build_variant(entry: Dictionary) -> Node3D:
 	var p: Dictionary = entry.get("params", {})
 	var mat := ShaderMaterial.new()
 	match entry.mode:
+		"particle_color":
+			var gradient := Gradient.new()
+			var colors := PackedColorArray()
+			var offsets := PackedFloat32Array()
+			for i in range(p.alpha.size()):
+				var rgb := Color(p.rgb[0], p.rgb[1], p.rgb[2], p.alpha[i])
+				colors.append(rgb)
+				offsets.append(float(i) / (p.alpha.size() - 1))
+			gradient.offsets = offsets
+			gradient.colors = colors
+			var curve := GradientTexture1D.new()
+			curve.use_hdr = true
+			curve.gradient = gradient
+			mat.shader = preload("particle_color.gdshader")
+			mat.set_shader_parameter("color_curve", curve)
+			mat.set_shader_parameter("lifetime", p.lifetime)
+			mat.set_shader_parameter("base_texture", load(LIB + p.BaseTexture))
 		"refraction":
 			mat.shader = REFRACTION
 			mat.set_shader_parameter("normals", load(LIB + p.NormalTexture))
