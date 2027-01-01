@@ -286,3 +286,24 @@ và quan sát cả trời khô lẫn mưa đêm. Còn chi phí tải lần đầ
 trạng thái thời tiết chưa xuất hiện vẫn có thể cần biên dịch khi chơi.
 Không thêm/chạy test tự động; công cụ quan sát, số liệu và ảnh chỉ nằm
 trong `.godot/`.
+
+## Điểm nối cầu thang Vườn Cao
+
+Đã tái hiện việc chạy lên cầu rồi bị kéo lùi liên tục gần x = −99 m.
+Đoạn nối cũ từ (−103, 8, 0) đến (−82,9, 14, 0) chạy dưới cầu đá nguồn:
+nhân vật ở khoảng y = 9,21 m khi đi vào vùng bao nước cao 11,3 m, khiến
+cơ chế an toàn trả về điểm trước đó. Mặt dưới cầu đá cũng chặn capsule ở
+đoạn này. Nguyên nhân nằm ở điểm nối của đường đi.
+
+Đo cao độ sàn nguồn xác nhận bậc thấp ở (−105, 10,3, 0), mặt cầu khoảng
+12,05 m và chiếu nghỉ phía đông cao 14 m. Đoạn nối hiện đi từ sân tại
+(−110, 8, 0) tới bậc thấp (−105, 10,3, 0), sau đó dùng cầu thang và cầu đá
+nguồn. Bản đồ nhỏ, lối mở blocker và góc vẽ trước cùng đọc điểm nối này.
+Cơ chế kiểm tra nước tiếp tục dùng điều kiện hiện có.
+
+Đã import Godot headless và điều khiển game ở 1920 × 1080 trên NVIDIA:
+chạy ban ngày từ x = −110 tới −82,06 m rồi quay xuống x = −110,62 m;
+nhảy và lăn khi chạy lên dưới mưa đêm tới x = −85,18 m. Không tái hiện
+việc bị kéo lùi trong các lượt này; log game và import không có lỗi script.
+Chưa rà mọi góc chéo hoặc tình huống nhảy khỏi lan can. Không thêm/chạy
+test tự động.

@@ -29,7 +29,8 @@ const SPECS := {
 		"arrival": Vector3(-133, 8, 0),
 		"walk_bounds": Rect2(-145, -62, 128, 118), "camera_bounds": Rect2(-133, -47, 104, 90),
 		"court": Rect2(-139, -49, 36, 98),
-		"link": [Vector3(-103, 8, 0), Vector3(-82.9, 14, 0), 4.5],
+		# Connect the forecourt to the bottom tread of the original stone bridge.
+		"link": [Vector3(-110, 8, 0), Vector3(-105, 10.3, 0), 4.5],
 		"doors": {10: Vector3(-118.1, 8, -30), 11: Vector3(-118.1, 8, 0),
 			12: Vector3(-118.1, 8, 30)}},
 }
