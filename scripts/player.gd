@@ -128,6 +128,8 @@ const IAI_CHARGE := 0.65
 var _iai_hold := -1.0
 var _draw_on_tap := false
 var _iai := false
+var _dash_left := 0.0
+var _dash_cooldown := 0.0
 var _counter_left := 0.0
 var _notice_left := 0.0
 var _spell_cooldowns := [0.0, 0.0, 0.0, 0.0]
@@ -424,6 +426,7 @@ func _physics_process(delta: float) -> void:
 	_combo_left = maxf(0.0, _combo_left - delta)
 	_parry_left = maxf(0.0, _parry_left - delta)
 	_guard_cooldown = maxf(0.0, _guard_cooldown - delta)
+	_dash_cooldown = maxf(0.0, _dash_cooldown - delta)
 	_special_cooldown = maxf(0.0, _special_cooldown - delta)
 	_counter_left = maxf(0.0, _counter_left - delta)
 	_cast_lock = maxf(0.0, _cast_lock - delta)
@@ -459,10 +462,16 @@ func _physics_process(delta: float) -> void:
 		input = Vector2.ZERO
 	var direction := _camera_direction(input)
 	var speed := run_speed if Input.is_action_pressed("sprint") else move_speed
+	var dashing := _dash_left > 0.0 and attack_animation.current_animation_position >= 0.09
 	if is_rolling:
 		velocity.x = roll_direction.x * roll_speed
 		velocity.z = roll_direction.z * roll_speed
 		_roll_elapsed += delta
+	elif dashing:
+		var dash_speed := 15.0 * minf(1.0, _dash_left / delta)
+		velocity.x = attack_direction.x * dash_speed
+		velocity.z = attack_direction.z * dash_speed
+		_dash_left = maxf(0.0, _dash_left - delta)
 	else:
 		var rate := acceleration * 2.0 if direction.is_zero_approx() or velocity.dot(direction) < 0.0 else acceleration
 		velocity.x = move_toward(velocity.x, direction.x * speed, rate * delta)
@@ -489,6 +498,9 @@ func _physics_process(delta: float) -> void:
 	var was_on_floor := is_on_floor()
 	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
 	var intended_velocity := velocity
+	var original_mask := collision_mask
+	if dashing:
+		set_collision_mask_value(3, false)
 	var stepped := _step_up(motion)
 	if stepped:
 		# The up/forward/down sweep already committed this tick's horizontal travel.
@@ -500,6 +512,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 	if max_step_height > 0.0 and (stepped or was_on_floor) and not is_jumping and velocity.y <= 0.0:
 		apply_floor_snap()
+	if dashing:
+		collision_mask = original_mask
+	if dashing and _dash_left <= 0.0:
+		velocity.x = 0.0
+		velocity.z = 0.0
 	var travel := global_position - before_move
 	var distance := travel.slide(Vector3.UP).length()
 	if max_step_height > 0.0:
@@ -575,6 +592,7 @@ func _step_up(motion: Vector3) -> bool:
 
 func cancel_attack(reset_cooldown: bool = true) -> void:
 	_iai_hold = -1.0
+	_dash_left = 0.0
 	attack_animation.stop()
 	if reset_cooldown:
 		attack_cooldown.stop()
@@ -659,7 +677,11 @@ func _start_attack(mouse_position: Vector2, special := false, iai := false) -> v
 	attack_active = false
 	_iai_hold = -1.0
 	_iai = iai
-	feedback.slash(special or iai)
+	var dash := not special and not iai and Input.is_action_pressed("sprint") and _dash_cooldown <= 0.0
+	if dash:
+		_dash_left = 0.18
+		_dash_cooldown = 2.0
+	feedback.slash(special or iai or dash)
 	_special = special
 	attack_pivot.scale = Vector3.ONE * (1.65 if special else (1.35 if iai else 1.0))
 	if special:
@@ -674,6 +696,8 @@ func _start_attack(mouse_position: Vector2, special := false, iai := false) -> v
 		_combo_left = 1.05
 		if _combo > 1:
 			_notice("Liên trảm · %d" % _combo, 0.45)
+	if dash:
+		_notice("Lướt chém")
 	attack_cooldown.start()
 	attack_started.emit(&"special" if special else (&"iai" if iai else &"slash"))
 	attack_animation.play("slash", -1.0, 1.6 if iai else 1.0)
