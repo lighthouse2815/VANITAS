@@ -66,59 +66,28 @@
   },
   "skipped_static_meshes": [
     {
-      "node": 1307,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1308,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1309,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1310,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1311,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1312,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1313,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1314,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1315,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
       "node": 1524,
-      "reason": "non-game mesh: /Engine/BasicShapes/Cube"
+      "reason": "non-game mesh: /Engine/BasicShapes/Cube",
+      "actor": "Co_R_Forest_House_A"
     },
     {
       "node": 1573,
-      "reason": "hidden component"
+      "reason": "hidden component",
+      "actor": "LevelTrigger_To_D_Forest_2_2"
     },
     {
       "node": 1574,
-      "reason": "hidden component"
+      "reason": "hidden component",
+      "actor": "LevelTrigger_To_T_Forest_L_A_30"
     },
     {
       "node": 1575,
-      "reason": "hidden component"
+      "reason": "hidden component",
+      "actor": "LevelTrigger_To_T_Forest_L_C_31"
     }
   ],
-  "material_overrides": 24,
+  "material_overrides": 25,
   "unresolved_materials": {},
-  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced"
+  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced",
+  "atmosphere": 9
 }

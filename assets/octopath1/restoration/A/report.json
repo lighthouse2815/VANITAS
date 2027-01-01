@@ -75,87 +75,48 @@
   },
   "skipped_static_meshes": [
     {
-      "node": 1812,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1813,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1814,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1815,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1816,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1817,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1818,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1819,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1820,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1821,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1822,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 1823,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
       "node": 2458,
-      "reason": "mesh inherited from blueprint template, not resolved"
+      "reason": "mesh inherited from blueprint template, not resolved",
+      "actor": "Co_R_Forest_Church"
     },
     {
       "node": 2459,
-      "reason": "mesh inherited from blueprint template, not resolved"
+      "reason": "mesh inherited from blueprint template, not resolved",
+      "actor": "Co_R_Forest_Inn"
     },
     {
       "node": 2460,
-      "reason": "mesh inherited from blueprint template, not resolved"
+      "reason": "mesh inherited from blueprint template, not resolved",
+      "actor": "Co_R_Forest_Pub_A"
     },
     {
       "node": 2583,
-      "reason": "mesh inherited from blueprint template, not resolved"
+      "reason": "mesh inherited from blueprint template, not resolved",
+      "actor": "KSMapEditorBP_T_Forest_L_A_T_Slope_Ground_0_0"
     },
     {
       "node": 2585,
-      "reason": "mesh inherited from blueprint template, not resolved"
+      "reason": "mesh inherited from blueprint template, not resolved",
+      "actor": "KSMapEditorBP_T_Forest_L_A_T_Slope_Ground_0_2"
     },
     {
       "node": 2588,
-      "reason": "hidden component"
+      "reason": "hidden component",
+      "actor": "LevelTrigger_To_F_Forest_2_1"
     },
     {
       "node": 2589,
-      "reason": "hidden component"
+      "reason": "hidden component",
+      "actor": "LevelTrigger_To_F_Forest_2_2"
     },
     {
       "node": 2590,
-      "reason": "hidden component"
+      "reason": "hidden component",
+      "actor": "LevelTrigger_To_T_Forest_L_B_30"
     }
   ],
-  "material_overrides": 31,
+  "material_overrides": 33,
   "unresolved_materials": {},
-  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced"
+  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced",
+  "atmosphere": 12
 }

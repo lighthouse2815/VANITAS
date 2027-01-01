@@ -50,27 +50,13 @@
   },
   "skipped_static_meshes": [
     {
-      "node": 415,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 416,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 417,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
-      "node": 418,
-      "reason": "construction-script component requires Unreal execution"
-    },
-    {
       "node": 429,
-      "reason": "hidden component"
+      "reason": "hidden component",
+      "actor": "LevelTrigger_To_T_Forest_L_B_15"
     }
   ],
-  "material_overrides": 4,
+  "material_overrides": 5,
   "unresolved_materials": {},
-  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced"
+  "ground_material_limit": "Primary source color with Godot world triplanar projection at 0.25/m; Unreal blend weights, POM and UV parameters are not reproduced",
+  "atmosphere": 4
 }

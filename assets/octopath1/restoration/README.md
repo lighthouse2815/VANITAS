@@ -3,12 +3,12 @@
 Mở từng scene bằng F6 trong Godot. Mỗi scene nạp dữ liệu khi chạy, không đổi
 cảnh khởi động và không tạo va chạm hoặc logic gameplay.
 
-| Scene | Mô hình đặt trong cảnh | Sprite động | Đèn | Component tĩnh bỏ qua |
-| --- | ---: | ---: | ---: | ---: |
-| T_Forest_L_A.tscn | 1.258 | 11 | 5 | 20 |
-| T_Forest_L_B.tscn | 523 | 4 | 12 | 13 |
-| T_Forest_L_C.tscn | 45 | 52 | 9 | 5 |
-| water.tscn | 9 mẫu nước | | | |
+| Scene | Mô hình đặt trong cảnh | Sprite động | Đèn | Sương và tia sáng | Component tĩnh bỏ qua |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| T_Forest_L_A.tscn | 1.258 | 11 | 5 | 12 | 8 |
+| T_Forest_L_B.tscn | 523 | 4 | 12 | 9 | 4 |
+| T_Forest_L_C.tscn | 45 | 52 | 9 | 4 | 1 |
+| water.tscn | 9 mẫu nước | | | | |
 
 - WASD di chuyển, Q/E xoay, cuộn chuột để đổi khoảng cách, Esc thoát.
 - Đánh dấu thuộc tính Night ở node gốc hoặc chạy với `-- --night`.
@@ -40,3 +40,10 @@ Hàm tĩnh `build_variant(entry)` trong `fx.gd` nhận một mục từ fx.json,
 Node3D theo kích thước nguồn hoặc null khi không có vật liệu. Gallery đổi tỉ lệ
 để so sánh. Bản này chưa mô phỏng đầy đủ emitter, đường cong màu, thời gian
 sống, chuyển khung SubUV hoặc chuyển động của hệ particle trong Unreal.
+
+## Lớp sương và tia sáng
+
+Ba khu dùng 19 BP_FogSheet và 6 BP_LightBeam. Shader Godot dùng texture noise,
+mặt nạ và thông số vật liệu động từ từng component. Độ sáng đã điều chỉnh
+cho hai chế độ ngày đêm. Trong 13 component còn bỏ qua có 7 trigger chuyển
+khu bị ẩn và 6 component không có tham chiếu mesh xác định.

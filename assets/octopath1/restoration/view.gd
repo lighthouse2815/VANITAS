@@ -64,6 +64,8 @@ func _ready():
 		if not await world.load_map(DIR+area+"/map.json",false):
 			get_tree().quit(1)
 			return
+		for sheet in world.data.atmosphere:
+			add_atmosphere(sheet)
 		for item in world.data.actors:
 			var actor := load(item.scene).instantiate() as AnimatedSprite3D
 			world.add_child(actor)
@@ -133,3 +135,34 @@ func _input(event):
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP: distance = max(4.,distance*0.9)
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN: distance = min(110.,distance*1.1)
+
+func add_atmosphere(sheet: Dictionary) -> void:
+	const ENV = "Map/Resource/Environment/"
+	var p: Dictionary = sheet.params
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("atmosphere.gdshader")
+	var model_path := ENV + "Godray/SM_GodRay_Plane.gltf"
+	var noise_path := ENV + "Godray/T_TilingNoise02_M.png"
+	if sheet.fog:
+		model_path = "recovered_models/" + ENV + "FogSheet/SM_FogSheet_Plane.gltf"
+		noise_path = ENV + "FogWind/Textures/T_TilingNoise03.png"
+	else:
+		# Source beam is 1 cm long and 0.01 cm wide before vertex displacement.
+		mat.set_shader_parameter("beam_size", Vector2(p.length, p.width * 100.0))
+		mat.set_shader_parameter("mask_map", load(LIB + ENV + "Godray/" + p.mask + ".png"))
+	mat.set_shader_parameter("beam", not sheet.fog)
+	mat.set_shader_parameter("noise_map", load(LIB + noise_path))
+	mat.set_shader_parameter("tint", Vector3(p.color[0], p.color[1], p.color[2]))
+	mat.set_shader_parameter("opacity", p.get("maxopacity", p.get("brightness", 1.0)) * (0.03 if night else 0.12))
+	mat.set_shader_parameter("fade", p.fadedistance * 0.01)
+	mat.set_shader_parameter("softness", p.get("depthfadedistance", 100.0) * 0.01)
+	mat.set_shader_parameter("tiling", p.get("noisesize", 1024.0) * 0.01)
+	mat.set_shader_parameter("drift", p.get("panningspeed", 0.01))
+	mat.set_shader_parameter("phase", p.get("random", 0.0))
+	var model: Node3D = load(LIB + model_path).instantiate()
+	world.add_child(model)
+	model.transform = world.component_transform(int(sheet.node)) * model.transform
+	for mesh in model.find_children("*", "MeshInstance3D", true, false):
+		mesh.material_override = mat
+		if not sheet.fog:
+			mesh.extra_cull_margin = maxf(p.width, p.length) * 0.01
