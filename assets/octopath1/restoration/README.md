@@ -30,8 +30,8 @@ Không dùng các scene xem trước này làm màn chơi trực tiếp.
 Mở `fx.tscn` bằng F6. Dùng ← và → để chuyển 7 trang, Esc để thoát.
 Cờ `-- --capture` lưu từng trang vào `user://ot1_fx1.png` đến `ot1_fx7.png`.
 
-`fx.json` chứa 84 cặp mesh và vật liệu theo tham chiếu từ 239 gói particle.
-Trong 82 biến thể có thể xem, 72 dùng texture màu, 5 dùng mặt nạ làm độ sáng,
+`fx.json` chứa 85 cặp mesh và vật liệu theo tham chiếu từ 240 gói particle.
+Trong 83 biến thể có thể xem, 73 dùng texture màu, 5 dùng mặt nạ làm độ sáng,
 3 dùng khúc xạ màn hình và 2 hiển thị texture SubUV tĩnh. Hai tổ hợp dùng
 FxMii_Box_A không có texture khả dụng và được đánh dấu unresolved.
 Một số mẫu rất mờ khi đứng riêng hoặc khi nhìn nghiêng.

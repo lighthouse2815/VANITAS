@@ -1692,5 +1692,24 @@
       "Scholar__FxPS_Btl_SchSP_2"
     ],
     "mode": "base"
+  },
+  "FxTx_Btl_Net_A__FxMii_NetCatch_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxTx_Btl_Net_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_NetCatch_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Net_A.png",
+      "BaseTexSpd_X": 0.1,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 2.0,
+      "BaseTexTill_V": 2.0,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_MonCatch_\uff21"
+    ],
+    "mode": "base"
   }
 }
