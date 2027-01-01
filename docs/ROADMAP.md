@@ -4,6 +4,12 @@ Mốc rà soát `36b866b180` trên main. Phạm vi gồm mã game Godot, scene, 
 
 **Đề xuất ưu tiên** hoàn thiện một hành trình có điểm kết thúc rõ từ New Delsta tới Làng Đèn, Hang Tro và quay về nhận Bùa Đèn. Tuyến này đã có đủ điều kiện, đối thủ và phần thưởng. Nó kiểm chứng được di chuyển, chiến đấu, nhật ký và lưu game mà không cần thêm bản đồ. Giữ Đền Tro là nhánh lặp riêng cho tới khi chốt thiết kế cốt truyện.
 
+## Tiến độ sau rà soát
+
+- **M0 đã chốt** ở `b4ab86e548`. Xem mục 6 để tra quy tắc và 15 điểm về.
+- **M1 đã triển khai, chờ nghiệm thu A–C**. R1 ở `1a951fa602` lưu tinh linh và xóa ghim cũ. R2 ở `dc3a990e0d` giải thích mốc tua khi tải trong đền. R3 ở `09e2c2fe60` giữ HP qua cổng, đi nhanh, vào và ra đền, đồng thời báo lỗi nếu không về được thành phố. Tên hàm chuyển vùng hiện là travel_to_area.
+- R4 đã đối chiếu 15 đường phục hồi trong mã, chưa tìm thấy điểm bị thiếu. Chưa đổi tọa độ. Godot 4.7.2 import thành công. Còn kiểm tra thủ công trên ô v1 cũ, hai ô khác nhau, từng điểm đứng và hai trường hợp tua ở C trước khi đóng M1. Các bảng rà soát bên dưới ghi hiện trạng tại mốc ban đầu.
+
 ## 1. Bản đồ hệ thống
 
 Đường dẫn tệp GDScript trong bảng tính từ [scripts](../scripts/). **Đã nối** nghĩa là có luồng sử dụng từ game hoặc công cụ tương ứng, đủ cơ chế cho phạm vi ghi trong bảng. **Một phần** là còn thiếu một mắt xích cụ thể. **Tạm dừng** là lựa chọn có chủ ý. **Thiếu** nghĩa là chưa thấy triển khai trong phạm vi đã rà. Chỉ đánh dấu nghiệm thu sau khi có bằng chứng chạy thực tế.
