@@ -60,7 +60,6 @@ func _ready() -> void:
 	GameMenu.temple_entry = {}
 	if _entry.is_empty():
 		_entry = GameMenu.Slots.capture(self, GameMenu, "New Delsta")
-		_entry.spirit = player._spirit_active
 	if _entry.has("door_frame"):
 		if not _entry.door_frame.is_empty():
 			_frames.append(_entry.door_frame)

@@ -478,18 +478,18 @@ func remember_temple_entry(scene: Node) -> void:
 	temple_entry = Slots.capture(scene, self, "New Delsta")
 	temple_entry.city = scene.scene_file_path
 	temple_entry.door_frame = capture_temple_frame()
-	temple_entry.spirit = scene.get_node("Player")._spirit_active
 
 
 func restore_journey(player: Node, data: Dictionary) -> void:
+	destination = ""
+	landmarks.clear()
 	pending_save = data
 	supplies = data.supplies.duplicate()
 	road_stage = data.road_stage
 	for flag in Slots.QUEST_FLAGS:
 		set(flag, data[flag])
 	player.talents = data.talents.duplicate()
-	if data.has("spirit"):
-		player._spirit_active = data.spirit
+	player._spirit_active = data.spirit
 	player.stance = data.stance
 	player.experience = data.experience
 	player.gold = data.gold

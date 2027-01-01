@@ -47,6 +47,10 @@ static func read(slot: int) -> Dictionary:
 		return {}
 	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:
 		return {}
+	if not data.has("spirit"):
+		data.spirit = false
+	if not data.spirit is bool:
+		return {}
 	if not data.has("twin_hook"):
 		data.twin_hook = false
 	if not data.has("sea_slain"):
@@ -159,7 +163,7 @@ static func capture(scene: Node, menu: Node, area: String) -> Dictionary:
 		"version": 1, "road_stage": menu.road_stage, "area": area, "date": Time.get_datetime_string_from_system(false, true),
 		"hour": float(WorldClock.hour), "paused": WorldClock.paused, "gold": player.gold, "potions": player.potions,
 		"supplies": menu.supplies, "stance": player.stance, "experience": player.experience, "health": player.health, "sharpened": player.sharpened, "equipment": player.equipment,
-		"talents": player.talents, "subaru_memory": menu.subaru_memory,
+		"spirit": player._spirit_active, "talents": player.talents, "subaru_memory": menu.subaru_memory,
 		"altar": area == "Đền Tro" and scene.altar_awakened,
 		"enemy": false,
 	}
