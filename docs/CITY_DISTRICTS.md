@@ -106,3 +106,20 @@ màu lửa và độ sáng của bản Godot, chưa chuyển toàn bộ graph/di
 Phố Dân Cư trong scene chơi để quan sát ngày đêm. Không có lỗi script hoặc
 shader ở các lượt render cuối. Không thêm/chạy test tự động. Chưa đối chiếu
 từng particle, decal hoặc đo hiệu năng trên nhiều thiết bị.
+
+## Rà soát bố cục và đường đi
+
+Khôi phục thêm 25 spline cảnh vật bị bỏ sót: 5 dây đèn và một đoạn cầu dẫn
+nước ở Canalbrine, 5 cầu thang tại Clockbank và 14 dải hoa ở Timberain.
+Bộ chuyển đọc cả EnumValue của thuộc tính Byte và giá trị StartPos mặc định.
+Các dây và hoa không tạo collider; cầu thang có collider từ mesh đã uốn.
+Một bề mặt cầu dẫn nước vẫn thiếu vật liệu (Canalbrine còn 8 bề mặt ẩn).
+
+Camera có giới hạn riêng cho từng khu. Công trình mới tải được đăng ký vào
+xử lý vật cản che nhân vật. Ngưỡng cửa kiểm tra cả cao độ và phía tiếp cận,
+tránh tương tác từ mặt sau tường. Khi xuống dưới mặt nước hoặc ra ngoài
+phạm vi khu, nhân vật trở lại điểm an toàn thay vì đi trên đáy kênh.
+
+Đã import Godot, kiểm tra cú pháp Python, render dây đèn và mở scene chơi
+Clockbank với nhân vật đứng trên sàn. Không chạy test tự động. Chưa rà toàn
+bộ tuyến đường trong các map nguồn.

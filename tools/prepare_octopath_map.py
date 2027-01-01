@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def value(prop):
+    if "EnumValue" in prop:
+        return prop["EnumValue"]
     node = prop.get("Value")
     while isinstance(node, list) and len(node) == 1 and isinstance(node[0], dict) and "Value" in node[0]:
         node = node[0]["Value"]
@@ -304,7 +306,7 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
                             "subsections": props["NumSubsections"], "bounds": props["CachedLocalBox"],
                             "weightmaps": [texture(item["Value"]) for item in weights],
                             "layers": layers, "textures": textures})
-        water_splines, effect_planes, lights = [], [], []
+        water_splines, scenery_splines, effect_planes, lights = [], [], [], []
         for index, export in enumerate(exports, 1):
             if export["ClassIndex"] >= 0:
                 continue
@@ -331,14 +333,25 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
                 continue
             mesh_package = package(reference, fields["StaticMesh"][1])
             relative = Path("assets/octopath") / (mesh_package.removeprefix("/Game/") + ".gltf")
-            if kind == "SplineMeshComponent" and mesh_package.rsplit("/", 1)[-1] in {"SM_River_Plane", "EnvWtrMD_Cascade_D"}:
+            spline_mesh = mesh_package.rsplit("/", 1)[-1]
+            if kind == "SplineMeshComponent" and spline_mesh in {
+                    "SM_River_Plane", "EnvWtrMD_Cascade_D",
+                    "EnvObjMD_Flag_A_Garland_A_RopeOnly_S", "EnvObjMD_Flag_A_Garland_A_RopeOnly_L",
+                    "EnvMdrMD_Sea_Aqueduct_B", "EnvObjMD_Stairs_A_Large", "EnvObjMD_Stairs_B_Small",
+                    "EnvFldMD_Grass_J_Flower_B"}:
                 if not (ROOT / relative).is_file():
-                    raise ValueError("Missing source water mesh: " + str(relative))
+                    raise ValueError("Missing source spline mesh: " + str(relative))
                 spline = {p["Name"]: value(p) for p in fields["SplineParams"][0]["Value"]}
-                water_splines.append({"node": index, "model": "res://" + relative.as_posix(),
-                                      "spline": spline, "axis": props.get("ForwardAxis", "ESplineMeshAxis::X"),
-                                      "up": props.get("SplineUpDir", {"X": 0, "Y": 0, "Z": 1}),
-                                      "cascade": "Cascade" in mesh_package})
+                entry = {"node": index, "model": "res://" + relative.as_posix(),
+                         "spline": spline, "axis": props.get("ForwardAxis", "ESplineMeshAxis::X"),
+                         "up": props.get("SplineUpDir", {"X": 0, "Y": 0, "Z": 1})}
+                if spline_mesh in {"SM_River_Plane", "EnvWtrMD_Cascade_D"}:
+                    entry["cascade"] = "Cascade" in mesh_package
+                    water_splines.append(entry)
+                else:
+                    entry["materials"] = {}
+                    entry["no_collision"] = "RopeOnly" in spline_mesh or "Flower" in spline_mesh
+                    scenery_splines.append(entry)
             elif kind == "StaticMeshComponent" and mesh_package.rsplit("/", 1)[-1] in {"SM_CandlePlane", "SM_GodRay_Plane", "SM_FogSheet_Plane"}:
                 if not (ROOT / relative).is_file():
                     relative = Path("assets/octopath/recovered_models") / (mesh_package.removeprefix("/Game/") + ".gltf")
@@ -389,10 +402,12 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
             water["materials"] = {material["name"]: key for material in gltf["materials"]}
             water["no_collision"] = True
         models.extend(water_splines)
+        models.extend(scenery_splines)
         models.extend(effect_planes)
         manifest["lights"] = lights
         (output / "map.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n")
         report["water_splines"] = len(water_splines)
+        report["scenery_splines"] = len(scenery_splines)
         report["effect_planes"] = len(effect_planes)
         report["source_lights"] = len(lights)
         report["models"] = len(models)

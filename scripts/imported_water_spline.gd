@@ -1,5 +1,5 @@
 extends RefCounted
-## Deform the provided water mesh using the cooked UE spline endpoints and tangents.
+## Deform water, stairs and hanging ropes using their supplied spline endpoints.
 
 
 static func _vector(value: Dictionary) -> Vector3:
@@ -11,8 +11,9 @@ static func deform(source: Mesh, spec: Dictionary, axis: String, up: Dictionary)
 	var lateral := (forward + 1) % 3
 	var vertical := (forward + 2) % 3
 	var curve := Curve3D.new()
-	curve.add_point(_vector(spec.StartPos), Vector3.ZERO, _vector(spec.StartTangent) / 3.0)
-	curve.add_point(_vector(spec.EndPos), -_vector(spec.EndTangent) / 3.0)
+	var default_tangent := {"X": 100, "Y": 0, "Z": 0}
+	curve.add_point(_vector(spec.get("StartPos", {})), Vector3.ZERO, _vector(spec.get("StartTangent", default_tangent)) / 3.0)
+	curve.add_point(_vector(spec.get("EndPos", default_tangent)), -_vector(spec.get("EndTangent", default_tangent)) / 3.0)
 	var low := INF
 	var high := -INF
 	for surface in source.get_surface_count():

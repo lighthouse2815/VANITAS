@@ -10,6 +10,7 @@ var street_materials: Array[StandardMaterial3D] = []
 var tree_bases: Dictionary[Node3D, Basis] = {}
 var hidden_surfaces := 0
 var water_materials: Array[ShaderMaterial] = []
+var water_regions: Array[AABB] = []
 var daylight_materials: Array[ShaderMaterial] = []
 var lamps: Array[OmniLight3D] = []
 var collision_shapes: Dictionary = {}
@@ -120,6 +121,7 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 			ancestor = int(data.nodes[str(ancestor)].parent)
 		parent.add_child(model)
 		model.transform = component_transform(int(entry.node)) * model.transform
+		model.set_meta("map_node", int(entry.node))
 		if parent == self and "_Tree_" in entry.model:
 			tree_bases[model] = model.basis
 		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
@@ -147,6 +149,8 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 				if surface_visible:
 					var current := mesh.get_active_material(surface)
 					var water_surface := current is ShaderMaterial and current in water_materials
+					if water_surface and not entry.has("spline"):
+						water_regions.append(mesh.global_transform * mesh.get_aabb())
 					if not entry.get("no_collision", false) and not water_surface:
 						collision_surfaces.append(surface)
 					var active := mesh.get_active_material(surface) as StandardMaterial3D

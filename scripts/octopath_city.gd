@@ -225,16 +225,8 @@ func _ready() -> void:
 	health.anchor_bottom = 1.0
 	health.offset_top = -90.0
 	health.offset_bottom = -38.0
-	# Imported scenery was originally beyond the camera limits.
-	for branch in [map, $Outskirts]:
-		for mesh: MeshInstance3D in branch.find_children("*", "MeshInstance3D", true, false):
-			# Stair modules are part of the walkable scenery, even when their
-			# bounding boxes intersect the line from the camera to the player.
-			if "_Stairs_" in mesh.name:
-				continue
-			var bounds := mesh.global_transform * mesh.get_aabb()
-			if bounds.size.y > 4 and bounds.size.x < 20 and bounds.size.z < 20 and mesh.visible:
-				foreground[mesh] = bounds.grow(1.0)
+	_register_foreground(map)
+	_register_foreground($Outskirts)
 	_build_homes()
 	_populate_streets()
 	_populate_rooms()
@@ -543,6 +535,18 @@ func _street_map() -> Node3D:
 	return districts.maps[districts.current] if districts.current else map
 
 
+func _register_foreground(branch: Node3D) -> void:
+	for mesh: MeshInstance3D in branch.find_children("*", "MeshInstance3D", true, false):
+		var model := mesh.get_parent() as Node3D
+		var path := model.scene_file_path if model else ""
+		var architectural := "/Building/" in path or "_Tree_" in path or "_Pillar_" in path or "_Wall_" in path
+		var box := mesh.global_transform * mesh.get_aabb()
+		if "_Stairs_" in path or "_Stairs_" in mesh.name or not mesh.visible:
+			continue
+		if box.size.y > 4.0 and (architectural or (box.size.x < 20 and box.size.z < 20)):
+			foreground[mesh] = box.grow(0.2)
+
+
 func _set_street_active(active: bool) -> void:
 	_set_active(map, active and districts.current == 0)
 	_set_active($Outskirts, active and districts.current == 0)
@@ -589,8 +593,10 @@ func _nearby_door() -> int:
 	var distance := 2.6
 	for id: int in DOORS:
 		if districts.current:
-			if districts.has_home(id) and player.position.distance_to(districts.door_position(id)) < 1.65:
-				return id
+			if districts.has_home(id):
+				var approach: Vector3 = player.position - districts.door_position(id)
+				if absf(approach.y) < 0.8 and approach.length() < 1.65 and approach.dot(districts.door_front(id)) > -0.15:
+					return id
 			continue
 		if id in HOMES:
 			continue
@@ -870,6 +876,10 @@ func _physics_process(delta: float) -> void:
 	if indoor_id and player.position.y < DOORS[indoor_id].y - 0.5:
 		_restore_player(DOORS[indoor_id] + Vector3(0.48, 0.08, 0))
 		return
+	if not indoor_id and districts.current and not districts.safe_ground(player.global_position):
+		_restore_player(_safe_position)
+		status.text = "Mép nước · Quay lại lối đi"
+		return
 	if player.global_position.y < _street_map().bounds.position.y - 4.0:
 		_restore_player(_safe_position)
 		return
@@ -974,7 +984,7 @@ func _camera_position(follow: Vector3) -> Vector3:
 			return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.66
 		return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.8
 	if districts.current:
-		return follow + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
+		return districts.camera_focus(follow) + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
 	# Stop tracking before the player reaches the outermost visible paving.
 	follow.x = clampf(follow.x, -83.0, 35.0)
 	follow.z = clampf(follow.z, -25.0, 119.0)
