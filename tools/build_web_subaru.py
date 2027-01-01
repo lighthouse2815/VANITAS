@@ -158,6 +158,9 @@ def build_html(
     file_sizes: dict[str, int],
     version: str,
 ) -> str:
+    main_pack_url = f"index.pck?v={version}"
+    if "index.pck" in file_sizes:
+        file_sizes[main_pack_url] = file_sizes["index.pck"]
     godot_config = {
         "args": [],
         "canvasResizePolicy": 2,
@@ -167,6 +170,7 @@ def build_html(
         "fileSizes": file_sizes,
         "focusCanvas": True,
         "gdextensionLibs": [],
+        "mainPack": main_pack_url,
     }
     return f"""<!doctype html>
 <html lang="vi">
@@ -280,7 +284,7 @@ def build_html(
     <div id="bar"><div id="bar-fill"></div></div>
     <p class="tip">
       Bản Godot gốc 100% · Dame chém lên Subaru ngẫu nhiên <b>50–100</b> máu.<br />
-      Nên bấm <b>Toàn MH</b> để khóa phím tắt <b>Ctrl+W</b> khi lăn né bằng Ctrl trên Chrome/Edge.
+      Trên web: <b>Space</b> để lăn né (tránh <b>Ctrl+W</b> đóng tab) · <b>V</b> để nhảy · Đã tối ưu FPS WebGL2.
     </p>
     <div id="status-notice"></div>
   </div>
@@ -473,7 +477,7 @@ def main() -> None:
 
 /index.pck*
   Content-Type: application/octet-stream
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache
 
 /index.js
   Cache-Control: public, max-age=31536000, immutable

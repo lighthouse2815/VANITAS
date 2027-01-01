@@ -466,7 +466,7 @@ func _use_slot(slot: int, loading: bool) -> void:
 
 
 func capture_temple_frame() -> PackedByteArray:
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless" or OS.has_feature("web"):
 		return PackedByteArray()
 	var image := get_viewport().get_texture().get_image()
 	if image == null or image.is_empty():

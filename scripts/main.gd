@@ -31,6 +31,7 @@ var _playing_back := false
 var _line_left := 0.0
 var _priority_line := false
 var _changing_scene: bool = false
+var _dodge_key := "Space" if OS.has_feature("web") else "Ctrl"
 
 
 func _ready() -> void:
@@ -68,6 +69,27 @@ func _ready() -> void:
 		_entry.erase("door_frame")
 	if OS.has_feature("web"):
 		city_hint.text = "E · Đánh lại Đền Tro"
+		_setup_web_overrides()
+
+
+func _setup_web_overrides() -> void:
+	# Tối ưu FPS trên WebGL2 (tắt MSAA/glow nặng, giảm tải pixel shader 3D nhưng giữ UI sắc nét).
+	var vp := get_viewport()
+	vp.msaa_3d = Viewport.MSAA_DISABLED
+	vp.scaling_3d_scale = 0.67
+	if has_node("WorldEnvironment") and $WorldEnvironment.environment:
+		$WorldEnvironment.environment.glow_enabled = false
+	# Đổi lăn né sang Space và nhảy sang V trên web để tránh tổ hợp Ctrl+W đóng tab.
+	InputMap.action_erase_events("dodge")
+	var roll_key := InputEventKey.new()
+	roll_key.physical_keycode = KEY_SPACE
+	InputMap.action_add_event("dodge", roll_key)
+	InputMap.action_erase_events("jump")
+	var jump_key := InputEventKey.new()
+	jump_key.physical_keycode = KEY_V
+	InputMap.action_add_event("jump", jump_key)
+	if has_node("Interface/HUD/Controls/Hint"):
+		$Interface/HUD/Controls/Hint.text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · V: nhảy · Space: lăn\nChuột trái: chém · E: tương tác · R: về đầu · Esc: menu"
 
 
 func _process(delta: float) -> void:
@@ -76,10 +98,11 @@ func _process(delta: float) -> void:
 	if _line_left > 0.0:
 		_line_left = maxf(0.0, _line_left - delta)
 		boss_line.visible = _line_left > 0.0
-	_capture_left -= delta
-	if _capture_left <= 0.0:
-		_capture_frame()
-		_capture_left = _capture_interval
+	if not OS.has_feature("web"):
+		_capture_left -= delta
+		if _capture_left <= 0.0:
+			_capture_frame()
+			_capture_left = _capture_interval
 	var follow := to_local(player.get_global_transform_interpolated().origin)
 	var destination := Vector3(
 		clampf(follow.x, camera_bounds.position.x, camera_bounds.end.x),
@@ -95,11 +118,11 @@ func _process(delta: float) -> void:
 		shamak.material.set_shader_parameter("intensity", clampf(minf(3.0 - remaining, remaining) * 4.0, 0.0, 1.0))
 	city_hint.visible = city_exit.overlaps_body(player)
 	if player.get("is_rolling"):
-		roll_status.text = "Ctrl · Đang lăn"
+		roll_status.text = "%s · Đang lăn" % _dodge_key
 	elif not roll_cooldown.is_stopped():
-		roll_status.text = "Ctrl · Hồi %.1f s" % roll_cooldown.time_left
+		roll_status.text = "%s · Hồi %.1f s" % [_dodge_key, roll_cooldown.time_left]
 	else:
-		roll_status.text = "Ctrl · Lăn né sẵn sàng"
+		roll_status.text = "%s · Lăn né sẵn sàng" % _dodge_key
 
 
 func _unhandled_input(event: InputEvent) -> void:
