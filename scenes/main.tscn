@@ -82,7 +82,19 @@ void fragment() {
 	float rim = smoothstep(0.43, 0.48, edge);
 	float pulse = 0.75 + 0.25 * sin(TIME * 16.0);
 	ALBEDO = mix(vec3(0.009, 0.002, 0.015), vec3(0.76, 0.26, 1.0) * pulse, rim);
-	ALPHA = 0.88;
+	float flow = UV.y - TIME * 0.85;
+	float surge = fract(flow * 2.0);
+	float arc = abs(UV.x - 0.5) + 0.055 * sin(flow * 23.0);
+	float thread = 1.0 - smoothstep(0.0, 0.055, abs(arc - 0.25));
+	float arrow = 1.0 - smoothstep(0.0, 0.09, abs(fract(flow * 3.0 + abs(UV.x - 0.5) * 0.65) - 0.5));
+	ALBEDO += vec3(0.28, 0.045, 0.48) * (thread * surge + arrow * 0.55) * (1.0 - rim);
+	ALPHA = mix(0.62, 0.92, rim);
+	float charge = smoothstep(0.64, 1.0, surge) * smoothstep(0.22, 0.48, edge);
+	ALBEDO += vec3(0.36, 0.14, 0.58) * charge;
+	if (reach > 0.0) {
+		float tip = 1.0 - smoothstep(0.0, 0.065, abs(UV.y - reach));
+		ALBEDO += vec3(0.75, 0.38, 0.98) * tip;
+	}
 	if (reach > 0.0 && UV.y <= reach) {
 		vec4 hand = texture(arm, vec2(UV.y / reach, UV.x));
 		ALBEDO = mix(ALBEDO, hand.rgb * 2.4, hand.a);

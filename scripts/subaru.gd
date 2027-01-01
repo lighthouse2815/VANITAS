@@ -17,6 +17,7 @@ const POWER := preload("res://assets/characters/subaru_power.png")
 enum Magic { SHAMAK, MINYA, EMM, GRIP }
 enum Power { PROVIDENCE, BLOOD, DESPAIR, RETURN }
 
+var _echo_left := 0.0
 var _crystal: Sprite3D
 var _grip_fx: Sprite3D
 
@@ -61,6 +62,76 @@ func _effect(host: Node3D, at: Vector3, sheet: Texture2D, row: int, size: float)
 	host.add_child(fx)
 	fx.global_position = at
 	return fx
+
+
+func _echo() -> void:
+	var echo := Sprite3D.new()
+	echo.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	echo.flip_h = sprite.flip_h
+	echo.offset = sprite.offset
+	echo.pixel_size = sprite.pixel_size
+	echo.billboard = sprite.billboard
+	echo.texture_filter = sprite.texture_filter
+	echo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	echo.modulate = Color("ff477e99" if _enraged else "956cff99")
+	get_parent().add_child(echo)
+	echo.global_transform = sprite.global_transform
+	var fade := echo.create_tween()
+	fade.tween_property(echo, "modulate:a", 0.0, 0.24)
+	fade.tween_callback(echo.queue_free)
+
+
+func _burst(at: Vector3, tint: Color, radius: float, reverse := false) -> void:
+	var player := _get_living_player()
+	if not player:
+		return
+	# Gắn vào phòng để sóng vẫn tan hết sau khi Subaru biến mất.
+	var fx := Node3D.new()
+	get_parent().add_child(fx)
+	fx.global_position = at
+	var ring := MeshInstance3D.new()
+	var hoop := TorusMesh.new()
+	hoop.inner_radius = 0.96
+	hoop.outer_radius = 1.0
+	var glow: StandardMaterial3D = player._glow_material(tint, true)
+	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	hoop.material = glow
+	ring.mesh = hoop
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fx.add_child(ring)
+	var wide := Vector3(radius, 1.0, radius)
+	var small := Vector3(0.18, 1.0, 0.18)
+	ring.scale = wide if reverse else small
+	var light := OmniLight3D.new()
+	light.light_color = tint
+	light.light_energy = 2.8
+	light.omni_range = radius + 2.0
+	light.position.y = 0.5
+	fx.add_child(light)
+	var sparks := CPUParticles3D.new()
+	var shard := PrismMesh.new()
+	shard.size = Vector3(0.055, 0.32, 0.055)
+	shard.material = glow
+	sparks.mesh = shard
+	sparks.one_shot = true
+	sparks.amount = int(10 + radius * 6)
+	sparks.explosiveness = 1.0
+	sparks.direction = Vector3.UP
+	sparks.spread = 95.0
+	sparks.particle_flag_align_y = true
+	sparks.initial_velocity_min = 2.5
+	sparks.initial_velocity_max = 4.0 + radius
+	sparks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fx.add_child(sparks)
+	sparks.restart()
+	var duration := 0.85 if reverse else 0.42
+	var pulse := fx.create_tween().set_parallel()
+	pulse.tween_property(ring, "scale", small if reverse else wide, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN if reverse else Tween.EASE_OUT)
+	pulse.tween_property(glow, "albedo_color:a", 0.0, duration * 0.6).set_delay(duration * 0.4)
+	pulse.tween_property(light, "light_energy", 0.0, duration)
+	pulse.chain().tween_callback(fx.queue_free)
+	if radius >= 2.0:
+		player._shake_camera(minf(radius * 0.025, 0.12))
 
 
 func _power(row: Power, at: Vector3) -> void:
@@ -153,6 +224,11 @@ func _on_attack_started(kind: StringName) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if state == State.EVADE:
+		_echo_left -= delta
+		if _echo_left <= 0.0:
+			_echo()
+			_echo_left = 0.05
 	if _grabbing and mark.visible and _state_timer <= 0.14:
 		_grip_fx.frame = 13
 	_adapt_cooldown = maxf(0.0, _adapt_cooldown - delta)
@@ -185,6 +261,7 @@ func _physics_process(delta: float) -> void:
 		_emm_left = maxf(0.0, _emm_left - delta)
 		if _emm_left == 0.0:
 			barrier.hide()
+			_burst(barrier.global_position, Color("67edff"), 1.9)
 			_update_health_label()
 	_shamak_cooldown = maxf(0.0, _shamak_cooldown - delta)
 	_minya_cooldown = maxf(0.0, _minya_cooldown - delta)
@@ -268,6 +345,7 @@ func _resolve_mark() -> void:
 	var player := _get_living_player()
 	var destination := mark.global_position - Vector3.UP * 0.06
 	if _grabbing:
+		_burst(destination + Vector3.UP * 0.12, Color("bd4bff"), 1.1)
 		_grip_fx.reparent(get_parent())
 		_grip_fx.frame = 14
 		var release := _grip_fx.create_tween()
@@ -279,6 +357,7 @@ func _resolve_mark() -> void:
 			if player.global_position.y - destination.y < 1.0 and not player.defend_hit(self):
 				player.pull_to(global_position)
 	elif player and _can_intercept(destination, player):
+		_echo()
 		_power(Power.DESPAIR, global_position + Vector3.UP)
 		global_position = destination
 		_power(Power.DESPAIR, destination + Vector3.UP)
@@ -332,6 +411,7 @@ func _set_state(next_state: State, stagger := false) -> void:
 	if next_state not in [State.EVADE, State.CHASE]:
 		_counter_pending = false
 	if next_state == State.DEAD:
+		_burst(global_position + Vector3.UP * 0.32, Color("ff3476"), 6.5, true)
 		_power(Power.RETURN, global_position + Vector3.UP)
 	if next_state in [State.RETURN, State.DEAD]:
 		_repeats = 0
@@ -341,6 +421,10 @@ func _set_state(next_state: State, stagger := false) -> void:
 		_casting_minya = false
 		if _bolt_velocity.is_zero_approx():
 			_clear_minya()
+	if next_state == State.EVADE:
+		_echo_left = 0.0
+	elif next_state == State.ATTACK and _casting_providence:
+		_burst(global_position + Vector3.UP * 0.2, Color("ac51ff"), 1.7)
 	super(next_state, stagger)
 	if next_state == State.CHASE and _greet_return:
 		_greet_return = false
@@ -349,10 +433,15 @@ func _set_state(next_state: State, stagger := false) -> void:
 
 func _try_apply_attack_hit() -> void:
 	if not _casting_minya:
-		var victim := _get_living_player() if _casting_providence and not _did_hit_this_attack else null
+		var victim := _get_living_player() if not _did_hit_this_attack else null
 		super()
 		if victim and _did_hit_this_attack:
-			_power(Power.PROVIDENCE, victim.global_position + Vector3.UP)
+			var contact := victim.global_position + Vector3.UP
+			if _casting_providence:
+				_power(Power.PROVIDENCE, contact)
+				_burst(contact, Color("d886ff"), 2.5)
+			else:
+				_burst(contact, Color("ffad50"), 1.1)
 	elif not _did_hit_this_attack:
 		_did_hit_this_attack = true
 		_bolt_velocity = _locked_direction * 9.0
@@ -377,6 +466,7 @@ func _move_minya(delta: float) -> void:
 		minya.global_position = end
 		return
 	if not hit.is_empty():
+		_burst(hit.position, Color("b283ff"), 2.1)
 		var burst := _effect(get_parent(), hit.position, MAGIC, Magic.MINYA, 1.9)
 		burst.frame = 7
 		var fade := burst.create_tween()
@@ -397,7 +487,14 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	if not _last_words_spoken and health > 0 and amount > 0 and health - amount <= 1:
 		_last_words_spoken = true
 		spoke.emit("Mày thực sự nghĩ giết tao là kết thúc sao?", true)
+	var hands_before := _unlocked_hands
+	var was_enraged := _enraged
 	super(amount, direction, stagger, tint)
+	if _enraged and not was_enraged:
+		_burst(global_position + Vector3.UP * 0.18, Color("ff275a"), 5.5)
+		_power(Power.BLOOD, global_position + Vector3.UP)
+	elif _unlocked_hands > hands_before:
+		_burst(global_position + Vector3.UP * 0.4, Color("bc4aff"), 2.3)
 	if health <= 0 or _emm_cooldown > 0.0:
 		return
 	_emm_damage += before - health
