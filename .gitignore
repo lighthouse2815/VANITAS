@@ -2,3 +2,15 @@
 .directory
 /build/
 /exports/
+
+# Cache và nhật ký công cụ cục bộ
+__pycache__/
+*.pyc
+/.wrangler/
+/notify.log
+/.forge/cli-runs/
+/.forge/ledger.lock
+
+# Bản sao lưu tự động của Blender
+*.blend[0-9]
+*.blend[0-9][0-9]
