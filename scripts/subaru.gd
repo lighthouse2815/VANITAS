@@ -16,11 +16,14 @@ var _evade_start := Vector3.ZERO
 
 const DUEL := preload("res://assets/audio/subaru/duel.ogg")
 const RAGE := preload("res://assets/audio/subaru/rage.ogg")
+const SPELL := preload("res://assets/characters/subaru_spell.png")
 const MAGIC := preload("res://assets/characters/subaru_magic.png")
 const POWER := preload("res://assets/characters/subaru_power.png")
 enum Magic { SHAMAK, MINYA, EMM, GRIP }
 enum Power { PROVIDENCE, BLOOD, DESPAIR, RETURN }
 
+var _stance_fx: Sprite3D
+var _rage_pose_pending := false
 var _echo_left := 0.0
 var _crystal: Sprite3D
 var _grip_fx: Sprite3D
@@ -56,16 +59,57 @@ var _emm_cooldown := 0.0
 func _effect(host: Node3D, at: Vector3, sheet: Texture2D, row: int, size: float) -> Sprite3D:
 	var fx := Sprite3D.new()
 	fx.texture = sheet
-	fx.hframes = 4 if sheet == MAGIC else 12
-	fx.vframes = 4
+	fx.hframes = 12 if sheet == POWER else 4
+	fx.vframes = 3 if sheet == SPELL else 4
 	fx.frame = row * fx.hframes
-	fx.pixel_size = size / (sheet.get_height() / 4.0)
+	fx.pixel_size = size / (float(sheet.get_height()) / fx.vframes)
 	fx.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	fx.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	fx.render_priority = 2
 	host.add_child(fx)
 	fx.global_position = at
 	return fx
+
+
+func _ready() -> void:
+	super()
+	_stance_fx = _effect(self, global_position, SPELL, 0, 4.0)
+	_stance_fx.render_priority = -1
+	_stance_fx.texture_filter = sprite.texture_filter
+	_stance_fx.hide()
+
+
+func _process(_delta: float) -> void:
+	# Dùng cùng khung với nhân vật để hiệu ứng cũng dừng khi bị ngắt chiêu.
+	match sprite.animation:
+		&"evade":
+			var right := _evade_velocity.x > 0.0
+			sprite.flip_h = right
+			_stance_fx.flip_h = right
+			_stance_fx.frame = sprite.frame
+			_stance_fx.position = Vector3(-0.9 if right else 0.9, 0.93, 0)
+		&"invoke":
+			_stance_fx.flip_h = sprite.flip_h
+			_stance_fx.frame = 4 + mini(sprite.frame, 2)
+			_stance_fx.position = Vector3(-1.55 if sprite.flip_h else 1.55, 1.46, 0)
+		&"attack" when _casting_providence:
+			_stance_fx.frame = 7
+		_:
+			_stance_fx.hide()
+			return
+	_stance_fx.show()
+
+
+func _ignite() -> void:
+	var fire := _effect(self, global_position + Vector3.UP * 1.46, SPELL, 2, 4.0)
+	fire.render_priority = -1
+	fire.texture_filter = sprite.texture_filter
+	var flare := fire.create_tween()
+	var fps := sprite.sprite_frames.get_animation_speed(&"last_stand")
+	for i in 4:
+		flare.tween_callback(fire.set_frame.bind(8 + i))
+		flare.tween_interval(sprite.sprite_frames.get_frame_duration(&"last_stand", i) / fps)
+	flare.tween_callback(fire.queue_free)
 
 
 func _echo() -> void:
@@ -313,7 +357,8 @@ func _physics_process(delta: float) -> void:
 			_feint_cooldown = 14.0
 			_set_state(State.WINDUP)
 			_state_timer = 1.4
-			_play_timed_animation(&"hurt", 0.4)
+			_play_timed_animation(&"last_stand", _state_timer)
+			_rage_pose_pending = false
 		elif _shamak_cooldown <= 0.0 and distance <= (3.0 if GameMenu.subaru_memory.get("close", false) else 2.5):
 			player.shamak_left = 3.0
 			sound_played.emit(preload("res://assets/audio/subaru/shamak.ogg"))
@@ -441,6 +486,13 @@ func _set_state(next_state: State, stagger := false) -> void:
 	elif next_state == State.ATTACK and _casting_providence:
 		_burst(global_position + Vector3.UP * 0.2, Color("ac51ff"), 1.7)
 	super(next_state, stagger)
+	if next_state == State.EVADE:
+		_play_timed_animation(&"evade", _state_timer)
+	elif next_state == State.WINDUP and _casting_providence:
+		_play_timed_animation(&"invoke", _state_timer)
+	elif next_state == State.RECOVER and not stagger and _rage_pose_pending:
+		_rage_pose_pending = false
+		_play_timed_animation(&"last_stand", _state_timer)
 	if next_state == State.CHASE and _greet_return:
 		_greet_return = false
 		spoke.emit("Lần này... mày định làm gì khác?", false)
@@ -514,6 +566,8 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	if _enraged and not was_enraged:
 		sound_played.emit(preload("res://assets/audio/subaru/thunder.ogg"))
 		music_changed.emit(RAGE)
+		_rage_pose_pending = true
+		_ignite()
 		_burst(global_position + Vector3.UP * 0.18, Color("ff275a"), 5.5)
 		_power(Power.BLOOD, global_position + Vector3.UP)
 	elif _unlocked_hands > hands_before:
