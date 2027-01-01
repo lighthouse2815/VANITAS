@@ -274,6 +274,10 @@ func _ready() -> void:
 	# Imported scenery was originally beyond the camera limits.
 	for branch in [map, $Outskirts]:
 		for mesh: MeshInstance3D in branch.find_children("*", "MeshInstance3D", true, false):
+			# Stair modules are part of the walkable scenery, even when their
+			# bounding boxes intersect the line from the camera to the player.
+			if "_Stairs_" in mesh.name:
+				continue
 			var bounds := mesh.global_transform * mesh.get_aabb()
 			if bounds.size.y > 4 and bounds.size.x < 20 and bounds.size.z < 20 and mesh.visible:
 				foreground[mesh] = bounds.grow(1.0)
