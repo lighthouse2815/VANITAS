@@ -6,11 +6,14 @@ change the game's scenes or approximate unsupported Unreal geometry/behaviour.
 
 import argparse
 import ast
+import base64
 from collections import Counter, defaultdict
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
+import struct
 import tempfile
 
 
@@ -33,6 +36,21 @@ def read_document(source, helper):
             ["dotnet", str(helper), str(source), str(dump)], check=True,
         )
         return json.loads(dump.read_text())
+
+
+def plain(node):
+    """Decode tagged structs for the scene-component conversion report."""
+    if isinstance(node, list):
+        if node and all(isinstance(x, dict) and "Name" in x for x in node):
+            return {x["Name"]: plain(x) for x in node}
+        return [plain(x) for x in node]
+    if isinstance(node, dict):
+        if "EnumValue" in node:
+            return node["EnumValue"]
+        if "Value" in node:
+            return plain(node["Value"])
+        return {k: plain(v) for k, v in node.items() if k != "$type"}
+    return node
 
 
 def prepare(source, output, export_dir, content_dir=None, environment=False):
@@ -123,6 +141,17 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
             material_specs[package_name] = {"resource": "res://assets/materials/district_ocean.tres", "kind": "water"}
             return package_name
         try:
+            if package_name == "/Game/Environment/Material/Black" and content_dir is not None:
+                native = read_document(content_dir / "Environment/Material/Black.uasset", helper)
+                props = {p["Name"]: value(p) for p in native["Exports"][0]["Data"]}
+                color = props["EmissiveColor"]
+                while isinstance(color, dict) and "Value" in color:
+                    color = color["Value"]
+                if props.get("ShadingModel") != "MSM_Unlit" or any(int(v.strip()) for v in color.split(",")):
+                    raise ValueError("Source Black material changed")
+                material_specs[package_name] = {"color": "000000", "unlit": True, "ground": False,
+                                                "two_sided": False, "blend": "BLEND_Opaque", "cutoff": 0.333}
+                return package_name
             path = export_dir / (package_name.removeprefix("/Game/") + ".mat")
             native = namespace["properties"](path)
             params = native.get("TextureParameters", {})
@@ -159,6 +188,7 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
     models = []
     skipped = []
     classes = Counter()
+    scene_components = []
     for index, export in enumerate(exports, 1):
         kind = imports[-export["ClassIndex"] - 1]["ObjectName"] if export["ClassIndex"] < 0 else "LocalClass"
         classes[kind] += 1
@@ -173,7 +203,21 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
             "rotation": props.get("RelativeRotation", {}),
             "scale": props.get("RelativeScale3D", {}),
         }
-        if kind != "StaticMeshComponent":
+        if kind in {"DecalComponent", "ParticleSystemComponent", "TimeZoneEmitterComponent", "AtomComponent"}:
+            spec = {"node": index, "kind": kind, "name": export["ObjectName"],
+                    "properties": {name: plain(p) for name, (p, _) in fields.items()}}
+            for field in ("Template", "DecalMaterial"):
+                if field not in fields:
+                    continue
+                prop, owner = fields[field]
+                reference = value(prop)
+                while isinstance(reference, int) and reference > 0:
+                    parent = owner["Exports"][reference - 1]
+                    reference = next((value(p) for p in parent.get("Data", []) if p["Name"] == "Parent"), 0)
+                if isinstance(reference, int) and reference < 0:
+                    spec["properties"][field] = package(reference, owner)
+            scene_components.append(spec)
+        if kind not in {"StaticMeshComponent", "FoliageInstancedStaticMeshComponent"}:
             continue
         ref = props.get("StaticMesh", 0)
         reason = None
@@ -200,6 +244,30 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
                 reason = "non-game mesh: " + source_package
         if path:
             entry = {"node": index, "model": path, "name": export["ObjectName"], "materials": {}}
+            if kind == "FoliageInstancedStaticMeshComponent":
+                raw = base64.b64decode(export["Extras"], validate=True)
+                header = struct.unpack_from("<4i", raw)
+                count = int(props.get("NumBuiltInstances", 0))
+                if header != (0, 1, 64, count) or count != int(props.get("InstanceCountToRender", 0)):
+                    raise ValueError(f"Unsupported foliage serialization at {index}: {header}")
+                matrices = list(struct.iter_unpack("<16f", raw[16:16 + count * 64]))
+                if len(matrices) != count or any(not all(math.isfinite(v) for v in m) or
+                        any(m[i] != 0 for i in (3, 7, 11)) or m[15] != 1 for m in matrices):
+                    raise ValueError(f"Invalid foliage transforms at {index}")
+                if not count:
+                    continue
+                bounds = {p["Name"]: value(p) for p in props["CacheMeshExtendedBounds"]}
+                origin, extent = bounds["Origin"], bounds["BoxExtent"]
+                points = []
+                for matrix in matrices:
+                    for signs in ((x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)):
+                        point = [float(origin[k]) + signs[i] * float(extent[k]) for i, k in enumerate(("X", "Y", "Z"))]
+                        points.append([sum(point[i] * matrix[i * 4 + axis] for i in range(3)) + matrix[12 + axis] for axis in range(3)])
+                expected = props["BuiltInstanceBounds"]
+                for axis, key in enumerate(("X", "Y", "Z")):
+                    if abs(min(p[axis] for p in points) - float(expected["Min"][key])) > 0.25 or abs(max(p[axis] for p in points) - float(expected["Max"][key])) > 0.25:
+                        raise ValueError(f"Foliage instance bounds differ from source at {index}")
+                entry.update(instances=matrices, no_collision=True, foliage=True)
             if "StaticMesh" not in own_props:
                 inherited_meshes += 1
             overrides = fields.get("ResolvedMaterialSlots", ({"Value": []}, document))[0]["Value"]
@@ -223,12 +291,22 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
                     key = material_spec("/Game/" + matches[0].relative_to(export_dir).with_suffix("").as_posix())
                     if key:
                         entry["materials"][material["name"]] = key
+            # These source support planes have the editor grid rather than an art material.
+            support_materials = {
+                ("Twn_Sea_1_1_A", 3553): "/Game/Environment/Resource/Modular/EnvMdr_Sea_A/Material/EnvMdrMi_Sea_A_GrdWall_A",
+                ("Twn_Fst_3_1_B", 3126): "/Game/Environment/Resource/Landscape/EnvLsc_Forest/Material/EnvLndMii_Forest_A_Parts",
+            }
+            if environment and (source.stem, index) in support_materials:
+                key = material_spec(support_materials[(source.stem, index)])
+                if key:
+                    entry["materials"]["WorldGridMaterial"] = key
             models.append(entry)
         else:
             skipped.append({"node": index, "reason": reason})
     if not models:
         raise RuntimeError("No supported static meshes; no preview produced")
     output.mkdir(parents=True, exist_ok=True)
+    (output / "scene-components.json").write_text(json.dumps(scene_components, ensure_ascii=False, indent=2) + "\n")
     manifest = {"map": source.stem, "nodes": nodes, "models": models, "materials": material_specs}
     for export in exports:
         if export["ClassIndex"] < 0 and imports[-export["ClassIndex"] - 1]["ObjectName"] == "KSPlayerStart_C":
@@ -350,6 +428,17 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
                     water_splines.append(entry)
                 else:
                     entry["materials"] = {}
+                    gltf = json.loads((ROOT / relative).read_text())
+                    slots = fields.get("ResolvedMaterialSlots", ({"Value": []}, document))[0]["Value"]
+                    for slot, material in enumerate(gltf.get("materials", [])):
+                        key = slots[slot] if slot < len(slots) else None
+                        if key is None:
+                            matches = material_paths.get(material["name"], [])
+                            if len(matches) == 1:
+                                key = "/Game/" + matches[0].relative_to(export_dir).with_suffix("").as_posix()
+                        resolved = material_spec(key) if key else None
+                        if resolved:
+                            entry["materials"][material["name"]] = resolved
                     entry["no_collision"] = "RopeOnly" in spline_mesh or "Flower" in spline_mesh
                     scenery_splines.append(entry)
             elif kind == "StaticMeshComponent" and mesh_package.rsplit("/", 1)[-1] in {"SM_CandlePlane", "SM_GodRay_Plane", "SM_FogSheet_Plane"}:

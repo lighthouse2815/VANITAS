@@ -89,7 +89,11 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 				daylight_materials.append(materials[key])
 			continue
 		var material := StandardMaterial3D.new()
-		material.albedo_texture = load(str(spec.texture))
+		if spec.has("texture"):
+			material.albedo_texture = load(str(spec.texture))
+		material.albedo_color = Color(str(spec.get("color", "ffffff")))
+		if spec.get("unlit", false):
+			material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		material.roughness = 0.9
 		if spec.ground:
 			material.uv1_triplanar = true
@@ -188,6 +192,9 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 				shape.shape = collision_shapes[key]
 				parent.add_child(body)
 				body.add_child(shape)
+			if entry.has("instances"):
+				_add_foliage(model, mesh, entry.instances)
+				continue
 			if not entry.get("effect", false):
 				var box := mesh.global_transform * mesh.get_aabb()
 				bounds = box if first else bounds.merge(box)
@@ -221,3 +228,30 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 			first = false
 	loading_progress.emit(loaded, data.models.size())
 	return true
+
+
+func _add_foliage(model: Node3D, source: MeshInstance3D, instances: Array) -> void:
+	var mesh := source.mesh.duplicate() as ArrayMesh
+	for surface in mesh.get_surface_count():
+		mesh.surface_set_material(surface, source.get_active_material(surface))
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = instances.size()
+	var local := model.global_transform.affine_inverse() * source.global_transform
+	var box := AABB()
+	for index in instances.size():
+		var m: Array = instances[index]
+		# Unreal stores row-vector matrices in centimetres. UE Viewer swaps Y/Z.
+		var basis := Basis(Vector3(m[0], m[2], m[1]), Vector3(m[8], m[10], m[9]), Vector3(m[4], m[6], m[5]))
+		var placement := Transform3D(basis, Vector3(m[12], m[14], m[13]) * 0.01) * local
+		multimesh.set_instance_transform(index, placement)
+		var part := placement * mesh.get_aabb()
+		box = part if index == 0 else box.merge(part)
+	multimesh.custom_aabb = box
+	var visual := MultiMeshInstance3D.new()
+	visual.name = "Foliage"
+	visual.multimesh = multimesh
+	model.add_child(visual)
+	source.hide()
+	bounds = bounds.merge(model.global_transform * box)

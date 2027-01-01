@@ -6,9 +6,9 @@ model và texture đã có tại `assets/octopath/`.
 
 | Khu | Map nguồn | Instance nguồn | Nhà |
 | --- | --- | ---: | --- |
-| Phố Dân Cư | Canalbrine · Twn_Sea_1_1_A | 2.136 | H01–H05 |
-| Phố Thợ | Clockbank Industrial District · Twn_Cty_2_1_B | 1.217 | H06–H09 |
-| Vườn Cao | Timberain Castle Town Square · Twn_Fst_3_1_B | 1.689 | H10–H12 |
+| Phố Dân Cư | Canalbrine · Twn_Sea_1_1_A | 2.140 | H01–H05 |
+| Phố Thợ | Clockbank Industrial District · Twn_Cty_2_1_B | 1.219 | H06–H09 |
+| Vườn Cao | Timberain Castle Town Square · Twn_Fst_3_1_B | 1.694 | H10–H12 |
 
 ## Đi tới các khu
 
@@ -38,10 +38,10 @@ có va chạm. Nhân vật, HUD, lịch ngày đêm và trạng thái chơi dùn
 
 ## Giới hạn
 
-Bản chuyển giữ phần hình học và vật liệu mà loader hiện đọc được. Canalbrine
-còn 8 bề mặt bị ẩn, Clockbank 1, Timberain 1. Các bản chuyển đã có terrain,
-nước và hiệu ứng môi trường được mô tả bên dưới. Chưa chuyển đầy đủ foliage
-instance, decal, particle và các sublevel Unreal. Va chạm công trình lấy từ
+Ba manifest hiện không còn bề mặt bị ẩn do thiếu vật liệu. Đã chuyển đủ
+2.381 cụm cỏ/đá có dữ liệu. Các bản chuyển đã có terrain, nước và hiệu ứng
+môi trường được mô tả bên dưới. Decal, particle và các sublevel Unreal
+đang được hoàn tất trong lượt tiếp theo. Va chạm công trình lấy từ
 mesh hiển thị, địa hình dùng heightmap gốc. Nếu rơi, game đưa nhân vật về
 điểm an toàn gần nhất. Chưa rà hết mọi tuyến đi bộ hoặc xác nhận hiệu năng
 trên thiết bị khác.
@@ -156,3 +156,21 @@ kiểm tra, không nằm trong runtime. Chưa đi bộ toàn bộ mọi ngõ tro
 Ảnh chụp runtime ban ngày sau sửa: [Phố Dân Cư](screenshots/district-polish/pho-dan-cu.png),
 [Phố Thợ](screenshots/district-polish/pho-tho.png), [Vườn Cao](screenshots/district-polish/vuon-cao.png).
 Editor import cuối không có lỗi GDScript/shader. Không viết hoặc chạy test tự động.
+
+
+## Hoàn tất vật liệu và foliage
+
+Đã khôi phục tám bề mặt dùng vật liệu Black thật của nguồn: kiểm tra shader
+MSM_Unlit và hằng màu bằng UAssetAPI trước khi dựng material Godot. Bề mặt
+cầu dẫn nước dùng đúng texture nền trong material nguồn. Hai mặt phẳng phụ
+trợ mang WorldGrid dùng vật liệu đá/đất đã có của chính khu, bỏ ô cờ editor.
+Không vô hiệu hóa cơ chế phát hiện placeholder của loader.
+
+Foliage đọc 11 nhóm có dữ liệu (865 + 860 + 656 instance); hai nhóm trống ở
+Clockbank được giữ là trống. Bộ chuyển đối chiếu header, số instance, ma trận
+affine, giá trị hữu hạn và AABB hợp nhất với BuiltInstanceBounds nguồn trước
+khi xuất. MultiMesh hiển thị cỏ/đá, giữ override vật liệu từng nhóm, không
+thêm collider cho cỏ trang trí. Không có vị trí rải ngẫu nhiên thay nguồn.
+
+Đã render cả ba map: hidden_surfaces = 0, không có lỗi GDScript/shader;
+editor import và Python py_compile thành công. Không chạy test tự động.
