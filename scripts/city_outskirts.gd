@@ -6,18 +6,20 @@ const LAMP_PATH := "res://assets/octopath/Environment/Resource/Object/EnvObj_Lam
 const LAMP_BASE := preload(LAMP_PATH + "Base.gltf")
 const LAMP_POLE := preload(LAMP_PATH + "Pole.gltf")
 const LAMP_LANTERN := preload(LAMP_PATH + "Lamp.gltf")
-const PAVING := preload("res://assets/octopath/Environment/Resource/Modular/EnvMdr_City_A/Texture/EnvMdrTX_City_A_Grd_A_Dark_cl.png")
+const STONE_PATH := "res://assets/octopath/Environment/Resource/Modular/EnvMdr_City_A/Texture/EnvMdrTX_City_A_"
+const PAVING := preload(STONE_PATH + "Grd_A_Dark_cl.png")
+const FLAGSTONE := preload(STONE_PATH + "Grd_B_cl.png")
+const WALL := preload(STONE_PATH + "Wall_A_cl.png")
 
-var _stone := StandardMaterial3D.new()
+var _street := StandardMaterial3D.new()
+var _border := StandardMaterial3D.new()
+var _wall := StandardMaterial3D.new()
 
 
 func _ready() -> void:
-	_stone.albedo_texture = PAVING
-	_stone.albedo_color = Color(0.54, 0.56, 0.58)
-	_stone.roughness = 1.0
-	_stone.uv1_triplanar = true
-	_stone.uv1_world_triplanar = true
-	_stone.uv1_scale = Vector3.ONE * 0.25
+	_set_stone(_street, PAVING, Color(0.69, 0.68, 0.65), 0.34)
+	_set_stone(_border, FLAGSTONE, Color(0.83, 0.8, 0.74), 0.38)
+	_set_stone(_wall, WALL, Color(0.63, 0.63, 0.60), 0.25)
 	_fill_tree_beds()
 	# A continuous lower district and stone plinths beneath the elevated streets.
 	_terrace(-104, 190, -83, 175, -5.2)
@@ -32,6 +34,16 @@ func _ready() -> void:
 		_place_rail(Vector3(x, -3.15, 73), 0.0)
 		if (x + 70) % 10 == 0:
 			_place_lamp(Vector3(x, -3.15, 73.5), -90.0)
+
+
+func _set_stone(material: StandardMaterial3D, texture: Texture2D, tint: Color, tiling: float) -> void:
+	material.albedo_texture = texture
+	material.albedo_color = tint
+	material.roughness = 1.0
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
+	material.uv1_triplanar = true
+	material.uv1_world_triplanar = true
+	material.uv1_scale = Vector3.ONE * tiling
 
 
 func _fill_tree_beds() -> void:
@@ -65,7 +77,7 @@ func _terrace(x0: float, x1: float, z0: float, z1: float, top: float) -> void:
 	var slab := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = Vector3(x1 - x0, top + 14.0, z1 - z0)
-	box.material = _stone
+	box.material = _wall
 	slab.mesh = box
 	slab.position = Vector3(x0 + x1, top - 14.0, z0 + z1) * 0.5
 	slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -110,6 +122,18 @@ func _districts() -> void:
 	_pave(10, 20, 96, 114, 3.67)
 	_pave(-11, -1, 96, 114, 3.67)
 	_pave(-11, 20, 114, 124, 3.67)
+	# Flush flagstones make the edges and the approach to each district readable.
+	_edge_paving(-82.8, -81.9, 11.2, 68.8, -2.85)
+	_edge_paving(-75.8, -74.9, 12, 68, -2.85)
+	_edge_paving(-72, -63, 22.2, 22.75, -2.85)
+	_edge_paving(-72, -56, 59.25, 59.8, -2.85)
+	_edge_paving(-19, 15, -19.2, -18.25, -1.778, -0.148)
+	_edge_paving(-19, 15, -23.65, -23.0, -1.778, -0.148)
+	_edge_paving(-22.8, -22.2, -18, 12.5, -1.87)
+	_edge_paving(20.15, 20.8, -18, 0, 0)
+	_edge_paving(10.2, 11.1, 96.2, 114, 3.67)
+	_edge_paving(-2.1, -1.2, 96.2, 114, 3.67)
+	_edge_paving(-10.8, 19.8, 122.9, 123.75, 3.67)
 	for z in range(12, 69, 2):
 		_place_rail(Vector3(-83, -2.85, z), 90)
 	for x in range(-18, 15, 2):
@@ -133,7 +157,14 @@ func _pave(x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> 
 	var slab := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = Vector3(Vector2(x1 - x0, y1 - y0).length(), 1, z1 - z0)
-	box.material = _stone
+	box.material = _wall
+	var surface := PlaneMesh.new()
+	surface.size = Vector2(box.size.x, box.size.z)
+	surface.material = _street
+	var paving := MeshInstance3D.new()
+	paving.mesh = surface
+	paving.position.y = 0.002
+	slab.add_child(paving)
 	slab.mesh = box
 	var collider := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
@@ -146,3 +177,17 @@ func _pave(x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> 
 	body.add_child(slab)
 	body.add_child(collider)
 	add_child(body)
+
+
+func _edge_paving(x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> void:
+	if is_inf(y1):
+		y1 = y0
+	var stone := PlaneMesh.new()
+	stone.size = Vector2(Vector2(x1 - x0, y1 - y0).length(), z1 - z0)
+	stone.material = _border
+	var strip := MeshInstance3D.new()
+	strip.mesh = stone
+	strip.position = Vector3((x0 + x1) * 0.5, (y0 + y1) * 0.5 + 0.012, (z0 + z1) * 0.5)
+	strip.rotation.z = atan2(y1 - y0, x1 - x0)
+	strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(strip)
