@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://tools/octopath_material_templates/mesh_fx.gdshader" id="1_tybfc"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTx_Btl_Hit_A.png" id="2_mfqpj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_tybfc")
+shader_parameter/base_texture = ExtResource("2_mfqpj")
+shader_parameter/opacity_texture = ExtResource("2_mfqpj")
+shader_parameter/tile = Vector2(0.5, 0.5)
+shader_parameter/scroll = Vector2(0, 0)
+shader_parameter/mask_tile = Vector2(1, 1)
+shader_parameter/mask_scroll = null
+shader_parameter/mask_turns = null
+shader_parameter/opacity_power = null
+shader_parameter/base_turns = 0.0
+shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

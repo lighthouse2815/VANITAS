@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath1/recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf" id="1"]
+[ext_resource type="Material" path="res://assets/library/I/effects/FxMD_Btl_Ring_B__FxMii_Lazer_C.tres" id="2"]
+
+[node name="FxMD_Btl_Ring_B__FxMii_Lazer_C" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="FxMD_Btl_Ring_B" parent="Model" index="0"]
+material_override = ExtResource("2")
+
+[editable path="Model"]

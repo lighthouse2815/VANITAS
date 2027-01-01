@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://tools/octopath_material_templates/mesh_fx.gdshader" id="1_b85gq"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTx_gradation_A.png" id="2_je7j7"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTX_btl_Lightningrep_A.png" id="3_7b33o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_b85gq")
+shader_parameter/base_texture = ExtResource("2_je7j7")
+shader_parameter/opacity_texture = ExtResource("3_7b33o")
+shader_parameter/tile = Vector2(1, 1)
+shader_parameter/scroll = Vector2(0, 0)
+shader_parameter/mask_tile = Vector2(1, 3)
+shader_parameter/mask_scroll = null
+shader_parameter/mask_turns = null
+shader_parameter/opacity_power = 2.0
+shader_parameter/base_turns = null
+shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

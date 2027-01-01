@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath1/recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf" id="1"]
+[ext_resource type="Material" path="res://assets/library/I/effects/Test_EffectMesh__FxMii_Freopa_A.tres" id="2"]
+
+[node name="Test_EffectMesh__FxMii_Freopa_A" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="Test_EffectMesh" parent="Model" index="0"]
+material_override = ExtResource("2")
+
+[editable path="Model"]

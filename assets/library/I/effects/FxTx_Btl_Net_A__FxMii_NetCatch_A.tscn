@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/octopath1/recovered_models/Effect/Resource/Model/FxTx_Btl_Net_A.gltf" id="1"]
+[ext_resource type="Material" path="res://assets/library/I/effects/FxTx_Btl_Net_A__FxMii_NetCatch_A.tres" id="2"]
+
+[node name="FxTx_Btl_Net_A__FxMii_NetCatch_A" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="FxTx_Btl_Net_A" parent="Model" index="0"]
+material_override = ExtResource("2")
+
+[editable path="Model"]

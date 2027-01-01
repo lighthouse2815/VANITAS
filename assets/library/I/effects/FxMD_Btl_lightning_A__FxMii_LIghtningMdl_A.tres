@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://tools/octopath_material_templates/mesh_fx.gdshader" id="1_tx5wu"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTX_Btl_Locus_C.png" id="2_i7xmo"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTx_gradation_A.png" id="3_oajxh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_tx5wu")
+shader_parameter/base_texture = ExtResource("2_i7xmo")
+shader_parameter/opacity_texture = ExtResource("3_oajxh")
+shader_parameter/tile = Vector2(0.5, 0.5)
+shader_parameter/scroll = Vector2(0, 1)
+shader_parameter/mask_tile = Vector2(1, 1)
+shader_parameter/mask_scroll = null
+shader_parameter/mask_turns = 0.0
+shader_parameter/opacity_power = 0.5
+shader_parameter/base_turns = null
+shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = true

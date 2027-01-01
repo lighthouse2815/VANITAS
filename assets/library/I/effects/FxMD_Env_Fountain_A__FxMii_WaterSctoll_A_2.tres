@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://tools/octopath_material_templates/mesh_fx.gdshader" id="1_7vn4d"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTX_Env_noise_C.png" id="2_h546d"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7vn4d")
+shader_parameter/base_texture = ExtResource("2_h546d")
+shader_parameter/tile = Vector2(3, 1)
+shader_parameter/scroll = Vector2(0, -0.6)
+shader_parameter/mask_tile = null
+shader_parameter/mask_scroll = null
+shader_parameter/mask_turns = null
+shader_parameter/opacity_power = null
+shader_parameter/base_turns = null
+shader_parameter/use_particle_color = null
+shader_parameter/use_opacity_texture = false

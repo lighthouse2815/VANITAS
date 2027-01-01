@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/library/building.gd" id="1_445pl"]
+[ext_resource type="PackedScene" path="res://assets/octopath1/Map/Resource/BP/BP_Building/BP_BD_River/StaticMesh/MbdMD_Co_T_River_L_A_House_A.gltf" id="2_x4bhk"]
+
+[node name="MbdMD_Co_T_River_L_A_House_A" type="Node3D" unique_id=968668166]
+script = ExtResource("1_445pl")
+
+[node name="Model" type="Node3D" parent="." unique_id=1923724186 instance=ExtResource("2_x4bhk")]

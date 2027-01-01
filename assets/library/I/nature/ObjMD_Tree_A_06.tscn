@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/library/wind.gd" id="1_gmdmd"]
+[ext_resource type="PackedScene" path="res://assets/octopath1/Object/Resource/Obj/Obj_Tree/StaticMesh/ObjMD_Tree_A_06.gltf" id="2_efb2u"]
+
+[node name="ObjMD_Tree_A_06" type="Node3D" unique_id=197872232]
+script = ExtResource("1_gmdmd")
+
+[node name="Model" type="Node3D" parent="." unique_id=186925741 instance=ExtResource("2_efb2u")]

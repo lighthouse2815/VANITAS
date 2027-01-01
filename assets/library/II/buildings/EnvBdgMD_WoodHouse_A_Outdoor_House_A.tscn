@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/library/building.gd" id="1_rj2y4"]
+[ext_resource type="PackedScene" path="res://assets/octopath/Environment/Resource/Building/EnvBdg_WoodHouse_A/StaticMesh/EnvBdgMD_WoodHouse_A_Outdoor_House_A.gltf" id="2_8wpny"]
+
+[node name="EnvBdgMD_WoodHouse_A_Outdoor_House_A" type="Node3D" unique_id=1477160826]
+script = ExtResource("1_rj2y4")
+
+[node name="Model" type="Node3D" parent="." unique_id=1002102927 instance=ExtResource("2_8wpny")]

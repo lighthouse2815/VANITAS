@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath1/restoration/particle_color.gdshader" id="1_wj1qw"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTx_nullAlpha_B.png" id="2_iakxs"]
+
+[sub_resource type="Gradient" id="Gradient_g8y68"]
+colors = PackedColorArray(35, 0, 2.668118, 1, 35, 0, 2.668118, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_emyxu"]
+gradient = SubResource("Gradient_g8y68")
+use_hdr = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wj1qw")
+shader_parameter/color_curve = SubResource("GradientTexture1D_emyxu")
+shader_parameter/base_texture = ExtResource("2_iakxs")
+shader_parameter/lifetime = 0.5

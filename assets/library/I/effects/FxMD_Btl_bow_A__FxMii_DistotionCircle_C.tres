@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/octopath1/restoration/refraction.gdshader" id="1_81w83"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTx_Btl_Hit_B.png" id="2_feugk"]
+[ext_resource type="Texture2D" path="res://assets/octopath1/Effect/Resource/Textures/FxTx_Btl_Normal_A.png" id="3_5rq25"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_81w83")
+shader_parameter/displacement = ExtResource("2_feugk")
+shader_parameter/opacity = ExtResource("2_feugk")
+shader_parameter/normals = ExtResource("3_5rq25")
+shader_parameter/tile = Vector2(1, 1)
+shader_parameter/speed = Vector2(0, 0)
+shader_parameter/mask_tile = Vector2(1, 1)
+shader_parameter/strength = 0.04
+shader_parameter/power = 0.0
