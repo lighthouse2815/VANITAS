@@ -33,13 +33,13 @@ thay cho các prefab nhà từng đặt trên ba dải đường mở rộng.
 Mỗi khu được tải trong lần ghé đầu tiên qua loader `octopath_map.gd`.
 Các khu cách xa nhau trong không gian scene; chỉ khu hiện tại hiển thị và
 có va chạm. Nhân vật, HUD, lịch ngày đêm và trạng thái chơi dùng chung.
-Clockbank dùng điểm xuất phát có sàn tại (96,15; 15,30; 49,95), gần điểm
-player start nguồn chưa có mặt sàn trong bản chuyển.
+Clockbank dùng đúng X/Z của player start nguồn. Cao độ được lấy trên sàn
+đã phục hồi tại (98,15; 16,4922; 47,95).
 
 ## Giới hạn
 
 Bản chuyển giữ phần hình học và vật liệu mà loader hiện đọc được. Canalbrine
-còn 130 bề mặt bị ẩn, Clockbank 27, Timberain 26. Chưa đủ landscape, nước,
+còn 119 bề mặt bị ẩn, Clockbank 1, Timberain 5. Chưa đủ nước,
 foliage instance, shader và các sublevel Unreal. Một số đoạn phố có khoảng
 trống. Va chạm được dựng từ mesh hiển thị; nếu rơi, game đưa nhân vật về
 điểm an toàn gần nhất. Chưa rà hết mọi tuyến đi bộ hoặc xác nhận hiệu năng
@@ -58,3 +58,25 @@ trong Git. Không thêm hoặc chạy bộ test tự động.
 Review độc lập bằng agy ở chế độ chỉ đọc hết thời hạn 120 giây và chưa trả
 về kết quả. Chưa kiểm chứng mọi cửa bằng thao tác đi bộ xuyên suốt từ đầu
 khu, tải lại một ô lưu trên đĩa hoặc mọi tuyến phố.
+
+
+## Địa hình và vật liệu nền
+
+Đã chuyển đủ 159 LandscapeComponent được lưu trong ba file map, gồm 60
+ở Canalbrine, 53 ở Clockbank và 46 ở Timberain. Bộ chuyển giải mã hai kênh
+R/G của heightmap, bỏ hàng/cột trùng ở ranh subsection và giữ transform
+nguồn. Cao độ tối thiểu/tối đa của từng mảnh được đối chiếu với CachedLocalBox
+trước khi xuất. Bốn lớp cỏ, đường, vách đá và đất dùng texture cùng weightmap
+nguồn. Các phần mesh dùng họ vật liệu Landscape Parts đã có màu nền hợp lệ.
+
+Runtime dùng scene nhị phân trong `assets/models/districts/`, có LOD tạo
+bằng ImporterMesh và HeightMapShape3D cho va chạm. Builder đọc PNG nguồn
+ngoại tuyến, bản chơi dùng trực tiếp mesh và collision đã đóng gói.
+
+Tạo proposal mới bằng `tools/prepare_octopath_map.py --environment`, rồi
+chạy `tools/build_octopath_landscapes.gd` với `environment-plan.json`.
+Đã import và render chế độ đi bộ cả ba map sau khi thêm địa hình, tìm thấy
+sàn ngay dưới player start nguồn của Clockbank. Không chạy test tự động.
+
+Cách chia component và độ chính xác cao độ theo [tài liệu Landscape của Epic](https://dev.epicgames.com/documentation/unreal-engine/landscape-technical-guide-in-unreal-engine).
+Khoảng cách ô và scale đồng đều của collision theo [HeightMapShape3D](https://docs.godotengine.org/en/stable/classes/class_heightmapshape3d.html).

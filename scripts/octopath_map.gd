@@ -166,5 +166,19 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 		if loaded % 100 == 0:
 			loading_progress.emit(loaded, data.models.size())
 			await get_tree().process_frame
+	if data.has("landscape_scene"):
+		var packed := load(str(data.landscape_scene)) as PackedScene
+		if packed == null:
+			push_error("Cannot load landscape: " + str(data.landscape_scene))
+			return false
+		var landscape := packed.instantiate() as Node3D
+		if not create_collisions:
+			for body: StaticBody3D in landscape.find_children("*", "StaticBody3D", true, false):
+				body.collision_layer = 0
+		add_child(landscape)
+		for mesh: MeshInstance3D in landscape.find_children("*", "MeshInstance3D", true, false):
+			var box := mesh.global_transform * mesh.get_aabb()
+			bounds = box if first else bounds.merge(box)
+			first = false
 	loading_progress.emit(loaded, data.models.size())
 	return true

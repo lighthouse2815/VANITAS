@@ -10,7 +10,7 @@ const SPECS := {
 			3: Vector3(4.15, -1.35, 8.5), 4: Vector3(6.65, -1.85, 31.5), 5: Vector3(3.9, -1.35, 3)}},
 	2: {"title": "Phố Thợ", "source": "Clockbank", "path": "res://assets/data/city_clockbank.json",
 		"offset": Vector3(500, 0, 0), "gate": Vector3(-21, -1.87, 7),
-		"arrival": Vector3(96.15, 15.3, 49.95),
+		"arrival": Vector3(98.15, 16.4922, 47.95),
 		"doors": {6: Vector3(87.14, 8, -0.85), 7: Vector3(118.15, 17.6, 23),
 			8: Vector3(68.34, 6.6, -3.5), 9: Vector3(85.15, 12.125, 20.99)}},
 	3: {"title": "Vườn Cao", "source": "Timberain", "path": "res://assets/data/city_timberain.json",

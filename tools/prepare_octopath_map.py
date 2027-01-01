@@ -33,7 +33,7 @@ def read_document(source, helper):
         return json.loads(dump.read_text())
 
 
-def prepare(source, output, export_dir, content_dir=None):
+def prepare(source, output, export_dir, content_dir=None, environment=False):
     subprocess.run(["dotnet", "build", str(ROOT / "tools/octopath_metadata"),
                     "--no-restore", "--nologo", "--verbosity", "quiet"], check=True)
     helper = Path(subprocess.check_output(
@@ -121,9 +121,10 @@ def prepare(source, output, export_dir, content_dir=None):
             path = export_dir / (package_name.removeprefix("/Game/") + ".mat")
             native = namespace["properties"](path)
             params = native.get("TextureParameters", {})
-            ground = bool(params.get("GrdV1_Texture_cl"))
+            ground_key = "GrdRes_Texture_cl" if "/Landscape/" in package_name and "_Parts" in package_name else "GrdV1_Texture_cl"
+            ground = bool(params.get(ground_key))
             if ground:
-                reference = params["GrdV1_Texture_cl"]
+                reference = params[ground_key]
             else:
                 mapping = dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
                 diffuse = mapping.get("Diffuse")
@@ -255,6 +256,54 @@ def prepare(source, output, export_dir, content_dir=None):
         "Shift bay nhanh, cuộn chuột đổi tốc độ, R về góc đầu, Esc thoát. "
         "F chuyển góc tổng quan/đường phố. Ảnh preview.png là ảnh chụp từ viewer.\n"
     )
+    if environment:
+        # The terrain builder reads lossless source PNGs offline, preserving the
+        # packed height bytes independently of Godot's texture import settings.
+        def texture(reference):
+            if reference > 0:
+                relative = source.relative_to(content_dir).with_suffix("") / exports[reference - 1]["ObjectName"]
+            else:
+                relative = Path(package(reference).removeprefix("/Game/"))
+            path = ROOT / "assets/octopath" / relative.with_suffix(".png")
+            if not path.is_file():
+                raise ValueError("Missing source terrain texture: " + str(relative))
+            return "res://" + path.relative_to(ROOT).as_posix()
+
+        terrain = []
+        for index, export in enumerate(exports, 1):
+            if export["ClassIndex"] >= 0 or imports[-export["ClassIndex"] - 1]["ObjectName"] != "LandscapeComponent":
+                continue
+            props = {p["Name"]: value(p) for p in export.get("Data", [])}
+            actor = exports[export["OuterIndex"] - 1]
+            actor_props = {p["Name"]: value(p) for p in actor.get("Data", [])}
+            source_material = package(actor_props["LandscapeMaterial"])
+            native = namespace["properties"](export_dir / (source_material.removeprefix("/Game/") + ".mat"))
+            textures = []
+            for role in ("GrdGrass", "GrdRoad", "WallV1", "GrdRes"):
+                reference = native["TextureParameters"][role + "_Texture_cl"]
+                path = ROOT / "assets/octopath" / namespace["native_path"](reference, ".png").relative_to(export_dir)
+                if not path.is_file():
+                    raise ValueError("Missing landscape layer: " + str(path))
+                textures.append("res://" + path.relative_to(ROOT).as_posix())
+            allocations = next(p["Value"] for p in export["Data"] if p["Name"] == "WeightmapLayerAllocations")
+            layers = []
+            for allocation in allocations:
+                fields = {p["Name"]: value(p) for p in allocation["Value"]}
+                name = package(fields["LayerInfo"]).rsplit("/", 1)[-1]
+                role = next((slot for prefix, slot in (("Road_", 1), ("Cliff_", 2), ("GrdRes_", 3)) if name.startswith(prefix)), None)
+                if role is not None:
+                    layers.append({"role": role, "texture": int(fields["WeightmapTextureIndex"]),
+                                   "channel": int(fields["WeightmapTextureChannel"])})
+            weights = next(p["Value"] for p in export["Data"] if p["Name"] == "WeightmapTextures")
+            terrain.append({"node": index, "heightmap": texture(props["HeightmapTexture"]),
+                            "height_bias": props["HeightmapScaleBias"], "weight_bias": props["WeightmapScaleBias"],
+                            "quads": props["ComponentSizeQuads"], "subsection_quads": props["SubsectionSizeQuads"],
+                            "subsections": props["NumSubsections"], "bounds": props["CachedLocalBox"],
+                            "weightmaps": [texture(item["Value"]) for item in weights],
+                            "layers": layers, "textures": textures})
+        (output / "environment-plan.json").write_text(json.dumps(
+            {"manifest": "res://" + (output / "map.json").relative_to(ROOT).as_posix(), "terrain": terrain},
+            ensure_ascii=False, indent=2) + "\n")
     print(f"Prepared {source.stem}: {len(models)} instances, {len(skipped)} skipped; {output / 'map.json'}")
 
 
@@ -264,6 +313,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path, help="New proposal directory")
     parser.add_argument("--export-dir", required=True, type=Path, help="Existing UE Viewer export directory")
     parser.add_argument("--content-dir", type=Path, help="Local unpacked Content root for Blueprint templates")
+    parser.add_argument("--environment", action="store_true", help="Prepare an offline landscape conversion plan")
     args = parser.parse_args()
     source = args.source.resolve(strict=True)
     output = args.output.resolve()
@@ -272,5 +322,7 @@ if __name__ == "__main__":
         parser.error("Use a .umap source and an output beneath art_source/proposals")
     if output.exists():
         parser.error("Output already exists; choose a new proposal directory")
+    if args.environment and not args.content_dir:
+        parser.error("--environment requires --content-dir")
     prepare(source, output, args.export_dir.resolve(strict=True),
-            args.content_dir.resolve(strict=True) if args.content_dir else None)
+            args.content_dir.resolve(strict=True) if args.content_dir else None, args.environment)
