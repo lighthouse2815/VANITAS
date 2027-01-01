@@ -64,6 +64,21 @@ func slash(heavy: bool, level: int, stance: int) -> void:
 	swing.play()
 
 
+func execution_arc() -> void:
+	# Vệt chém trả chỉ là hiệu ứng, không tạo thêm hitbox.
+	var arc := sweep.get_parent().get_node("Trail").duplicate() as MeshInstance3D
+	get_parent().add_child(arc)
+	arc.global_transform = sweep.get_parent_node_3d().global_transform
+	arc.show()
+	arc.rotation.y += 0.55
+	arc.rotation.z = -0.48
+	arc.scale = Vector3.ONE * 0.7
+	var cut := arc.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD)
+	cut.tween_property(arc, "rotation:y", -1.1, 0.14).as_relative()
+	cut.tween_property(arc, "scale", Vector3.ONE * 1.4, 0.14)
+	cut.chain().tween_callback(arc.queue_free)
+
+
 func strike(target: Node3D, heavy: bool) -> void:
 	var actor := get_parent() as CharacterBody3D
 	sparks.global_position = target.global_position.lerp(actor.global_position, 0.28) + Vector3.UP

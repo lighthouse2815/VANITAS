@@ -128,6 +128,8 @@ const IAI_CHARGE := 0.65
 var _iai_hold := -1.0
 var _draw_on_tap := false
 var _iai := false
+var _executing := false
+var _execution_arc_played := false
 var _dash_left := 0.0
 var _dash_cooldown := 0.0
 var _counter_left := 0.0
@@ -676,6 +678,7 @@ func _start_attack(mouse_position: Vector2, special := false, iai := false) -> v
 	_hit_ids.clear()
 	attack_active = false
 	_iai_hold = -1.0
+	_executing = false
 	_iai = iai
 	var dash := not special and not iai and Input.is_action_pressed("sprint") and _dash_cooldown <= 0.0
 	if dash:
@@ -849,6 +852,10 @@ func _apply_attack_hits() -> void:
 			if _iai:
 				pressure = 60
 			if target.call("take_sword_hit", hit_damage, attack_direction, pressure, normal):
+				if not _executing:
+					_executing = true
+					_execution_arc_played = false
+					_sheathe_remaining = 0.0
 				_notice("Kết liễu!")
 				_invulnerable_timer = maxf(_invulnerable_timer, 0.35)
 		else:
@@ -889,7 +896,18 @@ func _update_sprite(delta: float = 0.0, distance: float = 0.0) -> void:
 		var elapsed := attack_animation.current_animation_position
 		# Khớp frame gây sát thương với cửa sổ hitbox 0,09–0,23 giây hiện có.
 		var clip_time: float
-		if elapsed < 0.09:
+		if _executing:
+			# Giữ kiếm ở điểm chạm, chém trả rồi thu kiếm ngay sau khi hết clip.
+			if elapsed < 0.23:
+				clip_time = 11.0 / 60.0
+			elif elapsed < 0.30:
+				clip_time = remap(elapsed, 0.23, 0.30, 11.0 / 60.0, 7.0 / 60.0)
+			else:
+				if not _execution_arc_played:
+					feedback.execution_arc()
+					_execution_arc_played = true
+				clip_time = remap(elapsed, 0.30, 0.42, 7.0 / 60.0, 25.0 / 60.0)
+		elif elapsed < 0.09:
 			clip_time = remap(elapsed, 0.0, 0.09, 0.0, 10.0 / 60.0)
 		elif elapsed < 0.23:
 			clip_time = remap(elapsed, 0.09, 0.23, 10.0 / 60.0, 12.0 / 60.0)

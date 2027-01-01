@@ -56,7 +56,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Liên trảm:** nhấn chuột trái ba lần cách nhau 0,5–1,05 giây để chém với sát thương lần lượt 100%, 125%, 175%.
 - **Chí mạng:** mỗi mục tiêu trúng kiếm có 15% cơ hội nhận 150% sát thương (25% khi đeo Nhẫn Ưng). Vào F2 để bật hoặc tắt rung camera.
 - **Phá thế:** chém thường +20 thế, nhát thứ ba hoặc Nguyệt trảm +35, phản đòn +50. Thế mất sau 3 giây không gây áp lực. Đủ 40 điểm với quái hoặc 100 với boss sẽ làm địch vỡ thế trong 1,6 giây.
-- **Kết liễu:** chém thường trúng lúc vỡ thế để hạ quái hoặc gây ít nhất 15% máu tối đa của boss, đồng thời miễn thương 0,35 giây.
+- **Kết liễu:** chém thường trúng lúc vỡ thế để hạ quái hoặc gây ít nhất 15% máu tối đa của boss, đồng thời miễn thương 0,35 giây. Ronin giữ kiếm ở điểm chạm, chém trả rồi tra kiếm nếu đứng yên. Vệt chém thứ hai không gây thêm sát thương.
 - **Chuột phải:** đỡ trong 0,22 giây, tự phản đòn nếu đúng lúc. Hồi sau 0,85 giây. Đỡ trúng trong 0,08 giây đầu kích hoạt phản đòn hoàn hảo, làm chậm thời gian còn 35% trong 0,28 giây.
 - **Q:** Nguyệt trảm theo hướng chuột, tầm rộng và sát thương 250%, hồi sau 6 giây.
 - **Né hoàn hảo:** nếu đòn địch chạm trong 0,12 giây đầu khi lăn, hồi lăn ngay và nhân đôi một đòn thường trúng đích trong 1,6 giây.
