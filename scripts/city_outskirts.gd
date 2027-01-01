@@ -99,7 +99,7 @@ func _districts() -> void:
 	_pave(-83, -72, 11, 69, -2.85)
 	_pave(-72, -62, 22, 26, -2.85)
 	_pave(-72, -55, 56, 60, -2.85)
-	_place(preload("res://assets/models/octopath_town/well.tscn"), Vector3(-73.8, -2.85, 40), 0)
+	_place(preload("res://assets/models/octopath_town/well.tscn"), Vector3(-81.6, -2.85, 40), 0)
 	# Workshop street rises continuously to the foot of the existing stairs.
 	_pave(-23, -19, -18, 13.2, -1.87)
 	_pave(-23, 21, -30, -18, -1.97, 0.14)
@@ -108,13 +108,20 @@ func _districts() -> void:
 	_pave(10, 20, 96, 114, 3.67)
 	_pave(-11, -1, 96, 114, 3.67)
 	_pave(-11, 20, 114, 124, 3.67)
-	for z in [14, 33, 47, 66]:
-		_place(LAMP, Vector3(-73, -2.85, z), -90)
-		_place(TREE, Vector3(-73, -2.85, z + 1.6), 0, 1.2)
+	for z in range(12, 69, 2):
+		_place(RAIL, Vector3(-83, -2.85, z), 90)
+	for x in range(-18, 15, 2):
+		_place(RAIL, Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -18), 0)
+	for z in range(97, 114, 2):
+		for x in [-1, 10]:
+			_place(RAIL, Vector3(x, 3.67, z), 90)
+	for z in [12, 35, 46, 67]:
+		_place(LAMP, Vector3(-81.8, -2.85, z), -90)
+		_place(TREE, Vector3(-81.8, -2.85, z + 1.6), 0, 1.2)
 	for x in [-13, -2, 9]:
 		_place(LAMP, Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -19), 0)
-	for z in [100, 106, 112]:
-		for x in [-2, 11]:
+	for z in [97, 104, 112]:
+		for x in [-2, 10.6]:
 			_place(TREE, Vector3(x, 3.67, z), 0, 1.2)
 			_place(LAMP, Vector3(x, 3.67, z + 1.5), 0)
 

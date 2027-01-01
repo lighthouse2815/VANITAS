@@ -29,6 +29,18 @@ const TEMPLE_DOORSTEP := Vector3(38.5, 6.0, 27.75)
 # Indoor mesh roots and door thresholds from Twn_Cty_1_1_A and its Art sublevel.
 const ROOM_SCALE := 2.0
 const DOORS := {
+	1: Vector3(-76.2, -2.85, 16),
+	2: Vector3(-76.1, -2.85, 30),
+	3: Vector3(-76.1, -2.85, 40),
+	4: Vector3(-76.2, -2.85, 52),
+	5: Vector3(-76.5, -2.85, 64),
+	6: Vector3(-18, -1.73, -25.8),
+	7: Vector3(-7, -1.2, -25.8),
+	8: Vector3(4, -0.68, -25.8),
+	9: Vector3(15, -0.15, -25.8),
+	10: Vector3(15.4, 3.67, 101),
+	11: Vector3(15.4, 3.67, 110),
+	12: Vector3(-5.8, 3.67, 117),
 	4846: Vector3(-19.15, 1.35, 45.5),
 	4847: Vector3(-37.8, -2.75, 30.9),
 	4848: Vector3(-37.7, -2.75, 33.55),
@@ -37,8 +49,58 @@ const DOORS := {
 	4851: Vector3(-8.0, 0.6, 23.0),
 }
 const ROOM_NAMES := {
+	1: "H01 · Nhà ven ngõ",
+	2: "H02 · Nhà gia đình",
+	3: "H03 · Nhà bên giếng",
+	4: "H04 · Nhà làm vườn",
+	5: "H05 · Nhà cho thuê",
+	6: "H06 · Thợ rèn",
+	7: "H07 · Thợ dệt",
+	8: "H08 · Dược sĩ",
+	9: "H09 · Thợ mộc",
+	10: "H10 · Dinh thương nhân",
+	11: "H11 · Dinh học giả",
+	12: "H12 · Dinh quý tộc",
 	4846: "Quán rượu", 4847: "Nhà dân phía tây", 4848: "Nhà dân phía đông",
 	4849: "Nhà trọ", 4850: "Tiệm vật phẩm", 4851: "Tiệm vũ khí",
+}
+const HOMES := {
+	1: {"layout": 4847, "yaw": -90, "depth": 2.2,
+		"house": preload("res://assets/models/octopath_town/house_small.tscn"),
+		"prop": preload("res://assets/models/octopath_town/basket.tscn")},
+	2: {"layout": 4848, "yaw": -90, "depth": 2,
+		"house": preload("res://assets/models/octopath_town/house_gable.tscn"),
+		"prop": preload("res://assets/models/octopath_town/box.tscn")},
+	3: {"layout": 4847, "yaw": -90, "depth": 2,
+		"house": preload("res://assets/models/octopath_town/house_corner.tscn"),
+		"prop": preload("res://assets/models/octopath_town/chair.tscn")},
+	4: {"layout": 4848, "yaw": -90, "depth": 2.2,
+		"house": preload("res://assets/models/octopath_town/house_small.tscn"),
+		"prop": preload("res://assets/models/octopath_town/planter.tscn")},
+	5: {"layout": 4847, "yaw": -90, "depth": 2.4,
+		"house": preload("res://assets/models/octopath_town/house_tall.tscn"),
+		"prop": preload("res://assets/models/octopath_town/barrel.tscn")},
+	6: {"layout": 4848, "yaw": 0, "depth": 2.2,
+		"house": preload("res://assets/models/octopath_town/shop.tscn"),
+		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Kanadoko.gltf")},
+	7: {"layout": 4847, "yaw": 0, "depth": 2,
+		"house": preload("res://assets/models/octopath_town/house_gable.tscn"),
+		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Spinning/StaticMesh/EnvObjMD_Spinning_A_Wheel.gltf")},
+	8: {"layout": 4848, "yaw": 0, "depth": 2,
+		"house": preload("res://assets/models/octopath_town/house_corner.tscn"),
+		"prop": preload("res://assets/models/octopath_town/flowers.tscn")},
+	9: {"layout": 4847, "yaw": 0, "depth": 2.2,
+		"house": preload("res://assets/models/octopath_town/shop.tscn"),
+		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Woodstump/StaticMesh/EnvObjMD_Woodstump_A_Axe.gltf")},
+	10: {"layout": 4848, "yaw": -90, "depth": 3.1,
+		"house": preload("res://assets/models/octopath_town/merchant_house.tscn"),
+		"prop": preload("res://assets/models/octopath_town/produce.tscn")},
+	11: {"layout": 4848, "yaw": -90, "depth": 2.5,
+		"house": preload("res://assets/models/octopath_town/house_tall.tscn"),
+		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Book/StaticMesh/EnvObjMD_Book_BookWagon_A.gltf")},
+	12: {"layout": 4848, "yaw": 180, "depth": 3.9,
+		"house": preload("res://assets/models/octopath_town/guild.tscn"),
+		"prop": preload("res://assets/models/octopath_town/statue.tscn")},
 }
 const CLOSED_ROADS := [
 	Rect2(-39, -5, 6, 3), Rect2(21, 58, 3, 5),
@@ -59,6 +121,8 @@ static var temple_return_position := Vector3.INF
 @onready var hud: Control = $Interface/HUD
 @onready var status: Label = $Interface/HUD/Content/Status
 
+var foreground: Dictionary[MeshInstance3D, AABB] = {}
+var viewing_extension := false
 var street_lamps: Array[OmniLight3D] = []
 var displayed_minute := -1
 var clock_paused := false
@@ -171,6 +235,13 @@ func _ready() -> void:
 	health.anchor_bottom = 1.0
 	health.offset_top = -90.0
 	health.offset_bottom = -38.0
+	# Imported scenery was originally beyond the camera limits.
+	for branch in [map, $Outskirts]:
+		for mesh: MeshInstance3D in branch.find_children("*", "MeshInstance3D", true, false):
+			var bounds := mesh.global_transform * mesh.get_aabb()
+			if bounds.size.y > 4 and bounds.size.x < 20 and bounds.size.z < 20 and mesh.visible:
+				foreground[mesh] = bounds.grow(1.0)
+	_build_homes()
 	_populate_streets()
 	_populate_rooms()
 	for worker: Resident in schedules:
@@ -402,6 +473,8 @@ func _build_rooms() -> Dictionary:
 	indoor_environment.background_color = Color("100e14")
 	indoor_environment.fog_enabled = false
 	for id: int in DOORS:
+		if id in HOMES:
+			continue
 		# Undo the imported 0.5 scale around the sill, keeping the street entrance fixed.
 		var pivot: Vector3 = DOORS[id]
 		transforms[id] = Transform3D(Basis.from_scale(Vector3.ONE * ROOM_SCALE), pivot * (1.0 - ROOM_SCALE))
@@ -435,6 +508,76 @@ func _build_rooms() -> Dictionary:
 	return transforms
 
 
+func _build_homes() -> void:
+	# Copy the furnished branches before any residents or schedules are attached.
+	for id: int in HOMES:
+		var spec: Dictionary = HOMES[id]
+		var layout: int = spec.layout
+		var door: Vector3 = DOORS[id]
+		var front := Vector3.BACK.rotated(Vector3.UP, deg_to_rad(spec.yaw))
+		var house := (spec.house as PackedScene).instantiate() as Node3D
+		house.name = "House%02d" % id
+		house.rotation_degrees.y = spec.yaw
+		house.position = door - front * spec.depth
+		house.set_script(preload("res://scripts/city_building.gd"))
+		house.set("_player", player)
+		$Outskirts.add_child(house)
+		var label := Label3D.new()
+		label.text = "E · " + ROOM_NAMES[id]
+		label.position = door + front * 0.55 + Vector3.UP * 2.1
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test = true
+		label.modulate = Color("ffe2a2")
+		label.font_size = 36
+		label.pixel_size = 0.009
+		label.visibility_range_begin = 24
+		label.visibility_range_end = 42
+		map.add_child(label)
+		var outside := Marker3D.new()
+		outside.name = "Outside"
+		outside.position.z = spec.depth + 1.5
+		house.add_child(outside)
+
+		var room := rooms[layout].duplicate(0) as Node3D
+		room.name = "RoomH%02d" % id
+		var shift: Vector3 = door - DOORS[layout]
+		for child: Node3D in room.get_children():
+			child.position += shift
+		rooms[id] = room
+		add_child(room)
+		_set_active(room, false)
+		var origin: Vector3 = map.component_transform(layout).origin + shift
+		origin.y = door.y
+		var family := layout == 4848
+		var points := {
+			"Entrance": door + Vector3.RIGHT * 0.5,
+			"Spawn": origin + (Vector3(6.2, 0, 4) if family else Vector3(5.3, 0, 1.6)),
+			"Bed": origin + (Vector3(5, 0, 2.8) if family else Vector3(2.6, 0, 1.6)),
+			"Dining": origin + (Vector3(4.7, 0, 7.2) if family else Vector3(4, 0, 3.2)),
+			"Work": origin + (Vector3(7.6, 0, 4) if family else Vector3(7.6, 0, 3.9)),
+			"Rest": origin + (Vector3(6.2, 0, 6) if family else Vector3(2.6, 0, 3.5)),
+		}
+		for key: String in points:
+			var marker := Marker3D.new()
+			marker.name = key
+			marker.position = points[key]
+			room.add_child(marker)
+		var porch := OmniLight3D.new()
+		porch.position = door + front * 1.1 + Vector3.UP * 2.5
+		porch.light_color = Color("ffba69")
+		porch.omni_range = 6
+		map.add_child(porch)
+		street_lamps.append(porch)
+		var prop := (spec.prop as PackedScene).instantiate() as Node3D
+		prop.position = origin + (Vector3(6.5, 0, 8.6) if family else Vector3(7.4, 0, 1.2))
+		if id == 12:
+			prop.scale *= 0.35
+		room.add_child(prop)
+		if spec.prop.resource_path.ends_with(".gltf"):
+			for mesh: MeshInstance3D in prop.find_children("*", "MeshInstance3D", true, false):
+				mesh.create_trimesh_collision()
+
+
 func _set_active(branch: Node3D, active: bool) -> void:
 	branch.visible = active
 	branch.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
@@ -445,6 +588,8 @@ func _nearby_door() -> int:
 	var distance := 2.6
 	for id: int in DOORS:
 		var offset: Vector3 = player.position - DOORS[id]
+		if id in HOMES:
+			offset = offset.rotated(Vector3.UP, deg_to_rad(-90.0 - HOMES[id].yaw))
 		if absf(offset.z) > 1.15 or absf(offset.y) > 1.0 or offset.x > 0.4:
 			continue
 		if offset.length() < distance:
@@ -536,7 +681,8 @@ func _populate_rooms() -> void:
 func _add_resident(folder: String, point: Vector3, title: String, lines: PackedStringArray,
 		radius := 0.0, speed := 0.0, room_id := 0, hours := Vector2i.ZERO) -> void:
 	if room_id:
-		var location: Vector3 = map.component_transform(room_id).origin + point
+		var layout: int = HOMES[room_id].layout if room_id in HOMES else room_id
+		var location: Vector3 = map.component_transform(layout).origin + point + DOORS[room_id] - DOORS[layout]
 		location.y = DOORS[room_id].y
 		_spawn_resident(rooms[room_id], location, folder, title, lines, radius, speed, hours)
 		return
@@ -730,6 +876,11 @@ func _process(delta: float) -> void:
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
+	var extension := not indoor_id and (follow.z < 13 or follow.z > 87 or follow.x < -55)
+	if extension or viewing_extension:
+		for mesh in foreground:
+			mesh.visible = not extension or foreground[mesh].intersects_segment(camera.global_position, follow + Vector3.UP) == null
+		viewing_extension = extension
 	if speaker and (not _can_travel() or player.position.distance_to(speaker.position) > (3.1 if indoor_id else 2.5)):
 		_end_dialogue()
 	if speaker:
@@ -773,10 +924,8 @@ func _camera_position(follow: Vector3) -> Vector3:
 		focus += Vector3(1.8, 0.95, 0)
 		return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.8
 	# Stop tracking before the player reaches the outermost visible paving.
-	var left := minf(19.0, follow.z + 8.0)
-	var right := maxf(61.0, follow.z - 9.0)
 	follow.x = clampf(follow.x, -83.0, 35.0)
-	follow.z = clampf(follow.z, left, right)
+	follow.z = clampf(follow.z, -25.0, 119.0)
 	return follow + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
 
 

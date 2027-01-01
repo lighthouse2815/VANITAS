@@ -36,6 +36,8 @@ var wolf_slain := false
 var pending_save := {}
 var save_notice := ""
 var landmarks := {}
+var city_page := 0
+const CITY_PAGES := ["Trung tâm", "Phố dân cư", "Phố thợ", "Vườn cao"]
 var destination := ""
 var target := Vector2.ZERO
 var page := 0
@@ -152,6 +154,9 @@ func _input(event: InputEvent) -> void:
 			stats_timer.stop()
 	elif key == KEY_F11:
 		_fullscreen()
+	elif visible and page == KEY_M and key == KEY_TAB and get_tree().current_scene.has_node("Outskirts"):
+		city_page = (city_page + 1) % CITY_PAGES.size()
+		_open(KEY_M)
 	elif visible and page == KEY_M and key >= KEY_0 and key <= KEY_9:
 		var number := key - KEY_0
 		if number > landmarks.size():
@@ -173,6 +178,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _close() -> void:
+	city_page = 0
 	hide()
 	get_tree().paused = false
 
@@ -319,7 +325,10 @@ func _open(key: int, forge := false) -> void:
 			chart.custom_minimum_size = Vector2(660, 422)
 			chart.draw.connect(_draw_map.bind(chart))
 			content.add_child(chart)
-			_label(content, "Chấm xanh · Bạn     Phím số · Chỉ hướng     0 · Bỏ ghim", 21, Color("82e7ca"))
+			var hint := "Chấm xanh · Bạn"
+			if get_tree().current_scene.has_node("Outskirts"):
+				hint = CITY_PAGES[city_page] + " · Tab đổi khu"
+			_label(content, hint + "     Phím số · Chỉ hướng     0 · Bỏ ghim", 21, Color("82e7ca"))
 		KEY_J:
 			_journal()
 		KEY_F1:
@@ -650,9 +659,11 @@ func _draw_map(chart: Control) -> void:
 			for corner: Vector2 in island:
 				outline.append(origin + Vector2(corner.y, -corner.x) * scale_factor)
 			chart.draw_colored_polygon(outline, Color("18232c"))
-		points["Đền Tro"] = scene.TEMPLE_GATE.get_center()
-		points["Rừng Bạc"] = Vector2(scene.forest_gate.x, scene.forest_gate.z)
-		for id in [4851, 4850, 4846, 4848, 4847, 4849]:
+		if city_page == 0:
+			points["Đền Tro"] = scene.TEMPLE_GATE.get_center()
+			points["Rừng Bạc"] = Vector2(scene.forest_gate.x, scene.forest_gate.z)
+		var streets := [[4851, 4850, 4846, 4848, 4847, 4849], range(1, 6), range(6, 10), range(10, 13)]
+		for id in streets[city_page]:
 			var door: Vector3 = scene.DOORS[id]
 			points[scene.ROOM_NAMES[id]] = Vector2(door.x, door.z)
 		if scene.indoor_id:

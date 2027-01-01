@@ -7,10 +7,12 @@ var _original_modes: Array[int] = []
 var _window_glows: Array[ShaderMaterial] = []
 var _bounds := AABB()
 var _opacity := 1.0
-@onready var _player: Node3D = get_parent().get_node("Player")
+var _player: Node3D
 
 
 func _ready() -> void:
+	if not _player:
+		_player = get_parent().get_node("Player")
 	for child in find_children("*", "MeshInstance3D", true, false):
 		var mesh := child as MeshInstance3D
 		var bounds: AABB = mesh.global_transform * mesh.get_aabb()
