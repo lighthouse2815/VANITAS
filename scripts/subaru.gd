@@ -514,7 +514,7 @@ func _set_state(next_state: State, stagger := false) -> void:
 		_counter_pending = false
 	if next_state == State.DEAD:
 		_burst(global_position + Vector3.UP * 0.32, Color("ff3476"), 6.5, true)
-		_power(Power.RETURN, global_position + Vector3.UP)
+		barrier.hide()
 	if next_state in [State.RETURN, State.DEAD]:
 		_repeats = 0
 		_bolt_velocity = Vector3.ZERO
@@ -531,13 +531,17 @@ func _set_state(next_state: State, stagger := false) -> void:
 	elif next_state == State.ATTACK and _casting_providence:
 		_burst(global_position + Vector3.UP * 0.2, Color("ac51ff"), 1.7)
 	super(next_state, stagger)
-	if next_state == State.EVADE:
+	if next_state == State.DEAD:
+		sprite.flip_h = false
+		_play_timed_animation(&"farewell", 0.9)
+		set_physics_process(false)
+	elif next_state == State.EVADE:
 		_play_timed_animation(&"evade", _state_timer)
 	elif next_state == State.WINDUP and _casting_providence:
 		_play_timed_animation(&"invoke", _state_timer)
 	elif next_state == State.RECOVER and not stagger and _rage_pose_pending:
 		_rage_pose_pending = false
-		_play_timed_animation(&"last_stand", _state_timer)
+		_play_timed_animation(&"rise", _state_timer)
 	if next_state == State.IDLE:
 		sprite.play(&"pockets")
 	if next_state == State.CHASE and not _introduced:
@@ -608,6 +612,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	var before := health
 	# Phát trước tín hiệu died nếu đòn cuối vượt qua mốc 1 HP.
 	if not _last_words_spoken and health > 0 and amount > 0 and health - amount <= 1:
+		amount = health
 		_last_words_spoken = true
 		spoke.emit("Mày thực sự nghĩ giết tao là kết thúc sao?", true)
 	var hands_before := _unlocked_hands

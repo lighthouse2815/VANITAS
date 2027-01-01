@@ -14,8 +14,10 @@ void fragment() {
 	vec2 p = d * vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
 	float r = length(p);
 	float a = atan(p.y, p.x + 0.00001);
-	float sector = floor(a * 2.7);
-	float vein = fract(a * 2.7 + 0.08 * sin(r * 47.0 + sector) + 0.04 * sin(r * 93.0));
+	float sector = floor(a * 2.54648);
+	float band = r * 9.0 + fract(sin(sector * 75.2) * 314.3);
+	float kink = abs(fract(band) - 0.5) - 0.25;
+	float vein = fract(a * 2.54648 + kink * 0.32 + sin(sector * 15.3) * 0.19);
 	float split = fracture * smoothstep(0.06, 0.35, r) * (vein - 0.5);
 	vec2 uv = SCREEN_UV + d * (split * 0.17 + flash * 0.035 * sin(r * 26.0 - TIME * 7.0));
 	vec2 shift = d * (flash * 0.021 + pressure * 0.003);
@@ -28,6 +30,8 @@ void fragment() {
 	float edge = smoothstep(0.27, 0.7, length(SCREEN_UV - 0.5));
 	c = mix(c, tint * (0.25 + l), edge * pressure * 0.6);
 	float crack = 1.0 - smoothstep(0.002, 0.009, abs(vein - 0.5) * r);
+	float branch = abs(fract(band + abs(vein - 0.5) * 0.85) - 0.5);
+	crack += (1.0 - smoothstep(0.002, 0.014, branch)) * (1.0 - smoothstep(0.08, 0.38, abs(vein - 0.5)));
 	c += crack * fracture * smoothstep(0.025, 0.1, r) * (tint + 0.45);
 	COLOR = vec4(c, 1.0);
 }

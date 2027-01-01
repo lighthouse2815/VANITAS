@@ -186,3 +186,45 @@ func _process(delta: float) -> void:
 func _exit_tree() -> void:
 	if time_left > 0.0:
 		Engine.time_scale = old_speed
+
+
+func finale() -> void:
+	ending = true
+	phase = 3
+	if zoom:
+		zoom.kill()
+	if time_left <= 0.0:
+		old_speed = Engine.time_scale
+	time_left = 0.8
+	Engine.time_scale = old_speed * 0.25
+	flash = 0.0
+	screen.show()
+	post.set_shader_parameter("focus", Vector2(0.5, 0.53))
+	post.set_shader_parameter("flash", 0.0)
+	post.set_shader_parameter("tint", COLORS[3])
+	var rig: Node3D = camera.get_parent()
+	var center: Vector3 = boss.global_position + Vector3.UP * 1.1
+	var shot := create_tween().set_parallel().set_ignore_time_scale(true).set_trans(Tween.TRANS_SINE)
+	shot.tween_property(rig, "global_position", center, 0.95)
+	shot.tween_property(camera, "fov", 10.5, 1.25)
+	shot.tween_method(func(v: float): post.set_shader_parameter("grey", v), 0.0, 0.87, 0.85)
+	shot.tween_method(func(v: float): post.set_shader_parameter("pressure", v), 0.5, 0.95, 1.3)
+	boss.sound_played.emit(preload("res://assets/audio/subaru/heart.ogg"))
+	await get_tree().create_timer(0.85, false, false, true).timeout
+	cut_in("Return by Death", 0.85)
+	boss.sound_played.emit(preload("res://assets/audio/subaru/clock.ogg"))
+	await get_tree().create_timer(0.95, false).timeout
+	boss._power(boss.Power.RETURN, center)
+	var claw: Sprite3D = boss._effect(self, center + Vector3.UP * 0.4, boss.MAGIC, boss.Magic.GRIP, 3.8)
+	claw.render_priority = 4
+	claw.frame = 13
+	claw.modulate.a = 0.0
+	var crush := claw.create_tween()
+	crush.tween_property(claw, "modulate:a", 0.82, 0.48)
+	crush.tween_callback(claw.set_frame.bind(14))
+	crush.tween_callback(boss.sound_played.emit.bind(preload("res://assets/audio/subaru/shatter.ogg")))
+	crush.tween_method(func(v: float): post.set_shader_parameter("fracture", v), 0.0, 1.0, 0.16)
+	crush.tween_callback(claw.set_frame.bind(15))
+	crush.tween_property(claw, "modulate:a", 0.0, 0.42)
+	crush.tween_callback(claw.queue_free)
+	await get_tree().create_timer(1.48, false).timeout

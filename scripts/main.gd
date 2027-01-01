@@ -69,7 +69,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _playing_back:
+	if _playing_back or $Stage.ending:
 		return
 	if _line_left > 0.0:
 		_line_left = maxf(0.0, _line_left - delta)
@@ -169,11 +169,12 @@ func _on_enemy_died() -> void:
 	player.set_physics_process(false)
 	player.set_process_unhandled_input(false)
 	subtitle.text = "Return by Death"
-	_play_sound(preload("res://assets/audio/subaru/heart.ogg"))
-	var pause := maxf(1.3, _line_left) if _priority_line else 1.3
-	await get_tree().create_timer(0.8, false).timeout
-	_play_sound(preload("res://assets/audio/subaru/clock.ogg"))
-	await get_tree().create_timer(pause - 0.8, false).timeout
+	shamak.hide()
+	$Interface/HUD/Controls.hide()
+	roll_status.hide()
+	city_hint.hide()
+	interaction_hint.hide()
+	await $Stage.finale()
 	_capture_frame()
 	if not _frames.is_empty():
 		await _rewind()
