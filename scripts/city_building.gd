@@ -8,6 +8,8 @@ var _window_glows: Array[ShaderMaterial] = []
 var _bounds := AABB()
 var _opacity := 1.0
 var _player: Node3D
+var accent := Color.WHITE
+var frontage: Node3D
 
 
 func _ready() -> void:
@@ -15,7 +17,7 @@ func _ready() -> void:
 		_player = get_parent().get_node("Player")
 	for child in find_children("*", "MeshInstance3D", true, false):
 		var mesh := child as MeshInstance3D
-		var bounds: AABB = mesh.global_transform * mesh.get_aabb()
+		var bounds: AABB = (global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
 		_bounds = bounds if _meshes.is_empty() else _bounds.merge(bounds)
 		_meshes.append(mesh)
 		for surface in mesh.mesh.get_surface_count():
@@ -23,6 +25,7 @@ func _ready() -> void:
 			if source == null:
 				continue
 			var material := source.duplicate() as StandardMaterial3D
+			material.albedo_color *= accent
 			mesh.set_surface_override_material(surface, material)
 			_materials.append(material)
 			_original_modes.append(material.transparency)
@@ -48,13 +51,15 @@ func _process(delta: float) -> void:
 	if camera == null:
 		return
 	var target := _player.global_position + Vector3.UP * 0.85
-	var hidden := _bounds.grow(0.15).intersects_segment(camera.global_position, target) != null
+	var hidden := _bounds.grow(0.15).intersects_segment(to_local(camera.global_position), to_local(target)) != null
 	var next := lerpf(_opacity, 0.16 if hidden else 1.0, 1.0 - exp(-12.0 * delta))
 	if absf(next - _opacity) < 0.001 and not hidden:
 		next = 1.0
 	if is_equal_approx(next, _opacity):
 		return
 	_opacity = next
+	if frontage:
+		frontage.visible = _opacity > 0.5
 	for index in _materials.size():
 		var material := _materials[index]
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if _opacity < 0.995 else _original_modes[index]

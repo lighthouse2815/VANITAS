@@ -34,13 +34,13 @@ const DOORS := {
 	3: Vector3(-76.1, -2.85, 40),
 	4: Vector3(-76.2, -2.85, 52),
 	5: Vector3(-76.5, -2.85, 64),
-	6: Vector3(-18, -1.73, -25.8),
-	7: Vector3(-7, -1.2, -25.8),
-	8: Vector3(4, -0.68, -25.8),
-	9: Vector3(15, -0.15, -25.8),
+	6: Vector3(-18, -1.73, -25.0),
+	7: Vector3(-7, -1.2, -25.0),
+	8: Vector3(4, -0.68, -25.0),
+	9: Vector3(15, -0.15, -25.0),
 	10: Vector3(15.4, 3.67, 101),
 	11: Vector3(15.4, 3.67, 110),
-	12: Vector3(-5.8, 3.67, 117),
+	12: Vector3(-6, 3.67, 116),
 	4846: Vector3(-19.15, 1.35, 45.5),
 	4847: Vector3(-37.8, -2.75, 30.9),
 	4848: Vector3(-37.7, -2.75, 33.55),
@@ -66,29 +66,65 @@ const ROOM_NAMES := {
 }
 const HomeInterior = preload("res://scripts/home_interior.gd")
 const HOMES := {
-	1: {"layout": 4847, "yaw": -90, "depth": 2.2,
+	1: {"accent": "c1d9e8",
+		"left": preload("res://assets/models/octopath_town/barrel.tscn"),
+		"right": preload("res://assets/models/octopath_town/fish.tscn"),
+		"layout": 4847, "yaw": -90, "depth": 2.2,
 		"house": preload("res://assets/models/octopath_town/house_small.tscn")},
-	2: {"layout": 4848, "yaw": -90, "depth": 2,
+	2: {"accent": "ffdeae",
+		"left": preload("res://assets/models/octopath_town/basket.tscn"),
+		"right": preload("res://assets/models/octopath_town/bread.tscn"),
+		"layout": 4848, "yaw": -90, "depth": 2,
 		"house": preload("res://assets/models/octopath_town/house_gable.tscn")},
-	3: {"layout": 4847, "yaw": -90, "depth": 2,
+	3: {"accent": "dbc6b4",
+		"left": preload("res://assets/models/octopath_town/bench.tscn"),
+		"right": preload("res://assets/models/octopath_town/white_flowers.tscn"),
+		"layout": 4847, "yaw": -90, "depth": 2,
 		"house": preload("res://assets/models/octopath_town/house_corner.tscn")},
-	4: {"layout": 4848, "yaw": -90, "depth": 2.2,
+	4: {"accent": "b2dfa8",
+		"left": preload("res://assets/models/octopath_town/planter.tscn"),
+		"right": preload("res://assets/models/octopath_town/yellow_flowers.tscn"),
+		"layout": 4848, "yaw": -90, "depth": 2.2,
 		"house": preload("res://assets/models/octopath_town/house_small.tscn")},
-	5: {"layout": 4848, "yaw": -90, "depth": 2.4,
+	5: {"accent": "c5c4ed",
+		"left": preload("res://assets/models/octopath_town/sign_inn.tscn"),
+		"right": preload("res://assets/models/octopath_town/box.tscn"),
+		"layout": 4848, "yaw": -90, "depth": 2.4,
 		"house": preload("res://assets/models/octopath_town/house_tall.tscn")},
-	6: {"layout": 4848, "yaw": 0, "depth": 2.2,
+	6: {"accent": "c39378",
+		"left": preload("res://assets/models/octopath_town/sign_weapon.tscn"),
+		"right": preload("res://assets/models/octopath_town/barrel.tscn"),
+		"layout": 4848, "yaw": -42, "depth": 2.2,
 		"house": preload("res://assets/models/octopath_town/shop.tscn")},
-	7: {"layout": 4847, "yaw": 0, "depth": 2,
+	7: {"accent": "efacc9",
+		"left": preload("res://assets/models/octopath_town/white_flowers.tscn"),
+		"right": preload("res://assets/models/octopath_town/basket.tscn"),
+		"layout": 4847, "yaw": -42, "depth": 2,
 		"house": preload("res://assets/models/octopath_town/house_gable.tscn")},
-	8: {"layout": 4848, "yaw": 0, "depth": 2,
+	8: {"accent": "9bdacb",
+		"left": preload("res://assets/models/octopath_town/sign_item.tscn"),
+		"right": preload("res://assets/models/octopath_town/planter.tscn"),
+		"layout": 4848, "yaw": -42, "depth": 2,
 		"house": preload("res://assets/models/octopath_town/house_corner.tscn")},
-	9: {"layout": 4847, "yaw": 0, "depth": 2.2,
+	9: {"accent": "e3c68f",
+		"left": preload("res://assets/models/octopath_town/box.tscn"),
+		"right": preload("res://assets/models/octopath_town/bench.tscn"),
+		"layout": 4847, "yaw": -42, "depth": 2.2,
 		"house": preload("res://assets/models/octopath_town/shop.tscn")},
-	10: {"layout": 4848, "yaw": -90, "depth": 3.1,
+	10: {"accent": "ffc985",
+		"left": preload("res://assets/models/octopath_town/produce.tscn"),
+		"right": preload("res://assets/models/octopath_town/grapes.tscn"),
+		"layout": 4848, "yaw": -90, "depth": 3.1,
 		"house": preload("res://assets/models/octopath_town/merchant_house.tscn")},
-	11: {"layout": 4848, "yaw": -90, "depth": 2.5,
+	11: {"accent": "a8bde6",
+		"left": preload("res://assets/models/octopath_town/bench.tscn"),
+		"right": preload("res://assets/models/octopath_town/flowers.tscn"),
+		"layout": 4848, "yaw": -90, "depth": 2.5,
 		"house": preload("res://assets/models/octopath_town/house_tall.tscn")},
-	12: {"layout": 4848, "yaw": 180, "depth": 3.9,
+	12: {"accent": "ead5ff",
+		"left": preload("res://assets/models/octopath_town/statue.tscn"),
+		"right": preload("res://assets/models/octopath_town/statue.tscn"),
+		"layout": 4848, "yaw": -135, "depth": 3.9,
 		"house": preload("res://assets/models/octopath_town/guild.tscn")},
 }
 const CLOSED_ROADS := [
@@ -512,10 +548,21 @@ func _build_homes() -> void:
 		house.position = door - front * spec.depth
 		house.set_script(preload("res://scripts/city_building.gd"))
 		house.set("_player", player)
+		house.set("accent", Color(spec.accent))
 		$Outskirts.add_child(house)
+		var frontage := Node3D.new()
+		house.add_child(frontage)
+		house.set("frontage", frontage)
+		for side in [-1, 1]:
+			var scene: PackedScene = spec.left if side < 0 else spec.right
+			var decoration := scene.instantiate() as Node3D
+			var sign := scene.resource_path.get_file().begins_with("sign_")
+			decoration.position = Vector3(side * 2.15, 1.85 if sign else 0.0, spec.depth + (0.15 if sign else 0.6))
+			if id == 12:
+				decoration.scale *= 0.68
+			frontage.add_child(decoration)
 		var label := Label3D.new()
 		label.text = "E · " + ROOM_NAMES[id]
-		label.position = door + front * 0.55 + Vector3.UP * 2.1
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.no_depth_test = true
 		label.modulate = Color("ffe2a2")
@@ -523,7 +570,8 @@ func _build_homes() -> void:
 		label.pixel_size = 0.009
 		label.visibility_range_begin = 24
 		label.visibility_range_end = 42
-		map.add_child(label)
+		frontage.add_child(label)
+		label.global_position = door + front * 0.55 + Vector3.UP * 2.1
 		var outside := Marker3D.new()
 		outside.name = "Outside"
 		outside.position.z = spec.depth + 1.5
