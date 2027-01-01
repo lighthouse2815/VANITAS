@@ -66,6 +66,8 @@ func _ready() -> void:
 		if not _entry.door_frame.is_empty():
 			_frames.append(_entry.door_frame)
 		_entry.erase("door_frame")
+	if OS.has_feature("web"):
+		city_hint.text = "E · Đánh lại Đền Tro"
 
 
 func _process(delta: float) -> void:
@@ -240,6 +242,21 @@ func _update_objective() -> void:
 
 func _return_to_city(rewound := false) -> void:
 	if GameMenu.rewinding and not rewound:
+		return
+	if OS.has_feature("web"):
+		var web_error := get_tree().change_scene_to_file("res://scenes/main.tscn")
+		GameMenu.rewinding = false
+		if web_error == OK:
+			if rewound:
+				_entry.rewound = true
+				GameMenu.restore_journey(player, _entry)
+			else:
+				GameMenu.pending_save = {"health": player.health}
+		else:
+			_changing_scene = false
+			player.set_physics_process(true)
+			player.set_process_unhandled_input(true)
+			push_error("Không thể tải lại Đền Tro: %s" % error_string(web_error))
 		return
 	var destination: String = "res://scenes/octopath_city.tscn" if SourceCity.temple_return_position.is_finite() else ProjectSettings.get_setting("application/run/main_scene")
 	if destination == scene_file_path:

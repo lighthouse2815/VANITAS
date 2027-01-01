@@ -772,7 +772,11 @@ func _apply_attack_hits() -> void:
 			_notice("Chí mạng!")
 		_charge(15)
 		feedback.strike(target, critical or _special or _combo == 3)
-		target.call("take_damage", roundi(attack_damage * multiplier), attack_direction)
+		var hit_damage := roundi(attack_damage * multiplier)
+		# Bản test web: mỗi nhát chém vào Subaru gây sát thương ngẫu nhiên 50–100.
+		if OS.has_feature("web") and target.get("title") != null and String(target.get("title")).begins_with("Subaru"):
+			hit_damage = randi_range(50, 100)
+		target.call("take_damage", hit_damage, attack_direction)
 
 
 func _set_facing(input: Vector2) -> void:
