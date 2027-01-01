@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>VANITAS — Đấu Subaru (Đền Tro)</title>
+  <meta name="description" content="Bản test front-end mượt nhẹ: trận đấu boss Subaru tại Đền Tro với đầy đủ chiêu thức và Return by Death." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="Đấu trường boss Subaru"></canvas>
+
+    <!-- HUD trên trái -->
+    <header class="hud hud-top-left" aria-live="polite">
+      <div class="title-block">
+        <span class="eyebrow">ĐỀN TRO</span>
+        <span class="loop-pill" id="loop-badge">Vòng 1</span>
+      </div>
+      <div class="hp-row">
+        <div class="bar-track player-track">
+          <div class="bar-ghost" id="player-hp-ghost"></div>
+          <div class="bar-fill" id="player-hp-fill"></div>
+        </div>
+        <span class="hp-text" id="player-hp-text">100/100</span>
+      </div>
+      <div class="chips">
+        <span class="chip" id="chip-potion">E · Thuốc ×3</span>
+        <span class="chip" id="chip-stance">1 · Liệt Hỏa</span>
+        <span class="chip ready" id="chip-roll">Ctrl · Lăn</span>
+        <span class="chip ready" id="chip-parry">Chuột phải · Đỡ</span>
+        <span class="chip ready" id="chip-special">Q · Nguyệt trảm</span>
+        <span class="chip counter hidden" id="chip-counter">CHÉM ×2</span>
+      </div>
+    </header>
+
+    <!-- Thanh máu boss trên giữa (ẩn mặc định giống bản Godot, bật được trong Bảng test) -->
+    <section class="hud boss-bar hidden" id="boss-bar">
+      <div class="boss-bar-head">
+        <span id="boss-name">Subaru</span>
+        <span id="boss-hp-text">1000/1000</span>
+      </div>
+      <div class="bar-track boss-track">
+        <div class="bar-ghost" id="boss-hp-ghost"></div>
+        <div class="bar-fill boss-fill" id="boss-hp-fill"></div>
+      </div>
+      <div class="boss-meta" id="boss-meta"></div>
+    </section>
+
+    <!-- Góc phải trên: FPS + nút mở Bảng test -->
+    <div class="hud hud-top-right">
+      <span class="fps-pill" id="fps-badge">-- FPS</span>
+      <button type="button" class="icon-btn" id="btn-audio" title="Bật/tắt âm thanh (M)">Âm: Bật</button>
+      <button type="button" class="icon-btn" id="btn-panel" aria-expanded="false">Test</button>
+    </div>
+
+    <!-- Bảng điều khiển Test (thu gọn mặc định) -->
+    <aside class="hud test-panel hidden" id="test-panel">
+      <div class="panel-head">
+        <strong>Bảng test · Subaru</strong>
+        <button type="button" class="close-btn" id="btn-panel-close" aria-label="Đóng">×</button>
+      </div>
+      <label class="toggle-row">
+        <input type="checkbox" id="opt-boss-hp" />
+        <span>Hiện thanh máu Subaru</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="opt-hitbox" />
+        <span>Hiện vòng hitbox</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="opt-shake" checked />
+        <span>Rung camera &amp; hitstop</span>
+      </label>
+      <div class="stance-picker">
+        <span class="mini-label">Thế kiếm (phím 1 / 2 / 3)</span>
+        <div class="stance-btns">
+          <button type="button" class="seg-btn active" data-stance="0">Liệt Hỏa</button>
+          <button type="button" class="seg-btn" data-stance="1">Thanh Tuyền</button>
+          <button type="button" class="seg-btn" data-stance="2">Tật Phong</button>
+        </div>
+      </div>
+      <div class="memory-box">
+        <span class="mini-label">Trí nhớ Subaru (localStorage)</span>
+        <div id="memory-summary">Chưa có dữ liệu.</div>
+      </div>
+      <div class="panel-actions">
+        <button type="button" class="action-btn" id="btn-restart">Chơi lại (R)</button>
+        <button type="button" class="action-btn danger" id="btn-reset-mem">Xóa trí nhớ</button>
+      </div>
+      <p class="key-help">
+        <b>WASD / ↑↓←→</b> đi · <b>Shift</b> chạy · <b>Chuột trái</b> chém liên trảm ·
+        <b>Chuột phải</b> đỡ/phản đòn · <b>Q</b> Nguyệt trảm · <b>Ctrl / Space</b> lăn né ·
+        <b>E</b> uống thuốc · <b>F</b> tra/rút kiếm · <b>R</b> đánh lại
+      </p>
+    </aside>
+
+    <!-- Thoại boss Subaru -->
+    <div class="hud boss-dialogue hidden" id="boss-dialogue"></div>
+
+    <!-- Thông báo nhanh người chơi (Né hoàn hảo, Phản đòn, Liên trảm...) -->
+    <div class="hud notice hidden" id="notice"></div>
+
+    <!-- Return by Death overlay -->
+    <div class="rewind-banner hidden" id="rewind-banner">
+      <span class="rewind-icon">◀◀</span>
+      <span>RETURN BY DEATH</span>
+    </div>
+
+    <!-- Gợi ý nhỏ góc dưới -->
+    <div class="hud hint-bottom" id="hint-bottom">
+      WASD đi · Shift chạy · Chuột trái chém · Chuột phải đỡ · Q Nguyệt trảm · Ctrl/Space lăn · E thuốc · F kiếm · R đánh lại
+    </div>
+
+    <!-- Màn hình vào trận / Gục ngã -->
+    <div class="overlay" id="start-overlay">
+      <div class="overlay-card">
+        <p class="eyebrow">VANITAS · BẢN TEST CHIẾN ĐẤU</p>
+        <h1>Subaru</h1>
+        <p class="lead">Đấu trường Đền Tro — đầy đủ chiêu thức, đọc đòn thích nghi và tua ngược <em>Return by Death</em>.</p>
+        <div class="loading-bar" id="loading-bar">
+          <div class="loading-fill" id="loading-fill"></div>
+        </div>
+        <p class="loading-text" id="loading-text">Đang tải sprite...</p>
+        <button type="button" class="primary-btn hidden" id="btn-start">Vào trận</button>
+        <p class="micro">60/120 FPS · HTML5 Canvas 2D thuần · Không dùng asset Octopath</p>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="death-overlay">
+      <div class="overlay-card compact">
+        <p class="eyebrow danger-text">BẠN ĐÃ GỤC NGÃ</p>
+        <h2>Kết thúc vòng này</h2>
+        <p class="lead" id="death-stats"></p>
+        <button type="button" class="primary-btn" id="btn-retry">Thử lại ngay (R)</button>
+      </div>
+    </div>
+
+    <!-- Điều khiển cảm ứng (tự hiện trên màn hình touch) -->
+    <div class="touch-controls" id="touch-controls" aria-hidden="true">
+      <div class="joystick" id="joystick">
+        <div class="joystick-knob" id="joystick-knob"></div>
+      </div>
+      <div class="touch-actions">
+        <button type="button" class="t-btn" data-act="potion">E</button>
+        <button type="button" class="t-btn" data-act="special">Q</button>
+        <button type="button" class="t-btn" data-act="parry">Đỡ</button>
+        <button type="button" class="t-btn" data-act="roll">Lăn</button>
+        <button type="button" class="t-btn t-main" data-act="attack">Chém</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
