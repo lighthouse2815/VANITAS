@@ -99,7 +99,7 @@ const PLANS := {
 	6: [[Vector2(1.6, 8.4)], Vector2(6.6, 7.8), Vector2(5.8, 2.8), Vector2(3.5, 6), "ff8d52"],
 	7: [[Vector2(1.3, 1.4)], Vector2(6.9, 2.6), Vector2(4, 3), Vector2(3, 4.6), "ffb9cd"],
 	8: [[Vector2(2.2, 1.4)], Vector2(6.8, 5.7), Vector2(4.3, 6.3), Vector2(4, 3), "a6f5ee"],
-	9: [[Vector2(7, 1.4)], Vector2(4.7, 3.8), Vector2(2.7, 2.5), Vector2(6.3, 4.3), "ffcb86"],
+	9: [[Vector2(7, 1.4)], Vector2(5, 4.05), Vector2(2.7, 2.5), Vector2(6.5, 4.3), "ffcb86"],
 	10: [[], Vector2(4, 7.5), Vector2(5, 3), Vector2(6.5, 6), "ffcd79"],
 	11: [[], Vector2(3, 6), Vector2(5.8, 3.6), Vector2(7, 6), "acccff"],
 	12: [[], Vector2(5.7, 7.5), Vector2(4, 2.6), Vector2(2.5, 6.5), "e8baff"],
@@ -127,7 +127,12 @@ func setup(id: int, corner: Vector3, entrance: Vector3) -> void:
 		_anchor("Stairs", _point(STAIRS) + Vector3.LEFT * 1.9)
 		_anchor("Bed", _point(UPPER_BEDS[id]) + Vector3.RIGHT * 1.1)
 	else:
-		_anchor("Bed", _point(plan[0][0]) + Vector3.RIGHT * 1.1)
+		var bedside := Vector3.RIGHT * 1.1
+		if id == 4:
+			bedside = Vector3.BACK * 2.2
+		elif id == 9:
+			bedside = Vector3.LEFT * 1.2
+		_anchor("Bed", _point(plan[0][0]) + bedside)
 
 
 func _anchor(title: String, location: Vector3) -> void:
@@ -292,10 +297,10 @@ func _decorate() -> void:
 			_item("Furniture_C_Cupboard_A", 8.7, 1, 2.2)
 			_item("FoliagePlant_A", 6, 1, 1.6)
 		9:
-			_item("Timber_B_Board_Bundle", 1.5, 0.8, 2.1)
+			_item("Timber_B_Board_Bundle", 1.35, 0.8, 1.7)
 			_item("Woodstump_A_Axe", 1, 2.5, 1.1)
-			_item("Timber_A_M", 4.3, 0.8, 2.2)
-			_item("Chair_Bench_A_S", 7.7, 4.2, 1.5, 90)
+			_item("Timber_A_M", 3.5, 0.7, 1.65)
+			_item("Chair_Bench_A_S", 7.6, 4.95, 1.45, 90)
 		10:
 			_item("Barrel_A_Stand", 1.2, 1.2, 1.8)
 			_item("Barrel_A", 2.8, 1, 1)
