@@ -681,7 +681,7 @@ func _start_attack(mouse_position: Vector2, special := false, iai := false) -> v
 	if dash:
 		_dash_left = 0.18
 		_dash_cooldown = 2.0
-	feedback.slash(special or iai or dash)
+	feedback.slash(special or iai or dash, rank_level(), stance)
 	_special = special
 	attack_pivot.scale = Vector3.ONE * (1.65 if special else (1.35 if iai else 1.0))
 	if special:

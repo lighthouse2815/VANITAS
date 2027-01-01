@@ -2,10 +2,12 @@ extends Node
 
 var swing := AudioStreamPlayer.new()
 var impact := AudioStreamPlayer.new()
+var glow := StandardMaterial3D.new()
 var sparks := CPUParticles3D.new()
 var shake: Tween
 var _parry_slow := false
 const STEEL_LIGHT := ["000000", "92dcff", "46ffe5", "b987ff", "ff9960", "ffda55"]
+const STANCE_COLORS := [Color("ff632b"), Color("50baff"), Color("49efad")]
 var edge := StandardMaterial3D.new()
 var aura := OmniLight3D.new()
 @onready var sweep: Node3D = get_parent().get_node("AttackPivot/Sweep")
@@ -25,7 +27,6 @@ func _ready() -> void:
 	add_child(impact)
 	var streak := BoxMesh.new()
 	streak.size = Vector3(0.025, 0.13, 0.025)
-	var glow := StandardMaterial3D.new()
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	glow.albedo_color = Color("ffcb67")
 	streak.material = glow
@@ -44,18 +45,21 @@ func _ready() -> void:
 	add_child(sparks)
 
 
-func slash(heavy: bool) -> void:
+func slash(heavy: bool, level: int, stance: int) -> void:
 	var rank: int = GameMenu.supplies.temper
-	sweep.visible = rank > 0
+	sweep.show()
+	var color: Color = STANCE_COLORS[stance]
 	if rank > 0:
-		var color := Color(STEEL_LIGHT[rank])
-		edge.albedo_color = color.lightened(0.3)
-		edge.emission = color
-		edge.emission_energy_multiplier = 0.45 + rank * 0.35
-		aura.light_color = color
-		aura.omni_range = 1.8 + rank * 0.35
-		aura.light_energy = (0.6 + rank * 0.45) * (1.5 if heavy else 1.0)
-		create_tween().tween_property(aura, "light_energy", 0.0, 0.14).set_delay(0.2)
+		color = color.lerp(Color(STEEL_LIGHT[rank]), 0.35)
+	var power := (level - 1) * 0.15 + rank * 0.35
+	edge.albedo_color = color.lightened(0.3)
+	edge.emission = color
+	edge.emission_energy_multiplier = 0.45 + power
+	aura.light_color = color
+	aura.omni_range = 1.8 + power
+	aura.light_energy = (0.6 + power) * (1.5 if heavy else 1.0)
+	create_tween().tween_property(aura, "light_energy", 0.0, 0.14).set_delay(0.2)
+	glow.albedo_color = color.lightened(0.25)
 	swing.pitch_scale = 0.76 if heavy else randf_range(0.94, 1.1)
 	swing.play()
 

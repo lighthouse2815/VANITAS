@@ -60,6 +60,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
 - **Chuột phải:** đỡ trong 0,22 giây, tự phản đòn nếu đúng lúc. Hồi sau 0,85 giây. Đỡ trúng trong 0,08 giây đầu kích hoạt phản đòn hoàn hảo, làm chậm thời gian còn 35% trong 0,28 giây.
 - **Q:** Nguyệt trảm theo hướng chuột, tầm rộng và sát thương 250%, hồi sau 6 giây.
 - **Né hoàn hảo:** nếu đòn địch chạm trong 0,12 giây đầu khi lăn, hồi lăn ngay và nhân đôi một đòn thường trúng đích trong 1,6 giây.
+- **Kiếm khí:** đổi thế kiếm trong C để đổi màu lưỡi kiếm và tia lửa. Liệt Hỏa màu cam, Thanh Tuyền xanh lam, Tật Phong xanh lục. Cấp nhân vật và độ rèn tăng độ sáng và tầm chiếu, màu thép pha vào màu thế kiếm.
 - **Iai:** đứng yên giữ F ít nhất 0,65 giây rồi thả để chém nhanh theo hướng chuột, gây 300% sát thương và +60 thế. Di chuyển hoặc trúng đòn sẽ hủy tụ lực. Bản web vẫn áp dụng mức 50–100 sát thương khi chém Subaru, trừ đòn kết liễu.
 - **F khi đứng yên:** rút hoặc tra kiếm; sau khi rút có thể giữ thế cầm kiếm.
   Di chuyển ngắt thao tác trang bị và dùng bộ đi/chạy kiếm trong vỏ.
