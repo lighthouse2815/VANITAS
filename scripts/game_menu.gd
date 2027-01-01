@@ -45,6 +45,16 @@ var buttons := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if OS.has_feature("web"):
+		quality = 2
+		InputMap.action_erase_events("dodge")
+		var roll_key := InputEventKey.new()
+		roll_key.physical_keycode = KEY_SPACE
+		InputMap.action_add_event("dodge", roll_key)
+		InputMap.action_erase_events("jump")
+		var jump_key := InputEventKey.new()
+		jump_key.physical_keycode = KEY_V
+		InputMap.action_add_event("jump", jump_key)
 	var overlay := CanvasLayer.new()
 	overlay.layer = 91
 	add_child(overlay)
@@ -313,7 +323,10 @@ func _open(key: int, forge := false) -> void:
 		KEY_J:
 			_journal()
 		KEY_F1:
-			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh · Shift + chuột trái     Lướt chém\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát · Kết liễu khi địch vỡ thế\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm · Giữ 0,65 giây rồi thả để chém Iai\nE     Tương tác     ·     T     Tinh linh lửa     ·     Shift+T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
+			var move_keys := "Space     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2"
+			if OS.has_feature("web"):
+				move_keys = "V     Nhảy\nSpace     Lăn né đúng lúc để phản kích x2 (đã bỏ Ctrl tránh đóng tab)"
+			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh · Shift + chuột trái     Lướt chém\n" + move_keys + "\nChuột trái     Liên trảm 3 nhát · Kết liễu khi địch vỡ thế\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm · Giữ 0,65 giây rồi thả để chém Iai\nE     Tương tác     ·     T     Tinh linh lửa     ·     Shift+T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
 			_button(content, "Đồ họa    ·    " + QUALITY_NAMES[quality], func():
 				quality = (quality + 1) % QUALITY_NAMES.size()

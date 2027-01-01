@@ -276,7 +276,8 @@ def build_html(
 <body>
   <canvas id="canvas">Trình duyệt của bạn không hỗ trợ WebGL2 / Canvas.</canvas>
   <div id="toolbar">
-    <button type="button" class="tb-btn" id="btn-full" title="Toàn màn hình (khóa phím Ctrl+W trên Chrome/Edge)">Toàn MH</button>
+    <span class="tb-btn" style="cursor:default;opacity:.85">v{version} · Space lăn</span>
+    <button type="button" class="tb-btn" id="btn-full" title="Toàn màn hình">Toàn MH</button>
   </div>
   <div id="status">
     <h1>VANITAS · Đền Tro</h1>
@@ -289,6 +290,8 @@ def build_html(
     <div id="status-notice"></div>
   </div>
   <script>
+  // Khóa DPR = 1 trên web để tránh màn HiDPI nhân 2x–4x số pixel WebGL2.
+  try {{ Object.defineProperty(window, "devicePixelRatio", {{ get: () => 1 }}); }} catch (_) {{}}
   (function () {{
     const CHUNKS = {json.dumps(manifest)};
     const VERSION = {json.dumps(version)};
@@ -377,6 +380,8 @@ def build_html(
   </script>
   <script src="./index.js?v={version}"></script>
   <script>
+  // Khóa DPR = 1 trên web để tránh màn HiDPI nhân 2x–4x số pixel WebGL2.
+  try {{ Object.defineProperty(window, "devicePixelRatio", {{ get: () => 1 }}); }} catch (_) {{}}
   (function () {{
     const GODOT_CONFIG = {json.dumps(godot_config)};
     const engine = new Engine(GODOT_CONFIG);

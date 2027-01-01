@@ -31,7 +31,8 @@ var _playing_back := false
 var _line_left := 0.0
 var _priority_line := false
 var _changing_scene: bool = false
-var _dodge_key := "Space" if OS.has_feature("web") else "Ctrl"
+var _dodge_key := "Ctrl"
+var _fps_label: Label
 
 
 func _ready() -> void:
@@ -73,13 +74,15 @@ func _ready() -> void:
 
 
 func _setup_web_overrides() -> void:
-	# Tối ưu FPS trên WebGL2 (tắt MSAA/glow nặng, giảm tải pixel shader 3D nhưng giữ UI sắc nét).
+	# Tối ưu tối đa FPS trên WebGL2 (tắt MSAA/glow, giảm tải shader 3D, khóa 60 FPS).
+	_dodge_key = "Space"
 	var vp := get_viewport()
 	vp.msaa_3d = Viewport.MSAA_DISABLED
-	vp.scaling_3d_scale = 0.67
+	vp.scaling_3d_scale = 0.5
+	Engine.max_fps = 60
 	if has_node("WorldEnvironment") and $WorldEnvironment.environment:
 		$WorldEnvironment.environment.glow_enabled = false
-	# Đổi lăn né sang Space và nhảy sang V trên web để tránh tổ hợp Ctrl+W đóng tab.
+	# Đảm bảo lăn né dùng Space và nhảy dùng V trên web (bỏ hẳn Ctrl tránh Ctrl+W đóng tab).
 	InputMap.action_erase_events("dodge")
 	var roll_key := InputEventKey.new()
 	roll_key.physical_keycode = KEY_SPACE
@@ -88,8 +91,15 @@ func _setup_web_overrides() -> void:
 	var jump_key := InputEventKey.new()
 	jump_key.physical_keycode = KEY_V
 	InputMap.action_add_event("jump", jump_key)
+	roll_status.text = "Space · Lăn né sẵn sàng"
 	if has_node("Interface/HUD/Controls/Hint"):
 		$Interface/HUD/Controls/Hint.text = "WASD: đi · Shift: chạy · F: rút/tra kiếm · V: nhảy · Space: lăn\nChuột trái: chém · E: tương tác · R: về đầu · Esc: menu"
+	_fps_label = Label.new()
+	_fps_label.position = Vector2(18, 92)
+	_fps_label.add_theme_font_size_override("font_size", 14)
+	_fps_label.modulate = Color(0.9, 0.85, 0.7, 0.78)
+	_fps_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$Interface/HUD.add_child(_fps_label)
 
 
 func _process(delta: float) -> void:
@@ -123,6 +133,8 @@ func _process(delta: float) -> void:
 		roll_status.text = "%s · Hồi %.1f s" % [_dodge_key, roll_cooldown.time_left]
 	else:
 		roll_status.text = "%s · Lăn né sẵn sàng" % _dodge_key
+	if _fps_label:
+		_fps_label.text = "%d FPS · Space: lăn" % Engine.get_frames_per_second()
 
 
 func _unhandled_input(event: InputEvent) -> void:

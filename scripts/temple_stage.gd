@@ -107,7 +107,7 @@ func _build_arena() -> void:
 	add_child(floor_fx)
 	var ash := CPUParticles3D.new()
 	ash.name = "Ash"
-	ash.amount = 165
+	ash.amount = 45 if OS.has_feature("web") else 165
 	ash.lifetime = 4.0
 	ash.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	ash.emission_box_extents = Vector3(13, 0.1, 11)
