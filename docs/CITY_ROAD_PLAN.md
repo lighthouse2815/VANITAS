@@ -54,12 +54,37 @@ phố thợ (H06–H09) và vườn cao (H10–H12). Nhấn số tương ứng �
 **0** để bỏ ghim. Đứng trước cửa và nhấn **E**. Để ra, quay lại ngưỡng cửa
 và nhấn **E** lần nữa.
 
+## Khám phá nhà
+
+[Ảnh 12 mặt tiền](../art_source/proposals/city-homes-v1/streets.jpg) · [Ảnh 15 phòng](../art_source/proposals/city-homes-v1/interiors.jpg)
+
+| Nhà | Đặc điểm |
+|---|---|
+| H01 | Nhà ven ngõ có giỏ cá, thùng và rương |
+| H02 | Hai giường, nôi và ghế trẻ em |
+| H03 | Lò sưởi, ghế bập bênh và đồng hồ |
+| H04 | Vườn trong nhà và ghế dài |
+| H05 | Hai giường khách, rương hành lý và tủ chung |
+| H06 | Lò rèn, đe, bễ và bàn thợ |
+| H07 | Khung dệt, guồng sợi và ma nơ canh |
+| H08 | Giường khám, bàn cân và ống nghiệm |
+| H09 | Gỗ xẻ, rìu và ghế thợ mộc |
+| H10 | Quầy hàng, két và phòng nghỉ có bàn sổ sách |
+| H11 | Bàn chép sách và thư viện riêng trên tầng hai |
+| H12 | Đàn piano, phòng tiếp khách và phòng ngủ riêng |
+
+Trong H10–H12, đến chân cầu thang và nhấn **E**. Trở lại ngưỡng cửa
+trên tầng hai và nhấn **E** để xuống. Hai tầng dùng cùng tọa độ trong
+hai nhánh cảnh riêng, chỉ tầng hiện tại hiển thị và có va chạm.
+
 ## Gắn cư dân
 
 Mã H01–H12 tương ứng các khóa số nguyên 1–12 trong `HOMES` và `rooms`.
-Mỗi nhà sao chép nội thất, đèn và va chạm từ nhà 4847 (một giường)
-hoặc 4848 (hai giường) trước khi thêm cư dân. Mỗi căn có đồ riêng theo
-chủ đề. Chưa có tầng hai đi lại riêng.
+Hai phòng 4847 và 4848 cung cấp khung nhà, bếp và bộ giường.
+`scripts/home_interior.gd` đặt đồ theo từng căn ở lần ghé đầu tiên.
+Các điểm sinh hoạt được tạo ngay khi tải thành phố.
+Với H10–H12, dùng `upper_rooms[id]` cho cư dân ở tầng hai và điểm
+`Bed` trên tầng đó. Điểm `Stairs` ở tầng trệt dẫn lên phòng ngủ.
 
 Trong `_populate_rooms()`, lấy vị trí từ `rooms[id].get_node("Spawn").position`
 và truyền trực tiếp cùng `rooms[id]` vào `_spawn_resident()`. Các điểm còn lại
