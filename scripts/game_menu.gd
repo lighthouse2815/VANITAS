@@ -313,7 +313,7 @@ func _open(key: int, forge := false) -> void:
 		KEY_J:
 			_journal()
 		KEY_F1:
-			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát · Kết liễu khi địch vỡ thế\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm\nE     Tương tác     ·     T     Tinh linh lửa     ·     Shift+T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
+			_label(content, "WASD / Mũi tên     Di chuyển\nShift     Chạy nhanh\nSpace     Nhảy\nCtrl     Lăn né đúng lúc để phản kích x2\nChuột trái     Liên trảm 3 nhát · Kết liễu khi địch vỡ thế\nChuột phải     Đỡ phản đòn\nQ   Nguyệt trảm   ·   U   Tuyệt kỹ   ·   1–4   Phép [H]   ·   K   Kỹ năng\nF     Rút hoặc tra kiếm · Giữ 0,65 giây rồi thả để chém Iai\nE     Tương tác     ·     T     Tinh linh lửa     ·     Shift+T     Đi nhanh qua đèn\nN / P     Đổi buổi / Dừng đồng hồ\nR     Về điểm đầu\nShift + R     Thoát kẹt ở New Delsta\nF11     Toàn màn hình")
 		KEY_F2:
 			_button(content, "Đồ họa    ·    " + QUALITY_NAMES[quality], func():
 				quality = (quality + 1) % QUALITY_NAMES.size()

@@ -123,6 +123,10 @@ var _parry_left := 0.0
 var _guard_cooldown := 0.0
 var _special_cooldown := 0.0
 var _special := false
+const IAI_CHARGE := 0.65
+var _iai_hold := -1.0
+var _draw_on_tap := false
+var _iai := false
 var _counter_left := 0.0
 var _notice_left := 0.0
 var _spell_cooldowns := [0.0, 0.0, 0.0, 0.0]
@@ -338,7 +342,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		_start_attack(mouse_position)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("toggle_weapon"):
-		_toggle_weapon()
+		if _can_hold_iai() and _weapon_transition.is_empty():
+			_iai_hold = 0.0
+			_draw_on_tap = not _weapon_drawn
+			if _weapon_drawn:
+				_toggle_weapon()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_released("toggle_weapon") and _iai_hold >= 0.0:
+		var ready := _iai_hold >= IAI_CHARGE
+		_iai_hold = -1.0
+		if ready and _can_hold_iai():
+			_start_attack(get_viewport().get_mouse_position(), false, true)
+		elif _draw_on_tap and _can_hold_iai():
+			_toggle_weapon()
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var key_event := event as InputEventKey
@@ -431,6 +447,13 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	if _iai_hold >= 0.0:
+		if not Input.is_action_pressed("toggle_weapon") or not _can_hold_iai():
+			_iai_hold = -1.0
+		elif _iai_hold < IAI_CHARGE:
+			_iai_hold += delta
+			if _iai_hold >= IAI_CHARGE:
+				_notice("Iai · Thả F để chém", 1.2)
 	if _crystal_left > 0.0 or attack_animation.is_playing() or is_rolling or _parry_left > 0:
 		input = Vector2.ZERO
 	var direction := _camera_direction(input)
@@ -550,6 +573,7 @@ func _step_up(motion: Vector3) -> bool:
 
 
 func cancel_attack(reset_cooldown: bool = true) -> void:
+	_iai_hold = -1.0
 	attack_animation.stop()
 	if reset_cooldown:
 		attack_cooldown.stop()
@@ -602,7 +626,7 @@ func _aim_direction(direction: Vector3) -> Vector3:
 	return direction.rotated(Vector3.UP, deg_to_rad(35.0) * sin(shamak_left * 8.0))
 
 
-func _start_attack(mouse_position: Vector2, special := false) -> void:
+func _start_attack(mouse_position: Vector2, special := false, iai := false) -> void:
 	if _parry_left > 0:
 		return
 	if is_rolling or is_jumping or not is_on_floor() or not is_instance_valid(camera) or not attack_cooldown.is_stopped() or attack_animation.is_playing():
@@ -626,21 +650,26 @@ func _start_attack(mouse_position: Vector2, special := false) -> void:
 	velocity.z = 0.0
 	_hit_ids.clear()
 	attack_active = false
-	feedback.slash(special)
+	_iai_hold = -1.0
+	_iai = iai
+	feedback.slash(special or iai)
 	_special = special
-	attack_pivot.scale = Vector3.ONE * (1.65 if special else 1.0)
+	attack_pivot.scale = Vector3.ONE * (1.65 if special else (1.35 if iai else 1.0))
 	if special:
 		_special_cooldown = 6.0
 		_combo_left = 0.0
 		_notice("Nguyệt trảm")
+	elif iai:
+		_combo_left = 0.0
+		_notice("Iai · Bạt kiếm")
 	else:
 		_combo = _combo % 3 + 1 if _combo_left > 0 else 1
 		_combo_left = 1.05
 		if _combo > 1:
 			_notice("Liên trảm · %d" % _combo, 0.45)
 	attack_cooldown.start()
-	attack_started.emit(&"special" if special else &"slash")
-	attack_animation.play("slash")
+	attack_started.emit(&"special" if special else (&"iai" if iai else &"slash"))
+	attack_animation.play("slash", -1.0, 1.6 if iai else 1.0)
 	attack_animation.advance(0.0)
 	_weapon_drawn = true
 	_weapon_transition = &""
@@ -764,10 +793,13 @@ func _apply_attack_hits() -> void:
 		if not get_world_3d().direct_space_state.intersect_ray(line).is_empty():
 			continue
 		_hit_ids.append(identity)
-		var multiplier: float = 2.5 if _special else [1.0, 1.25, 1.75][_combo - 1]
-		if stance == Stance.FLAME and _combo == 3 and not _special:
+		var normal := not _special and not _iai
+		var multiplier: float = 3.0 if _iai else 2.5
+		if normal:
+			multiplier = [1.0, 1.25, 1.75][_combo - 1]
+		if stance == Stance.FLAME and _combo == 3 and normal:
 			multiplier += 0.5
-		if _counter_left > 0.0 and not _special:
+		if _counter_left > 0.0 and normal:
 			multiplier *= 2.0
 			_counter_left = 0.0
 		var critical := randf() < critical_chance
@@ -775,15 +807,17 @@ func _apply_attack_hits() -> void:
 			multiplier *= critical_multiplier
 			_notice("Chí mạng!")
 		_charge(15)
-		var finishing := not _special and target.has_method("posture_broken") and bool(target.call("posture_broken"))
-		feedback.strike(target, finishing or critical or _special or _combo == 3)
+		var finishing := normal and target.has_method("posture_broken") and bool(target.call("posture_broken"))
+		feedback.strike(target, finishing or critical or not normal or _combo == 3)
 		var hit_damage := roundi(attack_damage * multiplier)
 		# Bản test web: mỗi nhát chém vào Subaru gây sát thương ngẫu nhiên 50–100.
 		if OS.has_feature("web") and target.get("title") != null and String(target.get("title")).begins_with("Subaru"):
 			hit_damage = randi_range(50, 100)
 		if target.has_method("take_sword_hit"):
 			var pressure := 35 if _special or _combo == 3 else 20
-			if target.call("take_sword_hit", hit_damage, attack_direction, pressure, not _special):
+			if _iai:
+				pressure = 60
+			if target.call("take_sword_hit", hit_damage, attack_direction, pressure, normal):
 				_notice("Kết liễu!")
 				_invulnerable_timer = maxf(_invulnerable_timer, 0.35)
 		else:
@@ -794,6 +828,13 @@ func _set_facing(input: Vector2) -> void:
 	if not input.is_zero_approx():
 		var sector := posmod(roundi(input.angle() / (PI / 4.0)), FACING_DIRECTIONS.size())
 		facing = FACING_DIRECTIONS[sector]
+
+
+func _can_hold_iai() -> bool:
+	return (is_on_floor() and not is_rolling and not is_jumping and not attack_animation.is_playing()
+		and _weapon_transition != &"draw" and _hurt_remaining <= 0.0 and _parry_left <= 0.0
+		and _cast_lock <= 0.0 and _crystal_left <= 0.0
+		and Input.get_vector("move_left", "move_right", "move_forward", "move_backward").is_zero_approx())
 
 
 func _toggle_weapon() -> void:
