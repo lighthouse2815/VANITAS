@@ -376,12 +376,23 @@ class Game {
     ]);
 
     window.addEventListener("keydown", (e) => {
-      // Chặn phím tắt trình duyệt khi spam Ctrl kết hợp WASD/R/F/E/Q (chừa DevTools Ctrl+Shift+I).
+      // Chặn phím tắt trình duyệt khi lỡ bấm Ctrl kết hợp WASD/R/F/E/Q (chừa DevTools Ctrl+Shift+I).
       if (GAME_CODES.has(e.code) || ((e.ctrlKey || e.metaKey) && CTRL_BLOCKED.has(e.code))) {
         e.preventDefault();
       }
+      // Tránh Space bấm lại nút UI vừa click (Âm / Test / Toàn MH).
+      if (e.code === "Space" && document.activeElement instanceof HTMLButtonElement) {
+        document.activeElement.blur();
+      }
       this.sound.unlock();
       if (e.repeat) return;
+      if (this.started && (e.code === "ControlLeft" || e.code === "ControlRight")) {
+        if (this.time - (this._ctrlHintAt || -10) > 6) {
+          this._ctrlHintAt = this.time;
+          this._showNotice("Dùng Space để lăn né (tránh Ctrl+W)", 1.3);
+        }
+        return;
+      }
       this.keys.add(e.code);
       if (!this.started) {
         if (e.code === "Enter" || e.code === "Space") this.startGame();
@@ -400,7 +411,7 @@ class Game {
       else if (e.code === "Digit2") this._setStance(1);
       else if (e.code === "Digit3") this._setStance(2);
       else if (e.code === "KeyQ") this._buffer("special");
-      else if (e.code === "Space" || e.code === "ControlLeft" || e.code === "ControlRight") this._buffer("roll");
+      else if (e.code === "Space") this._buffer("roll");
       else if (e.code === "KeyE") this._usePotion();
       else if (e.code === "KeyF") this._toggleSheath();
       else if (e.code === "KeyJ") this._buffer("attack");

@@ -25,7 +25,7 @@ Bản front-end thuần **HTML5 Canvas 2D + Vanilla JS/CSS** (không framework, 
 - **Chuột trái / J:** chém liên trảm 3 nhịp (100% / 125% / 175%).
 - **Chuột phải / K:** đỡ & phản đòn (`0.22s`).
 - **Q:** Nguyệt trảm (`250%` sát thương, tầm rộng).
-- **Space (khuyên dùng trên web) / Ctrl:** lăn né (né hoàn hảo `0.12s` đầu giúp hồi lăn ngay & **×2** đòn thường tiếp theo). Dùng **Space** để tránh trình duyệt bắt phím tắt `Ctrl+W`/`Ctrl+S`/`Ctrl+R`; nếu muốn dùng **Ctrl** thoải mái, bấm **Toàn MH** (khóa phím trên Chrome/Edge).
+- **Space:** lăn né (né hoàn hảo `0.12s` đầu giúp hồi lăn ngay & **×2** đòn thường tiếp theo). Đã gỡ phím `Ctrl` trên web để tránh xung đột phím tắt trình duyệt (`Ctrl+W`, `Ctrl+S`, `Ctrl+R`).
 - **E:** uống thuốc hồi `35 HP` (tối đa 3 bình mỗi vòng).
 - **F:** rút/tra kiếm khi đứng yên (kích hoạt thoại khi đang giao tranh).
 - **1 / 2 / 3:** đổi thế kiếm (**Liệt Hỏa**, **Thanh Tuyền**, **Tật Phong**).
