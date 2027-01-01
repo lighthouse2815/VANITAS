@@ -1,7 +1,7 @@
 extends "res://scripts/enemy.gd"
 
 signal sound_played(clip: AudioStream)
-signal music_changed(track: AudioStream)
+signal rage_started
 signal spoke(line: String, priority: bool)
 
 var _last_words_spoken := false
@@ -14,8 +14,6 @@ var _evade_start := Vector3.ZERO
 
 @onready var mark: MeshInstance3D = $TargetMark
 
-const DUEL := preload("res://assets/audio/subaru/duel.ogg")
-const RAGE := preload("res://assets/audio/subaru/rage.ogg")
 const SPELL := preload("res://assets/characters/subaru_spell.png")
 const MAGIC := preload("res://assets/characters/subaru_magic.png")
 const POWER := preload("res://assets/characters/subaru_power.png")
@@ -474,11 +472,7 @@ func _set_state(next_state: State, stagger := false) -> void:
 		_casting_minya = false
 		if _bolt_velocity.is_zero_approx():
 			_clear_minya()
-	if next_state == State.CHASE:
-		music_changed.emit(RAGE if _enraged else DUEL)
-	elif next_state in [State.IDLE, State.RETURN, State.DEAD]:
-		music_changed.emit(null)
-	elif next_state == State.WINDUP and _casting_providence:
+	if next_state == State.WINDUP and _casting_providence:
 		sound_played.emit(preload("res://assets/audio/subaru/charge.ogg"))
 	if next_state == State.EVADE:
 		sound_played.emit(preload("res://assets/audio/subaru/dodge.ogg"))
@@ -565,7 +559,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		return
 	if _enraged and not was_enraged:
 		sound_played.emit(preload("res://assets/audio/subaru/thunder.ogg"))
-		music_changed.emit(RAGE)
+		rage_started.emit()
 		_rage_pose_pending = true
 		_ignite()
 		_burst(global_position + Vector3.UP * 0.18, Color("ff275a"), 5.5)

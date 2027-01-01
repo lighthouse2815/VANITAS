@@ -1,5 +1,7 @@
-[gd_scene load_steps=50 format=3]
+[gd_scene load_steps=52 format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/subaru/duel.ogg" id="duel"]
+[ext_resource type="AudioStream" path="res://assets/audio/subaru/rage.ogg" id="rage"]
 [ext_resource type="Script" path="res://scripts/subaru.gd" id="subaru_ai"]
 [ext_resource type="Texture2D" path="res://assets/characters/invisible_providence.png" id="hand"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/subaru_frames.tres" id="subaru"]
@@ -237,6 +239,16 @@ radius = 2.2
 
 [node name="Vanitas" type="Node3D"]
 script = ExtResource("1_main")
+
+[node name="DuelMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("duel")
+autoplay = true
+
+[node name="RageMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("rage")
+volume_db = -60.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_room")

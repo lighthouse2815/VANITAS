@@ -27,7 +27,6 @@ var _entry: Dictionary
 var _frames: Array[PackedByteArray] = []
 var _capture_interval := 0.125
 var _capture_left := 0.5
-var _battle_music: AudioStreamPlayer
 var _playing_back := false
 var _line_left := 0.0
 var _priority_line := false
@@ -35,9 +34,8 @@ var _changing_scene: bool = false
 
 
 func _ready() -> void:
-	$Enemies/AshWraith.music_changed.connect(_change_music)
+	$Enemies/AshWraith.rage_started.connect(_start_rage_music)
 	$Enemies/AshWraith.sound_played.connect(_play_sound)
-	player.died.connect(_change_music.bind(null))
 	camera_rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for bowl in $Room/Braziers.get_children():
 		var fire: OmniLight3D = bowl.get_node("Firelight")
@@ -155,21 +153,12 @@ func _play_sound(clip: AudioStream) -> void:
 	sound.play()
 
 
-func _change_music(track: AudioStream) -> void:
-	if _battle_music:
-		if _battle_music.stream == track:
-			return
-		var fade := _battle_music.create_tween()
-		fade.tween_property(_battle_music, "volume_linear", 0.0, 0.55 if track else 0.22)
-		fade.tween_callback(_battle_music.queue_free)
-		_battle_music = null
-	if track:
-		_battle_music = AudioStreamPlayer.new()
-		add_child(_battle_music)
-		_battle_music.stream = track
-		_battle_music.volume_linear = 0.0
-		_battle_music.play()
-		_battle_music.create_tween().tween_property(_battle_music, "volume_linear", 1.0, 0.45)
+func _start_rage_music() -> void:
+	$RageMusic.play()
+	var fade := create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	fade.tween_property($DuelMusic, "volume_linear", 0.0, 0.55)
+	fade.tween_property($RageMusic, "volume_linear", 1.0, 0.45)
+	fade.chain().tween_callback($DuelMusic.stop)
 
 
 func _on_enemy_died() -> void:
