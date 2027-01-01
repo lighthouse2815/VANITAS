@@ -577,7 +577,11 @@ func defend_hit(attacker: Node3D) -> bool:
 			health = mini(max_health, health + 8)
 			health_changed.emit(health, max_health)
 		_charge(25)
-		attacker.call("take_damage", attack_damage, (attacker.global_position - global_position).normalized())
+		var push := (attacker.global_position - global_position).normalized()
+		if attacker.has_method("take_sword_hit"):
+			attacker.call("take_sword_hit", attack_damage, push, 50, false)
+		else:
+			attacker.call("take_damage", attack_damage, push)
 		feedback.strike(attacker, true)
 		_notice("Phản đòn!")
 		return true
@@ -771,12 +775,19 @@ func _apply_attack_hits() -> void:
 			multiplier *= critical_multiplier
 			_notice("Chí mạng!")
 		_charge(15)
-		feedback.strike(target, critical or _special or _combo == 3)
+		var finishing := not _special and target.has_method("posture_broken") and bool(target.call("posture_broken"))
+		feedback.strike(target, finishing or critical or _special or _combo == 3)
 		var hit_damage := roundi(attack_damage * multiplier)
 		# Bản test web: mỗi nhát chém vào Subaru gây sát thương ngẫu nhiên 50–100.
 		if OS.has_feature("web") and target.get("title") != null and String(target.get("title")).begins_with("Subaru"):
 			hit_damage = randi_range(50, 100)
-		target.call("take_damage", hit_damage, attack_direction)
+		if target.has_method("take_sword_hit"):
+			var pressure := 35 if _special or _combo == 3 else 20
+			if target.call("take_sword_hit", hit_damage, attack_direction, pressure, not _special):
+				_notice("Kết liễu!")
+				_invulnerable_timer = maxf(_invulnerable_timer, 0.35)
+		else:
+			target.call("take_damage", hit_damage, attack_direction)
 
 
 func _set_facing(input: Vector2) -> void:

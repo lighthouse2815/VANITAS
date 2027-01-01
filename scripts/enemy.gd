@@ -45,6 +45,8 @@ var _enraged := false
 var state: State = State.IDLE
 var _spawn_position: Vector3
 var _return_path: Array[Vector3] = []
+var _posture := 0
+var _posture_timeout := 0.0
 var _state_timer: float = 0.0
 var _evade_cooldown := 0.0
 var _evade_velocity := Vector3.ZERO
@@ -98,6 +100,11 @@ func _regenerate() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
+	if _posture_timeout > 0.0:
+		_posture_timeout = maxf(0.0, _posture_timeout - delta)
+		if _posture_timeout == 0.0:
+			_posture = 0
+			_update_health_label()
 	if _tick_statuses(delta):
 		return
 	if regen_per_second > 0 and health < max_health:
@@ -264,6 +271,9 @@ func _prepare_providence() -> void:
 
 
 func _set_state(next_state: State, stagger := false) -> void:
+	if next_state in [State.RETURN, State.DEAD] or (next_state != State.RECOVER and posture_broken()):
+		_posture = 0
+		_posture_timeout = 0.0
 	state = next_state
 	if _casting_providence and state not in [State.WINDUP, State.ATTACK]:
 		_casting_providence = false
@@ -351,6 +361,11 @@ func _update_health_label() -> void:
 	health_label.text = title + suffix
 	if not hide_health:
 		health_label.text += " · %d/%d" % [health, max_health]
+	if posture_broken():
+		health_label.text += "\nVỡ thế · Chuột trái"
+	elif _posture > 0:
+		var bars := floori(10.0 * _posture / _posture_limit())
+		health_label.text += " · Thế [" + "|".repeat(bars) + ".".repeat(10 - bars) + "]"
 	health_label.modulate = Color(0.95, 0.87, 0.74, 1)
 	if state == State.WINDUP:
 		health_label.text += "\nInvisible Providence" if _casting_providence else "\nChuẩn bị đánh!"
@@ -385,7 +400,7 @@ func apply_shock(duration: float) -> void:
 		return
 	var was_active := _shock_left > 0.0
 	_shock_left = maxf(_shock_left, duration)
-	if not boss or state not in [State.WINDUP, State.ATTACK]:
+	if not posture_broken() and (not boss or state not in [State.WINDUP, State.ATTACK]):
 		_set_state(State.RECOVER)
 		_state_timer = maxf(_state_timer, duration)
 	if not was_active:
@@ -579,6 +594,40 @@ func _try_apply_attack_hit() -> void:
 	_did_hit_this_attack = int(player.get("health")) < health_before
 
 
+func _posture_limit() -> int:
+	return 100 if boss else 40
+
+
+func posture_broken() -> bool:
+	return _posture >= _posture_limit()
+
+
+func take_sword_hit(amount: int, direction: Vector3, pressure: int, can_execute: bool) -> bool:
+	var executing := can_execute and posture_broken()
+	var before := health
+	if executing:
+		amount = maxi(amount, ceili(max_health * 0.15)) if boss else health
+	take_damage(amount, direction, not posture_broken() or executing)
+	if health == before:
+		return false
+	if executing:
+		_posture = 0
+		_posture_timeout = 0.0
+		if state == State.RECOVER:
+			_state_timer = hit_recover_duration
+		_update_health_label()
+	elif health > 0 and not posture_broken():
+		_posture += pressure
+		_posture_timeout = 3.0
+		if posture_broken():
+			_set_state(State.RECOVER, true)
+			_state_timer = 1.6
+			_recoil_velocity = Vector3.ZERO
+		else:
+			_update_health_label()
+	return executing
+
+
 func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Color = Color(1, 0.84, 0.55, 1)) -> void:
 	if health <= 0 or amount <= 0:
 		return
@@ -627,7 +676,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		return
 	if is_instance_valid(_hit_tween):
 		_hit_tween.kill()
-	if not boss or state not in [State.WINDUP, State.ATTACK]:
+	if not posture_broken() and (not boss or state not in [State.WINDUP, State.ATTACK]):
 		_set_state(State.RECOVER, true)
 	var recoil_direction := direction.slide(Vector3.UP)
 	if not recoil_direction.is_zero_approx():
