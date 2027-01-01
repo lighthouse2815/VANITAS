@@ -245,3 +245,44 @@ khung hình và chỉ mô tả độ đều của đường camera tại đoạn
 FPS hay tỷ lệ giảm rung toàn game. Lượt trước dùng viewport 1248 × 702,
 lượt sau 1920 × 1080 nên không so FPS giữa hai lượt. Chưa nghiệm thu mọi
 góc chéo, gờ hẹp, thiết bị hoặc cảnh chiến đấu. Không thêm/chạy test tự động.
+
+## Chuẩn bị khu phố trước khi trả điều khiển
+
+Màn tải hiện được vẽ trước khi bắt đầu dựng khu. Loader nhường một frame
+khi phần model đã dùng ít nhất 8 ms, thay vì chờ đủ 100 model có chi phí
+khác nhau; nhường thêm giữa terrain, decal, particle và sân mới. Đây là
+ngân sách mềm: một model, texture hoặc bước dựng sân riêng vẫn có thể vượt
+8 ms. Map khởi động được ẩn trong lúc dựng để tránh vẽ các phần chưa xong.
+
+Sau khi chuyển khu, đồng bộ đèn và mặt đường ướt, giữ nhân vật bất động,
+quét capsule xuống sàn rồi vẽ trước điểm đến và hai đầu cầu thang sau màn
+tải. FOV rộng chỉ dùng trong bước này và được trả về trước khi mở điều
+khiển. Khu đã tải chỉ chuẩn bị lại góc chơi hiện tại. Lần khởi động còn
+chuẩn bị thêm cổng Vườn Cao; tải ô lưu khu phố không hiện thoáng New Delsta.
+
+`PROCESS_MODE_DISABLED` mặc định loại body khỏi physics space. Nhân vật
+được tạo ở thành phố hiện dùng `DISABLE_MODE_KEEP_ACTIVE`, nên script và
+input vẫn dừng trong màn tải nhưng truy vấn va chạm còn khả dụng. Chờ hai
+nhịp vật lý sau khi bật map đích rồi gọi `test_move` không thay đổi vị trí
+để chuẩn bị lần tiếp xúc capsule/sàn. Tham khảo
+[CollisionObject3D.disable_mode](https://docs.godotengine.org/en/4.7/classes/class_collisionobject3d.html#enum-collisionobject3d-disablemode).
+Không đổi disable mode của map, phòng hoặc nhân vật ở scene khác.
+
+Sân và cầu thang mới dùng chung hai vật liệu lát của Outskirts. Hai vật
+liệu này được đăng ký vào `street_materials` của khu để độ ướt tiếp tục
+thay đổi khi đang ở khu phố, thay vì giữ mức cũ tới lúc quay về New Delsta.
+Nhãn phần trăm tải cũng giữ đúng tên khu đang nạp.
+
+Đã import Godot 4.7.2 headless, review diff và điều khiển trực tiếp game
+trên GTX 1650 Max-Q. Lượt Vườn Cao đầu tiên trong mưa to ban đêm ở viewport
+1920 × 1080, VSync bật, rain/wetness = 0,85: bản chỉ vẽ trước còn một khung
+khoảng 226 ms sau khi trả điều khiển; bản thêm chuẩn bị va chạm ghi trung
+vị 16,67 ms và tối đa 24,52 ms trong 120 khung chơi đầu. Một khung khoảng
+233 ms vẫn nằm trong màn tải. Đây là mẫu chẩn đoán ngắn trên một máy,
+không phải bảo đảm 60 FPS hay giới hạn khựng cho mọi đường đi.
+
+Đã kiểm tra vào khu, quay về và quay lại khu đã nạp, đi thử đoạn cầu thang
+và quan sát cả trời khô lẫn mưa đêm. Còn chi phí tải lần đầu; hiệu ứng hoặc
+trạng thái thời tiết chưa xuất hiện vẫn có thể cần biên dịch khi chơi.
+Không thêm/chạy test tự động; công cụ quan sát, số liệu và ảnh chỉ nằm
+trong `.godot/`.

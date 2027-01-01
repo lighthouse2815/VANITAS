@@ -109,6 +109,7 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 		materials[key] = material
 	var first := true
 	var loaded := 0
+	var chunk_started := Time.get_ticks_usec()
 	for entry: Dictionary in data.models:
 		var scene := load(str(entry.model)) as PackedScene
 		if scene == null:
@@ -202,9 +203,12 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 				bounds = box if first else bounds.merge(box)
 				first = false
 		loaded += 1
-		if loaded % 100 == 0:
+		# Texture conversion and collision baking vary greatly between models.
+		# Yield by elapsed time rather than allowing 100 expensive models to block a frame.
+		if Time.get_ticks_usec() - chunk_started >= 8000:
 			loading_progress.emit(loaded, data.models.size())
 			await get_tree().process_frame
+			chunk_started = Time.get_ticks_usec()
 	for spec: Dictionary in data.get("lights", []):
 		var lamp := OmniLight3D.new()
 		lamp.position = component_transform(int(spec.node)).origin
@@ -215,6 +219,7 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 		add_child(lamp)
 		lamps.append(lamp)
 	if data.has("landscape_scene"):
+		await get_tree().process_frame
 		var packed := load(str(data.landscape_scene)) as PackedScene
 		if packed == null:
 			push_error("Cannot load landscape: " + str(data.landscape_scene))
@@ -245,10 +250,12 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 			body.collision_layer = 1 if create_collisions else 0
 			add_child(body)
 	if data.has("decals"):
+		await get_tree().process_frame
 		var decals := preload("res://scripts/imported_decals.gd").new()
 		add_child(decals)
 		decals.build(self)
 	if data.has("particles"):
+		await get_tree().process_frame
 		var particles := preload("res://scripts/imported_environment_particles.gd").new()
 		add_child(particles)
 		particles.build(self)

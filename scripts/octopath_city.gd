@@ -141,6 +141,7 @@ var _floor_velocity := 0.0
 var _safe_elapsed := 0.0
 var _changing_scene := false
 var _district_notice_left := 0.0
+var _loading_area := "thành phố"
 
 
 func _apply_shadows() -> void:
@@ -155,6 +156,7 @@ func _ready() -> void:
 	_apply_shadows()
 	# Read floor state after movement; the camera follows the rendered player in _process.
 	process_physics_priority = 100
+	map.hide()
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var yaw := Basis(Vector3.UP, CAMERA_YAW)
 	camera.basis = yaw * Basis(Vector3.RIGHT, deg_to_rad(EXPLORATION_CAMERA.PITCH_DEGREES))
@@ -182,15 +184,6 @@ func _ready() -> void:
 	_build_street_edge()
 	_build_street_lamps(map)
 	districts.build()
-	# Draw the lower district and the stairs behind the loading panel. This
-	# prepares their first visible materials without moving the player.
-	if DisplayServer.get_name() != "headless":
-		var gameplay_fov := camera.fov
-		camera.fov = 65
-		for approach in [Vector3(-79, -2.85, 24), Vector3(18, 2.25, 8.5)]:
-			camera.position = _camera_position(approach)
-			await RenderingServer.frame_post_draw
-		camera.fov = gameplay_fov
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var start: Vector3 = map.component_transform(int(map.data.spawn)).origin
@@ -219,6 +212,8 @@ func _ready() -> void:
 	player.camera = camera
 	player.max_step_height = 0.35
 	player.floor_snap_length = player.max_step_height
+	# Keep physics queries available while loading disables player scripts and input.
+	player.disable_mode = CollisionObject3D.DISABLE_MODE_KEEP_ACTIVE
 	player.position = _safe_position
 	_footprints.append(_safe_position)
 	var health: Control = player.get_node("HealthHUD/Health")
@@ -256,13 +251,20 @@ func _ready() -> void:
 	add_child(downpour)
 	_update_weather(0.0)
 	_update_time()
-	loading.hide()
-	hud.show()
-	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
+	map.show()
+	# Prepare the current lighting before the first playable frame.
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	_changing_scene = true
+	await _warm_street([Vector3(-79, -2.85, 24), Vector3(18, 2.25, 8.5), Vector3(12, 3.67, 93)])
+	_changing_scene = false
+	player.process_mode = Node.PROCESS_MODE_INHERIT
 	if saved_district in districts.SPECS:
 		await _switch_district(saved_district)
 		if districts.current == saved_district:
 			districts.return_position = districts.SPECS[saved_district].gate + Vector3.UP * 0.1
+	loading.hide()
+	hud.show()
+	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
 
 
 func _build_street_lamps(world: Node3D) -> void:
@@ -391,15 +393,7 @@ func _update_streets(delta: float) -> void:
 		var was_wet := wetness > 0.0
 		wetness = moisture
 		puddles.set_shader_parameter("wetness", wetness)
-		var tint := Color.WHITE.lerp(Color("abbacb"), wetness)
-		var roughness := lerpf(0.9, 0.24, wetness)
-		var specular := lerpf(0.5, 0.85, wetness)
-		for surface: StandardMaterial3D in _street_map().street_materials:
-			if was_wet != (wetness > 0.0):
-				surface.next_pass = puddles if wetness > 0.0 else null
-			surface.albedo_color = tint
-			surface.roughness = roughness
-			surface.metallic_specular = specular
+		_apply_street_wetness(was_wet != (wetness > 0.0))
 
 	wind_time += delta
 	if indoor_id:
@@ -411,6 +405,18 @@ func _update_streets(delta: float) -> void:
 		var phase := wind_time * 2.1 - tree.position.z * 0.32 + tree.position.x * 0.12
 		var sway := sin(phase) + 0.35 * sin(phase * 2.3)
 		tree.basis = Basis(Vector3.RIGHT, sway * amplitude) * _street_map().tree_bases[tree]
+
+
+func _apply_street_wetness(update_pass := true) -> void:
+	var tint := Color.WHITE.lerp(Color("abbacb"), wetness)
+	var roughness := lerpf(0.9, 0.24, wetness)
+	var specular := lerpf(0.5, 0.85, wetness)
+	for surface: StandardMaterial3D in _street_map().street_materials:
+		if update_pass:
+			surface.next_pass = puddles if wetness > 0.0 else null
+		surface.albedo_color = tint
+		surface.roughness = roughness
+		surface.metallic_specular = specular
 
 
 func _update_time() -> void:
@@ -565,8 +571,12 @@ func _switch_district(id: int) -> void:
 		return
 	_changing_scene = true
 	player.process_mode = Node.PROCESS_MODE_DISABLED
-	loading_label.text = "Đang tải " + (str(districts.SPECS[id].title) if id else "New Delsta") + "…"
+	_loading_area = str(districts.SPECS[id].title) if id else "New Delsta"
+	loading_label.text = "Đang tải " + _loading_area + "…"
 	loading.show()
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+	var first_visit := id > 0 and not districts.maps.has(id)
 	if id and not await districts.prepare(id, self):
 		loading.hide()
 		player.process_mode = Node.PROCESS_MODE_INHERIT
@@ -587,10 +597,41 @@ func _switch_district(id: int) -> void:
 	GameMenu.destination = ""
 	GameMenu.landmarks.clear()
 	displayed_minute = -1
+	_update_time()
+	_apply_street_wetness()
+	var approaches: Array[Vector3] = []
+	if first_visit:
+		approaches.append(districts.arrival(id))
+		for point: Vector3 in districts.SPECS[id].link.slice(0, 2):
+			approaches.append(point + districts.SPECS[id].offset)
+	await _warm_street(approaches)
 	loading.hide()
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	_changing_scene = false
 	print("DISTRICT_READY id=", id, " spawn=", player.position)
+
+
+func _warm_street(approaches: Array[Vector3]) -> void:
+	_update_lighting()
+	if DisplayServer.get_name() == "headless":
+		return
+	# Activate the destination's colliders and prepare the first capsule/floor query
+	# while the loading panel still covers both physics and rendering startup.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	player.test_move(player.global_transform, Vector3.DOWN * player.floor_snap_length)
+	var gameplay_fov := camera.fov
+	var gameplay_position := camera.position
+	if not approaches.is_empty():
+		camera.fov = 65
+		for point: Vector3 in approaches:
+			camera.position = _camera_position(point)
+			await RenderingServer.frame_post_draw
+	camera.fov = gameplay_fov
+	camera.position = gameplay_position
+	# Include particle startup and the restored gameplay view while input is disabled.
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
 
 
 func _nearby_door() -> int:
@@ -864,7 +905,7 @@ func _border(walls: StaticBody3D, edge: Array) -> void:
 
 
 func _show_loading_progress(loaded: int, total: int) -> void:
-	loading_label.text = "Đang tải thành phố… %d%%" % roundi(100.0 * loaded / maxi(total, 1))
+	loading_label.text = "Đang tải %s… %d%%" % [_loading_area, roundi(100.0 * loaded / maxi(total, 1))]
 
 
 func _find_floor(point: Vector3) -> Dictionary:
@@ -920,6 +961,13 @@ func _physics_process(delta: float) -> void:
 		_floor_velocity = 0.0
 
 
+func _update_lighting() -> void:
+	var shade := cloud_cover if not indoor_id else 0.0
+	var daylight := smoothstep(-0.18, 0.25, sin((WorldClock.hour - 6.0) * PI / 12.0))
+	$Sun.light_energy = lerpf(0.24, 1.1, daylight) * (1.0 - 0.68 * shade)
+	$WorldEnvironment.environment.ambient_light_energy = indoor_environment.ambient_light_energy * (1.0 - 0.22 * shade)
+
+
 func _process(delta: float) -> void:
 	if not is_instance_valid(player) or _changing_scene:
 		return
@@ -928,10 +976,7 @@ func _process(delta: float) -> void:
 	street_audio.ambience(delta, player.position, rain_strength, indoor_id != 0)
 	$Storm.update_storm(delta, rain_strength, indoor_id != 0, weather == Weather.STORM)
 	_update_time()
-	var shade := cloud_cover if not indoor_id else 0.0
-	var daylight := smoothstep(-0.18, 0.25, sin((WorldClock.hour - 6.0) * PI / 12.0))
-	$Sun.light_energy = lerpf(0.24, 1.1, daylight) * (1.0 - 0.68 * shade)
-	$WorldEnvironment.environment.ambient_light_energy = indoor_environment.ambient_light_energy * (1.0 - 0.22 * shade)
+	_update_lighting()
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)

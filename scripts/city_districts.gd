@@ -132,6 +132,7 @@ func prepare(id: int, city: Node3D) -> bool:
 	if not await world.load_map(spec.path, true):
 		world.queue_free()
 		return false
+	await get_tree().process_frame
 	_build_neighborhood(id, world, city)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -155,6 +156,10 @@ func _build_neighborhood(id: int, world: Node3D, city: Node3D) -> void:
 	block.name = "Neighborhood"
 	world.add_child(block)
 	block.setup_materials(city.get_node("Outskirts")._street, city.get_node("Outskirts")._dark_stone)
+	# The new forecourts reuse New Delsta's paving; update it with this district's weather.
+	for surface: StandardMaterial3D in [block._street, block._dark_stone]:
+		if surface not in world.street_materials:
+			world.street_materials.append(surface)
 	if id == 1:
 		_clear_forecourt(world, Rect2(-77, -28, 34, 53), -2.5)
 	match id:
