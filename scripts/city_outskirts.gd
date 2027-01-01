@@ -1,7 +1,6 @@
 extends Node3D
 ## Street planting beds and distant scenery. Coordinates are in world metres.
 
-const HOUSE := preload("res://assets/models/city/terraced/canal_townhouse.glb")
 const TREE := preload("res://assets/models/city/cypress.glb")
 const RAIL := preload("res://assets/models/city/terraced/terrace_rail.glb")
 const LAMP := preload("res://assets/models/city/terraced/ornate_lamp.glb")
@@ -31,13 +30,11 @@ func _ready() -> void:
 		_place(RAIL, Vector3(x, -3.15, 73), 0.0)
 		if (x + 70) % 10 == 0:
 			_place(LAMP, Vector3(x, -3.15, 73.5), -90.0)
-	_row(Vector3(-69, -4.15, -15), 5)
-	_row(Vector3(-25, -5.2, -39), 4)
-	_row(Vector3(12, -0.15, -39), 2)
-	_row(Vector3(-69, -3.15, 80), 7)
-	_row(Vector3(-6, 3.3, 134), 5)
-	for i in 5:
-		_place(HOUSE, Vector3(65, 3.46, 9 + i * 8), -90.0, 1.3)
+	_tree_row(Vector3(-69, -4.15, -15), 5)
+	_tree_row(Vector3(-25, -5.2, -39), 4)
+	_tree_row(Vector3(12, -5.2, -39), 2)
+	_tree_row(Vector3(-69, -3.15, 80), 7)
+	_tree_row(Vector3(-6, -5.2, 134), 5)
 
 
 func _fill_tree_beds() -> void:
@@ -67,11 +64,9 @@ func _fill_tree_beds() -> void:
 		beds.add_child(floor_shape)
 
 
-func _row(start: Vector3, count: int) -> void:
-	var facing := 0.0 if start.z < 0 else 180.0
+func _tree_row(start: Vector3, count: int) -> void:
 	for i in count:
 		var point := start + Vector3.RIGHT * i * 8.0
-		_place(HOUSE, point, facing, 1.0 + (i % 3) * 0.08)
 		_place(TREE, point + Vector3(3.6, 0, 3 if start.z < 0 else -3), 0.0, 1.3)
 
 
