@@ -1,8 +1,11 @@
 extends Node3D
 ## Street planting beds and distant scenery. Coordinates are in world metres.
 
-const RAIL := preload("res://assets/models/city/terraced/terrace_rail.glb")
-const LAMP := preload("res://assets/models/city/terraced/ornate_lamp.glb")
+const RAIL := preload("res://assets/octopath/Environment/Resource/Modular/EnvMdr_City_B/StaticMesh/EnvMdrMD_City_B_Casino_Fence_A.gltf")
+const LAMP_PATH := "res://assets/octopath/Environment/Resource/Object/EnvObj_Lamppost/StaticMesh/EnvObjMD_Lamppost_A_"
+const LAMP_BASE := preload(LAMP_PATH + "Base.gltf")
+const LAMP_POLE := preload(LAMP_PATH + "Pole.gltf")
+const LAMP_LANTERN := preload(LAMP_PATH + "Lamp.gltf")
 const PAVING := preload("res://assets/octopath/Environment/Resource/Modular/EnvMdr_City_A/Texture/EnvMdrTX_City_A_Grd_A_Dark_cl.png")
 
 var _stone := StandardMaterial3D.new()
@@ -26,9 +29,9 @@ func _ready() -> void:
 
 	_districts()
 	for x in range(-70, -19, 2):
-		_place(RAIL, Vector3(x, -3.15, 73), 0.0)
+		_place_rail(Vector3(x, -3.15, 73), 0.0)
 		if (x + 70) % 10 == 0:
-			_place(LAMP, Vector3(x, -3.15, 73.5), -90.0)
+			_place_lamp(Vector3(x, -3.15, 73.5), -90.0)
 
 
 func _fill_tree_beds() -> void:
@@ -69,11 +72,28 @@ func _terrace(x0: float, x1: float, z0: float, z1: float, top: float) -> void:
 	add_child(slab)
 
 
-func _place(scene: PackedScene, point: Vector3, yaw: float) -> void:
+func _place(scene: PackedScene, point: Vector3, yaw: float) -> Node3D:
 	var prop := scene.instantiate() as Node3D
 	prop.position = point
 	prop.rotation_degrees.y = yaw
 	add_child(prop)
+	return prop
+
+
+func _place_rail(center: Vector3, yaw: float) -> void:
+	# The source spans Z = 0.25 to 2.75. Center it on the 2 m placement grid.
+	var mesh_yaw := yaw + 90.0
+	var offset := Vector3.BACK.rotated(Vector3.UP, deg_to_rad(mesh_yaw)) * 1.2
+	var rail := _place(RAIL, center - offset, mesh_yaw)
+	rail.scale = Vector3(1.0, 0.5, 0.8)
+
+
+func _place_lamp(base: Vector3, yaw: float) -> void:
+	# Match the three lamppost transforms in the imported city.
+	var lantern_offset := Vector3(0, 3.8, 0.85).rotated(Vector3.UP, deg_to_rad(yaw))
+	_place(LAMP_BASE, base, yaw - 90.0)
+	_place(LAMP_POLE, base, yaw + 90.0)
+	_place(LAMP_LANTERN, base + lantern_offset, yaw - 90.0)
 
 
 func _districts() -> void:
@@ -91,19 +111,19 @@ func _districts() -> void:
 	_pave(-11, -1, 96, 114, 3.67)
 	_pave(-11, 20, 114, 124, 3.67)
 	for z in range(12, 69, 2):
-		_place(RAIL, Vector3(-83, -2.85, z), 90)
+		_place_rail(Vector3(-83, -2.85, z), 90)
 	for x in range(-18, 15, 2):
-		_place(RAIL, Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -18), 0)
+		_place_rail(Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -18), 0)
 	for z in range(97, 114, 2):
 		for x in [-1, 10]:
-			_place(RAIL, Vector3(x, 3.67, z), 90)
+			_place_rail(Vector3(x, 3.67, z), 90)
 	for z in [12, 35, 46, 67]:
-		_place(LAMP, Vector3(-81.8, -2.85, z), -90)
+		_place_lamp(Vector3(-81.8, -2.85, z), -90)
 	for x in [-13, -2, 9]:
-		_place(LAMP, Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -19), 0)
+		_place_lamp(Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -19), 0)
 	for z in [97, 104, 112]:
 		for x in [-2, 10.6]:
-			_place(LAMP, Vector3(x, 3.67, z + 1.5), 0)
+			_place_lamp(Vector3(x, 3.67, z + 1.5), 0)
 
 
 func _pave(x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> void:
