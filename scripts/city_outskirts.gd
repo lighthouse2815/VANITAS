@@ -9,6 +9,10 @@ const LAMP_LANTERN := preload(LAMP_PATH + "Lamp.gltf")
 const STONE_PATH := "res://assets/octopath/Environment/Resource/Modular/EnvMdr_City_A/Texture/EnvMdrTX_City_A_"
 const WALL := preload(STONE_PATH + "Wall_A_cl.png")
 const GRASS := preload("res://assets/octopath/Environment/Resource/Landscape/EnvLsc_City/Texture/EnvLndTX_Cty_Grd_Grass_cl.png")
+const GARDEN_PATH := "res://assets/octopath/Environment/Resource/Modular/EnvMdr_Garden_A/StaticMesh/EnvMdrMD_Garden_A_"
+const SHRUB := preload(GARDEN_PATH + "Bush_B.gltf")
+const ROSE := preload(GARDEN_PATH + "Bush_A_Rose.gltf")
+const BENCH := preload("res://assets/models/octopath_town/bench.tscn")
 const TREE_PATH := "res://assets/octopath/Environment/Resource/Field/"
 const GROVE_TREES := [
 	preload(TREE_PATH + "EnvFld_Tree_E/StaticMesh/EnvFldMD_Tree_E_MB_LOD0_Painted.gltf"),
@@ -26,7 +30,7 @@ func build(street: StandardMaterial3D, dark_stone: StandardMaterial3D) -> void:
 	_street = street
 	_dark_stone = dark_stone
 	_set_stone(_wall, WALL, Color(0.63, 0.63, 0.60), 0.25)
-	_set_stone(_earth, GRASS, Color(0.67, 0.72, 0.62), 0.14)
+	_set_stone(_earth, GRASS, Color(0.59, 0.66, 0.54), 0.29)
 	_fill_tree_beds()
 	# A continuous lower district and stone plinths beneath the elevated streets.
 	_terrace(-104, 190, -83, 175, -5.2, true)
@@ -37,6 +41,7 @@ func build(street: StandardMaterial3D, dark_stone: StandardMaterial3D) -> void:
 	_terrace(-10, 33, 82, 120, 3.3)
 
 	_districts()
+	_garden_terraces()
 	_plant_outskirts()
 	for x in range(-70, -19, 2):
 		_place_rail(Vector3(x, -3.15, 73), 0.0)
@@ -99,6 +104,46 @@ func _terrace(x0: float, x1: float, z0: float, z1: float, top: float, planted :=
 	top_surface.position.y = box.size.y * 0.5 + 0.002
 	top_surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	slab.add_child(top_surface)
+
+
+func _garden_terraces() -> void:
+	# Low garden terraces soften the lower edge of the promenade. Keep the
+	# center of the view open around the well and the two street entrances.
+	_terrace(-87, -83, 11, 69, -3.65, true)
+	_terrace(-91, -87, 14, 66, -4.45, true)
+	for z in [16, 19, 27, 32, 46, 51, 59, 64]:
+		_place(SHRUB, Vector3(-85.7, -3.65, z), 0).scale = Vector3.ONE * 1.35
+	for z in [21, 30, 49, 57, 63]:
+		_place(ROSE, Vector3(-89, -4.45, z), 0).scale = Vector3.ONE * 1.3
+	# Break up the tall retaining wall below the upper loop with an orchard
+	# at a middle elevation. Both terraces are outside the walking boundary.
+	_terrace(-17, -11, 97, 125, 0.75, true)
+	_terrace(-23, -17, 101, 126, -2.15, true)
+	_grove(Vector3(-15, 0.75, 107), [
+		Vector2(0, -7), Vector2(1.25, 3), Vector2(-0.7, 12),
+	], 0.67)
+	for z in [102, 106, 113, 118, 122]:
+		_place(SHRUB, Vector3(-19.5, -2.15, z), 0).scale = Vector3.ONE * 1.25
+	# The upper loop frames a small enclosed garden. Leave an open view between
+	# the original buildings and put the taller plants at the far end.
+	_terrace(-0.7, 9.7, 102, 113.75, 2.7, true)
+	_terrace(0.35, 8.6, 109, 113, 3.05, true)
+	_grove(Vector3(4.2, 3.05, 111), [
+		Vector2(-2.5, -0.3), Vector2(2.5, 0.3),
+	], 0.51)
+	for x in [0.7, 2.4, 4.1, 5.8, 7.5, 9.1]:
+		_place(ROSE, Vector3(x, 2.7, 104), 90)
+	for x in [1.2, 7.8]:
+		_place(SHRUB, Vector3(x, 2.7, 108), 90)
+	_place(BENCH, Vector3(8.2, 3.67, 121.9), 180)
+	# The workshop street overlooks a lower green court. Use staggered clusters
+	# in the court, leaving the scenery at each end of the ramp visible.
+	_grove(Vector3(-7, -5.2, -11), [
+		Vector2(-8, 2), Vector2(-3, -1), Vector2(2, 2), Vector2(7, -3),
+		Vector2(11, 2), Vector2(12, -5),
+	], 0.89)
+	for z in [-15.6, -13, -8, -5]:
+		_place(SHRUB, Vector3(6.5, -5.2, z), 25)
 
 
 func _plant_outskirts() -> void:
