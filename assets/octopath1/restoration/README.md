@@ -24,3 +24,19 @@ Bản dựng dùng lớp màu chính, không có đủ trọng số pha địa h
 khoảng trống. Sprite dùng clip và tốc độ nguồn. Ánh sáng ngày đêm,
 cường độ đèn, gió, tốc độ nước và khúc xạ màn hình là các điều chỉnh Godot.
 Không dùng các scene xem trước này làm màn chơi trực tiếp.
+
+## Hiệu ứng trên mesh
+
+Mở `fx.tscn` bằng F6. Dùng ← và → để chuyển 7 trang, Esc để thoát.
+Cờ `-- --capture` lưu từng trang vào `user://ot1_fx1.png` đến `ot1_fx7.png`.
+
+`fx.json` chứa 84 cặp mesh và vật liệu theo tham chiếu từ 239 gói particle.
+Trong 82 biến thể có thể xem, 72 dùng texture màu, 5 dùng mặt nạ làm độ sáng,
+3 dùng khúc xạ màn hình và 2 hiển thị texture SubUV tĩnh. Hai tổ hợp dùng
+FxMii_Box_A không có texture khả dụng và được đánh dấu unresolved.
+Một số mẫu rất mờ khi đứng riêng hoặc khi nhìn nghiêng.
+
+Hàm tĩnh `build_variant(entry)` trong `fx.gd` nhận một mục từ fx.json, trả về
+Node3D theo kích thước nguồn hoặc null khi không có vật liệu. Gallery đổi tỉ lệ
+để so sánh. Bản này chưa mô phỏng đầy đủ emitter, đường cong màu, thời gian
+sống, chuyển khung SubUV hoặc chuyển động của hệ particle trong Unreal.

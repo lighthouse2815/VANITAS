@@ -1,0 +1,1696 @@
+{
+  "FxMD_Btl_Locus_A__FxMii_Locus_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Locus_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 0.2,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Env_smoke_A.png"
+    },
+    "emitters": [
+      "COUNTER",
+      "FxPS_Btl_EneDiscipline_A",
+      "FxPS_Btl_EneDiscipline_B",
+      "FxPS_Btl_EneLargeSlash_A",
+      "FxPS_Btl_EneSowrd_A",
+      "FxPS_Btl_EneYOUSEI_A",
+      "FxPS_Btl_Ene_RE_Sowrd_A",
+      "FxPS_Btl_Enedagger_A",
+      "FxPS_Btl_FenLargeSlash2_A",
+      "FxPS_Btl_FenLargeSlash_A",
+      "FxPS_Btl_FenSP_B2",
+      "FxPS_Btl_MoSP_SWORD",
+      "FxPS_Btl_PCTornado_A",
+      "FxPS_Btl_PcSwordSlash_A",
+      "FxPS_Btl_Pcdagger_A",
+      "FxPS_Eve_RUD_000000_A",
+      "FxPS_Eve_RUD_000000_AFlip"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_twist_E__FxMii_Locus_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Locus_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png"
+    },
+    "emitters": [
+      "ENEMY_Juso"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Locus_A__FxMii_Poke_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Poke_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FEARSWORD",
+      "FxPS_Btl_FenCross_C"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_WindBullet_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WindBullet_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_ActSpear_A",
+      "FxPS_Btl_EneDiscipline_A",
+      "FxPS_Btl_EneDiscipline_B",
+      "FxPS_Btl_EneSpear_A",
+      "FxPS_Btl_EneStrongbow_A",
+      "FxPS_Btl_FenSpear_A",
+      "FxPS_Btl_HBSP_1",
+      "FxPS_Btl_HunSP_1",
+      "FxPS_Btl_MoBow_A",
+      "FxPS_Btl_MoSP_BOW",
+      "FxPS_Btl_MoSpear_A",
+      "FxPS_Btl_PcSpear_A",
+      "FxPS_Btl_ReactSpear_A",
+      "FxPS_Eve_SHA_000000_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_A__FxMii_Noisescroll_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Noisescroll_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_noise_A.png",
+      "BaseTexSpd_Y": 0.5,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_AttackDown_A",
+      "FxPS_Btl_AttackDown_B",
+      "FxPS_Btl_AttackUp_A",
+      "FxPS_Btl_AttackUp_B",
+      "FxPS_Btl_BPRecovery_A",
+      "FxPS_Btl_DanSP_1",
+      "FxPS_Btl_DanSP_2",
+      "FxPS_Btl_DeffenceDown_A",
+      "FxPS_Btl_DeffenceUp_A",
+      "FxPS_Btl_EneDiffenceup_A",
+      "FxPS_Btl_FenCharge_A",
+      "FxPS_Btl_HPRecovery_A",
+      "FxPS_Btl_HorrorMusic_A",
+      "FxPS_Btl_HorrorMusic_B",
+      "FxPS_Btl_MPRecovery_A",
+      "FxPS_Btl_MercSP_2",
+      "FxPS_Btl_PriSP_A2",
+      "FxPS_Btl_SatisfactionDown_A",
+      "FxPS_Btl_SatisfactionUp_A",
+      "FxPS_Btl_SchSP_1",
+      "FxPS_Btl_SpeedDown_A",
+      "FxPS_Btl_SpeedUp_A",
+      "FxPS_Btl_StarMusic_A",
+      "FxPS_Btl_ThiBat_A",
+      "FxPS_Btl_ThiSP_1",
+      "FxPS_Btl_hundonoshihai_A",
+      "Magician__FxPS_Btl_SchSP_2"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_B__FxMii_Noisescroll_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Noisescroll_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_noise_A.png",
+      "BaseTexSpd_Y": 0.5,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_BPRecovery_A",
+      "FxPS_Btl_HPRecovery_A",
+      "FxPS_Btl_MPRecovery_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_lightning_A__FxMii_Box_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Box_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Bang_A",
+      "FxPS_ENEMY_MAGAN_A",
+      "FxPS_ENEMY_MAGEN_B"
+    ],
+    "mode": "unresolved"
+  },
+  "FxMD_Btl_arrow_A__FxMii_Shock_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Shock_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_D.png",
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.25,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Bang_A",
+      "FxPS_ENEMY_MAGEN_B"
+    ],
+    "mode": "base"
+  },
+  "Test_EffectMesh__FxMii_FireParticle_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_FireParticle_B",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 1.0,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_fire_B.png",
+      "BaseTexDistSpd_Y": 0.3,
+      "DistTex_A": "Effect/Resource/Textures/FxTX_Env_wavenml_A.png",
+      "DistTex_Alpha": "Effect/Resource/Textures/FxTX_Env_firerep_C.png",
+      "DistTex_B": "Effect/Resource/Textures/FxTX_Env_wavenml_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Barrier_C",
+      "FxPS_Btl_MagicBarrier_A"
+    ],
+    "mode": "base"
+  },
+  "Test_EffectMesh__FxMii_Flare_D": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Flare_D",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Flare_D.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Barrier_C",
+      "FxPS_Btl_MagicBarrier_A"
+    ],
+    "mode": "base"
+  },
+  "Test_EffectMesh__FxMii_Freopa_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Freopa_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "Fresnel_Exp": 10.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png",
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_DARK_C",
+      "FxPS_Btl_LIGHT_C",
+      "FxPS_Btl_WIND_B"
+    ],
+    "mode": "mask"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_Punch_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Punch_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_D.png",
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.25,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Daidageki_A",
+      "FxPS_Btl_Darknessall_B",
+      "FxPS_Btl_EneBreakHit_A",
+      "FxPS_Btl_EneCriticalHit_A",
+      "FxPS_Btl_EneNormalHit_A",
+      "FxPS_Btl_EneWeakHit_A",
+      "FxPS_Btl_EnemyMeteorDark_A",
+      "FxPS_Btl_EnemyMeteorLight_A",
+      "FxPS_Btl_EnemyMeteorNormal_A",
+      "FxPS_Btl_EnemyMeteorWind_A",
+      "FxPS_Btl_EnemyYariNageRe_A",
+      "FxPS_Btl_EnemyYariNage_A",
+      "FxPS_Btl_Exlight_A",
+      "FxPS_Btl_Exthunder_A",
+      "FxPS_Btl_GreeHit_A",
+      "FxPS_Btl_PcBreakHit_A",
+      "FxPS_Btl_PcCriticalHit_A",
+      "FxPS_Btl_PcNormalHitConfuse_A",
+      "FxPS_Btl_PcNormalHitFear_A",
+      "FxPS_Btl_PcNormalHitPoison_A",
+      "FxPS_Btl_PcNormalHitProstation_A",
+      "FxPS_Btl_PcNormalHitSilence_A",
+      "FxPS_Btl_PcNormalHitSleep_A",
+      "FxPS_Btl_PcNormalHit_A",
+      "FxPS_Btl_PcWeakHit_A",
+      "FxPS_Btl_PriLightMagicBst0_A",
+      "FxPS_Btl_StarMeteorDark_A",
+      "FxPS_Btl_StarMeteorLight_A",
+      "FxPS_Btl_StarMeteorNormal_A",
+      "FxPS_Btl_StarMeteorWind_A",
+      "FxPS_Btl_bowhit_A",
+      "FxPS_Btl_bowhit_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Hexagon_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Hexagon_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Geometric_C.png"
+    },
+    "emitters": [
+      "FxPS_Btl_DanBuffDefense_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Hexagon_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Hexagon_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Map/Resource/Environment/LensFlares/Texture/FxTX_Btl_Geometric_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_DanBuffDefense_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_B__FxMii_StaffnotationRibon_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_StaffnotationRibon_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Staffnotation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_DanBuffDefense_A",
+      "FxPS_Btl_DanBuffMysterious_A",
+      "FxPS_Btl_DanBuffPower_A",
+      "FxPS_Btl_DanBuffSpd_A",
+      "FxPS_Btl_DanBuffattributeA",
+      "FxPS_Btl_DanSP_1",
+      "FxPS_Btl_DanSP_2",
+      "FxPS_Btl_HorrorMusic_A",
+      "FxPS_Btl_HorrorMusic_B",
+      "FxPS_Btl_MoSpear_A",
+      "FxPS_Btl_StarMusic_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_WindBullet_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WindBullet_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_DanBuffPower_A",
+      "FxPS_Btl_Darknessall_B",
+      "FxPS_Btl_RMSP_1",
+      "Scholar__FxPS_Btl_SchSP_2"
+    ],
+    "mode": "base"
+  },
+  "Test_EffectMesh__FxMii_Poke_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Poke_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Darknes_Loop_A1"
+    ],
+    "mode": "base"
+  },
+  "Test_EffectMesh__FxMii_Gradation_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Gradation_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_gradation_A.png",
+      "BaseTexRotAngle": 0.5
+    },
+    "emitters": [
+      "FxPS_Btl_Darknes_Loop_A1",
+      "FxPS_Btl_Exdark_A",
+      "FxPS_Btl_MagicDark1_A",
+      "FxPS_Btl_MagicDark2_A",
+      "FxPS_Btl_MagicDark3_A"
+    ],
+    "mode": "base"
+  },
+  "Test_EffectMesh__FxMii_Poke_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Poke_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -1.0,
+      "BaseTexTill_U": 2.0,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Darknes_Loop_A1",
+      "FxPS_Btl_Exdark_A",
+      "FxPS_Btl_MagicDark1_A",
+      "FxPS_Btl_MagicDark2_A",
+      "FxPS_Btl_MagicDark3_A"
+    ],
+    "mode": "base"
+  },
+  "Test_EffectMesh__FxMii_Gradation_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Gradation_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Darknes_Loop_A1",
+      "FxPS_Btl_Exdark_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Crack_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Crack_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_radius_A.png",
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Env_smoke_C.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Darknessall_B",
+      "FxPS_Btl_PriRecovery_C"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_B__FxMii_Bite_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Bite_C",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png",
+      "OpacityPower": 2.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_D.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneActNeedle_A",
+      "FxPS_Btl_EneHighRush_A",
+      "FxPS_Btl_EneRush_A",
+      "FxPS_Btl_HBSP_1",
+      "FxPS_Btl_HunSP_1",
+      "FxPS_Btl_ShieldBash_A",
+      "FxPS_Btl_WaterAttack_A"
+    ],
+    "mode": "mask"
+  },
+  "FxMD_Btl_Ring_A__FxMii_Locus_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Locus_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneBow_A",
+      "FxPS_Btl_EneStrongbow_A",
+      "FxPS_Btl_HunSP_1",
+      "FxPS_Btl_MoSP_BOW",
+      "FxPS_Btl_PcBow_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_arrow_A__FxMii_Arrow_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Arrow_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_arrow_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneBow_A",
+      "FxPS_Btl_EneReBow_A",
+      "FxPS_Btl_EneStrongbow_A",
+      "FxPS_Btl_HunRepeatedly_C",
+      "FxPS_Btl_HunSP_1",
+      "FxPS_Btl_MoBow_A",
+      "FxPS_Btl_MoSP_BOW",
+      "FxPS_Btl_bowhit_A",
+      "FxPS_Btl_bowhit_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_LightningShock_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_LightningShock_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_btl_Lightningrep_B1.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 1.5,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 0.75,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneEarth_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_lightning_A__FxMii_LIghtningMdl_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_LIghtningMdl_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_C.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneEarth_A",
+      "FxPS_Btl_EneLightning_A",
+      "FxPS_Btl_Kamigaminoraikou_A",
+      "FxPS_Btl_SchThunderMagicBst0_A",
+      "FxPS_Btl_SchThunderMagicBst2_A",
+      "Fx_Btl_Sandonoshinban_C"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_lightning_B__FxMii_LIghtningMdl_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_LIghtningMdl_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_C.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneEarth_A",
+      "FxPS_Btl_EneLightning_A",
+      "FxPS_Btl_HunPtarmigan_A",
+      "FxPS_Btl_Kamigaminoraikou_A",
+      "FxPS_Btl_SchThunderMagicBst0_A",
+      "FxPS_Btl_SchThunderMagicBst2_A",
+      "Fx_Btl_Sandonoshinban_C"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Crescent_A__FxMii_Spiral_D": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Spiral_D",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_smokerep_A.png",
+      "BaseTexSpd_Y": -0.2,
+      "BaseTexTill_U": 0.2,
+      "BaseTexTill_V": 0.1,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneExwind_A",
+      "FxPS_Btl_EnemyMeteorWind_A",
+      "FxPS_Btl_Exwind_A",
+      "FxPS_Btl_MagicWind1_A",
+      "FxPS_Btl_MagicWind2_A",
+      "FxPS_Btl_MagicWind3_A",
+      "FxPS_Btl_SlashWind_A",
+      "FxPS_Btl_StarMeteorWind_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Branch_A__FxMii_Wind_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Wind_A",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.2,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_firerep_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneExwind_A",
+      "FxPS_Btl_EneWindMagicBst2_A",
+      "FxPS_Btl_Exwind_A",
+      "FxPS_Btl_MercWindMagicBst2_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_B__FxMii_WindGround_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WindGround_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 4.0,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneHighRush_A",
+      "FxPS_Btl_EneRush_A",
+      "FxPS_Btl_FenSpear_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_Poke_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Poke_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneLightning_A",
+      "FxPS_Btl_EnePokeStrong_A",
+      "FxPS_Btl_EnePoke_A",
+      "FxPS_Btl_EneSuperStrong_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Crack_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Crack_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_smokerep_A.png",
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Btl_radius_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneLightning_A",
+      "FxPS_Btl_EneSuicide_A",
+      "FxPS_Btl_StSP_2A",
+      "FxPS_Btl_StSP_R_2A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Env_plane_B__FxMii_Distotion_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Distotion_A",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "RefLeap_A": 1.0,
+      "RefLeap_B": 1.1,
+      "RefTexAlphaPower": 0.2,
+      "RefTexAlphaTill_U": 2.0,
+      "RefTexAlphaTill_V": 1.0,
+      "RefTexSpd_Y": 0.5,
+      "RefTexTill_U": 1.0,
+      "RefTexTill_V": 10.0,
+      "NormalTexture": "Effect/Resource/Textures/FxTX_Env_wavenml_B.png",
+      "RefractionTexAlpha": "Effect/Resource/Textures/FxTX_Env_firerep_A.png",
+      "RefractionTexture": "Effect/Resource/Textures/FxTX_Env_firerep_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneSandattack_A"
+    ],
+    "mode": "refraction"
+  },
+  "FxMD_Btl_Locus_AA__FxMii_Locus_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_AA.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Locus_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 0.2,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Env_smoke_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneSowrd_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Crescent_A__FxMii_Spiral_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Spiral_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.3,
+      "BaseTexTill_U": 0.1,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EneWindMagicBst2_A",
+      "FxPS_Btl_MercWindMagicBst2_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_twist_E__FxMii_GpuFlare_G": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_GpuFlare_G",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Circle_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EnemyMeteorDark_A",
+      "FxPS_Btl_EnemyMeteorLight_A",
+      "FxPS_Btl_EnemyMeteorWind_A",
+      "FxPS_Btl_Madoudan2_A",
+      "FxPS_Btl_Madoudan3_A",
+      "FxPS_Btl_Madoudan_A",
+      "FxPS_Btl_StarMeteorDark_A",
+      "FxPS_Btl_StarMeteorLight_A",
+      "FxPS_Btl_StarMeteorWind_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_lightning_A__FxMii_Gradation_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Gradation_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EnemyMeteorDark_A",
+      "FxPS_Btl_SlashThunder_A",
+      "FxPS_Btl_StarMeteorDark_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_Poke_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Poke_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EnemyMeteorDark_A",
+      "FxPS_Btl_EnemyMeteorLight_A",
+      "FxPS_Btl_EnemyMeteorNormal_A",
+      "FxPS_Btl_EnemyMeteorWind_A",
+      "FxPS_Btl_EnemyYariNageRe_A",
+      "FxPS_Btl_EnemyYariNage_A",
+      "FxPS_Btl_Madoudan2_A",
+      "FxPS_Btl_Madoudan3_A",
+      "FxPS_Btl_Madoudan_A",
+      "FxPS_Btl_StarMeteorDark_A",
+      "FxPS_Btl_StarMeteorLight_A",
+      "FxPS_Btl_StarMeteorNormal_A",
+      "FxPS_Btl_StarMeteorWind_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_LIghtningMdl_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_LIghtningMdl_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_C.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EnemyMeteorNormal_A",
+      "FxPS_Btl_EnemyYariNageRe_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Shot_A__FxMii_Box_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Box_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_EnemyMeteorNormal_A",
+      "FxPS_Btl_EnemyYariNageRe_A",
+      "FxPS_Btl_EnemyYariNage_A",
+      "FxPS_Btl_StarMeteorNormal_A"
+    ],
+    "mode": "unresolved"
+  },
+  "FxMD_Btl_Ring_B__FxMii_Punch_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Punch_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 2.0,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 0.25,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Exdark_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Lightning_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Lightning_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_fire_A.png",
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_btl_Lightningrep_C1.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Exfire_A",
+      "FxPS_Btl_MagicFire2_A",
+      "FxPS_Btl_MagicFire3_A",
+      "FxPS_Btl_Mouka_A",
+      "FxPS_Btl_schFireMagicBst2_A",
+      "FxPS_Btl_schFireMagicBst2_B",
+      "FxPS_Btl_schIceMagicBst0_A",
+      "FxPS_Btl_schIceMagicBst2_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Spark_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Spark_A",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_radius_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Exice_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Lightning_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Lightning_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_gradation_A.png",
+      "OpacityPower": 2.0,
+      "OpacityTexTile_V": 3.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_btl_Lightningrep_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_FenSP_B2",
+      "FxPS_Btl_Mouka_A",
+      "FxPS_Btl_schFireMagicBst2_A",
+      "FxPS_Btl_schFireMagicBst2_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Crescent_A__FxMii_Poke_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Poke_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Fratic_A",
+      "FxPS_Btl_Fratic_C",
+      "FxPS_Btl_MoSP_AXE"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Claw_A__FxMii_FenSPLocus_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Claw_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_FenSPLocus_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 3.0,
+      "BaseTexSpd_Y": 3.0,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Gekirin_A",
+      "FxPS_Btl_yamidedurute_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Ring_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Ring_B",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Ring_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Guard_B",
+      "FxPS_Btl_Guard_C",
+      "Scholar__FxPS_Btl_SchSP_2"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_MerChantEyes_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_MerChantEyes_A",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "BaseTextureSubUV": "Effect/Resource/Textures/FxTx_Btl_DiamondFlash_B.png",
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_Btl_DiamondFlash_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_HBSP_1"
+    ],
+    "mode": "subuv"
+  },
+  "FxMD_Btl_Ring_B__FxMii_LIghtning_E": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_LIghtning_E",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Line_B.png",
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_HBSP_1",
+      "FxPS_Btl_HunSP_1"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Geometric_A__FxMii_Flare_D": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+    "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Flare_D",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Flare_D.png"
+    },
+    "emitters": [
+      "FxPS_Btl_HBSP_1"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Geometric_A__FxMii_Hexagon_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Hexagon_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Geometric_C.png"
+    },
+    "emitters": [
+      "FxPS_Btl_HBSP_1"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Plane_A__FxMii_Ring_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "material": "Editor/Effect/Resource/Materials/Mii/FxMii_Ring_A",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Hit_A.png",
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_Btl_Hit_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_HBSP_1"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_lightning_A__FxMii_Lightning_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Lightning_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_gradation_A.png",
+      "OpacityPower": 2.0,
+      "OpacityTexTile_V": 3.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_btl_Lightningrep_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_HunAdhesion_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_Gradation_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Gradation_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_gradation_A.png",
+      "BaseTexRotAngle": 0.5
+    },
+    "emitters": [
+      "FxPS_Btl_Madoudan2_A",
+      "FxPS_Btl_Madoudan3_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_DistotionCircle_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_DistotionCircle_C",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "RefLeap_A": 1.0,
+      "RefLeap_B": 1.5,
+      "RefTexAlphaPower": 0.0,
+      "NormalTexture": "Effect/Resource/Textures/FxTx_Btl_Normal_A.png",
+      "RefractionTexAlpha": "Effect/Resource/Textures/FxTx_Btl_Hit_B.png",
+      "RefractionTexture": "Effect/Resource/Textures/FxTx_Btl_Hit_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Madoudan3_A",
+      "FxPS_Btl_Madoudan_A"
+    ],
+    "mode": "refraction"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_Shock_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Shock_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_D.png",
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_MagicDark1_A",
+      "FxPS_Btl_MagicDark2_A",
+      "FxPS_Btl_MagicDark3_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_B__FxMii_Lazer_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Lazer_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -6.0,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_MoBow_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_A__FxMii_Noisescroll_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Noisescroll_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_firerep_A.png",
+      "BaseTexSpd_Y": 2.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 3.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Mouka_A",
+      "FxPS_Btl_schFireMagicBst2_A",
+      "FxPS_Btl_schFireMagicBst2_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Funnel_A__FxMii_Noisescroll_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Noisescroll_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Line_B.png",
+      "BaseTexSpd_Y": 2.0,
+      "BaseTexTill_U": 3.0,
+      "BaseTexTill_V": 2.0,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Mouka_A",
+      "FxPS_Btl_schFireMagicBst2_A",
+      "FxPS_Btl_schFireMagicBst2_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_ArrowTail_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_ArrowTail_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 2.0,
+      "BaseTexTill_U": 6.0,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_PCRodAttack_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_twist_D__FxMii_Locus_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Locus_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 0.2,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Env_smoke_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_PCTornado_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_twist_D__FxMii_Iceblock_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Iceblock_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexTill_V": 0.5,
+      "BaseTexDistRotAngle": 1.0,
+      "BaseTexDistSpd_X": -0.03,
+      "BaseTexDistSpd_Y": 0.03,
+      "BaseTexDistTill_U": 2.0,
+      "BaseTexDistTill_V": 1.0,
+      "Fresnel_Exp": 6.0,
+      "NmlTexSpd_X": -0.05,
+      "NmlTexSpd_Y": 0.05,
+      "NmlTexTile_U": 6.0,
+      "NmlTexTile_V": 2.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_noise_C.png",
+      "DistTex_A": "Effect/Resource/Textures/FxTX_Env_firerep_B.png",
+      "DistTex_Alpha": "Effect/Resource/Textures/FxTX_Env_firerep_A.png",
+      "DistTex_B": "Effect/Resource/Textures/FxTX_Env_smokerep_A.png",
+      "NormalTexture": "Effect/Resource/Textures/FxTX_Env_wavenml_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_PCTornado_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Funnel_A__FxMii_CylFresnel_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_CylFresnel_A",
+    "params": {
+      "Fresnel_Exp": 3.0,
+      "DitherDistance": 1000.0,
+      "DitherScale": 2.0,
+      "RefLeap_A": 1.0,
+      "RefLeap_B": 1.0,
+      "RefractionDepthBias": 0.0,
+      "FarTexture_Alpha": "Effect/Resource/Textures/FxTX_Env_circle_A.png",
+      "NearTexture_Alpha": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "OpacityPower": 3.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png",
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_PriRecovery_A",
+      "FxPS_Btl_PriRecovery_B"
+    ],
+    "mode": "mask"
+  },
+  "FxMD_Btl_Paper_A__FxMii_Wing_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Wing_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_wing_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_PriRecovery_C"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Ring_B__FxMii_CylFresnel_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_CylFresnel_A",
+    "params": {
+      "Fresnel_Exp": 3.0,
+      "DitherDistance": 1000.0,
+      "DitherScale": 2.0,
+      "RefLeap_A": 1.0,
+      "RefLeap_B": 1.0,
+      "RefractionDepthBias": 0.0,
+      "FarTexture_Alpha": "Effect/Resource/Textures/FxTX_Env_circle_A.png",
+      "NearTexture_Alpha": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "OpacityPower": 3.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png",
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_RMSP_1"
+    ],
+    "mode": "mask"
+  },
+  "FxMD_Btl_Ring_A__FxMii_WindCharge_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WindCharge_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_btl_Lightningrep_A.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexTile_V": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_RMSP_WIND"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_LightningShock_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_LightningShock_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_btl_Lightningrep_B1.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 1.5,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 0.75,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_SchThunderMagicBst0_A",
+      "FxPS_Btl_SchThunderMagicBst2_A",
+      "FxPS_Btl_compound_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_lightning_B__FxMii_Thunderanime_G": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Thunderanime_G",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "BaseTextureSubUV": "Effect/Resource/Textures/FxTX_Btl_Thunder_G.png",
+      "OpacityPower": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_SlashThunder_A"
+    ],
+    "mode": "subuv"
+  },
+  "FxMD_Btl_twist_D__FxMii_CylFresnel_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_CylFresnel_C",
+    "params": {
+      "Fresnel_Exp": 3.0,
+      "DitherDistance": 1000.0,
+      "DitherScale": 2.0,
+      "RefLeap_A": 1.0,
+      "RefLeap_B": 1.0,
+      "RefractionDepthBias": 0.0,
+      "FarTexture_Alpha": "Effect/Resource/Textures/FxTX_Env_circle_A.png",
+      "NearTexture_Alpha": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "BaseTexSpd_Y": 0.2,
+      "BaseTexTill_U": 1.0,
+      "OpacityPower": 3.0,
+      "OpacityTexTile_U": 0.1,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Cloud_C.png",
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png"
+    },
+    "emitters": [
+      "FxPS_Btl_TatumakiDark_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Crescent_A__FxMii_Spiral_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Spiral_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_D.png",
+      "BaseTexSpd_Y": 0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_TatumakiDark_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_twist_D__FxMii_Locus_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Locus_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": 3.0,
+      "BaseTexTill_U": 0.2,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Btl_radius_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_TatumakiDark_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_WindBullet_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WindBullet_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_firerep_A.png",
+      "BaseTexSpd_Y": -1.5,
+      "BaseTexTill_U": 2.0,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_ThiFire1_A",
+      "FxPS_Btl_ThiFire2_A",
+      "FxPS_Btl_kokujuen_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Locus_A__FxMii_WindGround_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WindGround_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": 1.0,
+      "BaseTexTill_U": 4.0,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_Thisteal_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_lightning_A__FxMii_FenSPLocus_D": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_FenSPLocus_D",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 3.0,
+      "BaseTexSpd_Y": 3.0,
+      "BaseTexTill_U": 3.0,
+      "BaseTexTill_V": 2.0,
+      "OpacityPower": 0.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_compound_B"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_twist_D__FxMii_WindBullet_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WindBullet_B",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_firerep_A.png",
+      "BaseTexSpd_Y": -1.5,
+      "BaseTexTill_U": 2.0,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "FxPS_Btl_honoonohashira_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Locus_A__FxMii_Crack_A": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Crack_A",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_smokerep_A.png",
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Btl_radius_A.png"
+    },
+    "emitters": [
+      "FxPS_ENEMY_DAIHOUKOU",
+      "FxPS_ENEMY_DAIHOUKOU2"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Locus_A__FxMii_Star_B": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Star_B",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Flare_C.png"
+    },
+    "emitters": [
+      "FxPS_ENEMY_DAIHOUKOU",
+      "FxPS_ENEMY_DAIHOUKOU2"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Locus_A__FxMii_GpuFlare_G": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_GpuFlare_G",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_Btl_Circle_A.png"
+    },
+    "emitters": [
+      "FxPS_ENEMY_DAIHOUKOU",
+      "FxPS_ENEMY_DAIHOUKOU2"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_Poke_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Poke_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_B.png",
+      "BaseTexSpd_Y": -0.5,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 1.0,
+      "OpacityPower": 2.0,
+      "OpacityTexRotAngle": 0.5,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_ENEMY_DAIHOUKOU",
+      "FxPS_ENEMY_DAIHOUKOU2",
+      "FxPS_ENEMY_MAGAN_A",
+      "FxPS_ENEMY_MAGEN_B",
+      "FxPS_ENEMY_MAGEN_D"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_bow_A__FxMii_Scroll_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Scroll_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_D.png",
+      "BaseTexSpd_Y": -2.0,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 3.0,
+      "OpacityPower": 1.0,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_B.png"
+    },
+    "emitters": [
+      "FxPS_ENEMY_DAIHOUKOU",
+      "FxPS_ENEMY_DAIHOUKOU2"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_Bite_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Bite_C",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_B.png",
+      "OpacityPower": 2.5,
+      "OpacityTexRotAngle": 0.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTX_Btl_Locus_D.png"
+    },
+    "emitters": [
+      "FxPS_ENEMY_HOUKOU"
+    ],
+    "mode": "mask"
+  },
+  "FxMD_Btl_Thrust_A__FxMii_DistotionCircle_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_DistotionCircle_C",
+    "params": {
+      "BaseTexRotAngle": 0.0,
+      "BaseTexSpd_X": 0.0,
+      "BaseTexSpd_Y": 0.0,
+      "BaseTexTill_U": 0.5,
+      "BaseTexTill_V": 0.5,
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTx_nullAlpha_A.png",
+      "RefLeap_A": 1.0,
+      "RefLeap_B": 1.5,
+      "RefTexAlphaPower": 0.0,
+      "NormalTexture": "Effect/Resource/Textures/FxTx_Btl_Normal_A.png",
+      "RefractionTexAlpha": "Effect/Resource/Textures/FxTx_Btl_Hit_B.png",
+      "RefractionTexture": "Effect/Resource/Textures/FxTx_Btl_Hit_B.png"
+    },
+    "emitters": [
+      "FxPS_ENEMY_HOUKOU"
+    ],
+    "mode": "refraction"
+  },
+  "FxMD_Env_Fountain_A__FxMii_WaterSctoll_A_2": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Fountain_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_WaterSctoll_A_2",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexSpd_Y": -0.6,
+      "BaseTexTill_U": 3.0,
+      "BaseTexTill_V": 1.0,
+      "BaseTexDistSpd_Y": -0.3,
+      "BaseTexDistTill_U": 1.0,
+      "BaseTexDistTill_V": 1.0,
+      "Fresnel_Exp": 3.0,
+      "NmlTexSpd_Y": -0.6,
+      "NmlTexTile_U": 3.0,
+      "NmlTexTile_V": 2.0,
+      "RefLeap_A": 1.0,
+      "RefLeap_B": 1.01,
+      "RefTexSpd_Y": -1.2,
+      "RefTexTill_U": 2.0,
+      "RefTexTill_V": 2.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_noise_C.png",
+      "DistTex_A": "Effect/Resource/Textures/FxTX_Env_wavenml_A.png",
+      "DistTex_Alpha": "Effect/Resource/Textures/FxTX_Env_firerep_B.png",
+      "DistTex_B": "Effect/Resource/Textures/FxTX_Env_wavenml_B.png",
+      "NormalTexture": "Effect/Resource/Textures/FxTX_Env_wavenml_A.png",
+      "RefractionTexture": "Effect/Resource/Textures/FxTX_Env_noise_C.png"
+    },
+    "emitters": [
+      "FxPS_Env_Fauntain_A"
+    ],
+    "mode": "base"
+  },
+  "FxMD_Btl_Funnel_A__FxMii_Noisescroll_C": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+    "material": "Effect/Resource/Materials/Mii/FxMii_Noisescroll_C",
+    "params": {
+      "RefractionDepthBias": 0.0,
+      "BaseTexture": "Effect/Resource/Textures/FxTX_Env_noise_A.png",
+      "BaseTexSpd_Y": 0.5,
+      "BaseTexTill_U": 1.0,
+      "BaseTexTill_V": 0.5,
+      "OpacityPower": 1.0,
+      "OpacityTexture": "Effect/Resource/Textures/FxTx_gradation_A.png"
+    },
+    "emitters": [
+      "Scholar__FxPS_Btl_SchSP_2"
+    ],
+    "mode": "base"
+  }
+}
