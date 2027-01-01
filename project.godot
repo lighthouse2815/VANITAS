@@ -23,6 +23,10 @@ window/size/min_height=576
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/vanitas_library/plugin.cfg")
+
 [input]
 
 move_left={
