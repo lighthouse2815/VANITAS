@@ -439,13 +439,16 @@ func _purchase(item: String) -> void:
 
 func _save_page(player: Node) -> void:
 	var area := Slots.checkpoint(get_tree().current_scene, player.position)
-	_label(content, "Điểm tiếp tục · " + area, 22, GOLD)
+	var scene := get_tree().current_scene
+	var title: String = CITY_PAGES[scene.districts.current] if scene.has_node("Districts") else area
+	_label(content, "Điểm tiếp tục · " + title, 22, GOLD)
 	for slot in range(1, 4):
 		var data := Slots.read(slot)
 		var exists := FileAccess.file_exists(Slots.FILE % slot)
 		var info := "Không đọc được" if exists else "Trống"
 		if not data.is_empty():
-			info = "%s   ·   %s   ·   %d vàng" % [data.area, data.date, data.gold]
+			var saved_area: String = CITY_PAGES[int(data.get("city_district", 0))] if data.area == "New Delsta" else data.area
+			info = "%s   ·   %s   ·   %d vàng" % [saved_area, data.date, data.gold]
 		_label(content, "Ô %d     %s" % [slot, info], 20)
 		var row := HBoxContainer.new()
 		content.add_child(row)

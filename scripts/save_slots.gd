@@ -47,6 +47,8 @@ static func read(slot: int) -> Dictionary:
 		data.city_district = 0
 	if not data.city_district is int or data.city_district < 0 or data.city_district > 3:
 		return {}
+	if data.city_district != 0 and data.area != "New Delsta":
+		return {}
 	if not data.get("date") is String or not data.get("hour") is float:
 		return {}
 	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:

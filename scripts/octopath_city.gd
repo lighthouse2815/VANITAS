@@ -140,6 +140,7 @@ var _floor_height := 0.0
 var _previous_floor_height := 0.0
 var _safe_elapsed := 0.0
 var _changing_scene := false
+var _district_notice_left := 0.0
 
 
 func _apply_shadows() -> void:
@@ -261,6 +262,8 @@ func _ready() -> void:
 	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
 	if saved_district in districts.SPECS:
 		await _switch_district(saved_district)
+		if districts.current == saved_district:
+			districts.return_position = districts.SPECS[saved_district].gate + Vector3.UP * 0.1
 
 
 func _build_street_lamps(world: Node3D) -> void:
@@ -567,7 +570,8 @@ func _switch_district(id: int) -> void:
 		loading.hide()
 		player.process_mode = Node.PROCESS_MODE_INHERIT
 		_changing_scene = false
-		status.text = "Không thể tải khu phố. Bạn vẫn ở lối vào."
+		_district_notice_left = 4.0
+		status.text = "Không thể tải khu phố. Bạn vẫn ở khu hiện tại."
 		return
 	_set_street_active(false)
 	if id:
@@ -929,6 +933,10 @@ func _process(delta: float) -> void:
 		for mesh in foreground:
 			mesh.visible = not extension or foreground[mesh].intersects_segment(camera.global_position, follow + Vector3.UP) == null
 		viewing_extension = extension
+	if _district_notice_left > 0.0:
+		_district_notice_left = maxf(0.0, _district_notice_left - delta)
+		status.text = "Không thể tải khu phố. Bạn vẫn ở khu hiện tại."
+		return
 	if speaker and (not _can_travel() or player.position.distance_to(speaker.position) > (3.1 if indoor_id else 2.5)):
 		_end_dialogue()
 	if speaker:

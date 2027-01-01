@@ -24,7 +24,9 @@ Bản đồ M và minimap hiển thị sân, lối nối và nhà của khu hi�
 Nhấn **E** trước H01–H12 để vào nội thất; nhấn E tại cửa để ra.
 H10–H12 có cầu thang lên tầng hai và cửa xuống. **R** về điểm xuất phát khu.
 **F5** lưu `city_district`; tải lại tiếp tục tại lối vào khu, theo cơ chế
-checkpoint hiện có. Ô lưu cũ không có trường này mặc định về New Delsta.
+checkpoint hiện có. Sau khi tải, lối về New Delsta trỏ đúng cổng của khu
+đã lưu. Trang F5 và từng ô lưu hiển thị tên khu cụ thể. Ô lưu cũ không có
+trường này mặc định về New Delsta.
 
 ## Bố cục và đường đi
 
@@ -133,3 +135,19 @@ Chưa đo hiệu năng trên máy khác hoặc đi bộ qua mọi ngõ của map
 Tham chiếu kỹ thuật: [Landscape của Epic](https://dev.epicgames.com/documentation/unreal-engine/landscape-technical-guide-in-unreal-engine),
 [HeightMapShape3D](https://docs.godotengine.org/en/4.7/classes/class_heightmapshape3d.html),
 [giới hạn Decal trong Compatibility](https://docs.godotengine.org/en/4.7/tutorials/3d/using_decals.html).
+
+## Kiểm tra lưu/tải cuối
+
+Đã dùng GameMenu thật ghi ô lưu vào tệp ConfigFile, tải lại scene, rồi nhấn E
+trở về đúng cổng New Delsta cho cả ba khu. Thao tác dùng XDG_DATA_HOME tạm
+riêng, không ghi đè ô lưu cá nhân. Nhân vật đứng trên sàn khi tải lại và
+sau khi về cổng. Save đọc từ đĩa giữ đúng city_district, area và vàng.
+Validation từ chối city_district khác 0 nếu area không phải New Delsta;
+các ô lưu version 1 thiếu trường này vẫn nhận mặc định 0.
+
+Thông báo tải khu thất bại được giữ trên HUD bốn giây, không bị dòng trạng
+thái thường ghi đè ở frame kế tiếp. Review lưu/tải bằng agy đã trả kết quả
+ở chế độ chỉ đọc; các phát hiện về cổng trở về và tên ô lưu đã được sửa.
+Không viết/chạy test tự động. Sau khi tải và ổn định shader, các lượt quan
+sát ở Phố Thợ/Vườn Cao đạt khoảng 60 FPS trên GTX 1650 Max-Q ở 1280 × 720;
+đây là số quan sát tại máy này, không phải benchmark trên nhiều thiết bị.
