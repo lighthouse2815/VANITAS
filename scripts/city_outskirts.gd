@@ -13,6 +13,12 @@ const GARDEN_PATH := "res://assets/octopath/Environment/Resource/Modular/EnvMdr_
 const SHRUB := preload(GARDEN_PATH + "Bush_B.gltf")
 const ROSE := preload(GARDEN_PATH + "Bush_A_Rose.gltf")
 const BENCH := preload("res://assets/models/octopath_town/bench.tscn")
+const PLANTER := preload("res://assets/models/octopath_town/planter.tscn")
+
+const WORKSHOP_X_MIN := -23.0
+const WORKSHOP_X_MAX := 21.0
+const WORKSHOP_FLOOR_MIN := -1.97
+const WORKSHOP_FLOOR_MAX := 0.14
 const TREE_PATH := "res://assets/octopath/Environment/Resource/Field/"
 const GROVE_TREES := [
 	preload(TREE_PATH + "EnvFld_Tree_E/StaticMesh/EnvFldMD_Tree_E_MB_LOD0_Painted.gltf"),
@@ -206,10 +212,7 @@ func _districts() -> void:
 	_pave(_dark_stone, -72, -62, 22, 26, -2.85)
 	_pave(_dark_stone, -72, -55, 56, 60, -2.85)
 	_place(preload("res://assets/models/octopath_town/well.tscn"), Vector3(-81.6, -2.85, 40), 0)
-	# Workshop street rises continuously to the foot of the existing stairs.
-	_pave(_dark_stone, -23, -19, -18, 13.2, -1.87)
-	_pave(_dark_stone, -23, 21, -30, -18, -1.97, 0.14)
-	_pave(_dark_stone, 15, 21, -18, 2.1, 0.0)
+	_workshop_street()
 	# Two paths around the existing pair of buildings in the upper court.
 	_pave(_street, 10, 20, 96, 114, 3.67)
 	_pave(_street, -11, -1, 96, 114, 3.67)
@@ -219,27 +222,50 @@ func _districts() -> void:
 	_edge_paving(_street, -75.8, -74.9, 12, 68, -2.85)
 	_edge_paving(_street, -72, -63, 22.2, 22.75, -2.85)
 	_edge_paving(_street, -72, -56, 59.25, 59.8, -2.85)
-	_edge_paving(_street, -19, 15, -19.2, -18.25, -1.778, -0.148)
-	_edge_paving(_street, -19, 15, -23.65, -23.0, -1.778, -0.148)
-	_edge_paving(_street, -22.8, -22.2, -18, 12.5, -1.87)
-	_edge_paving(_street, 20.15, 20.8, -18, 0, 0)
 	_edge_paving(_dark_stone, 10.2, 11.1, 96.2, 114, 3.67)
 	_edge_paving(_dark_stone, -2.1, -1.2, 96.2, 114, 3.67)
 	_edge_paving(_dark_stone, -10.8, 19.8, 122.9, 123.75, 3.67)
 	for z in range(12, 69, 2):
 		_place_rail(Vector3(-83, -2.85, z), 90)
-	for x in range(-18, 15, 2):
-		_place_rail(Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -18), 0)
 	for z in range(97, 114, 2):
 		for x in [-1, 10]:
 			_place_rail(Vector3(x, 3.67, z), 90)
 	for z in [12, 35, 46, 67]:
 		_place_lamp(Vector3(-81.8, -2.85, z), -90)
-	for x in [-13, -2, 9]:
-		_place_lamp(Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -19), 0)
 	for z in [97, 104, 112]:
 		for x in [-2, 10.6]:
 			_place_lamp(Vector3(x, 3.67, z + 1.5), 0)
+
+
+func _workshop_street() -> void:
+	# Follow the existing road grades. The rectangular approaches meet the
+	# slope at opposite ends and retain the width of the original route.
+	_pave(_dark_stone, -23, -19, -18, 13.2, -1.87)
+	_pave(_dark_stone, WORKSHOP_X_MIN, WORKSHOP_X_MAX, -30, -18,
+		WORKSHOP_FLOOR_MIN, WORKSHOP_FLOOR_MAX)
+	_pave(_dark_stone, 15, 21, -18, 2.1, 0.0)
+
+	# A continuous stone sidewalk connects the four thresholds. The wider
+	# surface below the steps marks the landing, with the middle kept clear.
+	_edge_paving(_street, -22.7, 20.7, -29.8, -23.1, _workshop_height(-22.7), _workshop_height(20.7))
+	_edge_paving(_street, -19, 15, -19.2, -18.25, _workshop_height(-19), _workshop_height(15))
+	_edge_paving(_street, -22.8, -22.2, -18, 12.5, -1.87)
+	_edge_paving(_street, 20.15, 20.8, -18, -5.4, 0.0)
+	_edge_paving(_street, 15.2, 20.8, -5.4, 1.85, 0.0)
+	for x in range(-18, 15, 2):
+		_place_rail(Vector3(x, _workshop_height(x), -18), 0)
+	for x in [-13, -2, 9]:
+		_place_lamp(Vector3(x, _workshop_height(x), -19), 0)
+	for x in [-12.2, -1.1, 9.9]:
+		_place(PLANTER, Vector3(x, _workshop_height(x), -25.7), 0)
+	_place_lamp(Vector3(20.45, 0, -3.5), 0)
+	_place(BENCH, Vector3(20.4, 0, -4.65), 90)
+	_place(PLANTER, Vector3(15.65, 0, -3.1), 90)
+
+
+func _workshop_height(x: float) -> float:
+	return lerpf(WORKSHOP_FLOOR_MIN, WORKSHOP_FLOOR_MAX,
+		inverse_lerp(WORKSHOP_X_MIN, WORKSHOP_X_MAX, x))
 
 
 func _pave(material: StandardMaterial3D, x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> void:
