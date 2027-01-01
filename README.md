@@ -162,7 +162,8 @@ Mỗi cú đấm gây 20 sát thương tối đa một lần trong tầm 1,9 mé
 Đòn đánh thường làm Subaru khựng 0,25 giây trừ lúc đang lấy đà hoặc ra đòn.
 Khi còn nửa máu hoặc thấp hơn, Subaru cuồng nộ, chạy nhanh hơn và rút ngắn
 thời gian lấy đà và hồi thế. Subaru không thể bị đánh bại trong cốt truyện.
-Khi hắn gục xuống, **Return by Death** phát ngược hình ảnh trận vừa chơi
+Khi một đòn khiến Subaru còn 1 HP hoặc thấp hơn, **Return by Death** bắt đầu.
+Sau cận cảnh bàn tay siết trái tim, game phát ngược hình ảnh trận vừa chơi
 trong 1–6 giây. Game chỉ giữ trong RAM tối đa 240 khung JPEG 768 × 432,
 ban đầu 8 hình/giây và giảm dần mật độ cho trận dài. Game đưa bạn về cửa đền, trả lại
 trạng thái trước trận và giữ ký ức của Subaru. Không nhận XP hay điểm săn.
@@ -181,6 +182,21 @@ Khi một bên gục ngã, Subaru nhớ thói quen trong trận vừa qua. Hắn
 đọc đòn ưa thích sớm hơn một lần, ngắm Minya lệch về hướng lăn thường gặp,
 dùng Shamak từ 3 mét với người thích áp sát hoặc dùng Unseen Grip khi thấy
 bạn uống thuốc lần nữa. Ký ức được lưu theo ô lưu game.
+
+**Bốn pha ở Đền Tro.** Chân dung báo mỗi lần Subaru chuyển pha. Dragon
+Blood hồi máu vẫn giữ nguyên pha đã mở. Nhạc chạy liên tục trong phòng và
+chuyển sang bản Cuồng nộ ở mốc 500 HP.
+
+| Mốc HP | Pha | Cách đối phó |
+| --- | --- | --- |
+| 1.000 | The Ordinary Boy | Thay đổi đòn và hướng né để Subaru khó đoán. |
+| 750 | Authority of Sloth | **Thousand Unseen Hands** đánh ba đợt. Di chuyển khỏi các vòng đỏ sau mỗi lần khóa vị trí. |
+| 500 | Breaking Point | **Witch’s Embrace** làm màn hình mất màu. Khi vòng đỏ hiện, bạn có 0,62 giây để thoát. **Dead Timeline** gọi ba bóng tấn công lần lượt. |
+| 200 | Unending Despair | Có năm bóng khi dùng **Dead Timeline**. Với **Authority: Execution**, ra khỏi vòng đầu để hủy chuỗi. Nếu bị hất lên, nhảy hoặc lăn qua sóng cuối sau khi tiếp đất. |
+
+Các bóng ưu tiên những kiểu đòn Subaru đã dùng ở vòng đời trước. Vòng đỏ
+đánh dấu vị trí chịu sát thương. Tay bò dọc tường chỉ là hiệu ứng môi trường.
+Né hoàn hảo làm chậm thời gian trong 0,28 giây và vẫn cho phép phản công.
 
 **Deadly Adaptation** báo “Đã đọc chiêu” sau ba đòn cùng loại. Nếu lặp lại
 khi Subaru đang đuổi hoặc mới lấy đà đấm, hắn tìm đường né rồi phản công bằng
