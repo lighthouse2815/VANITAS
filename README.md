@@ -148,8 +148,7 @@ trên màn hình. Sprite luôn hướng về camera và vẫn bị vật thể 3
 Nhân vật có ánh sáng bù nhẹ riêng để giữ nét mặt và màu tóc trong vùng
 tối; vẫn nhận ánh sáng theo môi trường và không làm sáng sàn xung quanh.
 Sàn phiến đá, tường gạch và cột đá chạm dùng vật liệu khác nhau. Ngọn lửa
-có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. Bản này tập trung vào
-di chuyển, không gian, tương tác đài lửa và đánh kiếm cơ bản, chưa lưu tiến trình.
+có lõi sáng và đầu ngọn dao động trên nền ánh sáng xanh lạnh. F5 lưu trạng thái nhân vật và đài lửa.
 
 Subaru giữ Đền Tro với 1.000 máu. **Dragon Blood** hồi 10 máu mỗi giây khi
 còn sống, tối đa 1.000 máu. Sau khi nhận tổng cộng 250 sát thương, **E.M.M**
@@ -168,6 +167,10 @@ trong 1–6 giây. Game chỉ giữ trong RAM tối đa 240 khung JPEG 768 × 43
 ban đầu 8 hình/giây và giảm dần mật độ cho trận dài. Game đưa bạn về cửa đền, trả lại
 trạng thái trước trận và giữ ký ức của Subaru. Không nhận XP hay điểm săn.
 Khi mở thẳng cảnh hoặc tải ô lưu trong đền, mốc khôi phục là lúc vào cảnh.
+Tải trong đền sẽ bắt đầu lại trận đấu với trạng thái nhân vật đã lưu.
+Ví dụ, nếu uống một bình thuốc rồi lưu và tải lại, tua ngược sẽ không hoàn
+bình đã uống trước khi lưu. Mỗi ô giữ riêng tinh linh và ký ức Subaru.
+Ô v1 cũ thiếu trạng thái tinh linh sẽ tải với tinh linh tắt.
 
 Subaru có thể né ngang khi thấy người chơi lấy đà chém về phía mình hoặc
 lùi lại để lấy tầm dùng tay bóng tối. Boss kiểm tra vật cản trước khi né,
@@ -222,12 +225,11 @@ sang chuỗi chém katana và hiện cung chém. Frame chém bám cửa sổ hit
 giây sau đòn sẽ tự tra kiếm. Kiếm 3D cũ được ẩn để không hiện trùng katana.
 Đòn đánh không gây sát thương qua tường hoặc vật cản.
 Quái hiện lượng máu, lóe sáng và hiện số sát thương khi trúng; hết máu sẽ tan
-biến và ngừng cản đường. Hạ quỷ và khơi đài lửa theo bất kỳ thứ tự nào đều
-cập nhật thông báo hoàn thành Đền Tro.
+biến và ngừng cản đường. Khơi đài lửa cập nhật mục tiêu trong đền. Subaru gục sẽ kích hoạt tua ngược.
 
 Trạng thái quái và đài lửa được giữ khi còn ở trong đền. R chỉ đưa nhân vật
 về điểm đầu của khu vực, hủy chém/lăn/nhảy, lực đẩy lùi và đặt lại hồi chiêu.
-Rời đền rồi vào lại sẽ tạo lại quái và đài lửa; chưa có lưu tiến trình giữa các khu vực.
+Rời đền rồi vào lại qua cửa sẽ tạo lại quái và đài lửa.
 
 Lăn kéo dài 0,36 giây, đi khoảng 3,5 mét trong vùng trống và hồi chiêu 0,9
 giây tính từ lúc bắt đầu. Hướng được giữ trong suốt cú lăn; lăn chéo có cùng

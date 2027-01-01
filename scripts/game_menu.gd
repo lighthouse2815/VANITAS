@@ -423,7 +423,7 @@ func _save_page(player: Node) -> void:
 		content.add_child(row)
 		_button(row, "Lưu vào ô %d" % slot, _confirm_slot.bind(slot, false)).disabled = player.is_dead or area.is_empty()
 		_button(row, "Tải ô %d" % slot, _confirm_slot.bind(slot, true)).disabled = data.is_empty()
-	_label(content, save_notice if save_notice else "Tiến độ được lưu trên máy này.", 20, GOLD)
+	_label(content, save_notice if save_notice else "Tải trong đền sẽ đặt lại mốc tua." if area == "Đền Tro" else "Tiến độ được lưu trên máy này.", 20, GOLD)
 	save_notice = ""
 
 
@@ -434,6 +434,8 @@ func _confirm_slot(slot: int, loading: bool) -> void:
 	var dialog := ConfirmationDialog.new()
 	dialog.title = "Tải ô %d" % slot if loading else "Ghi đè ô %d" % slot
 	dialog.dialog_text = "Tiến độ chưa lưu sẽ mất. Tiếp tục?" if loading else "Thay thế bản lưu cũ trong ô này?"
+	if loading and Slots.read(slot).get("area") == "Đền Tro":
+		dialog.dialog_text += "\nTrận đấu bắt đầu lại. Mốc tua là trạng thái trong ô lưu."
 	dialog.ok_button_text = "Tải lại" if loading else "Ghi đè"
 	dialog.cancel_button_text = "Hủy"
 	add_child(dialog)
