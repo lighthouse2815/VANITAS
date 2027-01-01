@@ -120,3 +120,63 @@ Camera bám theo frame được người dùng xác nhận đỡ hơn, nhưng v�
 đặc biệt khi chạy nhanh. Vì vậy phần này chưa được coi là đã xử lý hết lỗi.
 Chỉ dùng chuyển động thực tế để đánh giá, không kết luận từ FPS trung bình.
 Video và công cụ quan sát tạm nằm trong `.godot/`, không commit chúng.
+
+## Ba khu phố mới và nhà H01–H12
+
+Đo bằng Godot 4.7.2, chế độ Compatibility trên GTX 1650 Max-Q, viewport
+1920 × 1080, tắt VSync và giới hạn FPS. Các số sau là FPS trung bình
+trong 3 giây sau 1,2 giây làm nóng ở mỗi vị trí. Trời quang dùng đồng hồ
+dừng ở 16 giờ và 22 giờ. Lượt mưa lớn chạy đồng hồ chậm từ 22 giờ, chờ
+mưa và mây đạt mức 0,85. Hai lượt khác nhau cả về hoạt động của gió
+và thời tiết nên không dùng chênh lệch để suy ra chi phí riêng của mưa.
+
+| Vị trí đứng | Ngày quang | Đêm quang | Đêm mưa lớn |
+| --- | ---: | ---: | ---: |
+| Điểm xuất phát | 168,2 | 159,0 | 157,4 |
+| Phố dân cư H03 | 166,6 | 129,9 | 148,6 |
+| Phố thợ H07 | 150,7 | 139,3 | 138,4 |
+| Vườn cao H10 | 179,9 | 175,5 | 173,7 |
+| Tầng trệt H12 | 330,6 | 332,0 | 329,2 |
+
+### Kiểm tra di chuyển và va chạm
+
+Dùng đầu vào di chuyển và hành động tương tác trong cảnh thành phố thật.
+Đặt nhân vật ở đầu mỗi tuyến rồi đi cả hai chiều qua F–A, C–D (gồm
+cầu thang nối phố cũ) và G–H. Kiểm tra riêng đường tiếp cận từng cửa,
+vào nhà, đi tới điểm xuất hiện của cư dân và quay ra. Với H10–H12,
+đi tới cầu thang, lên tầng, đi trong phòng rồi xuống và ra phố.
+
+Quét lưới 20 cm bằng hình viên nang của nhân vật, bán kính 0,32 m,
+cao 1,6 m, kiểm tra vùng nối với cửa ở 15 phòng. Đã dời điểm đứng
+cạnh giường H04 và bố trí lại bàn, ghế, gỗ trong H09. Sau sửa, các
+điểm sinh hoạt được kiểm tra đều có đường tới từ cửa. Đã điều khiển
+nhân vật tới các vị trí vừa sửa và quay ra. Lưới chỉ kiểm tra khoảng
+trống trên mặt sàn, chưa bao quát mọi góc lăn, nhảy hoặc tình huống có NPC mới.
+
+Đặt cùng hình va chạm tại 4.795 điểm trên biên phố và 2.840 điểm trên
+biên các phòng, cách nhau tối đa 20 cm. Cả 7.635 điểm đều có vật cản.
+Các lượt kiểm tra vật lý dùng Godot headless với đầu vào điều khiển
+theo kịch bản. Các lượt đo FPS dùng cửa sổ game có kết xuất GPU.
+
+### Thời gian khung hình khi di chuyển
+
+Đi bộ dưới mưa lớn ban đêm với hiệu ứng gió và thời gian hoạt động.
+Mỗi tuyến bắt đầu sau 1,5 giây ổn định. Đo khoảng cách giữa hai khung
+hình liên tiếp bằng đồng hồ đơn điệu. P99 là mốc mà 99% số khung hình
+không vượt quá. Mẫu ngắn có thể dao động theo tải máy.
+
+Hai lượt trước và hai lượt sau khi vẽ trước hai góc phố trong màn hình
+tải. Mỗi ô ghi hai lượt theo thứ tự thời gian. Cấu hình góc nhìn khi
+chơi và chất lượng bóng giữ nguyên. Bước này thêm hai khung hình kết
+xuất khi tải, chưa đo riêng chi phí khởi động.
+
+| Tuyến | FPS trước | FPS sau | P99 sau (ms) | Chậm nhất trước (ms) | Chậm nhất sau (ms) |
+| --- | --- | --- | --- | --- | --- |
+| Phố dân cư | 144,4 / 135,1 | 144,2 / 146,1 | 11,89 / 11,27 | 123,78 / 106,58 | 35,05 / 35,07 |
+| Phố thợ | 159,4 / 157,7 | 157,4 / 157,2 | 10,88 / 10,63 | 53,86 / 55,11 | 13,82 / 13,67 |
+| Vườn cao | 168,3 / 160,2 | 159,4 / 159,6 | 10,59 / 9,95 | 30,39 / 24,45 | 25,73 / 29,36 |
+
+Mức cải thiện rõ nhất nằm ở các khung chậm khi mới vào phố dân cư
+và tới cầu thang phố thợ. Vườn cao không có cải thiện rõ ràng.
+Một khung hình ở lối F vẫn mất khoảng 35 ms. Kết quả chỉ đại diện cho
+bản chạy trên máy này, chưa đo WebGL hoặc GPU tích hợp.
