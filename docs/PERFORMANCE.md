@@ -180,3 +180,23 @@ Mức cải thiện rõ nhất nằm ở các khung chậm khi mới vào phố 
 và tới cầu thang phố thợ. Vườn cao không có cải thiện rõ ràng.
 Một khung hình ở lối F vẫn mất khoảng 35 ms. Kết quả chỉ đại diện cho
 bản chạy trên máy này, chưa đo WebGL hoặc GPU tích hợp.
+
+## Rà soát xử lý không có tác dụng khi cảnh bị ẩn
+
+### Vật thể che camera
+
+Trước đây, `octopath_city.gd` gộp vật thể che camera của New Delsta,
+Outskirts và mọi khu phố đã tải vào cùng một danh sách. Khi cơ chế tránh
+che nhân vật hoạt động, mỗi frame vẫn kiểm tra giao cắt với vật thể ở các
+khu đang ẩn và gán lại `visible`, dù chúng không thể xuất hiện trên màn hình.
+Chi phí này tăng theo số khu đã ghé qua.
+
+Danh sách hiện được chia theo nhánh cảnh. Chỉ nhánh đang hiển thị mới được
+kiểm tra; chỉ gán `visible` khi kết quả thay đổi. Giữ phép giao cắt và AABB
+cũ cho khu đang chơi, không thay chất lượng hình ảnh hoặc va chạm.
+
+Đã đọc diff, chạy `git diff --check`, import bằng Godot 4.7.2 headless và
+mở game bằng launcher NVIDIA ở 1920 × 1080. Cảnh tải xong, log không có lỗi
+script; các mẫu sau tải ghi 60 FPS với VSync. Đây chỉ là kiểm tra mở cảnh,
+không phải số đo mức tăng FPS hoặc xác nhận mục tiêu 120 FPS. Chưa kiểm tra
+trực tiếp chuỗi chuyển qua đủ ba khu rồi quay về. Không thêm/chạy test tự động.

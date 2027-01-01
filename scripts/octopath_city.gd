@@ -92,7 +92,7 @@ static var temple_return_position := Vector3.INF
 @onready var hud: Control = $Interface/HUD
 @onready var status: Label = $Interface/HUD/Content/Status
 
-var foreground: Dictionary[MeshInstance3D, AABB] = {}
+var foreground: Dictionary[Node3D, Dictionary] = {}
 var viewing_extension := false
 var street_lamps: Array[OmniLight3D] = []
 var displayed_minute := -1
@@ -539,6 +539,7 @@ func _street_map() -> Node3D:
 
 
 func _register_foreground(branch: Node3D) -> void:
+	var occluders: Dictionary[MeshInstance3D, AABB] = {}
 	for mesh: MeshInstance3D in branch.find_children("*", "MeshInstance3D", true, false):
 		var model := mesh.get_parent() as Node3D
 		var path := model.scene_file_path if model else ""
@@ -547,7 +548,8 @@ func _register_foreground(branch: Node3D) -> void:
 		if "_Stairs_" in path or "_Stairs_" in mesh.name or not mesh.visible:
 			continue
 		if box.size.y > 4.0 and (architectural or (box.size.x < 20 and box.size.z < 20)):
-			foreground[mesh] = box.grow(0.2)
+			occluders[mesh] = box.grow(0.2)
+	foreground[branch] = occluders
 
 
 func _set_street_active(active: bool) -> void:
@@ -930,8 +932,15 @@ func _process(delta: float) -> void:
 	var workshop_approach := follow.x >= -24.0 and follow.x <= -18.0 and follow.z < 16.0
 	var extension := not indoor_id and (districts.current > 0 or workshop_approach or follow.z < 13 or follow.z > 87 or follow.x < -55)
 	if extension or viewing_extension:
-		for mesh in foreground:
-			mesh.visible = not extension or foreground[mesh].intersects_segment(camera.global_position, follow + Vector3.UP) == null
+		for branch: Node3D in foreground:
+			# Loaded districts and interiors stay in memory while their street is hidden.
+			if not branch.is_visible_in_tree():
+				continue
+			var occluders: Dictionary = foreground[branch]
+			for mesh: MeshInstance3D in occluders:
+				var visible := not extension or (occluders[mesh] as AABB).intersects_segment(camera.global_position, follow + Vector3.UP) == null
+				if mesh.visible != visible:
+					mesh.visible = visible
 		viewing_extension = extension
 	if _district_notice_left > 0.0:
 		_district_notice_left = maxf(0.0, _district_notice_left - delta)
