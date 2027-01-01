@@ -12,7 +12,13 @@ var _evade_start := Vector3.ZERO
 
 @onready var mark: MeshInstance3D = $TargetMark
 
-@onready var grip: Sprite3D = $Grip
+const MAGIC := preload("res://assets/characters/subaru_magic.png")
+const POWER := preload("res://assets/characters/subaru_power.png")
+enum Magic { SHAMAK, MINYA, EMM, GRIP }
+enum Power { PROVIDENCE, BLOOD, DESPAIR, RETURN }
+
+var _crystal: Sprite3D
+var _grip_fx: Sprite3D
 
 var _grabbing := false
 var _still_time := 0.0
@@ -40,6 +46,50 @@ var _shamak_cooldown := 0.0
 var _emm_damage := 0
 var _emm_left := 0.0
 var _emm_cooldown := 0.0
+
+
+func _effect(host: Node3D, at: Vector3, sheet: Texture2D, row: int, size: float) -> Sprite3D:
+	var fx := Sprite3D.new()
+	fx.texture = sheet
+	fx.hframes = 4 if sheet == MAGIC else 12
+	fx.vframes = 4
+	fx.frame = row * fx.hframes
+	fx.pixel_size = size / (sheet.get_height() / 4.0)
+	fx.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	fx.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fx.render_priority = 2
+	host.add_child(fx)
+	fx.global_position = at
+	return fx
+
+
+func _power(row: Power, at: Vector3) -> void:
+	# Hiệu ứng tua ngược phải tồn tại sau khi sprite chết bị giải phóng.
+	var host := self if row == Power.BLOOD else get_parent()
+	var fx := _effect(host, at, POWER, row, 3.6)
+	if row == Power.PROVIDENCE:
+		fx.offset.x = -98
+	if row == Power.BLOOD:
+		fx.modulate.a = 0.38
+	var anim := fx.create_tween()
+	for i in range(5 if row == Power.PROVIDENCE else 0, 12):
+		anim.tween_callback(fx.set_frame.bind(row * 12 + i))
+		anim.tween_interval(0.09 if row == Power.RETURN else 0.065)
+	anim.tween_callback(fx.queue_free)
+
+
+func _magic(host: Node3D, at: Vector3, row: Magic, size: float, hold: float) -> void:
+	var fx := _effect(host, at, MAGIC, row, size)
+	var anim := fx.create_tween()
+	for i in 4:
+		anim.tween_callback(fx.set_frame.bind(row * 4 + i))
+		anim.tween_interval([0.12, 0.14, hold, 0.15][i])
+	anim.tween_callback(fx.queue_free)
+
+
+func _regenerate() -> void:
+	super()
+	_power(Power.BLOOD, global_position + Vector3.UP)
 
 
 func _on_weapon_sheathed() -> void:
@@ -103,6 +153,8 @@ func _on_attack_started(kind: StringName) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _grabbing and mark.visible and _state_timer <= 0.14:
+		_grip_fx.frame = 13
 	_adapt_cooldown = maxf(0.0, _adapt_cooldown - delta)
 	_feint_cooldown = maxf(0.0, _feint_cooldown - delta)
 	if _feinting:
@@ -182,6 +234,7 @@ func _physics_process(delta: float) -> void:
 			_play_timed_animation(&"hurt", 0.4)
 		elif _shamak_cooldown <= 0.0 and distance <= (3.0 if GameMenu.subaru_memory.get("close", false) else 2.5):
 			player.shamak_left = 3.0
+			_magic(player, player.global_position + Vector3.UP * 1.4, Magic.SHAMAK, 2.5, 0.45)
 			player._notice("Shamak · Mù và lệch hướng", 1.2)
 			_shamak_cooldown = 15.0
 		elif _minya_cooldown <= 0.0 and distance >= 3.0 and (_providence_cooldown > 0.0 or distance > _providence.scale.z):
@@ -204,6 +257,8 @@ func _start_mark(point: Vector3, duration: float) -> void:
 	_locked_direction = (point - global_position).slide(Vector3.UP).normalized()
 	mark.global_position = point + Vector3.UP * 0.06
 	mark.show()
+	if _grabbing:
+		_grip_fx = _effect(mark, point + Vector3.UP, MAGIC, Magic.GRIP, 2.3)
 	_set_state(State.WINDUP)
 	_state_timer = duration
 	_play_timed_animation(&"windup", duration)
@@ -213,17 +268,20 @@ func _resolve_mark() -> void:
 	var player := _get_living_player()
 	var destination := mark.global_position - Vector3.UP * 0.06
 	if _grabbing:
-		grip.global_position = destination
-		grip.show()
-		var rise := grip.create_tween()
-		rise.tween_property(grip, "global_position:y", destination.y + 1.2, 0.12)
-		rise.tween_interval(0.2)
-		rise.tween_callback(grip.hide)
+		_grip_fx.reparent(get_parent())
+		_grip_fx.frame = 14
+		var release := _grip_fx.create_tween()
+		release.tween_interval(0.2)
+		release.tween_callback(_grip_fx.set_frame.bind(15))
+		release.tween_interval(0.15)
+		release.tween_callback(_grip_fx.queue_free)
 		if player and _horizontal_distance(player.global_position, destination) <= 1.0 and _has_line_of_sight(player):
 			if player.global_position.y - destination.y < 1.0 and not player.defend_hit(self):
 				player.pull_to(global_position)
 	elif player and _can_intercept(destination, player):
+		_power(Power.DESPAIR, global_position + Vector3.UP)
 		global_position = destination
+		_power(Power.DESPAIR, destination + Vector3.UP)
 		reset_physics_interpolation()
 
 
@@ -236,7 +294,16 @@ func _start_minya(offset: Vector3) -> void:
 	minya.position = Vector3.UP * 1.45
 	minya.rotation = Vector3.ZERO
 	minya.show()
+	_crystal = _effect(minya, minya.global_position, MAGIC, Magic.MINYA, 1.6)
+	_crystal.create_tween().tween_property(_crystal, "frame", 5, 0.24)
 	_set_state(State.WINDUP)
+
+
+func _clear_minya() -> void:
+	minya.hide()
+	if is_instance_valid(_crystal):
+		_crystal.queue_free()
+		_crystal = null
 
 
 func _try_evade(player: Node3D) -> void:
@@ -252,6 +319,9 @@ func _set_state(next_state: State, stagger := false) -> void:
 			if state == State.DEAD:
 				return
 			next_state = State.RECOVER
+		elif _grabbing:
+			_grip_fx.queue_free()
+		_grip_fx = null
 		_grabbing = false
 		_adapt_pending = false
 	if _feinting and next_state == State.ATTACK:
@@ -261,14 +331,16 @@ func _set_state(next_state: State, stagger := false) -> void:
 		_riposte = false
 	if next_state not in [State.EVADE, State.CHASE]:
 		_counter_pending = false
+	if next_state == State.DEAD:
+		_power(Power.RETURN, global_position + Vector3.UP)
 	if next_state in [State.RETURN, State.DEAD]:
 		_repeats = 0
 		_bolt_velocity = Vector3.ZERO
-		minya.hide()
+		_clear_minya()
 	if _casting_minya and next_state not in [State.WINDUP, State.ATTACK]:
 		_casting_minya = false
 		if _bolt_velocity.is_zero_approx():
-			minya.hide()
+			_clear_minya()
 	super(next_state, stagger)
 	if next_state == State.CHASE and _greet_return:
 		_greet_return = false
@@ -277,7 +349,10 @@ func _set_state(next_state: State, stagger := false) -> void:
 
 func _try_apply_attack_hit() -> void:
 	if not _casting_minya:
+		var victim := _get_living_player() if _casting_providence and not _did_hit_this_attack else null
 		super()
+		if victim and _did_hit_this_attack:
+			_power(Power.PROVIDENCE, victim.global_position + Vector3.UP)
 	elif not _did_hit_this_attack:
 		_did_hit_this_attack = true
 		_bolt_velocity = _locked_direction * 9.0
@@ -285,6 +360,12 @@ func _try_apply_attack_hit() -> void:
 		minya.global_position = global_position + Vector3.UP * 0.9
 		minya.look_at(minya.global_position + _locked_direction)
 		minya.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+		_crystal.frame = 6
+		var camera := get_viewport().get_camera_3d()
+		if camera:
+			var dir := camera.global_basis.inverse() * _locked_direction
+			_crystal.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+			_crystal.global_basis = camera.global_basis * Basis(Vector3.BACK, atan2(dir.y, dir.x))
 
 
 func _move_minya(delta: float) -> void:
@@ -295,11 +376,17 @@ func _move_minya(delta: float) -> void:
 	if hit.is_empty() and _horizontal_distance(end, global_position) <= detect_range + 1.0:
 		minya.global_position = end
 		return
+	if not hit.is_empty():
+		var burst := _effect(get_parent(), hit.position, MAGIC, Magic.MINYA, 1.9)
+		burst.frame = 7
+		var fade := burst.create_tween()
+		fade.tween_property(burst, "modulate:a", 0.0, 0.28)
+		fade.tween_callback(burst.queue_free)
 	var target := hit.get("collider") as Node3D
 	if target and target.is_in_group("players") and not target.defend_hit(self):
 		target.hit_by_minya(_bolt_velocity.normalized(), minya.mesh)
 	_bolt_velocity = Vector3.ZERO
-	minya.hide()
+	_clear_minya()
 
 
 func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Color = Color(1, 0.84, 0.55, 1)) -> void:
@@ -319,6 +406,7 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 		_emm_left = 1.5
 		_emm_cooldown = 12.0
 		barrier.show()
+		_magic(self, barrier.global_position, Magic.EMM, 3.1, _emm_left - 0.26)
 		_update_health_label()
 
 

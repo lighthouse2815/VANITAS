@@ -449,18 +449,10 @@ top_level = true
 cast_shadow = 0
 mesh = SubResource("MarkRing")
 
-[node name="Grip" type="Sprite3D" parent="Enemies/AshWraith"]
-visible = false
-top_level = true
-texture = ExtResource("hand")
-pixel_size = 0.011
-texture_filter = 0
-rotation = Vector3(0, 0, 1.570796)
-cast_shadow = 0
-
 [node name="Minya" type="MeshInstance3D" parent="Enemies/AshWraith"]
 visible = false
 cast_shadow = 0
+layers = 0
 mesh = SubResource("MinyaCrystal")
 
 [node name="Barrier" type="MeshInstance3D" parent="Enemies/AshWraith"]

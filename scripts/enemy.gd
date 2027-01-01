@@ -90,6 +90,11 @@ func _ready() -> void:
 	_update_health_label()
 
 
+func _regenerate() -> void:
+	health = mini(max_health, health + regen_per_second)
+	_update_health_label()
+
+
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
@@ -99,8 +104,7 @@ func _physics_process(delta: float) -> void:
 		_regen_elapsed += delta
 		if _regen_elapsed >= 1.0:
 			_regen_elapsed -= 1.0
-			health = mini(max_health, health + regen_per_second)
-			_update_health_label()
+			_regenerate()
 	var speed_scale := 0.45 if _slow_left > 0.0 else 1.0
 	var action_delta := delta * (0.7 if _slow_left > 0.0 else 1.0)
 	velocity.x = 0.0
