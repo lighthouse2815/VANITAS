@@ -1,5 +1,12 @@
 extends "res://scripts/enemy.gd"
 
+signal spoke(line: String, priority: bool)
+
+var _last_words_spoken := false
+var _greet_return := not GameMenu.subaru_memory.is_empty()
+var _sheath_answered := false
+var _evade_start := Vector3.ZERO
+
 @onready var barrier: MeshInstance3D = $Barrier
 @onready var minya: MeshInstance3D = $Minya
 
@@ -35,7 +42,15 @@ var _emm_left := 0.0
 var _emm_cooldown := 0.0
 
 
+func _on_weapon_sheathed() -> void:
+	if not _sheath_answered and state not in [State.IDLE, State.RETURN, State.DEAD]:
+		_sheath_answered = true
+		spoke.emit("...Tại sao lại dừng tay?", false)
+
+
 func remember_fight() -> void:
+	_greet_return = true
+	_sheath_answered = false
 	if _attacks.is_empty() and _rolls.is_empty() and not _drank and is_zero_approx(_range_bias):
 		return
 	var memory := GameMenu.subaru_memory
@@ -108,6 +123,7 @@ func _physics_process(delta: float) -> void:
 			if not away.is_zero_approx():
 				_evade_step(away, true)
 				if state == State.EVADE:
+					_evade_start = global_position
 					_counter_pending = true
 					_adapt_cooldown = 8.0
 					_repeats = 0
@@ -146,6 +162,8 @@ func _physics_process(delta: float) -> void:
 		var distance := offset.length()
 		if _counter_pending:
 			_counter_pending = false
+			if _horizontal_distance(_evade_start, global_position) > 0.5:
+				spoke.emit("Tao đã thấy chiêu này quá nhiều lần rồi.", false)
 			_start_minya(offset)
 		elif (_still_time >= 2.0 or _potion_window > 0.0) and _grip_cooldown <= 0.0 and distance >= 1.5 and _bolt_velocity.is_zero_approx():
 			_grabbing = true
@@ -252,6 +270,9 @@ func _set_state(next_state: State, stagger := false) -> void:
 		if _bolt_velocity.is_zero_approx():
 			minya.hide()
 	super(next_state, stagger)
+	if next_state == State.CHASE and _greet_return:
+		_greet_return = false
+		spoke.emit("Lần này... mày định làm gì khác?", false)
 
 
 func _try_apply_attack_hit() -> void:
@@ -285,6 +306,10 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	if _emm_left > 0.0:
 		return
 	var before := health
+	# Phát trước tín hiệu died nếu đòn cuối vượt qua mốc 1 HP.
+	if not _last_words_spoken and health > 0 and amount > 0 and health - amount <= 1:
+		_last_words_spoken = true
+		spoke.emit("Mày thực sự nghĩ giết tao là kết thúc sao?", true)
 	super(amount, direction, stagger, tint)
 	if health <= 0 or _emm_cooldown > 0.0:
 		return

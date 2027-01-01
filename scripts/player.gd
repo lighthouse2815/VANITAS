@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal health_changed(current: int, maximum: int)
 signal died
 signal attack_started(kind: StringName)
+signal weapon_sheathed
 signal potion_used
 signal ultimate_cast
 signal footstep
@@ -109,6 +110,7 @@ var _jump_elapsed: float = 0.0
 var _landing_remaining: float = 0.0
 var _hurt_remaining: float = 0.0
 var _death_elapsed: float = 0.0
+var _manual_sheath := false
 var _weapon_drawn: bool = false
 var _weapon_transition: StringName = &""
 var _weapon_elapsed: float = 0.0
@@ -782,6 +784,7 @@ func _toggle_weapon() -> void:
 		return
 	if not Input.get_vector("move_left", "move_right", "move_forward", "move_backward").is_zero_approx():
 		return
+	_manual_sheath = _weapon_drawn
 	_weapon_transition = &"sheath" if _weapon_drawn else &"draw"
 	_weapon_elapsed = 0.0
 	_sheathe_remaining = -1.0
@@ -828,11 +831,14 @@ func _update_sprite(delta: float = 0.0, distance: float = 0.0) -> void:
 		if _weapon_elapsed >= 0.45:
 			_weapon_drawn = _weapon_transition == &"draw"
 			_weapon_transition = &""
+			if _manual_sheath and not _weapon_drawn:
+				weapon_sheathed.emit()
 	elif _weapon_drawn:
 		_play_sprite_loop("armed_idle")
 		if _sheathe_remaining >= 0.0:
 			_sheathe_remaining -= delta
 			if _sheathe_remaining <= 0.0:
+				_manual_sheath = false
 				_weapon_transition = &"sheath"
 				_weapon_elapsed = 0.0
 	else:

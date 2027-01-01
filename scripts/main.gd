@@ -15,6 +15,7 @@ const SourceCity = preload("res://scripts/octopath_city.gd")
 @onready var beacon_light: OmniLight3D = $Room/Altar/BeaconLight
 @onready var interaction_hint: Label = $Interface/HUD/InteractionHint
 @onready var shamak: ColorRect = $Interface/Shamak
+@onready var boss_line: Label = $Interface/HUD/BossLine
 @onready var subtitle: Label = $Interface/HUD/TitlePanel/Labels/Subtitle
 @onready var roll_status: Label = $Interface/HUD/RollStatus
 @onready var roll_cooldown: Timer = $Player/RollCooldown
@@ -27,6 +28,8 @@ var _frames: Array[PackedByteArray] = []
 var _capture_interval := 0.125
 var _capture_left := 0.5
 var _playing_back := false
+var _line_left := 0.0
+var _priority_line := false
 var _changing_scene: bool = false
 
 
@@ -67,6 +70,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _playing_back:
 		return
+	if _line_left > 0.0:
+		_line_left = maxf(0.0, _line_left - delta)
+		boss_line.visible = _line_left > 0.0
 	_capture_left -= delta
 	if _capture_left <= 0.0:
 		_capture_frame()
@@ -129,6 +135,15 @@ func _on_altar_range_changed(body: Node3D, entered: bool) -> void:
 	interaction_hint.text = "Ngọn lửa đã được khơi lại" if altar_awakened else "E · Khơi lại đài lửa"
 
 
+func _show_boss_line(line: String, priority: bool) -> void:
+	if _priority_line and _line_left > 0.0:
+		return
+	_priority_line = priority
+	boss_line.text = "Subaru  ·  " + line
+	boss_line.show()
+	_line_left = 3.2
+
+
 func _on_enemy_died() -> void:
 	$Enemies/AshWraith.remember_fight()
 	player.shamak_left = 0.0
@@ -137,7 +152,7 @@ func _on_enemy_died() -> void:
 	player.set_physics_process(false)
 	player.set_process_unhandled_input(false)
 	subtitle.text = "Return by Death"
-	await get_tree().create_timer(1.3, false).timeout
+	await get_tree().create_timer(maxf(1.3, _line_left) if _priority_line else 1.3, false).timeout
 	_capture_frame()
 	if not _frames.is_empty():
 		await _rewind()
