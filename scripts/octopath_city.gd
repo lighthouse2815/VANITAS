@@ -226,6 +226,11 @@ func _ready() -> void:
 	if not map.data.has("spawn"):
 		loading_label.text = "Không tìm thấy điểm xuất phát.\nEsc · Thoát"
 		return
+	# Share the imported surfaces so the texture scale and wetness match at the joins.
+	$Outskirts.build(
+		map._world_material(map.materials["/Game/Environment/Resource/Modular/EnvMdr_City_B/Material/EnvMdrMi_City_B_Grd_A"]),
+		map._world_material(map.materials["/Game/Environment/Resource/Modular/EnvMdr_City_A/Material/EnvMdrMi_City_A_GrdWall_A_City"])
+	)
 	_build_street_edge()
 	_build_street_lamps()
 	# Draw the lower district and the stairs behind the loading panel. This
@@ -940,7 +945,8 @@ func _process(delta: float) -> void:
 	var follow := player.get_global_transform_interpolated().origin
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
-	var extension := not indoor_id and (follow.z < 13 or follow.z > 87 or follow.x < -55)
+	var workshop_approach := follow.x >= -24.0 and follow.x <= -18.0 and follow.z < 16.0
+	var extension := not indoor_id and (workshop_approach or follow.z < 13 or follow.z > 87 or follow.x < -55)
 	if extension or viewing_extension:
 		for mesh in foreground:
 			mesh.visible = not extension or foreground[mesh].intersects_segment(camera.global_position, follow + Vector3.UP) == null
