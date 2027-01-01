@@ -1,7 +1,6 @@
 extends Node3D
 ## Street planting beds and distant scenery. Coordinates are in world metres.
 
-const TREE := preload("res://assets/models/city/cypress.glb")
 const RAIL := preload("res://assets/models/city/terraced/terrace_rail.glb")
 const LAMP := preload("res://assets/models/city/terraced/ornate_lamp.glb")
 const PAVING := preload("res://assets/octopath/Environment/Resource/Modular/EnvMdr_City_A/Texture/EnvMdrTX_City_A_Grd_A_Dark_cl.png")
@@ -30,11 +29,6 @@ func _ready() -> void:
 		_place(RAIL, Vector3(x, -3.15, 73), 0.0)
 		if (x + 70) % 10 == 0:
 			_place(LAMP, Vector3(x, -3.15, 73.5), -90.0)
-	_tree_row(Vector3(-69, -4.15, -15), 5)
-	_tree_row(Vector3(-25, -5.2, -39), 4)
-	_tree_row(Vector3(12, -5.2, -39), 2)
-	_tree_row(Vector3(-69, -3.15, 80), 7)
-	_tree_row(Vector3(-6, -5.2, 134), 5)
 
 
 func _fill_tree_beds() -> void:
@@ -64,12 +58,6 @@ func _fill_tree_beds() -> void:
 		beds.add_child(floor_shape)
 
 
-func _tree_row(start: Vector3, count: int) -> void:
-	for i in count:
-		var point := start + Vector3.RIGHT * i * 8.0
-		_place(TREE, point + Vector3(3.6, 0, 3 if start.z < 0 else -3), 0.0, 1.3)
-
-
 func _terrace(x0: float, x1: float, z0: float, z1: float, top: float) -> void:
 	var slab := MeshInstance3D.new()
 	var box := BoxMesh.new()
@@ -81,11 +69,10 @@ func _terrace(x0: float, x1: float, z0: float, z1: float, top: float) -> void:
 	add_child(slab)
 
 
-func _place(scene: PackedScene, point: Vector3, yaw: float, factor := 1.0) -> void:
+func _place(scene: PackedScene, point: Vector3, yaw: float) -> void:
 	var prop := scene.instantiate() as Node3D
 	prop.position = point
 	prop.rotation_degrees.y = yaw
-	prop.scale = Vector3.ONE * factor
 	add_child(prop)
 
 
@@ -112,12 +99,10 @@ func _districts() -> void:
 			_place(RAIL, Vector3(x, 3.67, z), 90)
 	for z in [12, 35, 46, 67]:
 		_place(LAMP, Vector3(-81.8, -2.85, z), -90)
-		_place(TREE, Vector3(-81.8, -2.85, z + 1.6), 0, 1.2)
 	for x in [-13, -2, 9]:
 		_place(LAMP, Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -19), 0)
 	for z in [97, 104, 112]:
 		for x in [-2, 10.6]:
-			_place(TREE, Vector3(x, 3.67, z), 0, 1.2)
 			_place(LAMP, Vector3(x, 3.67, z + 1.5), 0)
 
 
