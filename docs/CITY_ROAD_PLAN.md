@@ -1,0 +1,51 @@
+# Quy hoạch mở rộng thành phố • Chờ người dùng duyệt
+
+Sơ đồ dùng hệ trục của bản đồ M trong game. Đi lên tăng X, sang phải tăng Z.
+Tọa độ dưới đây viết theo thứ tự (X, Z), đơn vị mét. Nền lấy từ lưới cao độ
+1 m lưu cục bộ trong `.godot/floorcoords` và đường bao `STREET_EDGE` của
+`scripts/octopath_city.gd`. Tia đo từ trên xuống có thể chạm mái, lan can
+hoặc đồ vật. Đường trắng chỉ hướng nối dự kiến trên phố cũ. Mọi tuyến cần
+được kiểm tra ở tầm chân nhân vật trước khi mở.
+
+## Các điểm nối
+
+| Điểm | X, Z | Cao độ sàn gần nhất | Xử lý dự kiến |
+|---|---|---|---|
+| A | −56, 58 | −3,0 | Mở một đoạn lan can, nối sàn ngoài ở −2,8 |
+| B | −36, −5 | −4,0 | Giữ đóng vì mặt cao tới +6 ngay sau ranh |
+| C | −21, 13 | −1,9 | Làm sàn mới về phía Z âm qua khoảng trống |
+| D | 18, 2 | 0 | Nối chân thang hiện có, giữ chiếu nghỉ ngang |
+| E | 24, 61 | +4,5 | Giữ đóng vì dãy công trình cao ngay phía sau |
+| F | −63, 22 | −2,9 | Mở mới, giữ mép đường cách phần nền cao ở Z = 26 |
+| G | 12, 96 | +3,7 | Nối mới từ đầu trên sân phía đông |
+| H | −3, 96 | +3,7 | Nối mới từ đầu dưới sân phía đông |
+
+## Ba tuyến đi bộ hai chiều
+
+Lòng đường chính rộng 4 m, lối vào từng nhà rộng 2 m. Các tọa độ là tim
+đường và tâm lô, chưa phải vị trí đặt mesh. Mỗi tuyến quay về một cửa khác
+trên phố cũ. Giữ phím E cho cửa nhà và hội thoại.
+
+1. **Phố dân cư** đi từ F qua (−76, 22), (−76, 58) rồi về A.
+   Giữ sàn quanh −2,9 m. Dời hàng nhà nền ở Z = 80 và những đoạn lan can
+   tại Z = 73 chắn tuyến A trong `city_outskirts.gd`. Bổ sung sàn chịu
+   va chạm vì các khối nền trang trí hiện chỉ có mesh.
+   H01–H05 ở X = −85, lần lượt Z = 16, 28, 40, 52, 64.
+   Bố trí nhà đơn, nhà gia đình, nhà người già, nhà làm vườn và nhà cho thuê.
+   Chừa sân giếng phía đối diện H03, ngoài lòng đường.
+2. **Phố thợ** từ C qua (−21, −21), (18, −21) rồi về D.
+   Tăng cao độ 1,9 m dọc đoạn 39 m, độ dốc trung bình khoảng 4,9%.
+   H06–H09 ở Z = −30, lần lượt X = −18, −7, 4, 15 cho thợ rèn,
+   thợ may, dược sĩ và thợ mộc. Dời cảnh nền ở Z = −15 chắn đường về D.
+3. **Vườn cao** từ G qua (12, 118), (−3, 118) rồi về H.
+   Giữ cao độ +3,7 m và dời hàng nhà nền tại Z = 109.
+   H10 thương nhân ở (23, 104), H11 học giả ở (23, 118),
+   H12 quý tộc ở (−14, 118). Giữ sân giữa hai nhánh làm vườn.
+
+## Trình tự sau khi duyệt
+
+Làm tuyến F–A trước. Kiểm tra mặt sàn, khoảng trống trên đầu, góc nhìn
+và khả năng đi trọn vòng hai chiều. Chỉnh tường biên, giới hạn camera,
+cảnh báo lối đóng và bản đồ M cùng lúc. Giữ nguyên lối Đền Tro và Rừng Bạc.
+Sau đó bố trí cửa, không gian ngủ, bếp, bàn ăn, kho và điểm sinh hoạt
+cho NPC theo từng mã nhà. Chưa gán nhân vật hay lịch sinh hoạt cụ thể.
