@@ -85,6 +85,7 @@ const ui = {
   bossMeta: document.getElementById("boss-meta"),
   fpsBadge: document.getElementById("fps-badge"),
   btnAudio: document.getElementById("btn-audio"),
+  btnFullscreen: document.getElementById("btn-fullscreen"),
   btnPanel: document.getElementById("btn-panel"),
   btnPanelClose: document.getElementById("btn-panel-close"),
   testPanel: document.getElementById("test-panel"),
@@ -364,8 +365,19 @@ class Game {
 
   _bindEvents() {
     window.addEventListener("resize", () => this.renderer.resize());
+    const GAME_CODES = new Set([
+      "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space",
+      "ControlLeft", "ControlRight",
+    ]);
+    const CTRL_BLOCKED = new Set([
+      "KeyW", "KeyA", "KeyS", "KeyD", "KeyR", "KeyQ", "KeyE", "KeyF",
+      "KeyJ", "KeyK", "KeyM", "Digit1", "Digit2", "Digit3", "Space",
+      "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
+    ]);
+
     window.addEventListener("keydown", (e) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+      // Chặn phím tắt trình duyệt khi spam Ctrl kết hợp WASD/R/F/E/Q (chừa DevTools Ctrl+Shift+I).
+      if (GAME_CODES.has(e.code) || ((e.ctrlKey || e.metaKey) && CTRL_BLOCKED.has(e.code))) {
         e.preventDefault();
       }
       this.sound.unlock();
@@ -375,11 +387,11 @@ class Game {
         if (e.code === "Enter" || e.code === "Space") this.startGame();
         return;
       }
-      if (e.code === "KeyR") {
+      if (e.code === "KeyR" && !e.ctrlKey && !e.metaKey) {
         this.resetRound(true);
         return;
       }
-      if (e.code === "KeyM") {
+      if (e.code === "KeyM" && !e.ctrlKey && !e.metaKey) {
         const on = this.sound.toggle();
         ui.btnAudio.textContent = on ? "Âm: Bật" : "Âm: Tắt";
         return;
@@ -388,14 +400,32 @@ class Game {
       else if (e.code === "Digit2") this._setStance(1);
       else if (e.code === "Digit3") this._setStance(2);
       else if (e.code === "KeyQ") this._buffer("special");
-      else if (e.code === "ControlLeft" || e.code === "ControlRight" || e.code === "Space") this._buffer("roll");
+      else if (e.code === "Space" || e.code === "ControlLeft" || e.code === "ControlRight") this._buffer("roll");
       else if (e.code === "KeyE") this._usePotion();
       else if (e.code === "KeyF") this._toggleSheath();
       else if (e.code === "KeyJ") this._buffer("attack");
       else if (e.code === "KeyK") this._buffer("parry");
-    });
+    }, { capture: true, passive: false });
+    window.addEventListener("wheel", (e) => {
+      if (e.ctrlKey || e.metaKey) e.preventDefault();
+    }, { passive: false });
     window.addEventListener("keyup", (e) => this.keys.delete(e.code));
     window.addEventListener("blur", () => this.keys.clear());
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) this.keys.clear();
+    });
+    document.addEventListener("fullscreenchange", () => {
+      const full = Boolean(document.fullscreenElement);
+      ui.btnFullscreen.textContent = full ? "Thoát MH" : "Toàn MH";
+      if (!full) {
+        navigator.keyboard?.unlock?.();
+      } else {
+        navigator.keyboard?.lock?.([
+          "KeyW", "KeyA", "KeyS", "KeyD", "KeyQ", "KeyR",
+          "KeyE", "KeyF", "ControlLeft", "ControlRight", "Space",
+        ]).catch(() => {});
+      }
+    });
 
     ui.canvas.addEventListener("mousemove", (e) => {
       this.mouseScreen.x = e.clientX;
@@ -424,6 +454,14 @@ class Game {
       this.sound.unlock();
       const on = this.sound.toggle();
       ui.btnAudio.textContent = on ? "Âm: Bật" : "Âm: Tắt";
+    });
+    ui.btnFullscreen.addEventListener("click", () => {
+      this.sound.unlock();
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      } else {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      }
     });
     ui.btnPanel.addEventListener("click", () => {
       const open = ui.testPanel.classList.toggle("hidden") === false;
@@ -1728,7 +1766,7 @@ class Game {
     const stanceTxt = `${this.stanceIndex + 1} · ${STANCES[this.stanceIndex].name}`;
     if (c.st !== stanceTxt) { c.st = stanceTxt; ui.chipStance.textContent = stanceTxt; }
 
-    const rollTxt = p.isRolling ? "Đang lăn" : p.rollCooldown > 0 ? `Lăn ${p.rollCooldown.toFixed(1)}s` : "Ctrl · Lăn";
+    const rollTxt = p.isRolling ? "Đang lăn" : p.rollCooldown > 0 ? `Lăn ${p.rollCooldown.toFixed(1)}s` : "Space · Lăn";
     if (c.roll !== rollTxt) {
       c.roll = rollTxt;
       ui.chipRoll.textContent = rollTxt;

@@ -27,7 +27,7 @@
       <div class="chips">
         <span class="chip" id="chip-potion">E · Thuốc ×3</span>
         <span class="chip" id="chip-stance">1 · Liệt Hỏa</span>
-        <span class="chip ready" id="chip-roll">Ctrl · Lăn</span>
+        <span class="chip ready" id="chip-roll">Space · Lăn</span>
         <span class="chip ready" id="chip-parry">Chuột phải · Đỡ</span>
         <span class="chip ready" id="chip-special">Q · Nguyệt trảm</span>
         <span class="chip counter hidden" id="chip-counter">CHÉM ×2</span>
@@ -47,10 +47,11 @@
       <div class="boss-meta" id="boss-meta"></div>
     </section>
 
-    <!-- Góc phải trên: FPS + nút mở Bảng test -->
+    <!-- Góc phải trên: FPS + Âm + Toàn màn hình + Bảng test -->
     <div class="hud hud-top-right">
       <span class="fps-pill" id="fps-badge">-- FPS</span>
       <button type="button" class="icon-btn" id="btn-audio" title="Bật/tắt âm thanh (M)">Âm: Bật</button>
+      <button type="button" class="icon-btn" id="btn-fullscreen" title="Toàn màn hình (khóa phím Ctrl+W trên Chrome/Edge)">Toàn MH</button>
       <button type="button" class="icon-btn" id="btn-panel" aria-expanded="false">Test</button>
     </div>
 
@@ -90,7 +91,7 @@
       </div>
       <p class="key-help">
         <b>WASD / ↑↓←→</b> đi · <b>Shift</b> chạy · <b>Chuột trái</b> chém liên trảm ·
-        <b>Chuột phải</b> đỡ/phản đòn · <b>Q</b> Nguyệt trảm · <b>Ctrl / Space</b> lăn né ·
+        <b>Chuột phải</b> đỡ/phản đòn · <b>Q</b> Nguyệt trảm · <b>Space</b> (hoặc Ctrl) lăn né ·
         <b>E</b> uống thuốc · <b>F</b> tra/rút kiếm · <b>R</b> đánh lại
       </p>
     </aside>
@@ -109,7 +110,7 @@
 
     <!-- Gợi ý nhỏ góc dưới -->
     <div class="hud hint-bottom" id="hint-bottom">
-      WASD đi · Shift chạy · Chuột trái chém · Chuột phải đỡ · Q Nguyệt trảm · Ctrl/Space lăn · E thuốc · F kiếm · R đánh lại
+      WASD đi · Shift chạy · Chuột trái chém · Chuột phải đỡ · Q Nguyệt trảm · Space lăn · E thuốc · F kiếm · R đánh lại
     </div>
 
     <!-- Màn hình vào trận / Gục ngã -->
