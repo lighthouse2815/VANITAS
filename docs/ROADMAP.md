@@ -71,3 +71,38 @@ Chưa chạy các kịch bản này. Dùng hồ sơ chơi riêng, giữ nguyên 
 - Một nhiệm vụ dùng chung điều kiện cho tương tác, nhật ký và phần thưởng. Một vùng mới cần cập nhật điểm đến, checkpoint, bản đồ và lối về trong cùng phạm vi review.
 - Tìm trong plugin và assets/library trước khi nhập lại asset. Kiểm tra cả đường dẫn tải động. Giữ nguồn, proposal và tài nguyên runtime tách biệt.
 - Khi đóng mốc, cập nhật dòng tương ứng với commit và kết quả nghiệm thu. Nếu chưa kiểm tra được, ghi rõ phần còn mở. Chỉ thêm hoặc chạy kiểm tra tự động khi được yêu cầu.
+
+## 6. M0 · Quy tắc đã chốt cho M1
+
+Chọn Bùa Đèn làm đích demo dự kiến. Giữ định dạng v1 và quy tắc Return by Death trong README. Mốc tua khi tải F5 trong đền là lúc tải, nên thuốc đã dùng trước lúc lưu vẫn bị trừ. Chỉ giữ ảnh tua trong RAM. Không dùng temple_completed để trao thưởng.
+
+| Nguồn | Phiên mới và v1 | Đi bộ, đi nhanh và ra đền bình thường | Khi Subaru gục |
+|---|---|---|---|
+| Player | Đầy HP, 36 vàng, 3 thuốc, Liệt Hỏa, chưa có trang bị, kinh nghiệm hay tài năng. Tải theo ô, giới hạn HP theo chỉ số đã phục hồi. Thiếu spirit thì tắt | Giữ HP, tinh linh và tiến trình. Dựng lại hiệu ứng chiến đấu theo scene | Phục hồi trạng thái tại mốc vào đền |
+| GameMenu | Cờ nhiệm vụ tắt, đường khóa, supplies bằng 0. Đọc các khóa v1 theo Slots.read, bổ sung mặc định cho khóa cũ còn thiếu | Giữ tiến trình, ghim đường chỉ thuộc vùng hiện tại | Phục hồi cờ và vật phẩm tại mốc, giữ ký ức trận vừa đánh |
+| WorldClock | 16h, giờ chạy. Tải hour và paused từ ô | Tiếp tục đồng hồ | Trả về giờ và chế độ tại mốc |
+| Đền Tro | Đài tắt khi vào mới, tải theo altar. Ký ức mặc định trống hoặc theo ô | Đài và trận đấu được dựng lại khi vào lại | Về cửa đền, không cộng thưởng thắng boss |
+
+### 15 điểm về F5
+
+Đối chiếu tĩnh từ Slots.AREAS, checkpoint, scene và hàm visit/enter. Tọa độ ghi theo (x, z). New Delsta tìm mặt sàn theo bản đồ. Trong silverwood, phòng làng dùng chung điểm về ngoài trời. Đi từ đền về thành phố dùng cửa đền riêng.
+
+| Khóa v1 | Scene | Điểm về |
+|---|---|---|
+| New Delsta | octopath_city | map.data.spawn, cả khi lưu trong nhà |
+| Đền Tro | main | (0, 10.8) |
+| Rừng Bạc | silverwood | (-24, 3) |
+| Làng Đèn | silverwood | (12, 3) |
+| Hang Tro | silverwood | Mouth lùi 1 theo z, (90, 6) |
+| Cảng Lam | silverwood | (321, 3) |
+| Đỉnh Tuyết | silverwood | (251, 3) |
+| Cồn Hổ Phách | silverwood | (391, 3) |
+| Thành Cổ | silverwood | (461, 3) |
+| Nhà ven biển | silverwood | (540, 1.6), cần sở hữu nhà |
+| Quán Sóng | silverwood | (590, 1.6) |
+| Thư viện | silverwood | (640, 1.6) |
+| Lâu đài | silverwood | (690, 1.6) |
+| Địa đạo | silverwood | (740, 1.6) |
+| Hầm Vọng | silverwood | (803, 0), dựng lại theo tầng và seed |
+
+Đủ 15 đường phục hồi trong mã. Chưa xác nhận va chạm, khả năng đi ra hay độ an toàn khi quái ở gần. Giữ tên khóa và bố cục hiện tại.
