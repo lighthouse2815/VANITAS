@@ -29,6 +29,7 @@ func _ready() -> void:
 	boss.phase_changed.connect(_change_phase)
 	boss.impact.connect(_impact)
 	player.perfect_dodge.connect(func(): _impact(player.global_position, true))
+	player.perfect_parry.connect(func(): _impact(player.global_position, true))
 
 
 func cut_in(title: String, duration := 0.8) -> void:

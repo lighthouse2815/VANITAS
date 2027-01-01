@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal health_changed(current: int, maximum: int)
 signal died
 signal perfect_dodge
+signal perfect_parry
 signal attack_started(kind: StringName)
 signal weapon_sheathed
 signal potion_used
@@ -595,6 +596,12 @@ func defend_hit(attacker: Node3D) -> bool:
 	if is_dead or _invulnerable_timer > 0:
 		return false
 	if _parry_left > 0:
+		var perfect := _parry_left >= 0.14
+		if perfect:
+			if perfect_parry.has_connections():
+				perfect_parry.emit()
+			else:
+				feedback.slow_parry()
 		_parry_left = 0.0
 		attack_cooldown.stop()
 		if stance == Stance.SPRING:
@@ -607,7 +614,7 @@ func defend_hit(attacker: Node3D) -> bool:
 		else:
 			attacker.call("take_damage", attack_damage, push)
 		feedback.strike(attacker, true)
-		_notice("Phản đòn!")
+		_notice("Phản đòn hoàn hảo!" if perfect else "Phản đòn!")
 		return true
 	if is_rolling and _roll_elapsed < minf(0.12, roll_invulnerability_duration):
 		if stance == Stance.WIND:

@@ -4,6 +4,7 @@ var swing := AudioStreamPlayer.new()
 var impact := AudioStreamPlayer.new()
 var sparks := CPUParticles3D.new()
 var shake: Tween
+var _parry_slow := false
 const STEEL_LIGHT := ["000000", "92dcff", "46ffe5", "b987ff", "ff9960", "ffda55"]
 var edge := StandardMaterial3D.new()
 var aura := OmniLight3D.new()
@@ -107,3 +108,21 @@ func _sound(hit: bool) -> AudioStreamWAV:
 		pcm.encode_s16(i * 2, int(clampf(sample, -1, 1) * 32767))
 	sound.data = pcm
 	return sound
+
+
+func slow_parry() -> void:
+	if Engine.time_scale != 1.0:
+		return
+	_parry_slow = true
+	Engine.time_scale = 0.35
+	get_tree().create_timer(0.28, false, false, true).timeout.connect(_restore_speed)
+
+
+func _restore_speed() -> void:
+	if _parry_slow and is_equal_approx(Engine.time_scale, 0.35):
+		Engine.time_scale = 1.0
+	_parry_slow = false
+
+
+func _exit_tree() -> void:
+	_restore_speed()
