@@ -525,10 +525,11 @@ func lantern_objective() -> String:
 	return "Về gặp bà lão ở Làng Đèn để nhận Bùa Đèn."
 
 
-func travel_by_lantern(area: String, health: int) -> Error:
+func travel_to_area(area: String, health: int) -> Error:
 	var error := get_tree().change_scene_to_file(Slots.AREAS[area])
 	if error == OK:
-		# Reuse the safe arrival points without reading or modifying a save slot.
+		destination = ""
+		landmarks.clear()
 		pending_save = {"area": area, "health": health}
 	return error
 

@@ -66,7 +66,7 @@ func _reset_player() -> void:
 
 func _enter_temple() -> void:
 	GameMenu.remember_temple_entry(self)
-	var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
+	var error := GameMenu.travel_to_area("Đền Tro", GameMenu.temple_entry.health)
 	if error != OK:
 		GameMenu.temple_entry.clear()
 		_changing_scene = false

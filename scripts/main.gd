@@ -50,16 +50,16 @@ func _ready() -> void:
 		stone.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		mesh.material_override = stone
 	player.get_global_transform_interpolated()
-	if not GameMenu.pending_save.is_empty():
+	if GameMenu.pending_save.has("altar"):
 		SourceCity.temple_return_position = Vector3.INF
 		altar_awakened = GameMenu.pending_save.altar
-		GameMenu.pending_save = {}
 		if altar_awakened:
 			beacon.scale = Vector3.ONE * 1.5
 			beacon.position.y = 2.05
 			beacon_light.light_energy = 4.0
 			beacon_light.omni_range = 8.0
 		_update_objective()
+	GameMenu.pending_save = {}
 	_entry = GameMenu.temple_entry
 	GameMenu.temple_entry = {}
 	if _entry.is_empty():
@@ -262,6 +262,8 @@ func _return_to_city(rewound := false) -> void:
 		if rewound:
 			_entry.rewound = true
 			GameMenu.restore_journey(player, _entry)
+		else:
+			GameMenu.pending_save = {"health": player.health}
 		if destination == "res://scenes/octopath_city.tscn":
 			SourceCity.temple_return_position = SourceCity.TEMPLE_DOORSTEP
 		City.returning_from_temple = destination == "res://scenes/city.tscn"

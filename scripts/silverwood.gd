@@ -789,7 +789,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if player.is_on_floor() and not player.is_rolling and not player.attack_animation.is_playing():
 			get_viewport().set_input_as_handled()
-			if GameMenu.travel_by_lantern("New Delsta", player.health) != OK:
+			if GameMenu.travel_to_area("New Delsta", player.health) != OK:
 				message = "Không thể về New Delsta"
 				message_time = 3.0
 		return
@@ -836,7 +836,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			chest.rotation.y = PI / 2
 			return
 		elif player.position.distance_to($CityExit.position) < 2.6:
-			get_tree().change_scene_to_file("res://scenes/octopath_city.tscn")
+			if GameMenu.travel_to_area("New Delsta", player.health) != OK:
+				message = "Không thể về New Delsta"
+				message_time = 3.0
 			return
 		elif player.position.distance_to($Cave.position) < 2.6:
 			player.position = $Mouth.position + Vector3(0, 0.1, -1)

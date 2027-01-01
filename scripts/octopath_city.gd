@@ -136,7 +136,7 @@ func _ready() -> void:
 	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	map.add_child(sign)
 	_safe_position = spawn_position
-	if not GameMenu.pending_save.is_empty() and not GameMenu.pending_save.get("rewound", false):
+	if GameMenu.pending_save.has("area") and not GameMenu.pending_save.get("rewound", false):
 		temple_return_position = Vector3.INF
 	if temple_return_position.is_finite():
 		var return_hit := _find_floor(temple_return_position)
@@ -602,7 +602,7 @@ func _near_forest() -> bool:
 func _interact() -> void:
 	if not speaker and _near_forest():
 		_changing_scene = true
-		if get_tree().change_scene_to_file("res://scenes/silverwood.tscn") != OK:
+		if GameMenu.travel_to_area("Rừng Bạc", player.health) != OK:
 			_changing_scene = false
 			status.text = "Không thể đến Rừng Bạc"
 		return
@@ -799,7 +799,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.is_action_pressed("lantern_travel") and GameMenu.road_stage == GameMenu.Road.OPEN:
 			if not speaker and _near_forest() and _can_travel():
 				get_viewport().set_input_as_handled()
-				if GameMenu.travel_by_lantern("Làng Đèn", player.health) != OK:
+				if GameMenu.travel_to_area("Làng Đèn", player.health) != OK:
 					status.text = "Không thể tới Làng Đèn"
 		elif event.is_action_pressed("interact") and _can_travel():
 			_interact()
@@ -819,7 +819,7 @@ func _travel_to_temple() -> void:
 
 func _enter_temple() -> void:
 	GameMenu.remember_temple_entry(self)
-	var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
+	var error := GameMenu.travel_to_area("Đền Tro", GameMenu.temple_entry.health)
 	if error != OK:
 		GameMenu.temple_entry.clear()
 		_changing_scene = false
