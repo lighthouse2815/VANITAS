@@ -215,3 +215,33 @@ chưa có số đo để quy đổi thành mức tăng FPS. Đã chạy kiểm t
 GDScript, đọc diff và mở Vườn Cao bằng công cụ preview cục bộ hiện có ở
 1280 × 720 trên NVIDIA. Log xác nhận `DISTRICT_READY id=3`, không có lỗi
 script. Không thêm/chạy test tự động.
+
+## Làm mượt cao độ camera và sprite trên bậc thang
+
+Lượt sửa ngày 01/01/2027 tách cao độ camera khỏi phần bù bậc thang của
+`Player/Model`. Trước đó camera lọc vị trí model ở tốc độ 6/s, sau khi
+model đã được lọc ở 21/s và kẹp phần bù ở nửa chiều cao bước. Khi model
+chạm giới hạn hoặc kết thúc lăn, thay đổi của animation đi vào cả camera.
+
+Camera hiện lấy cao độ capsule khi chạm sàn, dùng giảm chấn tới hạn với
+tốc độ 10/s và lưu vận tốc cao độ giữa các tick. Vẫn nội suy hai mẫu cao độ
+khi render, bám X/Z theo vị trí render của người chơi, giữ pitch/FOV cũ và
+không bám theo cú nhảy. Dịch chuyển/reset đặt lại cả mẫu trước và vận tốc.
+Phần bù sprite được phép tới một chiều cao bước thay vì nửa bước; kết thúc
+lăn giữ phần bù hiện tại để nó tiếp tục giảm dần. Không đổi collider, tốc độ,
+độ cao bước tối đa, quét bậc hay miễn thương.
+
+Đã import Godot 4.7.2 headless và điều khiển trực tiếp game trên NVIDIA:
+chạy hai chiều cầu thang quảng trường, lăn lên thang, nhảy và nhấn R;
+quan sát cả ban ngày và ban đêm mưa to. Lượt xác nhận cuối có viewport
+1920 × 1080, VSync bật; log không có lỗi script. Công cụ quan sát tạm chỉ
+ghi vị trí/thời gian và cung cấp phím đặt điểm bắt đầu, không tự chạy tuyến
+hay chấm kết quả. Mã quan sát, CSV và ảnh ở `.godot/`, không commit.
+
+Hai mẫu ngắn khi chạy lên đoạn x = 1–5 m, z khoảng 28 m ghi biến thiên
+giữa các mẫu liên tiếp của độ dốc đường camera Y/X (RMS) từ 0,01050 xuống
+0,00718, mỗi mẫu có 31 đoạn. Chỉ số này loại phần dao động do thời gian
+khung hình và chỉ mô tả độ đều của đường camera tại đoạn đã đi, không phải
+FPS hay tỷ lệ giảm rung toàn game. Lượt trước dùng viewport 1248 × 702,
+lượt sau 1920 × 1080 nên không so FPS giữa hai lượt. Chưa nghiệm thu mọi
+góc chéo, gờ hẹp, thiết bị hoặc cảnh chiến đấu. Không thêm/chạy test tự động.

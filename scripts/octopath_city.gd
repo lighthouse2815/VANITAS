@@ -131,13 +131,13 @@ var line_index := 0
 @onready var dialogue: Label = $Interface/Dialogue/Line
 
 var player: CharacterBody3D
-var _player_model: Node3D
 var forest_gate := Vector3.ZERO
 var spawn_position := Vector3.ZERO
 var _safe_position := Vector3.ZERO
 var _footprints: Array[Vector3] = []
 var _floor_height := 0.0
 var _previous_floor_height := 0.0
+var _floor_velocity := 0.0
 var _safe_elapsed := 0.0
 var _changing_scene := false
 var _district_notice_left := 0.0
@@ -239,7 +239,6 @@ func _ready() -> void:
 				rain_shelters[worker] = host
 	add_child(player)
 	GameMenu.pending_save = {}
-	_player_model = player.get_node("Model")
 	player.get_global_transform_interpolated()
 	_floor_height = player.position.y
 	_setup_sky()
@@ -898,8 +897,14 @@ func _physics_process(delta: float) -> void:
 		return
 	if player.is_on_floor():
 		if not player.get("is_jumping"):
-			# Ground detail must not become a sequence of hard jumps in the camera target.
-			_floor_height = lerpf(_floor_height, _player_model.global_position.y, 1.0 - exp(-6.0 * delta))
+			# Critically damp height independently of the sprite's stair/roll offsets.
+			# Preserve vertical velocity when a tread changes the target height.
+			var rate := 10.0
+			var error := _floor_height - player.global_position.y
+			var change := (_floor_velocity + rate * error) * delta
+			var decay := exp(-rate * delta)
+			_floor_height = player.global_position.y + (error + change) * decay
+			_floor_velocity = (_floor_velocity - rate * change) * decay
 		_safe_elapsed += delta
 		if _safe_elapsed >= 0.5 and not player.get("is_jumping") and not player.get("is_rolling"):
 			var ground: RayCast3D = player.get_node("GroundProbe")
@@ -912,6 +917,7 @@ func _physics_process(delta: float) -> void:
 			_safe_elapsed = 0.0
 	else:
 		_safe_elapsed = 0.0
+		_floor_velocity = 0.0
 
 
 func _process(delta: float) -> void:
@@ -1010,6 +1016,7 @@ func _camera_position(follow: Vector3) -> Vector3:
 
 func _snap_camera() -> void:
 	_previous_floor_height = _floor_height
+	_floor_velocity = 0.0
 	camera.global_position = _camera_position(Vector3(player.global_position.x, _floor_height, player.global_position.z))
 	camera.reset_physics_interpolation()
 

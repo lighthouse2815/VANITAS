@@ -531,7 +531,7 @@ func _physics_process(delta: float) -> void:
 		var offset := previous_offset
 		if was_on_floor and is_on_floor() and not is_jumping and absf(travel.y) <= max_step_height:
 			offset -= travel.y
-		var limit := max_step_height * 0.5
+		var limit := max_step_height
 		offset = clampf(offset * exp(-21.0 * delta), -limit, limit)
 		model.position.y = _model_rest.origin.y + offset
 		if distance > 0.001 and was_on_floor and is_on_floor() and not is_jumping:
@@ -749,7 +749,10 @@ func _finish_roll() -> void:
 	is_rolling = false
 	velocity.x = 0.0
 	velocity.z = 0.0
+	var step_height := model.position.y
 	model.transform = _model_rest
+	if max_step_height > 0.0:
+		model.position.y = step_height
 	sprite.transform = _sprite_rest
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_update_sprite()
