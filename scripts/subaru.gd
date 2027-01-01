@@ -6,6 +6,11 @@ signal impact(at: Vector3)
 signal rage_started
 signal spoke(line: String, priority: bool)
 
+const Authority := preload("res://scripts/subaru_authority.gd")
+var _authority: Authority
+var _next_skill := 0
+var _authority_wait := 0.0
+var history: Array[String] = []
 var phase := 0
 var _introduced := false
 var _last_words_spoken := false
@@ -236,6 +241,8 @@ func remember_fight() -> void:
 		memory.roll = Vector3.ZERO
 	memory.close = _range_bias > 0.0
 	memory.potion = _drank
+	if not history.is_empty():
+		memory.timeline = history.duplicate()
 	_attacks.clear()
 	_rolls.clear()
 	_range_bias = 0.0
@@ -274,7 +281,27 @@ func _on_attack_started(kind: StringName) -> void:
 		_update_health_label()
 
 
+func _begin_authority(target: Node3D) -> void:
+	var stage := get_node("../../Stage")
+	var skill := _next_skill
+	var available := [0, 1, 3, 4]
+	_next_skill = (_next_skill + 1) % available[phase]
+	_authority = Authority.new()
+	stage.add_child(_authority)
+	_locked_direction = (target.global_position - global_position).slide(Vector3.UP).normalized()
+	_authority.begin(self, target, skill)
+	_set_state(State.WINDUP)
+	_state_timer = _authority.duration
+	_play_timed_animation(&"authority", 1.0)
+	_authority_wait = _state_timer + (7.5 if phase == 3 else 10.0)
+
+
 func _physics_process(delta: float) -> void:
+	_authority_wait = maxf(0.0, _authority_wait - delta)
+	if _authority:
+		_authority.advance(_authority.duration - _state_timer)
+		if state == State.DEAD:
+			return
 	if state == State.EVADE:
 		_echo_left -= delta
 		if _echo_left <= 0.0:
@@ -293,7 +320,7 @@ func _physics_process(delta: float) -> void:
 			_set_state(State.WINDUP)
 			_state_timer = 0.35
 			_play_timed_animation(&"windup", _state_timer)
-	if _adapt_pending and not mark.visible:
+	if _adapt_pending and not mark.visible and not _authority:
 		_adapt_pending = false
 		var target := _get_living_player()
 		var can_step := state == State.CHASE or (state == State.WINDUP and _state_timer > windup_duration * 0.5)
@@ -341,7 +368,9 @@ func _physics_process(delta: float) -> void:
 			return
 		var offset := (player.global_position - global_position).slide(Vector3.UP)
 		var distance := offset.length()
-		if _counter_pending:
+		if phase > 0 and _authority_wait <= 0.0 and _bolt_velocity.is_zero_approx():
+			_begin_authority(player)
+		elif _counter_pending:
 			_counter_pending = false
 			if _horizontal_distance(_evade_start, global_position) > 0.5:
 				spoke.emit("Tao đã thấy chiêu này quá nhiều lần rồi.", false)
@@ -443,11 +472,27 @@ func _clear_minya() -> void:
 
 
 func _try_evade(player: Node3D) -> void:
-	if not mark.visible and not _feinting and not _riposte and not _casting_minya:
+	if not _authority and not mark.visible and not _feinting and not _riposte and not _casting_minya:
 		super(player)
 
 
 func _set_state(next_state: State, stagger := false) -> void:
+	if _authority and next_state != State.WINDUP:
+		_authority.cancel()
+		_authority = null
+		if next_state == State.ATTACK:
+			next_state = State.RECOVER
+	elif next_state == State.ATTACK:
+		var action := "punch"
+		if _casting_providence:
+			action = "hand"
+		elif _casting_minya:
+			action = "minya"
+		elif _grabbing:
+			action = "grip"
+		if _grabbing or (not mark.visible and not _feinting):
+			history.erase(action)
+			history.push_front(action)
 	if mark.visible and next_state != State.WINDUP:
 		mark.hide()
 		if next_state == State.ATTACK:
@@ -573,6 +618,9 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	var next_phase := 3 if health <= 200 else (2 if health <= 500 else (1 if health <= 750 else 0))
 	if next_phase > phase:
 		phase = next_phase
+		_next_skill = [0, Authority.Skill.HANDS, Authority.Skill.EMBRACE, Authority.Skill.EXECUTION][phase]
+		_authority_wait = 1.6
+		_introduced = true
 		phase_changed.emit(phase)
 		if state == State.RECOVER:
 			_play_timed_animation(&"wipe" if phase == 1 else &"anguish", _state_timer)
@@ -603,6 +651,9 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 
 func _update_health_label() -> void:
 	super()
+	if _authority:
+		health_label.text = title + "\n" + Authority.NAMES[_authority.skill]
+		return
 	if mark.visible:
 		health_label.text = health_label.text.get_slice("\n", 0) + ("\nUnseen Grip" if _grabbing else "\nDespair")
 	elif _feinting:
