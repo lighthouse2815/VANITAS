@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal health_changed(current: int, maximum: int)
 signal died
+signal perfect_dodge
 signal attack_started(kind: StringName)
 signal weapon_sheathed
 signal potion_used
@@ -583,6 +584,7 @@ func defend_hit(attacker: Node3D) -> bool:
 	if is_rolling and _roll_elapsed < minf(0.12, roll_invulnerability_duration):
 		if stance == Stance.WIND:
 			_special_cooldown = maxf(0.0, _special_cooldown - 3.0)
+		perfect_dodge.emit()
 		_counter_left = 1.6
 		roll_cooldown.stop()
 		_notice("Né hoàn hảo · Chém x2")

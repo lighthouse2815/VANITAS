@@ -1,9 +1,13 @@
 extends "res://scripts/enemy.gd"
 
 signal sound_played(clip: AudioStream)
+signal phase_changed(index: int)
+signal impact(at: Vector3)
 signal rage_started
 signal spoke(line: String, priority: bool)
 
+var phase := 0
+var _introduced := false
 var _last_words_spoken := false
 var _greet_return := not GameMenu.subaru_memory.is_empty()
 var _sheath_answered := false
@@ -75,6 +79,7 @@ func _ready() -> void:
 	_stance_fx.render_priority = -1
 	_stance_fx.texture_filter = sprite.texture_filter
 	_stance_fx.hide()
+	sprite.play(&"pockets")
 
 
 func _process(_delta: float) -> void:
@@ -341,6 +346,7 @@ func _physics_process(delta: float) -> void:
 			if _horizontal_distance(_evade_start, global_position) > 0.5:
 				spoke.emit("Tao đã thấy chiêu này quá nhiều lần rồi.", false)
 			_start_minya(offset)
+			_play_timed_animation(&"smirk", _state_timer)
 		elif (_still_time >= 2.0 or _potion_window > 0.0) and _grip_cooldown <= 0.0 and distance >= 1.5 and _bolt_velocity.is_zero_approx():
 			_grabbing = true
 			_grip_cooldown = 10.0
@@ -487,6 +493,11 @@ func _set_state(next_state: State, stagger := false) -> void:
 	elif next_state == State.RECOVER and not stagger and _rage_pose_pending:
 		_rage_pose_pending = false
 		_play_timed_animation(&"last_stand", _state_timer)
+	if next_state == State.IDLE:
+		sprite.play(&"pockets")
+	if next_state == State.CHASE and not _introduced:
+		_introduced = true
+		phase_changed.emit(phase)
 	if next_state == State.CHASE and _greet_return:
 		_greet_return = false
 		spoke.emit("Lần này... mày định làm gì khác?", false)
@@ -500,6 +511,8 @@ func _try_apply_attack_hit() -> void:
 			var contact := victim.global_position + Vector3.UP
 			if _casting_providence:
 				sound_played.emit(preload("res://assets/audio/subaru/impact.ogg"))
+				if not victim.is_rolling:
+					impact.emit(contact)
 				_power(Power.PROVIDENCE, contact)
 				_burst(contact, Color("d886ff"), 2.5)
 			else:
@@ -557,6 +570,14 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	super(amount, direction, stagger, tint)
 	if health <= 0:
 		return
+	var next_phase := 3 if health <= 200 else (2 if health <= 500 else (1 if health <= 750 else 0))
+	if next_phase > phase:
+		phase = next_phase
+		phase_changed.emit(phase)
+		if state == State.RECOVER:
+			_play_timed_animation(&"wipe" if phase == 1 else &"anguish", _state_timer)
+	if before - health >= 30:
+		impact.emit(global_position + Vector3.UP)
 	if _enraged and not was_enraged:
 		sound_played.emit(preload("res://assets/audio/subaru/thunder.ogg"))
 		rage_started.emit()

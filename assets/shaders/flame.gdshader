@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, blend_mix, depth_draw_never, shadows_disabled;
 
 uniform sampler2D flow_noise : repeat_enable, filter_linear;
+uniform float cursed = 0.0;
 varying float phase;
 
 void vertex() {
@@ -21,6 +22,7 @@ void fragment() {
 	float heat = clamp(body * pow(1.0 - height, 0.65), 0.0, 1.0);
 	vec3 color = mix(vec3(0.85, 0.08, 0.01), vec3(1.0, 0.48, 0.035), smoothstep(0.05, 0.55, heat));
 	color = mix(color, vec3(1.0, 0.92, 0.6), smoothstep(0.55, 0.98, heat));
+	color = mix(color, vec3(color.g * 0.9, color.b, color.r), cursed);
 	ALBEDO = color;
 	EMISSION = color * 2.2;
 	ALPHA = body * fade * 0.95;
