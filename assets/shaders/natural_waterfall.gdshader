@@ -4,12 +4,13 @@ render_mode cull_disabled, blend_mix, depth_prepass_alpha;
 uniform sampler2D flow_tex : repeat_enable, filter_linear_mipmap;
 uniform sampler2D foam_tex : source_color, repeat_enable, filter_linear_mipmap;
 uniform float daylight : hint_range(0.0, 1.0) = 1.0;
+uniform float flow_direction = 1.0;
 
 void fragment() {
 	// GLTF inverts Blender V: positive scroll moves from the lip to the basin.
-	vec2 flow = vec2(UV.x * 2.6, UV.y * 3.0 + TIME * 1.15);
+	vec2 flow = vec2(UV.x * 2.6, UV.y * 3.0 + TIME * 1.15 * flow_direction);
 	float broad = texture(flow_tex, flow).r;
-	float fine = texture(flow_tex, flow * vec2(1.8, 1.35) + vec2(0.27, TIME * 0.32)).g;
+	float fine = texture(flow_tex, flow * vec2(1.8, 1.35) + vec2(0.27, TIME * 0.32 * flow_direction)).g;
 	float density = smoothstep(0.24, 0.82, broad * 0.65 + fine * 0.35);
 	float edge = smoothstep(0.0, 0.10, UV.x) * (1.0 - smoothstep(0.90, 1.0, UV.x));
 	float basin = 1.0 - smoothstep(0.02, 0.18, UV.y);

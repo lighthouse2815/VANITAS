@@ -5,6 +5,7 @@ uniform sampler2D shaft_mask : repeat_disable, filter_linear;
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
 uniform vec4 light_tint : source_color = vec4(1.0, 0.88, 0.62, 0.16);
 uniform float strength = 0.0;
+uniform float daylight = 1.0;
 
 void fragment() {
 	float depth = texture(depth_texture, SCREEN_UV).r;
@@ -18,5 +19,5 @@ void fragment() {
 	float mask = pow(texture(shaft_mask, UV).r, 1.4);
 	float breathe = 0.92 + 0.08 * sin(TIME * 0.24 + UV.y * 4.0);
 	ALBEDO = light_tint.rgb;
-	ALPHA = mask * light_tint.a * strength * intersection * breathe;
+	ALPHA = mask * light_tint.a * strength * daylight * intersection * breathe;
 }

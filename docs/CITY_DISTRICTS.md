@@ -6,9 +6,9 @@ model và texture đã có tại `assets/octopath/`.
 
 | Khu | Map nguồn | Instance | Nhà |
 | --- | --- | ---: | --- |
-| Phố Dân Cư | Canalbrine · Twn_Sea_1_1_A | 2.078 | H01–H05 |
-| Phố Thợ | Clockbank Industrial District · Twn_Cty_2_1_B | 1.155 | H06–H09 |
-| Vườn Cao | Timberain Castle Town Square · Twn_Fst_3_1_B | 1.652 | H10–H12 |
+| Phố Dân Cư | Canalbrine · Twn_Sea_1_1_A | 2.130 | H01–H05 |
+| Phố Thợ | Clockbank Industrial District · Twn_Cty_2_1_B | 1.212 | H06–H09 |
+| Vườn Cao | Timberain Castle Town Square · Twn_Fst_3_1_B | 1.675 | H10–H12 |
 
 ## Đi tới các khu
 
@@ -39,9 +39,10 @@ Clockbank dùng đúng X/Z của player start nguồn. Cao độ được lấy 
 ## Giới hạn
 
 Bản chuyển giữ phần hình học và vật liệu mà loader hiện đọc được. Canalbrine
-còn 119 bề mặt bị ẩn, Clockbank 1, Timberain 5. Chưa đủ nước,
-foliage instance, shader và các sublevel Unreal. Một số đoạn phố có khoảng
-trống. Va chạm được dựng từ mesh hiển thị; nếu rơi, game đưa nhân vật về
+còn 7 bề mặt bị ẩn, Clockbank 1, Timberain 1. Các bản chuyển đã có terrain,
+nước và hiệu ứng môi trường được mô tả bên dưới. Chưa chuyển đầy đủ foliage
+instance, decal, particle và các sublevel Unreal. Va chạm công trình lấy từ
+mesh hiển thị, địa hình dùng heightmap gốc. Nếu rơi, game đưa nhân vật về
 điểm an toàn gần nhất. Chưa rà hết mọi tuyến đi bộ hoặc xác nhận hiệu năng
 trên thiết bị khác.
 
@@ -80,3 +81,28 @@ sàn ngay dưới player start nguồn của Clockbank. Không chạy test tự 
 
 Cách chia component và độ chính xác cao độ theo [tài liệu Landscape của Epic](https://dev.epicgames.com/documentation/unreal-engine/landscape-technical-guide-in-unreal-engine).
 Khoảng cách ô và scale đồng đều của collision theo [HeightMapShape3D](https://docs.godotengine.org/en/stable/classes/class_heightmapshape3d.html).
+
+## Nước, ánh sáng và hiệu ứng môi trường
+
+Mặt nước Ocean của Canalbrine dùng lại shader dòng nước đã có, với gợn
+normal cuộn, vân sáng và atlas màu phản chiếu. Nước có vị trí và hình học
+từ nguồn và nhận ánh sáng ngày đêm của WorldClock. Collider đi bộ bám
+theo địa hình và công trình. Đây là bản shader tương ứng trong Godot.
+
+Bổ sung 31 spline nước ở Clockbank và 14 spline thác ở Timberain.
+`imported_water_spline.gd` dùng Curve3D với hai điểm và hai tiếp tuyến nguồn
+để uốn mesh. UV giữ từ mesh, thác Cascade D đảo chiều cuộn theo UV nguồn
+để dòng đi xuống. Các kênh vertex riêng của shader Unreal được bỏ trong
+bản nước Godot vì shader mới dùng UV0 và normal đã tính lại.
+
+Đã khôi phục 87 mặt phẳng hiệu ứng, gồm 52 tại Canalbrine, 26 tại Clockbank
+và 9 tại Timberain. Lửa dùng atlas nguồn 8 cột × 4 hàng và PlayRate của
+material. Tia nắng dùng mask nguồn cùng shader light shafts hiện có.
+Đèn dùng 69 vị trí, màu và bán kính nguồn; cường độ được quy đổi cho Godot.
+Lửa, tia nắng và nước thay đổi độ sáng theo ngày đêm. Hiệu ứng dùng blend,
+màu lửa và độ sáng của bản Godot, chưa chuyển toàn bộ graph/dither Unreal.
+
+Đã render lại chế độ đi bộ của cả ba map, xem gần thác Timberain và mở
+Phố Dân Cư trong scene chơi để quan sát ngày đêm. Không có lỗi script hoặc
+shader ở các lượt render cuối. Không thêm/chạy test tự động. Chưa đối chiếu
+từng particle, decal hoặc đo hiệu năng trên nhiều thiết bị.

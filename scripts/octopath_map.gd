@@ -9,6 +9,9 @@ var materials: Dictionary = {}
 var street_materials: Array[StandardMaterial3D] = []
 var tree_bases: Dictionary[Node3D, Basis] = {}
 var hidden_surfaces := 0
+var water_materials: Array[ShaderMaterial] = []
+var daylight_materials: Array[ShaderMaterial] = []
+var lamps: Array[OmniLight3D] = []
 var collision_shapes: Dictionary = {}
 var bounds := AABB()
 var _filtered_materials: Dictionary = {}
@@ -71,6 +74,19 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 		transforms[root] = branch_transforms[root] * component_transform(root)
 	for key: String in data.get("materials", {}):
 		var spec: Dictionary = data.materials[key]
+		if spec.has("resource"):
+			var imported := load(str(spec.resource)) as ShaderMaterial
+			if imported == null:
+				push_error("Cannot load imported material: " + str(spec.resource))
+				return false
+			materials[key] = imported.duplicate()
+			for parameter: String in spec.get("parameters", {}):
+				materials[key].set_shader_parameter(parameter, spec.parameters[parameter])
+			if spec.get("kind") == "water":
+				water_materials.append(materials[key])
+			if spec.get("kind") in ["water", "flame", "sunray"]:
+				daylight_materials.append(materials[key])
+			continue
 		var material := StandardMaterial3D.new()
 		material.albedo_texture = load(str(spec.texture))
 		material.roughness = 0.9
@@ -107,7 +123,13 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 		if parent == self and "_Tree_" in entry.model:
 			tree_bases[model] = model.basis
 		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-			var visible_surfaces: Array[int] = []
+			if entry.has("spline"):
+				mesh.mesh = preload("res://scripts/imported_water_spline.gd").deform(mesh.mesh, entry.spline, str(entry.axis), entry.up)
+				if mesh.mesh == null:
+					return false
+			if entry.get("effect", false):
+				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var collision_surfaces: Array[int] = []
 			for surface in mesh.mesh.get_surface_count():
 				var surface_visible := true
 				var original := mesh.mesh.surface_get_material(surface)
@@ -123,22 +145,25 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 						hidden_surfaces += 1
 						surface_visible = false
 				if surface_visible:
-					visible_surfaces.append(surface)
+					var current := mesh.get_active_material(surface)
+					var water_surface := current is ShaderMaterial and current in water_materials
+					if not entry.get("no_collision", false) and not water_surface:
+						collision_surfaces.append(surface)
 					var active := mesh.get_active_material(surface) as StandardMaterial3D
 					if active != null:
 						var filtered := _world_material(active)
 						mesh.set_surface_override_material(surface, filtered)
 						if parent == self and active.uv1_world_triplanar and filtered not in street_materials:
 							street_materials.append(filtered)
-			if create_collisions and not visible_surfaces.is_empty():
+			if create_collisions and not collision_surfaces.is_empty():
 				# Bake mirrored/nonuniform scale into vertices; physics bodies stay unscaled.
 				var local := global_transform.affine_inverse() * mesh.global_transform
-				var key := [mesh.mesh.get_rid(), local.basis, visible_surfaces]
+				var key := [mesh.mesh.get_rid(), local.basis, collision_surfaces]
 				if not collision_shapes.has(key):
 					var collision_mesh: Mesh = mesh.mesh
-					if visible_surfaces.size() != mesh.mesh.get_surface_count():
+					if collision_surfaces.size() != mesh.mesh.get_surface_count():
 						var filtered := ArrayMesh.new()
-						for surface in visible_surfaces:
+						for surface in collision_surfaces:
 							filtered.add_surface_from_arrays(mesh.mesh.surface_get_primitive_type(surface), mesh.mesh.surface_get_arrays(surface))
 						collision_mesh = filtered
 					var faces := Transform3D(local.basis, Vector3.ZERO) * collision_mesh.get_faces()
@@ -159,13 +184,23 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 				shape.shape = collision_shapes[key]
 				parent.add_child(body)
 				body.add_child(shape)
-			var box := mesh.global_transform * mesh.get_aabb()
-			bounds = box if first else bounds.merge(box)
-			first = false
+			if not entry.get("effect", false):
+				var box := mesh.global_transform * mesh.get_aabb()
+				bounds = box if first else bounds.merge(box)
+				first = false
 		loaded += 1
 		if loaded % 100 == 0:
 			loading_progress.emit(loaded, data.models.size())
 			await get_tree().process_frame
+	for spec: Dictionary in data.get("lights", []):
+		var lamp := OmniLight3D.new()
+		lamp.position = component_transform(int(spec.node)).origin
+		lamp.light_color = Color(float(spec.color.R) / 255.0, float(spec.color.G) / 255.0, float(spec.color.B) / 255.0)
+		lamp.light_energy = clampf(float(spec.intensity) / 1000.0, 0.1, 3.0)
+		lamp.set_meta("night_energy", lamp.light_energy)
+		lamp.omni_range = float(spec.radius) * 0.01
+		add_child(lamp)
+		lamps.append(lamp)
 	if data.has("landscape_scene"):
 		var packed := load(str(data.landscape_scene)) as PackedScene
 		if packed == null:

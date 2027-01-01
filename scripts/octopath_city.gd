@@ -272,6 +272,9 @@ func _ready() -> void:
 
 
 func _build_street_lamps(world: Node3D) -> void:
+	if not world.lamps.is_empty():
+		street_lamps.append_array(world.lamps)
+		return
 	for entry: Dictionary in world.data.models:
 		if not str(entry.model).ends_with("/EnvObjMD_Lamppost_A_Lamp.gltf"):
 			continue
@@ -443,7 +446,9 @@ func _update_time() -> void:
 	indoor_environment.ambient_light_energy = lerpf(0.52, 0.8, daylight)
 	for lamp in street_lamps:
 		lamp.visible = daylight < 1.0
-		lamp.light_energy = (1.0 - daylight) * 5.0
+		lamp.light_energy = (1.0 - daylight) * float(lamp.get_meta("night_energy", 5.0))
+	for material: ShaderMaterial in _street_map().daylight_materials:
+		material.set_shader_parameter("daylight", daylight)
 
 
 func _apply_schedules() -> void:

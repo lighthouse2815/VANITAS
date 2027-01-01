@@ -117,6 +117,9 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
     def material_spec(package_name):
         if package_name in material_specs or package_name in material_issues:
             return package_name if package_name in material_specs else None
+        if environment and "/Water/Material/EnvWtrMi_Ocean_" in package_name:
+            material_specs[package_name] = {"resource": "res://assets/materials/district_ocean.tres", "kind": "water"}
+            return package_name
         try:
             path = export_dir / (package_name.removeprefix("/Game/") + ".mat")
             native = namespace["properties"](path)
@@ -301,10 +304,116 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
                             "subsections": props["NumSubsections"], "bounds": props["CachedLocalBox"],
                             "weightmaps": [texture(item["Value"]) for item in weights],
                             "layers": layers, "textures": textures})
+        water_splines, effect_planes, lights = [], [], []
+        for index, export in enumerate(exports, 1):
+            if export["ClassIndex"] >= 0:
+                continue
+            kind = imports[-export["ClassIndex"] - 1]["ObjectName"]
+            if kind not in {"SplineMeshComponent", "StaticMeshComponent", "PointLightComponent"}:
+                continue
+            fields = properties(document, index)
+            props = {name: value(p) for name, (p, _) in fields.items()}
+            if props.get("bVisible") is False or props.get("bHiddenInGame") is True:
+                continue
+            if kind == "PointLightComponent":
+                if props.get("Intensity", 0) > 0 and props.get("bAffectsWorld") is not False:
+                    color = props.get("LightColor", {"R": 255, "G": 255, "B": 255})
+                    if isinstance(color, str):
+                        # UAssetAPI serializes System.Drawing.Color as A, R, G, B.
+                        channels = [int(channel.strip()) for channel in color.split(",")]
+                        color = dict(zip(("R", "G", "B"), channels[-3:]))
+                    lights.append({"node": index, "intensity": props["Intensity"],
+                                   "radius": props.get("AttenuationRadius", 1000),
+                                   "color": color})
+                continue
+            reference = props.get("StaticMesh", 0)
+            if reference >= 0:
+                continue
+            mesh_package = package(reference, fields["StaticMesh"][1])
+            relative = Path("assets/octopath") / (mesh_package.removeprefix("/Game/") + ".gltf")
+            if kind == "SplineMeshComponent" and mesh_package.rsplit("/", 1)[-1] in {"SM_River_Plane", "EnvWtrMD_Cascade_D"}:
+                if not (ROOT / relative).is_file():
+                    raise ValueError("Missing source water mesh: " + str(relative))
+                spline = {p["Name"]: value(p) for p in fields["SplineParams"][0]["Value"]}
+                water_splines.append({"node": index, "model": "res://" + relative.as_posix(),
+                                      "spline": spline, "axis": props.get("ForwardAxis", "ESplineMeshAxis::X"),
+                                      "up": props.get("SplineUpDir", {"X": 0, "Y": 0, "Z": 1}),
+                                      "cascade": "Cascade" in mesh_package})
+            elif kind == "StaticMeshComponent" and mesh_package.rsplit("/", 1)[-1] in {"SM_CandlePlane", "SM_GodRay_Plane", "SM_FogSheet_Plane"}:
+                if not (ROOT / relative).is_file():
+                    relative = Path("assets/octopath/recovered_models") / (mesh_package.removeprefix("/Game/") + ".gltf")
+                if (ROOT / relative).is_file():
+                    slots = list(props.get("ResolvedMaterialSlots", []))
+                    if "OverrideMaterials" in fields:
+                        overrides, owner = fields["OverrideMaterials"]
+                        for slot, override in enumerate(overrides["Value"]):
+                            reference = override["Value"]
+                            while reference > 0:
+                                entry = owner["Exports"][reference - 1]
+                                reference = next((value(p) for p in entry.get("Data", []) if p["Name"] == "Parent"), 0)
+                            while len(slots) <= slot:
+                                slots.append(None)
+                            if reference < 0:
+                                slots[slot] = package(reference, owner)
+                    gltf = json.loads((ROOT / relative).read_text())
+                    bindings = {}
+                    for slot, material in enumerate(gltf.get("materials", [])):
+                        key = slots[slot] if slot < len(slots) else None
+                        if key is None:
+                            matches = material_paths.get(material["name"], [])
+                            if len(matches) == 1:
+                                key = "/Game/" + matches[0].relative_to(export_dir).with_suffix("").as_posix()
+                        if key is None:
+                            continue
+                        native = namespace["properties"](export_dir / (key.removeprefix("/Game/") + ".mat"))
+                        scalars = native.get("ScalarParameters", {})
+                        if "CandleFire" in key:
+                            material_specs[key] = {"resource": "res://assets/materials/district_flame.tres", "kind": "flame",
+                                                   "parameters": {"play_rate": scalars.get("PlayRate", 0.7),
+                                                                  "night_only": scalars.get("NoNoonFire", 0) > 0}}
+                        elif "GodRay" in key and native.get("TextureParameters", {}).get("Mask", "").endswith("T_GodRay_Mask01.T_GodRay_Mask01"):
+                            material_specs[key] = {"resource": "res://assets/materials/district_sunray.tres", "kind": "sunray",
+                                                   "parameters": {"strength": scalars.get("Brightness", 0.3)}}
+                        else:
+                            continue
+                        bindings[material["name"]] = key
+                    if bindings:
+                        effect_planes.append({"node": index, "model": "res://" + relative.as_posix(),
+                                              "materials": bindings, "effect": True, "no_collision": True})
+        for water in water_splines:
+            key = "VANITAS/Cascade" if water["cascade"] else "VANITAS/River"
+            material_specs[key] = {"resource": "res://assets/materials/natural_map/waterfall.tres" if water["cascade"] else "res://assets/materials/district_ocean.tres", "kind": "water"}
+            if water["cascade"]:
+                material_specs[key]["parameters"] = {"flow_direction": -1.0}
+            gltf = json.loads((ROOT / water["model"].removeprefix("res://")).read_text())
+            water["materials"] = {material["name"]: key for material in gltf["materials"]}
+            water["no_collision"] = True
+        models.extend(water_splines)
+        models.extend(effect_planes)
+        manifest["lights"] = lights
+        (output / "map.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n")
+        report["water_splines"] = len(water_splines)
+        report["effect_planes"] = len(effect_planes)
+        report["source_lights"] = len(lights)
+        report["models"] = len(models)
+        report["material_overrides"] = len(material_specs)
+        report["unique_models"] = len({m["model"] for m in models})
+        restored = {entry["node"] for entry in effect_planes}
+        report["skipped_static_meshes"] = [entry for entry in skipped if entry["node"] not in restored]
+        (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+        plan = {"manifest": "res://" + (output / "map.json").relative_to(ROOT).as_posix(),
+                "terrain": terrain, "water_splines": water_splines, "effect_planes": effect_planes, "lights": lights}
         (output / "environment-plan.json").write_text(json.dumps(
-            {"manifest": "res://" + (output / "map.json").relative_to(ROOT).as_posix(), "terrain": terrain},
+            plan,
             ensure_ascii=False, indent=2) + "\n")
-    print(f"Prepared {source.stem}: {len(models)} instances, {len(skipped)} skipped; {output / 'map.json'}")
+        with (output / "REVIEW.md").open("a") as review:
+            review.write(
+                f"\n## Phần môi trường bổ sung\n\n"
+                f"Kế hoạch chứa {len(terrain)} mảnh terrain gốc để xuất bằng tools/build_octopath_landscapes.gd. "
+                f"Manifest đã thêm {len(water_splines)} spline nước, {len(effect_planes)} mặt phẳng hiệu ứng "
+                f"và {len(lights)} đèn nguồn. Nước và FX dùng shader tương ứng của Godot, "
+                "chưa chuyển đầy đủ graph, dither, decal hoặc particle Unreal.\n")
+    print(f"Prepared {source.stem}: {len(models)} instances, {len(report['skipped_static_meshes'])} skipped; {output / 'map.json'}")
 
 
 if __name__ == "__main__":
