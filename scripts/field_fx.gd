@@ -555,7 +555,7 @@ func _update_minimap_labels() -> void:
 			else:
 				title = "Trong nhà"
 		else:
-			title = "New Delsta"
+			title = str(_scene.districts.SPECS[_scene.districts.current].title) if _scene.districts.current else "New Delsta"
 	elif _is_silverwood():
 		if pos.x >= 240:
 			title = _scene.frontier.area()
@@ -605,6 +605,17 @@ func _collect_minimap_landmarks() -> Array[Dictionary]:
 				var door: Vector3 = (doors_var as Dictionary)[indoor_id]
 				result.append({"pos": Vector2(door.x, door.z), "kind": &"exit"})
 			return result
+		if _scene.districts.current:
+			var districts: Node3D = _scene.districts
+			var exit_point: Vector3 = districts.arrival(districts.current)
+			result.append({"pos": Vector2(exit_point.x, exit_point.z), "kind": &"portal"})
+			for id: int in districts.SPECS[districts.current].doors:
+				var point: Vector3 = districts.door_position(id)
+				result.append({"pos": Vector2(point.x, point.z), "kind": &"door"})
+			return result
+		for spec: Dictionary in _scene.districts.SPECS.values():
+			var point: Vector3 = spec.gate
+			result.append({"pos": Vector2(point.x, point.z), "kind": &"portal"})
 		var gate_var: Variant = _get_scene_value("TEMPLE_GATE")
 		if gate_var is Rect2:
 			result.append({"pos": (gate_var as Rect2).get_center(), "kind": &"portal"})
@@ -614,7 +625,10 @@ func _collect_minimap_landmarks() -> Array[Dictionary]:
 			result.append({"pos": Vector2(fg.x, fg.z), "kind": &"portal"})
 		var doors_dict: Variant = _get_scene_value("DOORS")
 		if doors_dict is Dictionary:
-			for door_val in (doors_dict as Dictionary).values():
+			for id: int in doors_dict:
+				if id < 13:
+					continue
+				var door_val: Variant = doors_dict[id]
 				if door_val is Vector3:
 					var dv := door_val as Vector3
 					result.append({"pos": Vector2(dv.x, dv.z), "kind": &"door"})
@@ -706,7 +720,9 @@ func _draw_minimap() -> void:
 	var max_edge := size.x * 0.5 - 10.0
 
 	# 1. Nền bản đồ theo từng khu vực
-	if _is_city_new() and not indoor and not _city_outline_cache.is_empty():
+	if _is_city_new() and not indoor and _scene.districts.current:
+		_minimap_canvas.draw_rect(Rect2(Vector2.ZERO, size), Color("343e49"))
+	elif _is_city_new() and not indoor and not _city_outline_cache.is_empty():
 		var poly := PackedVector2Array()
 		for corner in _city_outline_cache:
 			poly.append(center + _world_to_minimap_delta(corner - here, scale_px))

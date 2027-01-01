@@ -4,6 +4,7 @@ extends Node3D
 const EXPLORATION_CAMERA = preload("res://scripts/game_camera.gd")
 const PLAYER_SCENE = preload("res://scenes/player.tscn")
 const Resident = preload("res://scripts/city_resident.gd")
+const Districts = preload("res://scripts/city_districts.gd")
 const CAMERA_YAW := -PI * 0.5
 # X/Z outline of the supported streets. Roofs and distant scenery extend past it.
 const STREET_EDGE := [
@@ -66,66 +67,10 @@ const ROOM_NAMES := {
 }
 const HomeInterior = preload("res://scripts/home_interior.gd")
 const HOMES := {
-	1: {"accent": "c1d9e8",
-		"left": preload("res://assets/models/octopath_town/barrel.tscn"),
-		"right": preload("res://assets/models/octopath_town/fish.tscn"),
-		"layout": 4847, "yaw": -90, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/house_small.tscn")},
-	2: {"accent": "ffdeae",
-		"left": preload("res://assets/models/octopath_town/basket.tscn"),
-		"right": preload("res://assets/models/octopath_town/bread.tscn"),
-		"layout": 4848, "yaw": -90, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_gable.tscn")},
-	3: {"accent": "dbc6b4",
-		"left": preload("res://assets/models/octopath_town/bench.tscn"),
-		"right": preload("res://assets/models/octopath_town/white_flowers.tscn"),
-		"layout": 4847, "yaw": -90, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_corner.tscn")},
-	4: {"accent": "b2dfa8",
-		"left": preload("res://assets/models/octopath_town/planter.tscn"),
-		"right": preload("res://assets/models/octopath_town/yellow_flowers.tscn"),
-		"layout": 4848, "yaw": -90, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/house_small.tscn")},
-	5: {"accent": "c5c4ed",
-		"left": preload("res://assets/models/octopath_town/sign_inn.tscn"),
-		"right": preload("res://assets/models/octopath_town/box.tscn"),
-		"layout": 4848, "yaw": -90, "depth": 2.4,
-		"house": preload("res://assets/models/octopath_town/house_tall.tscn")},
-	6: {"accent": "c39378",
-		"left": preload("res://assets/models/octopath_town/sign_weapon.tscn"),
-		"right": preload("res://assets/models/octopath_town/barrel.tscn"),
-		"layout": 4848, "yaw": -42, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/shop.tscn")},
-	7: {"accent": "efacc9",
-		"left": preload("res://assets/models/octopath_town/white_flowers.tscn"),
-		"right": preload("res://assets/models/octopath_town/basket.tscn"),
-		"layout": 4847, "yaw": -42, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_gable.tscn")},
-	8: {"accent": "9bdacb",
-		"left": preload("res://assets/models/octopath_town/sign_item.tscn"),
-		"right": preload("res://assets/models/octopath_town/planter.tscn"),
-		"layout": 4848, "yaw": -42, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_corner.tscn")},
-	9: {"accent": "e3c68f",
-		"left": preload("res://assets/models/octopath_town/box.tscn"),
-		"right": preload("res://assets/models/octopath_town/bench.tscn"),
-		"layout": 4847, "yaw": -42, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/shop.tscn")},
-	10: {"accent": "ffc985",
-		"left": preload("res://assets/models/octopath_town/produce.tscn"),
-		"right": preload("res://assets/models/octopath_town/grapes.tscn"),
-		"layout": 4848, "yaw": -90, "depth": 3.1,
-		"house": preload("res://assets/models/octopath_town/merchant_house.tscn")},
-	11: {"accent": "a8bde6",
-		"left": preload("res://assets/models/octopath_town/bench.tscn"),
-		"right": preload("res://assets/models/octopath_town/flowers.tscn"),
-		"layout": 4848, "yaw": -90, "depth": 2.5,
-		"house": preload("res://assets/models/octopath_town/house_tall.tscn")},
-	12: {"accent": "ead5ff",
-		"left": preload("res://assets/models/octopath_town/statue.tscn"),
-		"right": preload("res://assets/models/octopath_town/statue.tscn"),
-		"layout": 4848, "yaw": -135, "depth": 3.9,
-		"house": preload("res://assets/models/octopath_town/guild.tscn")},
+	1: {"layout": 4847}, 2: {"layout": 4848}, 3: {"layout": 4847},
+	4: {"layout": 4848}, 5: {"layout": 4848}, 6: {"layout": 4848},
+	7: {"layout": 4847}, 8: {"layout": 4848}, 9: {"layout": 4847},
+	10: {"layout": 4848}, 11: {"layout": 4848}, 12: {"layout": 4848},
 }
 const CLOSED_ROADS := [
 	Rect2(-39, -5, 6, 3), Rect2(21, 58, 3, 5),
@@ -141,6 +86,7 @@ static var temple_return_position := Vector3.INF
 
 @onready var map: Node3D = $Map
 @onready var camera: Camera3D = $Camera3D
+@onready var districts: Districts = $Districts
 @onready var loading: Control = $Interface/Loading
 @onready var loading_label: Label = $Interface/Loading/Message
 @onready var hud: Control = $Interface/HUD
@@ -203,6 +149,7 @@ func _apply_shadows() -> void:
 
 
 func _ready() -> void:
+	var saved_district := int(GameMenu.pending_save.get("city_district", 0))
 	GameMenu.graphics_changed.connect(_apply_shadows)
 	_apply_shadows()
 	# Read floor state after movement; the camera follows the rendered player in _process.
@@ -232,7 +179,8 @@ func _ready() -> void:
 		map._world_material(map.materials["/Game/Environment/Resource/Modular/EnvMdr_City_A/Material/EnvMdrMi_City_A_GrdWall_A_City"])
 	)
 	_build_street_edge()
-	_build_street_lamps()
+	_build_street_lamps(map)
+	districts.build()
 	# Draw the lower district and the stairs behind the loading panel. This
 	# prepares their first visible materials without moving the player.
 	if DisplayServer.get_name() != "headless":
@@ -250,6 +198,7 @@ func _ready() -> void:
 		loading_label.text = "Không tìm thấy sàn tại điểm xuất phát.\nEsc · Thoát"
 		return
 	spawn_position = floor_hit.position + Vector3.UP * 0.1
+	districts.main_spawn = spawn_position
 	forest_gate = spawn_position + Vector3(0, 0, -3.5)
 	var sign := Label3D.new()
 	sign.text = "E · Rừng Bạc"
@@ -302,7 +251,8 @@ func _ready() -> void:
 	_floor_height = player.position.y
 	_setup_sky()
 	_setup_puddles()
-	map.add_child(street_wind)
+	street_wind.city_map = map
+	add_child(street_wind)
 	add_child(street_audio)
 	player.footstep.connect(_wet_step)
 	_snap_camera()
@@ -317,21 +267,23 @@ func _ready() -> void:
 	loading.hide()
 	hud.show()
 	print("CITY_READY models=", map.data.models.size(), " spawn=", player.position)
+	if saved_district in districts.SPECS:
+		await _switch_district(saved_district)
 
 
-func _build_street_lamps() -> void:
-	for entry: Dictionary in map.data.models:
+func _build_street_lamps(world: Node3D) -> void:
+	for entry: Dictionary in world.data.models:
 		if not str(entry.model).ends_with("/EnvObjMD_Lamppost_A_Lamp.gltf"):
 			continue
 		var light := OmniLight3D.new()
-		light.position = map.component_transform(int(entry.node)) * Vector3(0, -0.8, 0)
+		light.position = world.component_transform(int(entry.node)) * Vector3(0, -0.8, 0)
 		light.light_color = Color("ffba69")
 		light.omni_range = 6.5
 		light.omni_attenuation = 1.3
 		light.distance_fade_enabled = true
 		light.distance_fade_begin = 43
 		light.distance_fade_length = 7
-		map.add_child(light)
+		world.add_child(light)
 		street_lamps.append(light)
 
 
@@ -409,7 +361,7 @@ func _setup_puddles() -> void:
 		burst.spread = 48.0
 		burst.initial_velocity_min = 0.8
 		burst.initial_velocity_max = 1.6
-		map.add_child(burst)
+		add_child(burst)
 		splashes.append(burst)
 
 
@@ -445,7 +397,7 @@ func _update_streets(delta: float) -> void:
 		var tint := Color.WHITE.lerp(Color("abbacb"), wetness)
 		var roughness := lerpf(0.9, 0.24, wetness)
 		var specular := lerpf(0.5, 0.85, wetness)
-		for surface: StandardMaterial3D in map.street_materials:
+		for surface: StandardMaterial3D in _street_map().street_materials:
 			if was_wet != (wetness > 0.0):
 				surface.next_pass = puddles if wetness > 0.0 else null
 			surface.albedo_color = tint
@@ -458,10 +410,10 @@ func _update_streets(delta: float) -> void:
 	street_wind.drift(player.position, wind_time, rain_strength, wetness)
 	# Bend from the trunk base. Spatial phase carries gusts down the street.
 	var amplitude := lerpf(0.006, 0.027, rain_strength)
-	for tree: Node3D in map.tree_bases:
+	for tree: Node3D in _street_map().tree_bases:
 		var phase := wind_time * 2.1 - tree.position.z * 0.32 + tree.position.x * 0.12
 		var sway := sin(phase) + 0.35 * sin(phase * 2.3)
-		tree.basis = Basis(Vector3.RIGHT, sway * amplitude) * map.tree_bases[tree]
+		tree.basis = Basis(Vector3.RIGHT, sway * amplitude) * _street_map().tree_bases[tree]
 
 
 func _update_time() -> void:
@@ -477,7 +429,8 @@ func _update_time() -> void:
 	var phase := "Ban ngày" if elevation > 0.25 else "Ban đêm"
 	if elevation >= -0.18 and elevation <= 0.25:
 		phase = "Bình minh" if WorldClock.hour < 12 else "Hoàng hôn"
-	$Interface/HUD/Content/Title.text = "New Delsta · %02d:%02d · %s · %s%s" % [
+	var area := str(districts.SPECS[districts.current].title) if districts.current else "New Delsta"
+	$Interface/HUD/Content/Title.text = area + " · %02d:%02d · %s · %s%s" % [
 		minute / 60, minute % 60, phase, WEATHER_NAMES[weather], " · Dừng giờ" if clock_paused else ""]
 	var sun: DirectionalLight3D = $Sun
 	var sky: Environment = $WorldEnvironment.environment
@@ -559,42 +512,6 @@ func _build_homes() -> void:
 		var spec: Dictionary = HOMES[id]
 		var layout: int = spec.layout
 		var door: Vector3 = DOORS[id]
-		var front := Vector3.BACK.rotated(Vector3.UP, deg_to_rad(spec.yaw))
-		var house := (spec.house as PackedScene).instantiate() as Node3D
-		house.name = "House%02d" % id
-		house.rotation_degrees.y = spec.yaw
-		house.position = door - front * spec.depth
-		house.set_script(preload("res://scripts/city_building.gd"))
-		house.set("_player", player)
-		house.set("accent", Color(spec.accent))
-		$Outskirts.add_child(house)
-		var frontage := Node3D.new()
-		house.add_child(frontage)
-		house.set("frontage", frontage)
-		for side in [-1, 1]:
-			var scene: PackedScene = spec.left if side < 0 else spec.right
-			var decoration := scene.instantiate() as Node3D
-			var sign := scene.resource_path.get_file().begins_with("sign_")
-			decoration.position = Vector3(side * 2.15, 1.85 if sign else 0.0, spec.depth + (0.15 if sign else 0.6))
-			if id == 12:
-				decoration.scale *= 0.68
-			frontage.add_child(decoration)
-		var label := Label3D.new()
-		label.text = "E · " + ROOM_NAMES[id]
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.no_depth_test = true
-		label.modulate = Color("ffe2a2")
-		label.font_size = 36
-		label.pixel_size = 0.009
-		label.visibility_range_begin = 24
-		label.visibility_range_end = 42
-		frontage.add_child(label)
-		label.global_position = door + front * 0.55 + Vector3.UP * 2.1
-		var outside := Marker3D.new()
-		outside.name = "Outside"
-		outside.position.z = spec.depth + 1.5
-		house.add_child(outside)
-
 		var room := HomeInterior.new()
 		room.name = "RoomH%02d" % id
 		rooms[id] = room
@@ -610,12 +527,6 @@ func _build_homes() -> void:
 			add_child(suite)
 			_set_active(suite, false)
 			suite.setup(id, origin, door)
-		var porch := OmniLight3D.new()
-		porch.position = door + front * 1.1 + Vector3.UP * 2.5
-		porch.light_color = Color("ffba69")
-		porch.omni_range = 6
-		map.add_child(porch)
-		street_lamps.append(porch)
 
 
 func _set_active(branch: Node3D, active: bool) -> void:
@@ -623,13 +534,62 @@ func _set_active(branch: Node3D, active: bool) -> void:
 	branch.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 
 
+func _street_map() -> Node3D:
+	return districts.maps[districts.current] if districts.current else map
+
+
+func _set_street_active(active: bool) -> void:
+	_set_active(map, active and districts.current == 0)
+	_set_active($Outskirts, active and districts.current == 0)
+	_set_active(districts.gates, active and districts.current == 0)
+	street_wind.visible = active
+	if districts.current:
+		_set_active(_street_map(), active)
+
+
+func _switch_district(id: int) -> void:
+	if _changing_scene or indoor_id or id == districts.current:
+		return
+	_changing_scene = true
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	loading_label.text = "Đang tải " + (str(districts.SPECS[id].title) if id else "New Delsta") + "…"
+	loading.show()
+	if id and not await districts.prepare(id, self):
+		loading.hide()
+		player.process_mode = Node.PROCESS_MODE_INHERIT
+		_changing_scene = false
+		status.text = "Không thể tải khu phố. Bạn vẫn ở lối vào."
+		return
+	_set_street_active(false)
+	if id:
+		districts.return_position = player.position
+	districts.current = id
+	_set_street_active(true)
+	spawn_position = districts.arrival(id) + Vector3.UP * 0.1 if id else districts.main_spawn
+	_safe_position = spawn_position if id else districts.return_position
+	_footprints.clear()
+	_footprints.append(_safe_position)
+	_restore_player(_safe_position)
+	GameMenu.destination = ""
+	GameMenu.landmarks.clear()
+	displayed_minute = -1
+	loading.hide()
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	_changing_scene = false
+	print("DISTRICT_READY id=", id, " spawn=", player.position)
+
+
 func _nearby_door() -> int:
 	var nearest := 0
 	var distance := 2.6
 	for id: int in DOORS:
-		var offset: Vector3 = player.position - DOORS[id]
+		if districts.current:
+			if districts.has_home(id) and player.position.distance_to(districts.door_position(id)) < 1.65:
+				return id
+			continue
 		if id in HOMES:
-			offset = offset.rotated(Vector3.UP, deg_to_rad(-90.0 - HOMES[id].yaw))
+			continue
+		var offset: Vector3 = player.position - DOORS[id]
 		if absf(offset.z) > 1.15 or absf(offset.y) > 1.0 or offset.x > 0.4:
 			continue
 		if offset.length() < distance:
@@ -641,8 +601,7 @@ func _nearby_door() -> int:
 func _switch_room(id: int) -> void:
 	if id:
 		street_return = player.position + Vector3.UP * 0.05
-		_set_active(map, false)
-		_set_active($Outskirts, false)
+		_set_street_active(false)
 		if id in HOMES:
 			var layout: int = HOMES[id].layout
 			rooms[id].furnish(rooms[layout], DOORS[layout])
@@ -651,8 +610,7 @@ func _switch_room(id: int) -> void:
 	else:
 		_set_active(upper_rooms[indoor_id] if upstairs else rooms[indoor_id], false)
 		upstairs = false
-		_set_active(map, true)
-		_set_active($Outskirts, true)
+		_set_street_active(true)
 		_safe_position = street_return
 	indoor_id = id
 	rain.visible = not id
@@ -824,10 +782,15 @@ func _at_exit() -> bool:
 
 
 func _near_forest() -> bool:
-	return not indoor_id and player.position.distance_to(forest_gate) < 2.5
+	return not indoor_id and districts.current == 0 and player.position.distance_to(forest_gate) < 2.5
 
 
 func _interact() -> void:
+	if not indoor_id and not speaker:
+		var gate: int = districts.nearby(player.position)
+		if gate >= 0:
+			_switch_district(gate)
+			return
 	if not speaker and _near_forest():
 		_changing_scene = true
 		if GameMenu.travel_to_area("Rừng Bạc", player.health) != OK:
@@ -897,19 +860,19 @@ func _find_floor(point: Vector3) -> Dictionary:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(player):
+	if not is_instance_valid(player) or _changing_scene:
 		return
 	if indoor_id and player.position.y < DOORS[indoor_id].y - 0.5:
 		_restore_player(DOORS[indoor_id] + Vector3(0.48, 0.08, 0))
 		return
-	if player.global_position.y < map.bounds.position.y - 4.0:
+	if player.global_position.y < _street_map().bounds.position.y - 4.0:
 		_restore_player(_safe_position)
 		return
 	_street_chat(delta)
 	_splash(delta)
 	_previous_floor_height = _floor_height
 	var point := Vector2(player.position.x, player.position.z)
-	if TEMPLE_GATE.has_point(point) and point.x >= 40.0 and _can_travel():
+	if not indoor_id and districts.current == 0 and TEMPLE_GATE.has_point(point) and point.x >= 40.0 and _can_travel():
 		_travel_to_temple()
 		return
 	if player.is_on_floor():
@@ -931,7 +894,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(player):
+	if not is_instance_valid(player) or _changing_scene:
 		return
 	_update_weather(delta)
 	_update_streets(delta)
@@ -946,7 +909,7 @@ func _process(delta: float) -> void:
 	follow.y = lerpf(_previous_floor_height, _floor_height, Engine.get_physics_interpolation_fraction())
 	camera.global_position = _camera_position(follow)
 	var workshop_approach := follow.x >= -24.0 and follow.x <= -18.0 and follow.z < 16.0
-	var extension := not indoor_id and (workshop_approach or follow.z < 13 or follow.z > 87 or follow.x < -55)
+	var extension := not indoor_id and (districts.current > 0 or workshop_approach or follow.z < 13 or follow.z > 87 or follow.x < -55)
 	if extension or viewing_extension:
 		for mesh in foreground:
 			mesh.visible = not extension or foreground[mesh].intersects_segment(camera.global_position, follow + Vector3.UP) == null
@@ -956,6 +919,11 @@ func _process(delta: float) -> void:
 	if speaker:
 		status.text = "E · Tiếp tục" if line_index + 1 < speaker.lines.size() else "E · Kết thúc"
 		return
+	if not indoor_id:
+		var gate: int = districts.nearby(player.position)
+		if gate >= 0:
+			status.text = "E · " + (str(districts.SPECS[gate].title) if gate else "Trở về New Delsta")
+			return
 	if _at_stairs():
 		status.text = ROOM_NAMES[indoor_id] + (" · E · Xuống tầng" if upstairs else " · E · Lên tầng")
 		return
@@ -979,7 +947,7 @@ func _process(delta: float) -> void:
 		status.text = ROOM_NAMES[indoor_id] + (" · Tầng hai · Về cửa để xuống" if upstairs else " · Về cửa để ra phố")
 		return
 	var point := Vector2(follow.x, follow.z)
-	if TEMPLE_GATE.has_point(point):
+	if districts.current == 0 and TEMPLE_GATE.has_point(point):
 		status.text = "Đi tiếp qua cổng để vào Đền Tro"
 		return
 	for road: Rect2 in CLOSED_ROADS:
@@ -1000,6 +968,8 @@ func _camera_position(follow: Vector3) -> Vector3:
 			focus = centre.lerp(follow + Vector3.UP, 0.18)
 			return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.66
 		return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.8
+	if districts.current:
+		return follow + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
 	# Stop tracking before the player reaches the outermost visible paving.
 	follow.x = clampf(follow.x, -83.0, 35.0)
 	follow.z = clampf(follow.z, -25.0, 119.0)
@@ -1016,6 +986,7 @@ func _restore_player(point: Vector3) -> void:
 	_end_dialogue()
 	player.call("reset_movement")
 	player.global_position = point
+	player._spawn_transform.origin = point
 	player.reset_physics_interpolation()
 	_floor_height = point.y
 	_safe_elapsed = 0.0
@@ -1026,7 +997,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit_game"):
 		get_tree().quit()
 		get_viewport().set_input_as_handled()
-	elif is_instance_valid(player) and not player.get("is_dead"):
+	elif is_instance_valid(player) and not _changing_scene and not player.get("is_dead"):
 		if event.is_action_pressed("reset_player"):
 			if indoor_id:
 				_switch_room(0)

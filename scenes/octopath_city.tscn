@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/octopath_city.gd" id="city"]
 [ext_resource type="Script" path="res://scripts/octopath_map.gd" id="map"]
 [ext_resource type="Script" path="res://scripts/city_outskirts.gd" id="outskirts"]
+[ext_resource type="Script" path="res://scripts/city_districts.gd" id="districts"]
 
 [ext_resource type="Script" path="res://scripts/city_storm.gd" id="storm"]
 
@@ -39,6 +40,9 @@ script = ExtResource("map")
 
 [node name="Outskirts" type="Node3D" parent="."]
 script = ExtResource("outskirts")
+
+[node name="Districts" type="Node3D" parent="."]
+script = ExtResource("districts")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_city")

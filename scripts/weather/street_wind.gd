@@ -3,10 +3,12 @@ extends Node3D
 var cloth := ShaderMaterial.new()
 var leaves: CPUParticles3D
 var dust: CPUParticles3D
+var city_map: Node3D
 
 
 func _ready() -> void:
-	var city_map := get_parent()
+	if city_map == null:
+		city_map = get_parent()
 	cloth.shader = preload("res://scripts/weather/banner.gdshader")
 	var panel := QuadMesh.new()
 	panel.size = Vector2(0.82, 1.65)

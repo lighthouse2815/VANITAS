@@ -43,6 +43,10 @@ static func read(slot: int) -> Dictionary:
 	var data: Variant = file.get_value("save", "journey", {})
 	if not data is Dictionary or data.get("version") != 1 or not AREAS.has(data.get("area")):
 		return {}
+	if not data.has("city_district"):
+		data.city_district = 0
+	if not data.city_district is int or data.city_district < 0 or data.city_district > 3:
+		return {}
 	if not data.get("date") is String or not data.get("hour") is float:
 		return {}
 	if not is_finite(data.hour) or data.hour < 0 or data.hour >= 24:
@@ -169,4 +173,6 @@ static func capture(scene: Node, menu: Node, area: String) -> Dictionary:
 	}
 	for flag in QUEST_FLAGS:
 		data[flag] = menu.get(flag)
+	if scene.has_node("Districts"):
+		data["city_district"] = scene.districts.current
 	return data.duplicate(true)

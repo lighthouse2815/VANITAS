@@ -119,8 +119,12 @@ Xem [cấu trúc và giới hạn map chính](docs/MAIN_CITY.md).
 
 Bố cục và asset từ map nguồn đã được tích hợp; ánh sáng/shader vẫn là bản
 Godot, chưa có đủ landscape, foliage, hiệu ứng, NPC hoặc các sublevel. Ngoài sáu địa điểm cũ, có thể vào [12 nhà mới](docs/CITY_ROAD_PLAN.md)
-ở phố dân cư, phố thợ và vườn cao. Mở **M**, nhấn **Tab** để đổi khu,
-nhấn số để ghim cửa nhà. Dùng **E** tại cửa để vào hoặc ra. Chưa có mua bán hoặc thuê phòng. Không coi bản này là phục dựng Octopath đầy đủ.
+ở [Phố Dân Cư, Phố Thợ và Vườn Cao](docs/CITY_DISTRICTS.md). Ba khu dùng các bản map
+Canalbrine, Clockbank Industrial District và Timberain Town Square đã được duyệt.
+Tại New Delsta, mở **M**, nhấn **Tab** chọn khu rồi **1** để ghim lối vào.
+Đến biển tên khu và nhấn **E**. Trong khu, bản đồ M hiển thị cửa nhà và lối về
+New Delsta. Dùng **E** tại cửa để vào hoặc ra. Chưa có mua bán hoặc thuê phòng.
+Không coi bản này là phục dựng Octopath đầy đủ.
 
 ### Thành phố Bình Minh cũ
 

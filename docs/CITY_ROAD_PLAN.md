@@ -1,4 +1,8 @@
-# Quy hoạch mở rộng thành phố • Đã tích hợp
+# Quy hoạch mở rộng thành phố
+
+Ba khu đã chuyển sang các map được duyệt từ Canalbrine, Clockbank và Timberain.
+Xem [cách vào khu, cửa H01–H12 và giới hạn chuyển đổi](CITY_DISTRICTS.md).
+Các tuyến và tọa độ dưới đây ghi lại bản quy hoạch trước khi thay mặt tiền.
 
 Sơ đồ dùng hệ trục của bản đồ M trong game. Đi lên tăng X, sang phải tăng Z.
 Tọa độ dưới đây viết theo thứ tự (X, Z), đơn vị mét. Nền lấy từ lưới cao độ
@@ -47,7 +51,8 @@ trên phố cũ. Giữ phím E cho cửa nhà và hội thoại.
 Các tọa độ trên thuộc bản quy hoạch. Khi dựng, tim lối F chuyển sang Z = 24
 để tránh nhà cũ. Dãy nhà dân chuyển sang phía đối diện giếng để người chơi
 thấy mặt tiền. Phố thợ có dốc liên tục. Ba dinh nằm quanh sân phía đông.
-Tọa độ cửa cuối cùng nằm trong `DOORS` của `scripts/octopath_city.gd`.
+Ngưỡng cửa ngoài phố hiện nằm trong `SPECS` của `scripts/city_districts.gd`.
+`DOORS` của `octopath_city.gd` giữ vị trí nội thất.
 
 Mở **M**, dùng **Tab** chuyển giữa trung tâm, phố dân cư (H01–H05),
 phố thợ (H06–H09) và vườn cao (H10–H12). Nhấn số tương ứng để ghim,
@@ -88,7 +93,7 @@ Với H10–H12, dùng `upper_rooms[id]` cho cư dân ở tầng hai và điểm
 
 Trong `_populate_rooms()`, lấy vị trí từ `rooms[id].get_node("Spawn").position`
 và truyền trực tiếp cùng `rooms[id]` vào `_spawn_resident()`. Các điểm còn lại
-là `Entrance`, `Bed`, `Dining`, `Work`, `Rest`. Điểm ngoài phố nằm ở
-`Outskirts/House01/Outside` đến `Outskirts/House12/Outside`, dùng
-`global_position` vì điểm này là con của mặt tiền đã xoay.
+là `Entrance`, `Bed`, `Dining`, `Work`, `Rest`. Điểm cửa ngoài phố hiện lấy từ
+`districts.door_position(id)` trong khu đang mở.
+`DOORS` giữ tọa độ nội thất để tái sử dụng phòng đã có.
 Các điểm chỉ định vị trí, chưa có lịch hay hành vi tự động cho NPC mới.

@@ -132,6 +132,9 @@ func _refresh_stats() -> void:
 func _input(event: InputEvent) -> void:
 	if rewinding:
 		return
+	var active_scene := get_tree().current_scene
+	if active_scene and active_scene.has_node("Districts") and active_scene._changing_scene:
+		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var key: int = event.physical_keycode
@@ -155,6 +158,8 @@ func _input(event: InputEvent) -> void:
 	elif key == KEY_F11:
 		_fullscreen()
 	elif visible and page == KEY_M and key == KEY_TAB and get_tree().current_scene.has_node("Outskirts"):
+		if get_tree().current_scene.districts.current:
+			return
 		city_page = (city_page + 1) % CITY_PAGES.size()
 		_open(KEY_M)
 	elif visible and page == KEY_M and key >= KEY_0 and key <= KEY_9:
@@ -327,7 +332,8 @@ func _open(key: int, forge := false) -> void:
 			content.add_child(chart)
 			var hint := "Chấm xanh · Bạn"
 			if get_tree().current_scene.has_node("Outskirts"):
-				hint = CITY_PAGES[city_page] + " · Tab đổi khu"
+				var district: int = get_tree().current_scene.districts.current
+				hint = CITY_PAGES[district] if district else CITY_PAGES[city_page] + " · Tab đổi khu"
 			_label(content, hint + "     Phím số · Chỉ hướng     0 · Bỏ ghim", 21, Color("82e7ca"))
 		KEY_J:
 			_journal()
@@ -647,7 +653,22 @@ func _draw_map(chart: Control) -> void:
 	var origin := Vector2(95, 167)
 	var scale_factor := 2.55
 	var here := Vector2(player_pos.x, player_pos.z)
-	if city:
+	if city and scene.districts.current:
+		var district: int = scene.districts.current
+		var entrance: Vector3 = scene.districts.arrival(district)
+		points["New Delsta"] = Vector2(entrance.x, entrance.z)
+		for id: int in scene.districts.SPECS[district].doors:
+			var door: Vector3 = scene.districts.door_position(id)
+			points[scene.ROOM_NAMES[id]] = Vector2(door.x, door.z)
+		if scene.indoor_id:
+			here = points[scene.ROOM_NAMES[scene.indoor_id]]
+		var bounds := Rect2(Vector2(here.y, -here.x), Vector2.ZERO)
+		for point: Vector2 in points.values():
+			bounds = bounds.expand(Vector2(point.y, -point.x))
+		scale_factor = 320.0 / maxf(1.0, maxf(bounds.size.x, bounds.size.y))
+		origin = Vector2(202, 205) - bounds.get_center() * scale_factor
+		chart.draw_rect(Rect2(15, 15, 375, 382), Color("343e49"))
+	elif city:
 		var outline := PackedVector2Array()
 		for corner: Vector2 in scene.STREET_EDGE:
 			outline.append(origin + Vector2(corner.y, -corner.x) * scale_factor)
@@ -662,10 +683,13 @@ func _draw_map(chart: Control) -> void:
 		if city_page == 0:
 			points["Đền Tro"] = scene.TEMPLE_GATE.get_center()
 			points["Rừng Bạc"] = Vector2(scene.forest_gate.x, scene.forest_gate.z)
-		var streets := [[4851, 4850, 4846, 4848, 4847, 4849], range(1, 6), range(6, 10), range(10, 13)]
-		for id in streets[city_page]:
+		var streets := [4851, 4850, 4846, 4848, 4847, 4849] if city_page == 0 else []
+		for id in streets:
 			var door: Vector3 = scene.DOORS[id]
 			points[scene.ROOM_NAMES[id]] = Vector2(door.x, door.z)
+		if city_page:
+			var gate: Vector3 = scene.districts.SPECS[city_page].gate
+			points[CITY_PAGES[city_page]] = Vector2(gate.x, gate.z)
 		if scene.indoor_id:
 			var entrance: Vector3 = scene.DOORS[scene.indoor_id]
 			here = Vector2(entrance.x, entrance.z)
