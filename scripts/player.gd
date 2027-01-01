@@ -121,6 +121,9 @@ var feedback := preload("res://scripts/sword_feedback.gd").new()
 var _combo := 0
 var _combo_left := 0.0
 var _parry_left := 0.0
+const GUARD_COOLDOWN := 0.85
+const DASH_COOLDOWN := 2.0
+const SPECIAL_COOLDOWN := 6.0
 var _guard_cooldown := 0.0
 var _special_cooldown := 0.0
 var _special := false
@@ -134,6 +137,7 @@ var _dash_left := 0.0
 var _dash_cooldown := 0.0
 var _counter_left := 0.0
 var _notice_left := 0.0
+var spell_durations := SPELL_BASE_COOLDOWNS.duplicate()
 var _spell_cooldowns := [0.0, 0.0, 0.0, 0.0]
 var _pull_left := 0.0
 var _pull_target := Vector3.ZERO
@@ -329,7 +333,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("parry"):
 		if _guard_cooldown <= 0 and is_on_floor() and not is_rolling and not is_jumping and not attack_animation.is_playing():
 			_parry_left = 0.22
-			_guard_cooldown = 0.85
+			_guard_cooldown = GUARD_COOLDOWN
 			_weapon_drawn = true
 			_weapon_transition = &""
 			_sheathe_remaining = 1.0
@@ -683,12 +687,12 @@ func _start_attack(mouse_position: Vector2, special := false, iai := false) -> v
 	var dash := not special and not iai and Input.is_action_pressed("sprint") and _dash_cooldown <= 0.0
 	if dash:
 		_dash_left = 0.18
-		_dash_cooldown = 2.0
+		_dash_cooldown = DASH_COOLDOWN
 	feedback.slash(special or iai or dash, rank_level(), stance)
 	_special = special
 	attack_pivot.scale = Vector3.ONE * (1.65 if special else (1.35 if iai else 1.0))
 	if special:
-		_special_cooldown = 6.0
+		_special_cooldown = SPECIAL_COOLDOWN
 		_combo_left = 0.0
 		_notice("Nguyệt trảm")
 	elif iai:
@@ -1209,6 +1213,7 @@ func _cast_spell(spell: int) -> void:
 		_notice("Sinh lực đã đầy", 0.9)
 		return
 	var cooldown: float = float(SPELL_BASE_COOLDOWNS[spell]) * spell_cooldown_scale()
+	spell_durations[spell] = cooldown
 	_spell_cooldowns[spell] = cooldown
 	_cast_lock = 0.18
 	if spell != Spell.HEAL:

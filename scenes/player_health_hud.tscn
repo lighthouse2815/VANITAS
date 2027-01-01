@@ -46,6 +46,12 @@ theme_override_styles/fill = SubResource("fill")
 value = 100.0
 show_percentage = false
 
+[node name="Skills" type="Control" parent="Health"]
+offset_top = 64.0
+offset_right = 272.0
+offset_bottom = 208.0
+mouse_filter = 2
+
 [node name="Death" type="Label" parent="."]
 visible = false
 anchor_left = 0.5

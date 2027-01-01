@@ -52,6 +52,7 @@ Xem [số đo và thay đổi hiệu năng](docs/PERFORMANCE.md).
   đi/chạy dùng hai chu kỳ riêng với kiếm trong vỏ, tiến frame theo quãng
   đường thực sự di chuyển; khi bị chặn không tiếp tục bước tại chỗ.
 - **Chuột trái:** chém kiếm theo hướng con trỏ trên sàn; tiến sát quái rồi bấm để đánh.
+- **Vòng hồi chiêu cạnh HP:** hàng trên là lăn, đỡ, lướt chém và Nguyệt trảm. Hàng dưới là bốn phép 1–4. Vòng thu dần theo số giây còn lại và sáng đầy khi hết hồi chiêu.
 - **Shift + chuột trái:** lướt chém theo hướng chuột tối đa 2,7 m xuyên qua địch, dừng ở vật cản. Hồi 2 giây, trong lúc hồi vẫn chém thường.
 - **Liên trảm:** nhấn chuột trái ba lần cách nhau 0,5–1,05 giây để chém với sát thương lần lượt 100%, 125%, 175%.
 - **Chí mạng:** mỗi mục tiêu trúng kiếm có 15% cơ hội nhận 150% sát thương (25% khi đeo Nhẫn Ưng). Vào F2 để bật hoặc tắt rung camera.
