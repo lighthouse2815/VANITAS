@@ -26,15 +26,16 @@ func _ready() -> void:
 	_terrace(29, 74, 5, 48, 3.46)
 	_terrace(-10, 33, 82, 120, 3.3)
 
+	_districts()
 	for x in range(-70, -19, 2):
 		_place(RAIL, Vector3(x, -3.15, 73), 0.0)
 		if (x + 70) % 10 == 0:
 			_place(LAMP, Vector3(x, -3.15, 73.5), -90.0)
 	_row(Vector3(-69, -4.15, -15), 5)
-	_row(Vector3(-25, -5.2, -15), 4)
-	_row(Vector3(12, -0.15, -15), 2)
+	_row(Vector3(-25, -5.2, -39), 4)
+	_row(Vector3(12, -0.15, -39), 2)
 	_row(Vector3(-69, -3.15, 80), 7)
-	_row(Vector3(-6, 3.3, 109), 5)
+	_row(Vector3(-6, 3.3, 134), 5)
 	for i in 5:
 		_place(HOUSE, Vector3(65, 3.46, 9 + i * 8), -90.0, 1.3)
 
@@ -91,3 +92,50 @@ func _place(scene: PackedScene, point: Vector3, yaw: float, factor := 1.0) -> vo
 	prop.rotation_degrees.y = yaw
 	prop.scale = Vector3.ONE * factor
 	add_child(prop)
+
+
+func _districts() -> void:
+	# Residential promenade and its two approaches.
+	_pave(-83, -72, 11, 69, -2.85)
+	_pave(-72, -62, 22, 26, -2.85)
+	_pave(-72, -55, 56, 60, -2.85)
+	_place(preload("res://assets/models/octopath_town/well.tscn"), Vector3(-73.8, -2.85, 40), 0)
+	# Workshop street rises continuously to the foot of the existing stairs.
+	_pave(-23, -19, -18, 13.2, -1.87)
+	_pave(-23, 21, -30, -18, -1.97, 0.14)
+	_pave(15, 21, -18, 2.1, 0.0)
+	# Two paths around the existing pair of buildings in the upper court.
+	_pave(10, 20, 96, 114, 3.67)
+	_pave(-11, -1, 96, 114, 3.67)
+	_pave(-11, 20, 114, 124, 3.67)
+	for z in [14, 33, 47, 66]:
+		_place(LAMP, Vector3(-73, -2.85, z), -90)
+		_place(TREE, Vector3(-73, -2.85, z + 1.6), 0, 1.2)
+	for x in [-13, -2, 9]:
+		_place(LAMP, Vector3(x, -1.97 + (x + 23) * 2.11 / 44, -19), 0)
+	for z in [100, 106, 112]:
+		for x in [-2, 11]:
+			_place(TREE, Vector3(x, 3.67, z), 0, 1.2)
+			_place(LAMP, Vector3(x, 3.67, z + 1.5), 0)
+
+
+func _pave(x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> void:
+	if is_inf(y1):
+		y1 = y0
+	var body := StaticBody3D.new()
+	var slab := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(Vector2(x1 - x0, y1 - y0).length(), 1, z1 - z0)
+	box.material = _stone
+	slab.mesh = box
+	var collider := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = box.size
+	collider.shape = shape
+	body.position = Vector3(x0 + x1, y0 + y1, z0 + z1) * 0.5
+	body.rotation.z = atan2(y1 - y0, x1 - x0)
+	slab.position.y = -0.5
+	collider.position = slab.position
+	body.add_child(slab)
+	body.add_child(collider)
+	add_child(body)

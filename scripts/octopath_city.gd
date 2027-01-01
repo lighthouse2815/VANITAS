@@ -8,15 +8,18 @@ const CAMERA_YAW := -PI * 0.5
 # X/Z outline of the supported streets. Roofs and distant scenery extend past it.
 const STREET_EDGE := [
 	Vector2(-54.5, -5), Vector2(-30.3, -5), Vector2(-30.3, 7), Vector2(-33, 7),
-	Vector2(-33, 15), Vector2(-25, 15), Vector2(-25, 13), Vector2(15, 13),
-	Vector2(15, 2), Vector2(21, 2), Vector2(21, 11), Vector2(30, 11),
+	Vector2(-33, 15), Vector2(-25, 15), Vector2(-25, 13),
+	Vector2(-23, 13), Vector2(-23, -30), Vector2(21, -30), Vector2(21, 11), Vector2(30, 11),
 	Vector2(30, 23.5), Vector2(32.5, 23.5), Vector2(32.5, 21.5), Vector2(44, 21.5),
 	Vector2(44, 34), Vector2(32.5, 34), Vector2(32.5, 32), Vector2(30, 32),
 	Vector2(30, 48), Vector2(24, 48), Vector2(24, 72), Vector2(16, 72),
-	Vector2(16, 96), Vector2(-8, 96), Vector2(-8, 70), Vector2(-20, 70),
+	Vector2(16, 96), Vector2(20, 96), Vector2(20, 124),
+	Vector2(-11, 124), Vector2(-11, 96), Vector2(-8, 96), Vector2(-8, 70), Vector2(-20, 70),
 	Vector2(-20, 73), Vector2(-31.5, 73), Vector2(-31.5, 70), Vector2(-42, 70),
 	Vector2(-42, 71), Vector2(-44, 71), Vector2(-44, 70), Vector2(-55, 70),
-	Vector2(-55, 67.5), Vector2(-56, 67.5), Vector2(-56, 31.5), Vector2(-63, 31.5),
+	Vector2(-55, 67.5), Vector2(-56, 67.5), Vector2(-56, 60), Vector2(-72, 60),
+	Vector2(-72, 69), Vector2(-83, 69), Vector2(-83, 11), Vector2(-72, 11),
+	Vector2(-72, 22), Vector2(-63, 22),
 	Vector2(-63, 18), Vector2(-54.5, 18),
 ]
 # VANITAS destinations use the walkable side of each gate.
@@ -38,8 +41,14 @@ const ROOM_NAMES := {
 	4849: "Nhà trọ", 4850: "Tiệm vật phẩm", 4851: "Tiệm vũ khí",
 }
 const CLOSED_ROADS := [
-	Rect2(-56, 52, 3, 12), Rect2(-39, -5, 6, 3), Rect2(-25, 13, 5, 3),
-	Rect2(15, 2, 6, 3), Rect2(21, 58, 3, 5),
+	Rect2(-39, -5, 6, 3), Rect2(21, 58, 3, 5),
+]
+# Inner boundaries of the three loops, in the same X/Z plane as STREET_EDGE.
+const STREET_ISLANDS := [
+	[Vector2(-72, 26), Vector2(-63, 26), Vector2(-63, 31.5),
+		Vector2(-56, 31.5), Vector2(-56, 56), Vector2(-72, 56)],
+	[Vector2(-19, 13), Vector2(15, 13), Vector2(15, -18), Vector2(-19, -18)],
+	[Vector2(-1, 96), Vector2(10, 96), Vector2(10, 114), Vector2(-1, 114)],
 ]
 static var temple_return_position := Vector3.INF
 
@@ -113,6 +122,13 @@ func _ready() -> void:
 	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(EXPLORATION_CAMERA.HORIZONTAL_FOV) * 0.5) / EXPLORATION_CAMERA.ASPECT_RATIO))
 	map.loading_progress.connect(_show_loading_progress)
 	var room_transforms := _build_rooms()
+	# Move the backdrop houses, trees, fence and bollard before collision baking.
+	for id in [3110, 3118]:
+		room_transforms[id] = Transform3D(Basis.IDENTITY, Vector3(9, 0, 0))
+	for id in [3271, 3273]:
+		room_transforms[id] = Transform3D(Basis.IDENTITY, Vector3(0, 0, 5))
+	for id in [3369, 3371, 3432, 3433, 3619, 4811]:
+		room_transforms[id] = Transform3D(Basis.IDENTITY, Vector3(-10, 0, -8))
 	if not await map.load_map("res://assets/data/octopath_city.json", true, rooms, room_transforms):
 		loading_label.text = "Không thể tải thành phố.\nEsc · Thoát"
 		return
@@ -634,9 +650,15 @@ func _build_street_edge() -> void:
 	var walls := StaticBody3D.new()
 	walls.name = "StreetEdge"
 	map.add_child(walls)
-	for i in STREET_EDGE.size():
-		var a: Vector2 = STREET_EDGE[i - 1]
-		var b: Vector2 = STREET_EDGE[i]
+	_border(walls, STREET_EDGE)
+	for island in STREET_ISLANDS:
+		_border(walls, island)
+
+
+func _border(walls: StaticBody3D, edge: Array) -> void:
+	for i in edge.size():
+		var a: Vector2 = edge[i - 1]
+		var b: Vector2 = edge[i]
 		var center := (a + b) * 0.5
 		var size := (b - a).abs()
 		var box := BoxShape3D.new()
@@ -753,7 +775,7 @@ func _camera_position(follow: Vector3) -> Vector3:
 	# Stop tracking before the player reaches the outermost visible paving.
 	var left := minf(19.0, follow.z + 8.0)
 	var right := maxf(61.0, follow.z - 9.0)
-	follow.x = clampf(follow.x, -56.0, 35.0)
+	follow.x = clampf(follow.x, -83.0, 35.0)
 	follow.z = clampf(follow.z, left, right)
 	return follow + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET
 

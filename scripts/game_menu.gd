@@ -635,8 +635,8 @@ func _draw_map(chart: Control) -> void:
 	var temple := scene.has_node("Room/Altar")
 	var points := landmarks
 	points.clear()
-	var origin := Vector2(55, 180)
-	var scale_factor := 3.45
+	var origin := Vector2(95, 167)
+	var scale_factor := 2.55
 	var here := Vector2(player_pos.x, player_pos.z)
 	if city:
 		var outline := PackedVector2Array()
@@ -645,6 +645,11 @@ func _draw_map(chart: Control) -> void:
 		chart.draw_colored_polygon(outline, Color("343e49"))
 		outline.append(outline[0])
 		chart.draw_polyline(outline, Color("9c896a"), 2, true)
+		for island in scene.STREET_ISLANDS:
+			outline.clear()
+			for corner: Vector2 in island:
+				outline.append(origin + Vector2(corner.y, -corner.x) * scale_factor)
+			chart.draw_colored_polygon(outline, Color("18232c"))
 		points["Đền Tro"] = scene.TEMPLE_GATE.get_center()
 		points["Rừng Bạc"] = Vector2(scene.forest_gate.x, scene.forest_gate.z)
 		for id in [4851, 4850, 4846, 4848, 4847, 4849]:

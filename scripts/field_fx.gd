@@ -713,6 +713,11 @@ func _draw_minimap() -> void:
 		var wet := _get_wetness()
 		var street_col := Color(0.20, 0.25, 0.30, 0.92).lerp(Color(0.14, 0.22, 0.29, 0.95), wet)
 		_minimap_canvas.draw_colored_polygon(poly, street_col)
+		for island in _get_scene_value("STREET_ISLANDS", []):
+			var hole := PackedVector2Array()
+			for point: Vector2 in island:
+				hole.append(center + _world_to_minimap_delta(point - here, scale_px))
+			_minimap_canvas.draw_colored_polygon(hole, Color("101923"))
 		poly.append(poly[0])
 		_minimap_canvas.draw_polyline(poly, Color(0.73, 0.58, 0.35, 0.72), 1.4, true)
 	elif _is_silverwood():
