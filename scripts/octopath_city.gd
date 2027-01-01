@@ -228,6 +228,15 @@ func _ready() -> void:
 		return
 	_build_street_edge()
 	_build_street_lamps()
+	# Draw the lower district and the stairs behind the loading panel. This
+	# prepares their first visible materials without moving the player.
+	if DisplayServer.get_name() != "headless":
+		var gameplay_fov := camera.fov
+		camera.fov = 65
+		for approach in [Vector3(-79, -2.85, 24), Vector3(18, 2.25, 8.5)]:
+			camera.position = _camera_position(approach)
+			await RenderingServer.frame_post_draw
+		camera.fov = gameplay_fov
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var start: Vector3 = map.component_transform(int(map.data.spawn)).origin
