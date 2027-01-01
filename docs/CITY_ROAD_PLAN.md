@@ -1,4 +1,4 @@
-# Quy hoạch mở rộng thành phố • Chờ người dùng duyệt
+# Quy hoạch mở rộng thành phố • Đã tích hợp
 
 Sơ đồ dùng hệ trục của bản đồ M trong game. Đi lên tăng X, sang phải tăng Z.
 Tọa độ dưới đây viết theo thứ tự (X, Z), đơn vị mét. Nền lấy từ lưới cao độ
@@ -7,7 +7,7 @@ Tọa độ dưới đây viết theo thứ tự (X, Z), đơn vị mét. Nền 
 hoặc đồ vật. Đường trắng chỉ hướng nối dự kiến trên phố cũ. Mọi tuyến cần
 được kiểm tra ở tầm chân nhân vật trước khi mở.
 
-## Các điểm nối
+## Các điểm nối trong quy hoạch ban đầu
 
 | Điểm | X, Z | Cao độ sàn gần nhất | Xử lý dự kiến |
 |---|---|---|---|
@@ -42,10 +42,28 @@ trên phố cũ. Giữ phím E cho cửa nhà và hội thoại.
    H10 thương nhân ở (23, 104), H11 học giả ở (23, 118),
    H12 quý tộc ở (−14, 118). Giữ sân giữa hai nhánh làm vườn.
 
-## Trình tự sau khi duyệt
+## Bố cục trong game
 
-Làm tuyến F–A trước. Kiểm tra mặt sàn, khoảng trống trên đầu, góc nhìn
-và khả năng đi trọn vòng hai chiều. Chỉnh tường biên, giới hạn camera,
-cảnh báo lối đóng và bản đồ M cùng lúc. Giữ nguyên lối Đền Tro và Rừng Bạc.
-Sau đó bố trí cửa, không gian ngủ, bếp, bàn ăn, kho và điểm sinh hoạt
-cho NPC theo từng mã nhà. Chưa gán nhân vật hay lịch sinh hoạt cụ thể.
+Các tọa độ trên thuộc bản quy hoạch. Khi dựng, tim lối F chuyển sang Z = 24
+để tránh nhà cũ. Dãy nhà dân chuyển sang phía đối diện giếng để người chơi
+thấy mặt tiền. Phố thợ có dốc liên tục. Ba dinh nằm quanh sân phía đông.
+Tọa độ cửa cuối cùng nằm trong `DOORS` của `scripts/octopath_city.gd`.
+
+Mở **M**, dùng **Tab** chuyển giữa trung tâm, phố dân cư (H01–H05),
+phố thợ (H06–H09) và vườn cao (H10–H12). Nhấn số tương ứng để ghim,
+**0** để bỏ ghim. Đứng trước cửa và nhấn **E**. Để ra, quay lại ngưỡng cửa
+và nhấn **E** lần nữa.
+
+## Gắn cư dân
+
+Mã H01–H12 tương ứng các khóa số nguyên 1–12 trong `HOMES` và `rooms`.
+Mỗi nhà sao chép nội thất, đèn và va chạm từ nhà 4847 (một giường)
+hoặc 4848 (hai giường) trước khi thêm cư dân. Mỗi căn có đồ riêng theo
+chủ đề. Chưa có tầng hai đi lại riêng.
+
+Trong `_populate_rooms()`, lấy vị trí từ `rooms[id].get_node("Spawn").position`
+và truyền trực tiếp cùng `rooms[id]` vào `_spawn_resident()`. Các điểm còn lại
+là `Entrance`, `Bed`, `Dining`, `Work`, `Rest`. Điểm ngoài phố nằm ở
+`Outskirts/House01/Outside` đến `Outskirts/House12/Outside`, dùng
+`global_position` vì điểm này là con của mặt tiền đã xoay.
+Các điểm chỉ định vị trí, chưa có lịch hay hành vi tự động cho NPC mới.

@@ -118,7 +118,9 @@ gần nhất. Gần điểm xuất phát có người bán hoa, mèo mướp, ng
 Xem [cấu trúc và giới hạn map chính](docs/MAIN_CITY.md).
 
 Bố cục và asset từ map nguồn đã được tích hợp; ánh sáng/shader vẫn là bản
-Godot, chưa có đủ landscape, foliage, hiệu ứng, NPC hoặc các sublevel. Có thể vào hai nhà dân, nhà trọ, quán rượu, tiệm vật phẩm và tiệm vũ khí. Chưa có mua bán hoặc thuê phòng. Không coi bản này là phục dựng Octopath đầy đủ.
+Godot, chưa có đủ landscape, foliage, hiệu ứng, NPC hoặc các sublevel. Ngoài sáu địa điểm cũ, có thể vào [12 nhà mới](docs/CITY_ROAD_PLAN.md)
+ở phố dân cư, phố thợ và vườn cao. Mở **M**, nhấn **Tab** để đổi khu,
+nhấn số để ghim cửa nhà. Dùng **E** tại cửa để vào hoặc ra. Chưa có mua bán hoặc thuê phòng. Không coi bản này là phục dựng Octopath đầy đủ.
 
 ### Thành phố Bình Minh cũ
 
