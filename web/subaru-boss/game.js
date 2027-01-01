@@ -138,6 +138,17 @@ class Game {
     this._popCursor = 0;
     this._popLane = 0;
 
+    // Pool vòng xung kích & tàn ảnh (zero GC)
+    this.shockwaves = Array.from({ length: 12 }, () => ({
+      life: 0, maxLife: 1, x: 0, z: 0, startR: 0.4, endR: 2.2, width: 0.16, color: "#fff",
+    }));
+    this._swCursor = 0;
+    this.afterimages = Array.from({ length: 18 }, () => ({
+      life: 0, maxLife: 0.25, kind: "player", x: 0, z: 0, color: "#9ee8ff", frame: null, fi: 0, flipH: false,
+    }));
+    this._afCursor = 0;
+    this._trailTimer = 0;
+
     // Pool canvas chụp khung Return by Death (400×225 cực nhẹ!)
     this.rewindFrames = [];
     this.rewindMax = 150;
@@ -338,6 +349,8 @@ class Game {
     this.roundTime = 0;
     for (let i = 0; i < this.particles.length; i++) this.particles[i].life = 0;
     for (let i = 0; i < this.popups.length; i++) this.popups[i].life = 0;
+    for (let i = 0; i < this.shockwaves.length; i++) this.shockwaves[i].life = 0;
+    for (let i = 0; i < this.afterimages.length; i++) this.afterimages[i].life = 0;
     ui.deathOverlay.classList.add("hidden");
     ui.rewindBanner.classList.add("hidden");
     ui.bossDialogue.classList.add("hidden");
@@ -547,6 +560,40 @@ class Game {
     if (this.options.screenShake) this.shakeMag = Math.max(this.shakeMag, mag);
   }
 
+  _spawnShockwave(x, z, startR, endR, color, maxLife = 0.34, width = 0.16) {
+    const sw = this.shockwaves[this._swCursor++ % this.shockwaves.length];
+    sw.x = x;
+    sw.z = z;
+    sw.startR = startR;
+    sw.endR = endR;
+    sw.color = color;
+    sw.maxLife = maxLife;
+    sw.life = maxLife;
+    sw.width = width;
+  }
+
+  _spawnAfterimage(kind, color, maxLife = 0.24) {
+    const af = this.afterimages[this._afCursor++ % this.afterimages.length];
+    af.kind = kind;
+    af.color = color;
+    af.maxLife = maxLife;
+    af.life = maxLife;
+    if (kind === "boss") {
+      af.x = this.boss.x;
+      af.z = this.boss.z;
+      af.fi = this.boss.frameGlobal;
+      af.flipH = this.boss.flipH;
+    } else {
+      const p = this.player;
+      const meta = this.assets.roninMeta;
+      const clip = meta.clips[p.clipName] || meta.clips.idle_s;
+      const fi = clip.f[Math.min(p.frameIdx, clip.f.length - 1)];
+      af.x = p.x;
+      af.z = p.z;
+      af.frame = meta.frames[fi];
+    }
+  }
+
   _refreshMemoryUI() {
     const m = this.memory;
     if (m.loops === 0 && !m.attack && !m.potion && !m.close) {
@@ -664,6 +711,15 @@ class Game {
       const pop = this.popups[i];
       if (pop.life > 0) pop.life -= dt;
     }
+    for (let i = 0; i < this.shockwaves.length; i++) {
+      const sw = this.shockwaves[i];
+      if (sw.life > 0) sw.life -= dt;
+    }
+    for (let i = 0; i < this.afterimages.length; i++) {
+      const af = this.afterimages[i];
+      if (af.life > 0) af.life -= dt;
+    }
+    this._trailTimer = Math.max(0, this._trailTimer - dt);
 
     if (!this.started) {
       this._stepPlayerAnim(dt);
@@ -858,6 +914,8 @@ class Game {
         p.comboLeft = 0;
         p.slashEmpowered = false;
         this._showNotice("Nguyệt trảm", 0.55);
+        this._spawnShockwave(p.x, p.z, 0.5, 3.6, "#8ce6ff", 0.36, 0.22);
+        this._spawnAfterimage("player", "#92e8ff", 0.28);
       } else {
         p.combo = p.comboLeft > 0 ? (p.combo % 3) + 1 : 1;
         p.comboLeft = PLAYER_CFG.comboWindow;
@@ -922,6 +980,10 @@ class Game {
       p.rollElapsed += dt;
       p.vx = p.rollDirX * PLAYER_CFG.rollSpeed;
       p.vz = p.rollDirZ * PLAYER_CFG.rollSpeed;
+      if (this._trailTimer <= 0) {
+        this._trailTimer = 0.048;
+        this._spawnAfterimage("player", p.counterLeft > 0 ? "#ffcf66" : "#8dd2ff", 0.2);
+      }
       if (p.rollElapsed >= PLAYER_CFG.rollDuration) p.isRolling = false;
     } else if (p.attackTimer > 0) {
       p.attackTimer = Math.max(0, p.attackTimer - dt);
@@ -1009,6 +1071,7 @@ class Game {
       this.hitstop = 0.065;
       this._addShake(0.28);
       this._spawnSparks(p.x, 1.0, p.z, 18, "#ffe79e", 5.8, 0.12);
+      this._spawnShockwave(p.x, p.z, 0.4, 2.8, "#ffe79e", 0.34, 0.2);
       const [kx, kz] = norm(b.x - p.x, b.z - p.z);
       const dealt = this._damageBoss(PLAYER_CFG.attackDamage, kx, kz, true, true);
       if (dealt > 0) p.damageDealt += dealt;
@@ -1023,6 +1086,8 @@ class Game {
       this._showNotice("Né hoàn hảo · Chém ×2", 0.9);
       this.hitstop = 0.04;
       this._spawnSparks(p.x, 0.7, p.z, 12, "#9be8ff", 4.2, 0.1);
+      this._spawnShockwave(p.x, p.z, 0.3, 2.1, "#9be8ff", 0.32, 0.16);
+      this._spawnAfterimage("player", "#ffcf66", 0.3);
       return true;
     }
     return false;
@@ -1092,6 +1157,7 @@ class Game {
       b.recoverDuration *= 0.7;
       this._showNotice("Subaru · Cuồng nộ!", 1.2);
       this._spawnSparks(b.x, 1.2, b.z, 22, "#c675ff", 5.5, 0.14);
+      this._spawnShockwave(b.x, b.z, 0.5, 4.4, "#c675ff", 0.48, 0.28);
     }
 
     this.sound.hit(big);
@@ -1128,6 +1194,7 @@ class Game {
         b.emmCooldown = SUBARU_CFG.emmCooldown;
         this.sound.emm();
         this._showNotice("Subaru · E.M.M", 0.9);
+        this._spawnShockwave(b.x, b.z, 0.4, 2.9, "#d9c2ff", 0.4, 0.2);
       }
     }
 
@@ -1251,12 +1318,15 @@ class Game {
       }
     } else if (Math.hypot(b.markX, b.markZ) <= ARENA.radius - 0.8) {
       this._spawnSparks(b.x, 0.9, b.z, 10, "#80d2ff", 4.2, 0.11);
+      this._spawnAfterimage("boss", "#80d2ff", 0.3);
+      this._spawnShockwave(b.x, b.z, 0.3, 1.9, "#80d2ff", 0.3, 0.16);
       b.x = b.markX;
       b.z = b.markZ;
       b.prevX = b.x;
       b.prevZ = b.z;
       this.sound.despair();
       this._spawnSparks(b.x, 0.9, b.z, 12, "#80d2ff", 4.2, 0.11);
+      this._spawnShockwave(b.x, b.z, 0.3, 2.4, "#80d2ff", 0.34, 0.18);
     }
   }
 
@@ -1353,6 +1423,7 @@ class Game {
             p.crystalLeft = SUBARU_CFG.minyaCrystalTime;
             this._showNotice("Minya · Hóa tinh thể", p.crystalLeft);
             this._spawnSparks(p.x, 1.0, p.z, 16, "#d9b4ff", 4.5, 0.12);
+            this._spawnShockwave(p.x, p.z, 0.3, 2.0, "#d9b4ff", 0.34, 0.18);
           }
         }
         b.minyaActive = false;
@@ -1422,6 +1493,10 @@ class Game {
     } else if (b.state === "evade") {
       vx = b.evadeVX;
       vz = b.evadeVZ;
+      if (this._trailTimer <= 0) {
+        this._trailTimer = 0.05;
+        this._spawnAfterimage("boss", "#c694ff", 0.24);
+      }
       b.stateTimer -= dt;
       if (b.stateTimer <= 0) this._setBossState("chase");
     } else if (b.state === "chase") {
