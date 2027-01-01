@@ -271,7 +271,7 @@ func _ready() -> void:
 	attack_damage += (rank_level() - 1) * DAMAGE_PER_LEVEL + _talent_rank(0) * TALENT_DAMAGE_PER_RANK
 	attack_damage += GameMenu.supplies.quality * 2 + GameMenu.supplies.temper
 	add_child(preload("res://scripts/field_fx.gd").new())
-	add_child(preload("res://scripts/companions.gd").new())
+	# Tạm tắt hệ thống đồng hành (bật lại bằng cách nạp res://scripts/companions.gd).
 	if _spirit_active:
 		_summon_spirit()
 	add_child(feedback)
