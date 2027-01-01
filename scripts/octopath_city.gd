@@ -64,43 +64,32 @@ const ROOM_NAMES := {
 	4846: "Quán rượu", 4847: "Nhà dân phía tây", 4848: "Nhà dân phía đông",
 	4849: "Nhà trọ", 4850: "Tiệm vật phẩm", 4851: "Tiệm vũ khí",
 }
+const HomeInterior = preload("res://scripts/home_interior.gd")
 const HOMES := {
 	1: {"layout": 4847, "yaw": -90, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/house_small.tscn"),
-		"prop": preload("res://assets/models/octopath_town/basket.tscn")},
+		"house": preload("res://assets/models/octopath_town/house_small.tscn")},
 	2: {"layout": 4848, "yaw": -90, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_gable.tscn"),
-		"prop": preload("res://assets/models/octopath_town/box.tscn")},
+		"house": preload("res://assets/models/octopath_town/house_gable.tscn")},
 	3: {"layout": 4847, "yaw": -90, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_corner.tscn"),
-		"prop": preload("res://assets/models/octopath_town/chair.tscn")},
+		"house": preload("res://assets/models/octopath_town/house_corner.tscn")},
 	4: {"layout": 4848, "yaw": -90, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/house_small.tscn"),
-		"prop": preload("res://assets/models/octopath_town/planter.tscn")},
-	5: {"layout": 4847, "yaw": -90, "depth": 2.4,
-		"house": preload("res://assets/models/octopath_town/house_tall.tscn"),
-		"prop": preload("res://assets/models/octopath_town/barrel.tscn")},
+		"house": preload("res://assets/models/octopath_town/house_small.tscn")},
+	5: {"layout": 4848, "yaw": -90, "depth": 2.4,
+		"house": preload("res://assets/models/octopath_town/house_tall.tscn")},
 	6: {"layout": 4848, "yaw": 0, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/shop.tscn"),
-		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Smith/StaticMesh/EnvObjMD_Smith_Kanadoko.gltf")},
+		"house": preload("res://assets/models/octopath_town/shop.tscn")},
 	7: {"layout": 4847, "yaw": 0, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_gable.tscn"),
-		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Spinning/StaticMesh/EnvObjMD_Spinning_A_Wheel.gltf")},
+		"house": preload("res://assets/models/octopath_town/house_gable.tscn")},
 	8: {"layout": 4848, "yaw": 0, "depth": 2,
-		"house": preload("res://assets/models/octopath_town/house_corner.tscn"),
-		"prop": preload("res://assets/models/octopath_town/flowers.tscn")},
+		"house": preload("res://assets/models/octopath_town/house_corner.tscn")},
 	9: {"layout": 4847, "yaw": 0, "depth": 2.2,
-		"house": preload("res://assets/models/octopath_town/shop.tscn"),
-		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Woodstump/StaticMesh/EnvObjMD_Woodstump_A_Axe.gltf")},
+		"house": preload("res://assets/models/octopath_town/shop.tscn")},
 	10: {"layout": 4848, "yaw": -90, "depth": 3.1,
-		"house": preload("res://assets/models/octopath_town/merchant_house.tscn"),
-		"prop": preload("res://assets/models/octopath_town/produce.tscn")},
+		"house": preload("res://assets/models/octopath_town/merchant_house.tscn")},
 	11: {"layout": 4848, "yaw": -90, "depth": 2.5,
-		"house": preload("res://assets/models/octopath_town/house_tall.tscn"),
-		"prop": preload("res://assets/octopath/Environment/Resource/Object/EnvObj_Book/StaticMesh/EnvObjMD_Book_BookWagon_A.gltf")},
+		"house": preload("res://assets/models/octopath_town/house_tall.tscn")},
 	12: {"layout": 4848, "yaw": 180, "depth": 3.9,
-		"house": preload("res://assets/models/octopath_town/guild.tscn"),
-		"prop": preload("res://assets/models/octopath_town/statue.tscn")},
+		"house": preload("res://assets/models/octopath_town/guild.tscn")},
 }
 const CLOSED_ROADS := [
 	Rect2(-39, -5, 6, 3), Rect2(21, 58, 3, 5),
@@ -148,6 +137,8 @@ var downpour: CPUParticles2D
 var rooms := {}
 var indoor_environment: Environment
 var indoor_id := 0
+var upper_rooms := {}
+var upstairs := false
 var street_return := Vector3.ZERO
 var residents: Array[Resident] = []
 var schedules: Dictionary[Resident, Vector2i] = {}
@@ -509,7 +500,7 @@ func _build_rooms() -> Dictionary:
 
 
 func _build_homes() -> void:
-	# Copy the furnished branches before any residents or schedules are attached.
+	# Create NPC anchors now. Furnish each interior only on its first visit.
 	for id: int in HOMES:
 		var spec: Dictionary = HOMES[id]
 		var layout: int = spec.layout
@@ -538,44 +529,27 @@ func _build_homes() -> void:
 		outside.position.z = spec.depth + 1.5
 		house.add_child(outside)
 
-		var room := rooms[layout].duplicate(0) as Node3D
+		var room := HomeInterior.new()
 		room.name = "RoomH%02d" % id
-		var shift: Vector3 = door - DOORS[layout]
-		for child: Node3D in room.get_children():
-			child.position += shift
 		rooms[id] = room
 		add_child(room)
 		_set_active(room, false)
-		var origin: Vector3 = map.component_transform(layout).origin + shift
+		var origin: Vector3 = map.component_transform(layout).origin + door - DOORS[layout]
 		origin.y = door.y
-		var family := layout == 4848
-		var points := {
-			"Entrance": door + Vector3.RIGHT * 0.5,
-			"Spawn": origin + (Vector3(6.2, 0, 4) if family else Vector3(5.3, 0, 1.6)),
-			"Bed": origin + (Vector3(5, 0, 2.8) if family else Vector3(2.6, 0, 1.6)),
-			"Dining": origin + (Vector3(4.7, 0, 7.2) if family else Vector3(4, 0, 3.2)),
-			"Work": origin + (Vector3(7.6, 0, 4) if family else Vector3(7.6, 0, 3.9)),
-			"Rest": origin + (Vector3(6.2, 0, 6) if family else Vector3(2.6, 0, 3.5)),
-		}
-		for key: String in points:
-			var marker := Marker3D.new()
-			marker.name = key
-			marker.position = points[key]
-			room.add_child(marker)
+		room.setup(id, origin, door)
+		if id in HomeInterior.UPPER_BEDS:
+			var suite := HomeInterior.new()
+			suite.name = "Suite%02d" % id
+			upper_rooms[id] = suite
+			add_child(suite)
+			_set_active(suite, false)
+			suite.setup(id, origin, door)
 		var porch := OmniLight3D.new()
 		porch.position = door + front * 1.1 + Vector3.UP * 2.5
 		porch.light_color = Color("ffba69")
 		porch.omni_range = 6
 		map.add_child(porch)
 		street_lamps.append(porch)
-		var prop := (spec.prop as PackedScene).instantiate() as Node3D
-		prop.position = origin + (Vector3(6.5, 0, 8.6) if family else Vector3(7.4, 0, 1.2))
-		if id == 12:
-			prop.scale *= 0.35
-		room.add_child(prop)
-		if spec.prop.resource_path.ends_with(".gltf"):
-			for mesh: MeshInstance3D in prop.find_children("*", "MeshInstance3D", true, false):
-				mesh.create_trimesh_collision()
 
 
 func _set_active(branch: Node3D, active: bool) -> void:
@@ -603,10 +577,14 @@ func _switch_room(id: int) -> void:
 		street_return = player.position + Vector3.UP * 0.05
 		_set_active(map, false)
 		_set_active($Outskirts, false)
+		if id in HOMES:
+			var layout: int = HOMES[id].layout
+			rooms[id].furnish(rooms[layout], DOORS[layout])
 		_set_active(rooms[id], true)
 		_safe_position = DOORS[id] + Vector3(0.48, 0.08, 0)
 	else:
-		_set_active(rooms[indoor_id], false)
+		_set_active(upper_rooms[indoor_id] if upstairs else rooms[indoor_id], false)
+		upstairs = false
 		_set_active(map, true)
 		_set_active($Outskirts, true)
 		_safe_position = street_return
@@ -753,6 +731,28 @@ func _end_dialogue() -> void:
 		dialogue.get_parent().hide()
 
 
+func _at_stairs() -> bool:
+	if indoor_id not in upper_rooms:
+		return false
+	if upstairs:
+		return _at_exit()
+	return player.position.distance_to(rooms[indoor_id].get_node("Stairs").position) < 1.65
+
+
+func _change_floor() -> void:
+	var ground: Node3D = rooms[indoor_id]
+	var suite: HomeInterior = upper_rooms[indoor_id]
+	var layout: int = HOMES[indoor_id].layout
+	suite.furnish(rooms[layout], DOORS[layout], true)
+	upstairs = not upstairs
+	_set_active(ground, not upstairs)
+	_set_active(suite, upstairs)
+	var landing: Marker3D = suite.get_node("Entrance") if upstairs else ground.get_node("Stairs")
+	_safe_position = landing.position + Vector3.UP * 0.08
+	_footprints.clear()
+	_restore_player(_safe_position)
+
+
 func _at_exit() -> bool:
 	return player.position.distance_to(DOORS[indoor_id]) < 1.65
 
@@ -767,6 +767,9 @@ func _interact() -> void:
 		if GameMenu.travel_to_area("Rừng Bạc", player.health) != OK:
 			_changing_scene = false
 			status.text = "Không thể đến Rừng Bạc"
+		return
+	if not speaker and _at_stairs():
+		_change_floor()
 		return
 	if indoor_id and _at_exit() and not speaker:
 		_switch_room(0)
@@ -886,6 +889,9 @@ func _process(delta: float) -> void:
 	if speaker:
 		status.text = "E · Tiếp tục" if line_index + 1 < speaker.lines.size() else "E · Kết thúc"
 		return
+	if _at_stairs():
+		status.text = ROOM_NAMES[indoor_id] + (" · E · Xuống tầng" if upstairs else " · E · Lên tầng")
+		return
 	if indoor_id and _at_exit():
 		status.text = ROOM_NAMES[indoor_id] + " · E · Ra phố"
 		return
@@ -903,7 +909,7 @@ func _process(delta: float) -> void:
 		status.text = "E · Trò chuyện với " + nearby.title
 		return
 	if indoor_id:
-		status.text = ROOM_NAMES[indoor_id] + " · Về cửa để ra phố"
+		status.text = ROOM_NAMES[indoor_id] + (" · Tầng hai · Về cửa để xuống" if upstairs else " · Về cửa để ra phố")
 		return
 	var point := Vector2(follow.x, follow.z)
 	if TEMPLE_GATE.has_point(point):
@@ -922,6 +928,10 @@ func _camera_position(follow: Vector3) -> Vector3:
 	if indoor_id:
 		var focus: Vector3 = DOORS[indoor_id].lerp(follow, 0.5)
 		focus += Vector3(1.8, 0.95, 0)
+		if indoor_id in HOMES:
+			var centre: Vector3 = rooms[indoor_id].origin + Vector3(4.8, 1.3, 3 if HOMES[indoor_id].layout == 4847 else 5)
+			focus = centre.lerp(follow + Vector3.UP, 0.18)
+			return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.66
 		return focus + Basis(Vector3.UP, CAMERA_YAW) * EXPLORATION_CAMERA.FOLLOW_OFFSET * 0.8
 	# Stop tracking before the player reaches the outermost visible paving.
 	follow.x = clampf(follow.x, -83.0, 35.0)

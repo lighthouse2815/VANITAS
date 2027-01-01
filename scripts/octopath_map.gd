@@ -152,6 +152,9 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 					collision_shapes[key] = baked
 				var body := StaticBody3D.new()
 				body.position = local.origin
+				# Keep the source of a baked collider when furnishing other rooms.
+				if parent != self:
+					body.set_meta("model_path", model.scene_file_path)
 				var shape := CollisionShape3D.new()
 				shape.shape = collision_shapes[key]
 				parent.add_child(body)
