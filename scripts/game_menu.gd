@@ -663,11 +663,20 @@ func _draw_map(chart: Control) -> void:
 		if scene.indoor_id:
 			here = points[scene.ROOM_NAMES[scene.indoor_id]]
 		var bounds := Rect2(Vector2(here.y, -here.x), Vector2.ZERO)
+		var shapes: Array[Dictionary] = scene.districts.map_shapes()
+		for shape: Dictionary in shapes:
+			for point: Vector2 in shape.points:
+				bounds = bounds.expand(Vector2(point.y, -point.x))
 		for point: Vector2 in points.values():
 			bounds = bounds.expand(Vector2(point.y, -point.x))
 		scale_factor = 320.0 / maxf(1.0, maxf(bounds.size.x, bounds.size.y))
 		origin = Vector2(202, 205) - bounds.get_center() * scale_factor
 		chart.draw_rect(Rect2(15, 15, 375, 382), Color("343e49"))
+		for shape: Dictionary in shapes:
+			var outline := PackedVector2Array()
+			for point: Vector2 in shape.points:
+				outline.append(origin + Vector2(point.y, -point.x) * scale_factor)
+			chart.draw_colored_polygon(outline, shape.color)
 	elif city:
 		var outline := PackedVector2Array()
 		for corner: Vector2 in scene.STREET_EDGE:

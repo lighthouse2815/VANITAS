@@ -722,6 +722,11 @@ func _draw_minimap() -> void:
 	# 1. Nền bản đồ theo từng khu vực
 	if _is_city_new() and not indoor and _scene.districts.current:
 		_minimap_canvas.draw_rect(Rect2(Vector2.ZERO, size), Color("343e49"))
+		for shape: Dictionary in _scene.districts.map_shapes():
+			var outline := PackedVector2Array()
+			for point: Vector2 in shape.points:
+				outline.append(center + _world_to_minimap_delta(point - here, scale_px))
+			_minimap_canvas.draw_colored_polygon(outline, shape.color)
 	elif _is_city_new() and not indoor and not _city_outline_cache.is_empty():
 		var poly := PackedVector2Array()
 		for corner in _city_outline_cache:

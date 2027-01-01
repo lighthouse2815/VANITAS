@@ -33,10 +33,7 @@ var _earth := StandardMaterial3D.new()
 
 
 func build(street: StandardMaterial3D, dark_stone: StandardMaterial3D) -> void:
-	_street = street
-	_dark_stone = dark_stone
-	_set_stone(_wall, WALL, Color(0.63, 0.63, 0.60), 0.25)
-	_set_stone(_earth, GRASS, Color(0.59, 0.66, 0.54), 0.29)
+	setup_materials(street, dark_stone)
 	_fill_tree_beds()
 	# A continuous lower district and stone plinths beneath the elevated streets.
 	_terrace(-104, 190, -83, 175, -5.2, true)
@@ -53,6 +50,13 @@ func build(street: StandardMaterial3D, dark_stone: StandardMaterial3D) -> void:
 		_place_rail(Vector3(x, -3.15, 73), 0.0)
 		if (x + 70) % 10 == 0:
 			_place_lamp(Vector3(x, -3.15, 73.5), -90.0)
+
+
+func setup_materials(street: StandardMaterial3D, dark_stone: StandardMaterial3D) -> void:
+	_street = street
+	_dark_stone = dark_stone
+	_set_stone(_wall, WALL, Color(0.63, 0.63, 0.60), 0.25)
+	_set_stone(_earth, GRASS, Color(0.59, 0.66, 0.54), 0.29)
 
 
 func _set_stone(material: StandardMaterial3D, texture: Texture2D, tint: Color, tiling: float) -> void:
@@ -268,7 +272,7 @@ func _workshop_height(x: float) -> float:
 		inverse_lerp(WORKSHOP_X_MIN, WORKSHOP_X_MAX, x))
 
 
-func _pave(material: StandardMaterial3D, x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> void:
+func _pave(material: StandardMaterial3D, x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> StaticBody3D:
 	if is_inf(y1):
 		y1 = y0
 	var body := StaticBody3D.new()
@@ -295,6 +299,25 @@ func _pave(material: StandardMaterial3D, x0: float, x1: float, z0: float, z1: fl
 	body.add_child(slab)
 	body.add_child(collider)
 	add_child(body)
+	return body
+
+
+func pave_link(start: Vector3, finish: Vector3, width: float) -> void:
+	var delta := finish - start
+	var length := Vector2(delta.x, delta.z).length()
+	var yaw := -atan2(delta.z, delta.x)
+	var turn := Basis(Vector3.UP, yaw)
+	# Broad, level treads follow the controller's existing step/snap limits.
+	var steps := maxi(2, ceili(absf(delta.y) / 0.22) + 1)
+	for index in steps:
+		var height := delta.y * index / (steps - 1)
+		var path := _pave(_dark_stone, length * index / steps, length * (index + 1) / steps,
+			-width * 0.5, width * 0.5, height)
+		path.transform = Transform3D(turn, start) * path.transform
+	for index in range(ceili(length / 2.0)):
+		var point := start.lerp(finish, (index + 0.5) / ceili(length / 2.0))
+		for side in [-1, 1]:
+			_place_rail(point + turn * Vector3(0, 0, side * width * 0.5), rad_to_deg(yaw))
 
 
 func _edge_paving(material: StandardMaterial3D, x0: float, x1: float, z0: float, z1: float, y0: float, y1 := INF) -> void:

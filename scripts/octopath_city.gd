@@ -539,7 +539,7 @@ func _register_foreground(branch: Node3D) -> void:
 	for mesh: MeshInstance3D in branch.find_children("*", "MeshInstance3D", true, false):
 		var model := mesh.get_parent() as Node3D
 		var path := model.scene_file_path if model else ""
-		var architectural := "/Building/" in path or "_Tree_" in path or "_Pillar_" in path or "_Wall_" in path
+		var architectural := "/Building/" in path or "_Tree_" in path or "_Pillar_" in path or "_Wall_" in path or "_Aqueduct_" in path
 		var box := mesh.global_transform * mesh.get_aabb()
 		if "_Stairs_" in path or "_Stairs_" in mesh.name or not mesh.visible:
 			continue

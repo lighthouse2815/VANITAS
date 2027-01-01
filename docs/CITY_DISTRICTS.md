@@ -4,11 +4,11 @@ Người dùng duyệt cả ba bản chuyển và xác nhận có giấy phép s
 trong cuộc chat chính. Các manifest runtime nằm trong `assets/data/`, dùng
 model và texture đã có tại `assets/octopath/`.
 
-| Khu | Map nguồn | Instance | Nhà |
+| Khu | Map nguồn | Instance nguồn | Nhà |
 | --- | --- | ---: | --- |
-| Phố Dân Cư | Canalbrine · Twn_Sea_1_1_A | 2.130 | H01–H05 |
-| Phố Thợ | Clockbank Industrial District · Twn_Cty_2_1_B | 1.212 | H06–H09 |
-| Vườn Cao | Timberain Castle Town Square · Twn_Fst_3_1_B | 1.675 | H10–H12 |
+| Phố Dân Cư | Canalbrine · Twn_Sea_1_1_A | 2.136 | H01–H05 |
+| Phố Thợ | Clockbank Industrial District · Twn_Cty_2_1_B | 1.217 | H06–H09 |
+| Vườn Cao | Timberain Castle Town Square · Twn_Fst_3_1_B | 1.689 | H10–H12 |
 
 ## Đi tới các khu
 
@@ -26,20 +26,20 @@ nhân vật xuất hiện tại lối vào khu đã lưu. Ô lưu cũ mặc đ�
 ## Tổ chức runtime
 
 `city_districts.gd` giữ các điểm chuyển khu, điểm xuất phát và ngưỡng cửa.
-Tọa độ cửa được đối chiếu với SwitchIndoorTriggerBP trong các sublevel Art.
-`DOORS` của `octopath_city.gd` tiếp tục giữ tọa độ nội thất cũ. Mặt tiền nguồn
-thay cho các prefab nhà từng đặt trên ba dải đường mở rộng.
+H01–H12 có mặt tiền riêng trong các sân mới, ngưỡng cửa bám mặt tiền.
+`DOORS` của `octopath_city.gd` tiếp tục giữ tọa độ nội thất cũ. Các nhà ngoài phố
+tái sử dụng model đã có; map nguồn làm cảnh quan và nối tiếp đường đi.
 
 Mỗi khu được tải trong lần ghé đầu tiên qua loader `octopath_map.gd`.
 Các khu cách xa nhau trong không gian scene; chỉ khu hiện tại hiển thị và
 có va chạm. Nhân vật, HUD, lịch ngày đêm và trạng thái chơi dùng chung.
-Clockbank dùng đúng X/Z của player start nguồn. Cao độ được lấy trên sàn
-đã phục hồi tại (98,15; 16,4922; 47,95).
+Điểm xuất phát hiện ở sân mới của từng khu. Clockbank đặt trên nền sân
+8,5 m; player start nguồn (98,15; 16,4922; 47,95) vẫn nằm trong phần phố gốc.
 
 ## Giới hạn
 
 Bản chuyển giữ phần hình học và vật liệu mà loader hiện đọc được. Canalbrine
-còn 7 bề mặt bị ẩn, Clockbank 1, Timberain 1. Các bản chuyển đã có terrain,
+còn 8 bề mặt bị ẩn, Clockbank 1, Timberain 1. Các bản chuyển đã có terrain,
 nước và hiệu ứng môi trường được mô tả bên dưới. Chưa chuyển đầy đủ foliage
 instance, decal, particle và các sublevel Unreal. Va chạm công trình lấy từ
 mesh hiển thị, địa hình dùng heightmap gốc. Nếu rơi, game đưa nhân vật về
@@ -129,3 +129,30 @@ không gian thế giới, tránh các mảng ngọc lam đồng màu. Thác nh�
 không làm mờ hai cạnh UV của từng mảnh nữa; vân dòng chảy liên tục theo vị
 trí, giảm bọt ở môi thác để bỏ dải răng trắng lặp. Các material cũ giữ giá trị
 mặc định. Đã render lại chi tiết thác Timberain, không có lỗi shader.
+
+
+## Bố cục H01–H12 sau rà soát
+
+- Phố Dân Cư: năm mặt tiền nhà quanh sân giếng, ghế nghỉ, bồn hoa, lan can
+  và đèn. Nền cùng collider được hạ cục bộ dưới sân để không nhô xuyên mặt lát.
+- Phố Thợ: bốn mặt tiền riêng, có đe/lò rèn, khung cửi/guồng sợi, bàn dược và
+  bàn mộc/chồng gỗ. Nhà máy nguồn nằm phía sau khu xưởng nhỏ.
+- Vườn Cao: ba dinh thự hai tầng riêng, mỗi nhà có vườn, đèn và khoảng sân
+  trước cửa. H10–H12 giữ nội thất và cầu thang tầng hai hiện có.
+
+Ba sân có cầu thang nối với lan can sang phố nguồn, độ chênh mỗi bậc dưới
+0,22 m để phù hợp cơ chế bước và bám sàn hiện có. Cửa đóng dùng đúng ô đầu
+của atlas 2 × 2 thay vì hiển thị cả bốn trạng thái. Biển tên có giới hạn hiển
+thị; lời nhắc E nằm trên HUD khi tới sát cửa. M và minimap vẽ sân, đường nối
+và dấu nhà từ cùng dữ liệu khu.
+
+Tái sử dụng model, vật liệu, helper lát nền/lan can và nội thất trong dự án,
+không thêm dependency hay ảnh mới. Đã dùng bàn phím đi tới H03 từ lối vào,
+vào/ra đủ H01–H12, lên/xuống tầng hai H10–H12 và đi qua lối nối Phố Thợ,
+Vườn Cao. Điểm nối Phố Dân Cư được đối chiếu cao độ trên địa hình nguồn.
+Các phím dời nhanh trong launcher tạm chỉ dùng để tiếp cận ngưỡng cửa khi
+kiểm tra, không nằm trong runtime. Chưa đi bộ toàn bộ mọi ngõ trong phố nguồn.
+
+Ảnh chụp runtime ban ngày sau sửa: [Phố Dân Cư](screenshots/district-polish/pho-dan-cu.png),
+[Phố Thợ](screenshots/district-polish/pho-tho.png), [Vườn Cao](screenshots/district-polish/vuon-cao.png).
+Editor import cuối không có lỗi GDScript/shader. Không viết hoặc chạy test tự động.
