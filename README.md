@@ -1,5 +1,7 @@
 # VANITAS
 
+[Đánh giá hệ thống và roadmap phát triển](docs/ROADMAP.md)
+
 Bản chơi thử game 2.5D fantasy, nhân vật pixel trong thành phố và khu đền 3D.
 Dùng Godot Standard
 4.7.2 và GDScript, không cần .NET SDK hay thư viện bên ngoài.
