@@ -200,3 +200,18 @@ mở game bằng launcher NVIDIA ở 1920 × 1080. Cảnh tải xong, log không
 script; các mẫu sau tải ghi 60 FPS với VSync. Đây chỉ là kiểm tra mở cảnh,
 không phải số đo mức tăng FPS hoặc xác nhận mục tiêu 120 FPS. Chưa kiểm tra
 trực tiếp chuỗi chuyển qua đủ ba khu rồi quay về. Không thêm/chạy test tự động.
+
+### Vòng lặp hiệu ứng hạt
+
+`imported_environment_particles.gd` trước đây đọc lại vị trí thế giới của
+người chơi cho từng bộ phát đang xét, đồng thời tính căn bậc hai chỉ để so
+khoảng cách với ngưỡng 55 m. Hiện lấy vị trí người chơi và cờ mưa độc một
+lần trong mỗi frame, rồi so bình phương khoảng cách với `55 * 55`. Không
+đổi ngưỡng, điều kiện thời tiết, số hạt hoặc cách bật/tắt bộ phát.
+
+Vườn Cao có 209 bộ phát trong manifest; số lần đọc vị trí người chơi trong
+hàm này giảm từ tối đa 209 xuống một lần/frame. Đây là giảm thao tác lặp,
+chưa có số đo để quy đổi thành mức tăng FPS. Đã chạy kiểm tra cú pháp
+GDScript, đọc diff và mở Vườn Cao bằng công cụ preview cục bộ hiện có ở
+1280 × 720 trên NVIDIA. Log xác nhận `DISTRICT_READY id=3`, không có lỗi
+script. Không thêm/chạy test tự động.

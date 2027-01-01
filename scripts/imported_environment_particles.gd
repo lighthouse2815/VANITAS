@@ -125,10 +125,12 @@ func _process(_delta: float) -> void:
 		return
 	var city: Node = world.get_parent().get_parent() if world.get_parent().name == "Districts" else world
 	var player := city.get_node_or_null("Player") as Node3D
+	var player_position := player.global_position if player != null else Vector3.ZERO
 	var rain := float(city.rain_strength) if city.has_node("Outskirts") else 0.0
+	var poison_rain := bool(world.get_meta("poison_rain", false))
 	for entry: Dictionary in emitters:
 		var particles: CPUParticles3D = entry.node
-		var active: bool = entry.weather == "always" or (entry.weather == "rain" and rain > 0.0) or (entry.weather == "poison" and bool(world.get_meta("poison_rain", false)))
-		var emitting: bool = active and (player == null or particles.global_position.distance_to(player.global_position) < 55.0)
+		var active: bool = entry.weather == "always" or (entry.weather == "rain" and rain > 0.0) or (entry.weather == "poison" and poison_rain)
+		var emitting: bool = active and (player == null or particles.global_position.distance_squared_to(player_position) < 55.0 * 55.0)
 		if particles.emitting != emitting:
 			particles.emitting = emitting
