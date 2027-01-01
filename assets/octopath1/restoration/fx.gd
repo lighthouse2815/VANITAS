@@ -1,7 +1,7 @@
 extends Node3D
 
 const LIB = "res://assets/octopath1/"
-const INDEX = LIB + "restoration/fx.json"
+@export var architecture := false
 const BASE = preload("res://tools/octopath_material_templates/mesh_fx.gdshader")
 const REFRACTION = preload("refraction.gdshader")
 const PAGE_SIZE = 12
@@ -13,7 +13,7 @@ var title := Label.new()
 
 # Build the mesh at its original scale. Only the gallery normalizes the bounds.
 static func build_variant(entry: Dictionary) -> Node3D:
-	var p: Dictionary = entry.params
+	var p: Dictionary = entry.get("params", {})
 	var mat := ShaderMaterial.new()
 	match entry.mode:
 		"refraction":
@@ -44,6 +44,12 @@ static func build_variant(entry: Dictionary) -> Node3D:
 				mat.set_shader_parameter("mask_turns",p.get("OpacityTexRotAngle",0))
 				mat.set_shader_parameter("mask_tile",Vector2(p.get("OpacityTexTile_U",1),p.get("OpacityTexTile_V",1)))
 				mat.set_shader_parameter("opacity_power",p.get("OpacityPower",1))
+		"terrain_option", "roof_option", "black_option", "color_option":
+			var part: Node3D = load(LIB + entry.mesh).instantiate()
+			var surface: Material = load(LIB + entry.material)
+			for child in part.find_children("*", "MeshInstance3D", true, false):
+				child.material_override = surface
+			return part
 		_:
 			return null
 	var model: Node3D = load(LIB + entry.mesh).instantiate()
@@ -52,17 +58,26 @@ static func build_variant(entry: Dictionary) -> Node3D:
 	return model
 
 func _ready():
-	variants = JSON.parse_string(FileAccess.get_file_as_string(INDEX))
+	var index := "coverage.json" if architecture else "fx.json"
+	variants = JSON.parse_string(FileAccess.get_file_as_string(LIB + "restoration/" + index))
 	for key in variants:
-		if variants[key].mode != "unresolved":
+		var mode: String = variants[key].mode
+		if (architecture and mode.ends_with("_option")) or (not architecture and mode != "unresolved"):
 			keys.append(key)
 	add_child(gallery)
 	var camera := Camera3D.new()
 	add_child(camera)
+	if architecture:
+		var sun := DirectionalLight3D.new()
+		sun.rotation_degrees = Vector3(-35, -35, 0)
+		add_child(sun)
 	camera.position.z = 20
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 12
 	camera.environment = Environment.new()
+	camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	camera.environment.ambient_light_color = Color("ccd8ea")
+	camera.environment.ambient_light_energy = 0.7
 	camera.environment.background_mode = Environment.BG_COLOR
 	camera.environment.background_color = Color("0c1220")
 	var backdrop := MeshInstance3D.new()
@@ -83,7 +98,7 @@ func _ready():
 		if "--capture" not in OS.get_cmdline_user_args(): return
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		var result := get_viewport().get_texture().get_image().save_png("user://ot1_fx%d.png" % (i+1))
+		var result := get_viewport().get_texture().get_image().save_png("user://ot1_%s%d.png" % ["parts" if architecture else "fx",i+1])
 		if result != OK:
 			get_tree().quit(result)
 			return
@@ -92,7 +107,7 @@ func _ready():
 func display(index: int):
 	var count := ceili(keys.size()/float(PAGE_SIZE))
 	page = wrapi(index,0,count)
-	title.text = "OCTOPATH I    /    FX     ·     %d / %d      ←  →" % [page+1,count]
+	title.text = "OCTOPATH I    /    %s     ·     %d / %d      ←  →" % ["VẬT LIỆU THAY THẾ" if architecture else "FX",page+1,count]
 	for child in gallery.get_children():
 		child.free()
 	for i in range(PAGE_SIZE):
@@ -112,6 +127,10 @@ func display(index: int):
 		label.font_size = 30
 		label.pixel_size = 0.007
 		label.text = keys[slot].replace("__","\n").replace("FxMD_Btl_","").replace("FxMii_","")
+		if architecture:
+			var path: String = keys[slot]
+			var group := path.get_slice("/", 4) if variants[path].mode == "terrain_option" else "Chi tiết"
+			label.text = group + "\n" + path.get_file().get_basename().trim_prefix("KSMapEditorBP_").trim_prefix("MbdMD_Com_A_")
 		label.modulate = Color("c1d6ed")
 
 func _input(event):

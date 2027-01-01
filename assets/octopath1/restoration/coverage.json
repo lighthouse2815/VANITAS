@@ -1,0 +1,1090 @@
+{
+  "Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf": {
+    "mesh": "recovered_models/Editor/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "unresolved"
+  },
+  "Effect/Resource/Model/FxMD_Btl_Branch_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Branch_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Branch_A__FxMii_Wind_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Claw_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Claw_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Claw_A__FxMii_FenSPLocus_B"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Crescent_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Crescent_A__FxMii_Spiral_D",
+      "FxMD_Btl_Crescent_A__FxMii_Spiral_B",
+      "FxMD_Btl_Crescent_A__FxMii_Poke_A",
+      "FxMD_Btl_Crescent_A__FxMii_Spiral_C"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Funnel_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Funnel_A__FxMii_Noisescroll_A",
+      "FxMD_Btl_Funnel_A__FxMii_CylFresnel_A",
+      "FxMD_Btl_Funnel_A__FxMii_Noisescroll_C"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Geometric_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Geometric_A__FxMii_Flare_D",
+      "FxMD_Btl_Geometric_A__FxMii_Hexagon_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Locus_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Locus_A__FxMii_Locus_B",
+      "FxMD_Btl_Locus_A__FxMii_Poke_A",
+      "FxMD_Btl_Locus_A__FxMii_WindGround_A",
+      "FxMD_Btl_Locus_A__FxMii_Crack_A",
+      "FxMD_Btl_Locus_A__FxMii_Star_B",
+      "FxMD_Btl_Locus_A__FxMii_GpuFlare_G"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Locus_AA.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Locus_AA.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Locus_AA__FxMii_Locus_B"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Paper_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Paper_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Paper_A__FxMii_Wing_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Plane_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Plane_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Plane_A__FxMii_Hexagon_A",
+      "FxMD_Btl_Plane_A__FxMii_Hexagon_B",
+      "FxMD_Btl_Plane_A__FxMii_Crack_B",
+      "FxMD_Btl_Plane_A__FxMii_Crack_A",
+      "FxMD_Btl_Plane_A__FxMii_LIghtningMdl_A",
+      "FxMD_Btl_Plane_A__FxMii_Lightning_B",
+      "FxMD_Btl_Plane_A__FxMii_Spark_A",
+      "FxMD_Btl_Plane_A__FxMii_Lightning_A",
+      "FxMD_Btl_Plane_A__FxMii_Ring_B",
+      "FxMD_Btl_Plane_A__FxMii_MerChantEyes_A",
+      "FxMD_Btl_Plane_A__FxMii_Ring_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Ring_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Ring_A__FxMii_Noisescroll_C",
+      "FxMD_Btl_Ring_A__FxMii_Locus_A",
+      "FxMD_Btl_Ring_A__FxMii_Noisescroll_B",
+      "FxMD_Btl_Ring_A__FxMii_WindCharge_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Ring_B.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Ring_B.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Ring_B__FxMii_Noisescroll_C",
+      "FxMD_Btl_Ring_B__FxMii_StaffnotationRibon_A",
+      "FxMD_Btl_Ring_B__FxMii_Bite_C",
+      "FxMD_Btl_Ring_B__FxMii_WindGround_A",
+      "FxMD_Btl_Ring_B__FxMii_Punch_B",
+      "FxMD_Btl_Ring_B__FxMii_LIghtning_E",
+      "FxMD_Btl_Ring_B__FxMii_Lazer_C",
+      "FxMD_Btl_Ring_B__FxMii_CylFresnel_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_Shot_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Shot_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "unresolved"
+  },
+  "Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_Thrust_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_Thrust_A__FxMii_WindBullet_A",
+      "FxMD_Btl_Thrust_A__FxMii_Punch_A",
+      "FxMD_Btl_Thrust_A__FxMii_LightningShock_A",
+      "FxMD_Btl_Thrust_A__FxMii_Poke_A",
+      "FxMD_Btl_Thrust_A__FxMii_Gradation_B",
+      "FxMD_Btl_Thrust_A__FxMii_Shock_B",
+      "FxMD_Btl_Thrust_A__FxMii_Bite_C",
+      "FxMD_Btl_Thrust_A__FxMii_DistotionCircle_C"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_arrow_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_arrow_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_arrow_A__FxMii_Shock_A",
+      "FxMD_Btl_arrow_A__FxMii_Arrow_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_bow_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_bow_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_bow_A__FxMii_WindBullet_A",
+      "FxMD_Btl_bow_A__FxMii_Poke_A",
+      "FxMD_Btl_bow_A__FxMii_DistotionCircle_C",
+      "FxMD_Btl_bow_A__FxMii_ArrowTail_C",
+      "FxMD_Btl_bow_A__FxMii_LightningShock_A",
+      "FxMD_Btl_bow_A__FxMii_WindBullet_B",
+      "FxMD_Btl_bow_A__FxMii_Poke_C",
+      "FxMD_Btl_bow_A__FxMii_Scroll_C"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_lightning_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_lightning_A__FxMii_LIghtningMdl_A",
+      "FxMD_Btl_lightning_A__FxMii_Gradation_A",
+      "FxMD_Btl_lightning_A__FxMii_Lightning_A",
+      "FxMD_Btl_lightning_A__FxMii_FenSPLocus_D"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_lightning_B.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_lightning_B.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_lightning_B__FxMii_LIghtningMdl_A",
+      "FxMD_Btl_lightning_B__FxMii_Thunderanime_G"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_twist_D.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_D.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_twist_D__FxMii_Locus_B",
+      "FxMD_Btl_twist_D__FxMii_Iceblock_A",
+      "FxMD_Btl_twist_D__FxMii_CylFresnel_C",
+      "FxMD_Btl_twist_D__FxMii_Locus_C",
+      "FxMD_Btl_twist_D__FxMii_WindBullet_B"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Btl_twist_E.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Btl_twist_E.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Btl_twist_E__FxMii_Locus_A",
+      "FxMD_Btl_twist_E__FxMii_GpuFlare_G"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Env_Fountain_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Fountain_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Env_Fountain_A__FxMii_WaterSctoll_A_2"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Env_Plane_D.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_D.gltf",
+    "source_material": "FxM_Env_waterFlow_C",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_Plane_E.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_E.gltf",
+    "source_material": "FxM_Env_waterFlow_B",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_Plane_F.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_F.gltf",
+    "source_material": "FxM_Env_waterFlow_C",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_Plane_G.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_G.gltf",
+    "source_material": "FxM_Env_waterFlow_D",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_Plane_H.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_H.gltf",
+    "source_material": "FxM_Env_waterFlow_B",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_Plane_I.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_Plane_I.gltf",
+    "source_material": "FxM_Env_Mudwater_A",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_plane_B.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_plane_B.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxMD_Env_plane_B__FxMii_Distotion_A"
+    ]
+  },
+  "Effect/Resource/Model/FxMD_Env_waterfall_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_waterfall_A.gltf",
+    "source_material": "FxMii_WaterFall_A",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_waterfall_A_2.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_waterfall_A_2.gltf",
+    "source_material": "FxMii_WaterFall_A_2",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxMD_Env_way_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxMD_Env_way_A.gltf",
+    "source_material": "FxMI_Env_waterFlow_A",
+    "mode": "water"
+  },
+  "Effect/Resource/Model/FxTx_Btl_Net_A.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/FxTx_Btl_Net_A.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "FxTx_Btl_Net_A__FxMii_NetCatch_A"
+    ]
+  },
+  "Effect/Resource/Model/Test_EffectMesh.gltf": {
+    "mesh": "recovered_models/Effect/Resource/Model/Test_EffectMesh.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fx",
+    "variants": [
+      "Test_EffectMesh__FxMii_FireParticle_B",
+      "Test_EffectMesh__FxMii_Flare_D",
+      "Test_EffectMesh__FxMii_Freopa_A",
+      "Test_EffectMesh__FxMii_Poke_A",
+      "Test_EffectMesh__FxMii_Gradation_B",
+      "Test_EffectMesh__FxMii_Poke_B",
+      "Test_EffectMesh__FxMii_Gradation_A"
+    ]
+  },
+  "Geometry/Meshes/1M_Cube.gltf": {
+    "mesh": "recovered_models/Geometry/Meshes/1M_Cube.gltf",
+    "source_material": "CubeMaterial",
+    "mode": "color_option",
+    "material": "restoration/materials/CubeMaterial.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfeave_st.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfeave_st.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_ed.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_ed.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_lp.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_ev_lp.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_ed.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_ed.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_lp1.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_lp1.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_st.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rftop_od_st.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_l.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_l.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_lp.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_lp.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_pt.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_pt.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_r.gltf": {
+    "mesh": "recovered_models/Map/Resource/BP/BP_Building/BP_BD_Com/StaticMesh/MbdMD_Com_A_rfwall_r.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "roof_option",
+    "material": "restoration/materials/roof_river.tres"
+  },
+  "Map/Resource/Environment/FogSheet/SM_FogSheet_Plane.gltf": {
+    "mesh": "recovered_models/Map/Resource/Environment/FogSheet/SM_FogSheet_Plane.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "fog"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_10.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_11.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_12.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_13.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_14.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_15.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_16.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_17.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_21.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_21.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_22.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_22.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_26.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_26.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_27.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_27.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_28.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_28.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_29.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_29.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_30.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_30.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_9.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_1_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Raybarth_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_0.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_1.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_10.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_11.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_2.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_3.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_4.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_5.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_6.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_7.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_8.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_9.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Cliff_2_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Warlock_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_0.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_0.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Cave_Grd_TIle_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_1.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_1.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Cave_Grd_TIle_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_2.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_2.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Cave_Grd_TIle_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_3.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_3.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Cave_Grd_TIle_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_4.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_4.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Cave_Grd_TIle_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_5.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_2_2/Combine/KSMapEditorBP_Ivon_Cliff_5.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Cave_Grd_TIle_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_0.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_1.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_10.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_11.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_12.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_13.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_14.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_15.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_2.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_3.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_4.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_5.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_6.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_7.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_8.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_9.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_A/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Mount_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Theater_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_0.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_1.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_10.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_11.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_12.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_13.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_14.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_15.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_2.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_3.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_4.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_5.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_6.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_7.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_8.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_9.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_1/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Orlik_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_0.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_1.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_10.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_12.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_13.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_14.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_15.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_16.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_17.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_18.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_18.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_19.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_19.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_2.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_3.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_4.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_5.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_9.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_Plain_2_2/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Kokuyoukai_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_0.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_1.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_10.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_11.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_11.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_12.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_12.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_13.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_13.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_14.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_14.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_15.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_15.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_16.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_16.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_17.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_17.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_18.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_18.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_19.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_19.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_2.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_20.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_20.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_21.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_21.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_22.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_22.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_3.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_4.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_5.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_6.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_7.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_8.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf": {
+    "mesh": "recovered_models/Map/Resource/MapLevel/MapDungeon/D_River_3_1_B/Combine/KSMapEditorBP_Cliff_9.gltf",
+    "source_material": "M_Delete",
+    "mode": "terrain_option",
+    "material": "restoration/materials/MmeTX_D_Residence_Grd_Verner_Floor_A_cl.tres"
+  },
+  "Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_A.gltf": {
+    "mesh": "recovered_models/Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_A.gltf",
+    "source_material": "Black_NoFog",
+    "mode": "black_option",
+    "material": "restoration/materials/black_no_fog.tres"
+  },
+  "Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_B.gltf": {
+    "mesh": "recovered_models/Object/Resource/Obj/Obj_Cube/StaticMesh/ObjMD_Cube_B.gltf",
+    "source_material": "Black_NoFog",
+    "mode": "black_option",
+    "material": "restoration/materials/black_no_fog.tres"
+  },
+  "Object/Resource/Obj/Obj_JobOrb/StaticMesh/ObjMD_JobOrb_A.gltf": {
+    "mesh": "recovered_models/Object/Resource/Obj/Obj_JobOrb/StaticMesh/ObjMD_JobOrb_A.gltf",
+    "source_material": "BasicShapeMaterial",
+    "mode": "color_option",
+    "material": "restoration/materials/BasicShapeMaterial.tres"
+  },
+  "Object/Resource/_Common/StaticMesh/DeleteModel.gltf": {
+    "mesh": "recovered_models/Object/Resource/_Common/StaticMesh/DeleteModel.gltf",
+    "source_material": "dummy_material_0",
+    "mode": "unresolved"
+  },
+  "UI/MiniMap/StaticMesh/MiniMapMarker.gltf": {
+    "mesh": "recovered_models/UI/MiniMap/StaticMesh/MiniMapMarker.gltf",
+    "source_material": "Markermaterial",
+    "mode": "color_option",
+    "material": "restoration/materials/Markermaterial.tres"
+  }
+}

@@ -47,3 +47,19 @@ Ba khu dùng 19 BP_FogSheet và 6 BP_LightBeam. Shader Godot dùng texture noise
 mặt nạ và thông số vật liệu động từ từng component. Độ sáng đã điều chỉnh
 cho hai chế độ ngày đêm. Trong 13 component còn bỏ qua có 7 trigger chuyển
 khu bị ẩn và 6 component không có tham chiếu mesh xác định.
+
+## Vật liệu thay thế
+
+Mở `materials.tscn` bằng F6 rồi dùng ← và → để xem 131 mẫu trên 11 trang.
+Các mẫu chỉ áp dụng trong thư viện này. Tệp `coverage.json` tra cứu theo
+đường dẫn nguồn trong `recovered_models/manifest.json`.
+
+- 116 mesh M_Delete được đối chiếu với tám sublevel. Cả 293 bề mặt đều
+  tham chiếu M_Delete và không tìm thấy vật liệu thay thế tại component.
+  Chế độ terrain_option dùng lớp màu sàn của cùng bản đồ, chiếu triplanar.
+  Không tự bật các mặt này trong bản đồ vì chúng có thể cần được ẩn.
+- 10 mảnh mái và vách dùng chung atlas River_MA với các mảnh đầu, cuối
+  còn vật liệu trong bộ Com_A. Đây là lựa chọn suy ra, có thể lệch UV.
+- Hai khối Black_NoFog dùng vật liệu đen không chịu sương. Ba mesh dùng
+  màu cơ bản của CubeMaterial, Markermaterial hoặc BasicShapeMaterial,
+  chưa có thay đổi màu theo ngữ cảnh gameplay.
