@@ -41,7 +41,7 @@ def read_document(source, helper):
 def plain(node):
     """Decode tagged structs for the scene-component conversion report."""
     if isinstance(node, list):
-        if node and all(isinstance(x, dict) and "Name" in x for x in node):
+        if node and all(isinstance(x, dict) and "Name" in x for x in node) and len({x["Name"] for x in node}) == len(node):
             return {x["Name"]: plain(x) for x in node}
         return [plain(x) for x in node]
     if isinstance(node, dict):

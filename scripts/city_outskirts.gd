@@ -307,13 +307,18 @@ func pave_link(start: Vector3, finish: Vector3, width: float) -> void:
 	var length := Vector2(delta.x, delta.z).length()
 	var yaw := -atan2(delta.z, delta.x)
 	var turn := Basis(Vector3.UP, yaw)
-	# Broad, level treads follow the controller's existing step/snap limits.
+	# Visible treads sit over a continuous walking surface so capsule sweeps
+	# cannot catch a riser when approaching from the lower landing.
 	var steps := maxi(2, ceili(absf(delta.y) / 0.22) + 1)
 	for index in steps:
 		var height := delta.y * index / (steps - 1)
 		var path := _pave(_dark_stone, length * index / steps, length * (index + 1) / steps,
 			-width * 0.5, width * 0.5, height)
 		path.transform = Transform3D(turn, start) * path.transform
+		path.collision_layer = 0
+	var ramp := _pave(_dark_stone, 0.0, length, -width * 0.5, width * 0.5, 0.0, delta.y)
+	ramp.transform = Transform3D(turn, start) * ramp.transform
+	ramp.hide()
 	for index in range(ceili(length / 2.0)):
 		var point := start.lerp(finish, (index + 0.5) / ceili(length / 2.0))
 		for side in [-1, 1]:

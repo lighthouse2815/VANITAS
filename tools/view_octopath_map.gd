@@ -134,11 +134,11 @@ func open_map() -> void:
 	panel.position = Vector2(16, 16)
 	layer.add_child(panel)
 	var label := Label.new()
-	label.text = "  %s | %d mô hình từ bố cục gốc  \n  Chuột phải: nhìn · WASD: bay · Q/E: xuống/lên · Shift: nhanh  \n  Cuộn chuột: tốc độ · F: tổng quan/đường phố · R: về đầu · Esc: thoát  \n  Chưa có đủ địa hình, hiệu ứng, gameplay; ẩn %d bề mặt chưa đọc được shader.  " % [data.map, loaded, hidden_surfaces]
+	label.text = "  %s | %d mô hình từ bố cục gốc  \n  Chuột phải: nhìn · WASD: bay · Q/E: xuống/lên · Shift: nhanh  \n  Cuộn chuột: tốc độ · F: tổng quan/đường phố · R: về đầu · Esc: thoát  \n  Hiển thị các lớp có trong manifest; ẩn %d bề mặt chưa đọc được shader.  " % [data.map, loaded, hidden_surfaces]
 	if reference_camera:
-		label.text = "  %s | %d mô hình · camera khám phá Blueprint 16:9  \n  WASD: dời góc xem · Q/E: xuống/lên · Shift: nhanh · R: về điểm đầu · Esc: thoát  \n  Bản xem hình học; ánh sáng/vật liệu chưa khớp Unreal, chưa có gameplay.  " % [data.map, loaded]
+		label.text = "  %s | %d mô hình · camera khám phá Blueprint 16:9  \n  WASD: dời góc xem · Q/E: xuống/lên · Shift: nhanh · R: về điểm đầu · Esc: thoát  \n  Bản xem độc lập; ánh sáng và hiệu ứng được chuyển sang Godot.  " % [data.map, loaded]
 	if walk_mode:
-		label.text = "  %s · bố cục gốc · bản duyệt đi bộ  \n  WASD: đi · Shift: chạy · Space: nhảy · Ctrl: lăn · R: về đầu · Esc: thoát  \n  Va chạm dựng từ mesh; ánh sáng/vật liệu chưa khớp Unreal.  " % data.map
+		label.text = "  %s · bố cục gốc · bản duyệt đi bộ  \n  WASD: đi · Shift: chạy · Space: nhảy · Ctrl: lăn · R: về đầu · Esc: thoát  \n  Va chạm mesh, heightmap và khối chặn; vật liệu/hiệu ứng Godot.  " % data.map
 	panel.add_child(label)
 	root.title = "Octopath II — " + str(data.map) + " — Xem map gốc"
 	print("MAP_READY ", data.map, " models=", loaded, " hidden_surfaces=", hidden_surfaces, " bounds=", bounds)

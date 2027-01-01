@@ -177,6 +177,24 @@ func _build_neighborhood(id: int, world: Node3D, city: Node3D) -> void:
 		# Keep the original rocky ridge below the descending approach.
 		_clear_forecourt(world, Rect2(48.8, -6, 18.8, 7), 6.3)
 	block.pave_link(link[0], link[1], link[2])
+	# The new forecourts replace the old navigation boundary at their joins.
+	var court: Rect2 = SPECS[id].court
+	var a: Vector3 = link[0]
+	var b: Vector3 = link[1]
+	var passage := Rect2(Vector2(a.x, a.z), Vector2.ZERO).expand(Vector2(b.x, b.z)).grow(float(link[2]) * 0.5)
+	for body: StaticBody3D in world.find_children("*", "StaticBody3D", false, false):
+		if not body.get_meta("source_blocker", false):
+			continue
+		var shape: ConvexPolygonShape3D = body.get_child(0).shape
+		var bounds := AABB(shape.points[0], Vector3.ZERO)
+		for point: Vector3 in shape.points:
+			bounds = bounds.expand(point)
+		var outline := Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z))
+		var floor_y: float = SPECS[id].arrival.y
+		if court.intersects(outline) and bounds.end.y >= floor_y and bounds.position.y <= floor_y + 2.5:
+			body.collision_layer = 0
+		elif passage.intersects(outline) and bounds.end.y >= minf(a.y, b.y) and bounds.position.y <= maxf(a.y, b.y) + 2.5:
+			body.collision_layer = 0
 	for lamp: Node3D in block.get_children():
 		if lamp.scene_file_path.ends_with("/EnvObjMD_Lamppost_A_Lamp.gltf"):
 			var light := OmniLight3D.new()
@@ -213,6 +231,21 @@ func _prop(parent: Node3D, path: String, point: Vector3, yaw := 0.0, solid := fa
 
 
 func _clear_forecourt(world: Node3D, area: Rect2, top: float) -> void:
+	for visual: MultiMeshInstance3D in world.find_children("*", "MultiMeshInstance3D", true, false):
+		var multimesh := visual.multimesh
+		var placement := world.global_transform.affine_inverse() * visual.global_transform
+		var remaining: Array[Transform3D] = []
+		for index in multimesh.instance_count:
+			var instance := multimesh.get_instance_transform(index)
+			var bounds := placement * instance * multimesh.mesh.get_aabb()
+			var outline := Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z))
+			if area.grow(0.3).intersects(outline) and bounds.end.y > top - 0.3 and bounds.position.y < top + 2.5:
+				continue
+			remaining.append(instance)
+		if remaining.size() != multimesh.instance_count:
+			multimesh.instance_count = remaining.size()
+			for index in remaining.size():
+				multimesh.set_instance_transform(index, remaining[index])
 	var landscape := world.get_node("Landscape")
 	for visual: MeshInstance3D in landscape.find_children("*", "MeshInstance3D", false, false):
 		var bounds := visual.mesh.get_aabb()

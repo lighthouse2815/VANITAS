@@ -160,6 +160,8 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 					var active := mesh.get_active_material(surface) as StandardMaterial3D
 					if active != null:
 						var filtered := _world_material(active)
+						if "/Common/StaticMesh/EnvBdgMD_Anim_Door_" in entry.model:
+							filtered.uv1_scale = Vector3(0.5, 0.5, 1)
 						mesh.set_surface_override_material(surface, filtered)
 						if parent == self and active.uv1_world_triplanar and filtered not in street_materials:
 							street_materials.append(filtered)
@@ -227,6 +229,29 @@ func load_map(manifest_path: String, create_collisions: bool = false,
 			bounds = box if first else bounds.merge(box)
 			first = false
 	loading_progress.emit(loaded, data.models.size())
+	for spec: Dictionary in data.get("blockers", []):
+		for hull: Array in spec.hulls:
+			var points := PackedVector3Array()
+			var transform := component_transform(int(spec.node))
+			for point: Dictionary in hull:
+				points.append(transform * (Vector3(float(point.X), float(point.Z), float(point.Y)) * 0.01))
+			var shape := ConvexPolygonShape3D.new()
+			shape.points = points
+			var body := StaticBody3D.new()
+			body.set_meta("source_blocker", true)
+			var collision := CollisionShape3D.new()
+			collision.shape = shape
+			body.add_child(collision)
+			body.collision_layer = 1 if create_collisions else 0
+			add_child(body)
+	if data.has("decals"):
+		var decals := preload("res://scripts/imported_decals.gd").new()
+		add_child(decals)
+		decals.build(self)
+	if data.has("particles"):
+		var particles := preload("res://scripts/imported_environment_particles.gd").new()
+		add_child(particles)
+		particles.build(self)
 	return true
 
 
