@@ -27,6 +27,7 @@ var _entry: Dictionary
 var _frames: Array[PackedByteArray] = []
 var _capture_interval := 0.125
 var _capture_left := 0.5
+var _battle_music: AudioStreamPlayer
 var _playing_back := false
 var _line_left := 0.0
 var _priority_line := false
@@ -34,6 +35,9 @@ var _changing_scene: bool = false
 
 
 func _ready() -> void:
+	$Enemies/AshWraith.music_changed.connect(_change_music)
+	$Enemies/AshWraith.sound_played.connect(_play_sound)
+	player.died.connect(_change_music.bind(null))
 	camera_rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for bowl in $Room/Braziers.get_children():
 		var fire: OmniLight3D = bowl.get_node("Firelight")
@@ -143,6 +147,31 @@ func _show_boss_line(line: String, priority: bool) -> void:
 	_line_left = 3.2
 
 
+func _play_sound(clip: AudioStream) -> void:
+	var sound := AudioStreamPlayer.new()
+	add_child(sound)
+	sound.stream = clip
+	sound.finished.connect(sound.queue_free)
+	sound.play()
+
+
+func _change_music(track: AudioStream) -> void:
+	if _battle_music:
+		if _battle_music.stream == track:
+			return
+		var fade := _battle_music.create_tween()
+		fade.tween_property(_battle_music, "volume_linear", 0.0, 0.55 if track else 0.22)
+		fade.tween_callback(_battle_music.queue_free)
+		_battle_music = null
+	if track:
+		_battle_music = AudioStreamPlayer.new()
+		add_child(_battle_music)
+		_battle_music.stream = track
+		_battle_music.volume_linear = 0.0
+		_battle_music.play()
+		_battle_music.create_tween().tween_property(_battle_music, "volume_linear", 1.0, 0.45)
+
+
 func _on_enemy_died() -> void:
 	$Enemies/AshWraith.remember_fight()
 	player.shamak_left = 0.0
@@ -151,7 +180,11 @@ func _on_enemy_died() -> void:
 	player.set_physics_process(false)
 	player.set_process_unhandled_input(false)
 	subtitle.text = "Return by Death"
-	await get_tree().create_timer(maxf(1.3, _line_left) if _priority_line else 1.3, false).timeout
+	_play_sound(preload("res://assets/audio/subaru/heart.ogg"))
+	var pause := maxf(1.3, _line_left) if _priority_line else 1.3
+	await get_tree().create_timer(0.8, false).timeout
+	_play_sound(preload("res://assets/audio/subaru/clock.ogg"))
+	await get_tree().create_timer(pause - 0.8, false).timeout
 	_capture_frame()
 	if not _frames.is_empty():
 		await _rewind()
@@ -171,6 +204,7 @@ func _capture_frame() -> void:
 
 func _rewind() -> void:
 	_playing_back = true
+	_play_sound(preload("res://assets/audio/subaru/rewind.ogg"))
 	var overlay := CanvasLayer.new()
 	overlay.layer = 100
 	add_child(overlay)

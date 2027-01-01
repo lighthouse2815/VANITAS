@@ -1,5 +1,7 @@
 extends "res://scripts/enemy.gd"
 
+signal sound_played(clip: AudioStream)
+signal music_changed(track: AudioStream)
 signal spoke(line: String, priority: bool)
 
 var _last_words_spoken := false
@@ -12,6 +14,8 @@ var _evade_start := Vector3.ZERO
 
 @onready var mark: MeshInstance3D = $TargetMark
 
+const DUEL := preload("res://assets/audio/subaru/duel.ogg")
+const RAGE := preload("res://assets/audio/subaru/rage.ogg")
 const MAGIC := preload("res://assets/characters/subaru_magic.png")
 const POWER := preload("res://assets/characters/subaru_power.png")
 enum Magic { SHAMAK, MINYA, EMM, GRIP }
@@ -260,6 +264,7 @@ func _physics_process(delta: float) -> void:
 	if _emm_left > 0.0:
 		_emm_left = maxf(0.0, _emm_left - delta)
 		if _emm_left == 0.0:
+			sound_played.emit(preload("res://assets/audio/subaru/break.ogg"))
 			barrier.hide()
 			_burst(barrier.global_position, Color("67edff"), 1.9)
 			_update_health_label()
@@ -311,6 +316,7 @@ func _physics_process(delta: float) -> void:
 			_play_timed_animation(&"hurt", 0.4)
 		elif _shamak_cooldown <= 0.0 and distance <= (3.0 if GameMenu.subaru_memory.get("close", false) else 2.5):
 			player.shamak_left = 3.0
+			sound_played.emit(preload("res://assets/audio/subaru/shamak.ogg"))
 			_magic(player, player.global_position + Vector3.UP * 1.4, Magic.SHAMAK, 2.5, 0.45)
 			player._notice("Shamak · Mù và lệch hướng", 1.2)
 			_shamak_cooldown = 15.0
@@ -346,6 +352,7 @@ func _resolve_mark() -> void:
 	var destination := mark.global_position - Vector3.UP * 0.06
 	if _grabbing:
 		_burst(destination + Vector3.UP * 0.12, Color("bd4bff"), 1.1)
+		sound_played.emit(preload("res://assets/audio/subaru/grip.ogg"))
 		_grip_fx.reparent(get_parent())
 		_grip_fx.frame = 14
 		var release := _grip_fx.create_tween()
@@ -360,6 +367,7 @@ func _resolve_mark() -> void:
 		_echo()
 		_power(Power.DESPAIR, global_position + Vector3.UP)
 		global_position = destination
+		sound_played.emit(preload("res://assets/audio/subaru/despair.ogg"))
 		_power(Power.DESPAIR, destination + Vector3.UP)
 		reset_physics_interpolation()
 
@@ -421,7 +429,14 @@ func _set_state(next_state: State, stagger := false) -> void:
 		_casting_minya = false
 		if _bolt_velocity.is_zero_approx():
 			_clear_minya()
+	if next_state == State.CHASE:
+		music_changed.emit(RAGE if _enraged else DUEL)
+	elif next_state in [State.IDLE, State.RETURN, State.DEAD]:
+		music_changed.emit(null)
+	elif next_state == State.WINDUP and _casting_providence:
+		sound_played.emit(preload("res://assets/audio/subaru/charge.ogg"))
 	if next_state == State.EVADE:
+		sound_played.emit(preload("res://assets/audio/subaru/dodge.ogg"))
 		_echo_left = 0.0
 	elif next_state == State.ATTACK and _casting_providence:
 		_burst(global_position + Vector3.UP * 0.2, Color("ac51ff"), 1.7)
@@ -438,12 +453,15 @@ func _try_apply_attack_hit() -> void:
 		if victim and _did_hit_this_attack:
 			var contact := victim.global_position + Vector3.UP
 			if _casting_providence:
+				sound_played.emit(preload("res://assets/audio/subaru/impact.ogg"))
 				_power(Power.PROVIDENCE, contact)
 				_burst(contact, Color("d886ff"), 2.5)
 			else:
+				sound_played.emit(preload("res://assets/audio/subaru/punch.ogg"))
 				_burst(contact, Color("ffad50"), 1.1)
 	elif not _did_hit_this_attack:
 		_did_hit_this_attack = true
+		sound_played.emit(preload("res://assets/audio/subaru/minya.ogg"))
 		_bolt_velocity = _locked_direction * 9.0
 		minya.top_level = true
 		minya.global_position = global_position + Vector3.UP * 0.9
@@ -466,6 +484,7 @@ func _move_minya(delta: float) -> void:
 		minya.global_position = end
 		return
 	if not hit.is_empty():
+		sound_played.emit(preload("res://assets/audio/subaru/shatter.ogg"))
 		_burst(hit.position, Color("b283ff"), 2.1)
 		var burst := _effect(get_parent(), hit.position, MAGIC, Magic.MINYA, 1.9)
 		burst.frame = 7
@@ -490,18 +509,24 @@ func take_damage(amount: int, direction: Vector3, stagger: bool = true, tint: Co
 	var hands_before := _unlocked_hands
 	var was_enraged := _enraged
 	super(amount, direction, stagger, tint)
+	if health <= 0:
+		return
 	if _enraged and not was_enraged:
+		sound_played.emit(preload("res://assets/audio/subaru/thunder.ogg"))
+		music_changed.emit(RAGE)
 		_burst(global_position + Vector3.UP * 0.18, Color("ff275a"), 5.5)
 		_power(Power.BLOOD, global_position + Vector3.UP)
 	elif _unlocked_hands > hands_before:
+		sound_played.emit(preload("res://assets/audio/subaru/awaken.ogg"))
 		_burst(global_position + Vector3.UP * 0.4, Color("bc4aff"), 2.3)
-	if health <= 0 or _emm_cooldown > 0.0:
+	if _emm_cooldown > 0.0:
 		return
 	_emm_damage += before - health
 	if _emm_damage >= 250:
 		_emm_damage = 0
 		_emm_left = 1.5
 		_emm_cooldown = 12.0
+		sound_played.emit(preload("res://assets/audio/subaru/barrier.ogg"))
 		barrier.show()
 		_magic(self, barrier.global_position, Magic.EMM, 3.1, _emm_left - 0.26)
 		_update_health_label()
