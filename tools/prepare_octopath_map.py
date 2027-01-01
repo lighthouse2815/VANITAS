@@ -397,7 +397,9 @@ def prepare(source, output, export_dir, content_dir=None, environment=False):
             key = "VANITAS/Cascade" if water["cascade"] else "VANITAS/River"
             material_specs[key] = {"resource": "res://assets/materials/natural_map/waterfall.tres" if water["cascade"] else "res://assets/materials/district_ocean.tres", "kind": "water"}
             if water["cascade"]:
-                material_specs[key]["parameters"] = {"flow_direction": -1.0}
+                material_specs[key]["parameters"] = {"flow_direction": -1.0, "fade_edges": False,
+                                                      "spatial_variation": 1.0, "foam_strength": 0.65,
+                                                      "basin_foam": 0.3}
             gltf = json.loads((ROOT / water["model"].removeprefix("res://")).read_text())
             water["materials"] = {material["name"]: key for material in gltf["materials"]}
             water["no_collision"] = True

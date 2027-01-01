@@ -14,3 +14,6 @@ shader_parameter/foam_tex = ExtResource("foam")
 shader_parameter/sky_reflection = ExtResource("reflection")
 shader_parameter/world_uv = true
 shader_parameter/fade_uv_edges = false
+shader_parameter/spatial_variation = 0.7
+shader_parameter/caustic_strength = 0.075
+shader_parameter/flow_speed = 0.55

@@ -123,3 +123,9 @@ phạm vi khu, nhân vật trở lại điểm an toàn thay vì đi trên đáy
 Đã import Godot, kiểm tra cú pháp Python, render dây đèn và mở scene chơi
 Clockbank với nhân vật đứng trên sàn. Không chạy test tự động. Chưa rà toàn
 bộ tuyến đường trong các map nguồn.
+
+Mặt nước của ba khu đã giảm phát sáng vân nước và có biến thiên màu trên
+không gian thế giới, tránh các mảng ngọc lam đồng màu. Thác nhập từ spline
+không làm mờ hai cạnh UV của từng mảnh nữa; vân dòng chảy liên tục theo vị
+trí, giảm bọt ở môi thác để bỏ dải răng trắng lặp. Các material cũ giữ giá trị
+mặc định. Đã render lại chi tiết thác Timberain, không có lỗi shader.
